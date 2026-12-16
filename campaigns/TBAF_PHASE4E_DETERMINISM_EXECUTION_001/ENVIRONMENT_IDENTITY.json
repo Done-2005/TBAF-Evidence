@@ -1,0 +1,124 @@
+{
+  "schema": "tbaf.phase4e.environment_identity.v1",
+  "runs": {
+    "run_a": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "python_executable": "C:\\Users\\<user>\\gpu_env_rtf\\Scripts\\python.exe",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "torch": "2.13.0+cu126",
+      "torch_cuda": "12.6",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "device_capability": [
+        8,
+        6
+      ],
+      "cublas_workspace_config": ":4096:8",
+      "pythonhashseed": "0",
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false
+    },
+    "run_b": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "python_executable": "C:\\Users\\<user>\\gpu_env_rtf\\Scripts\\python.exe",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "torch": "2.13.0+cu126",
+      "torch_cuda": "12.6",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "device_capability": [
+        8,
+        6
+      ],
+      "cublas_workspace_config": ":4096:8",
+      "pythonhashseed": "0",
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false
+    }
+  },
+  "comparison": {
+    "python": {
+      "run_a": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "run_b": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "equal": true
+    },
+    "platform": {
+      "run_a": "Windows-11-10.0.26300-SP0",
+      "run_b": "Windows-11-10.0.26300-SP0",
+      "equal": true
+    },
+    "torch": {
+      "run_a": "2.13.0+cu126",
+      "run_b": "2.13.0+cu126",
+      "equal": true
+    },
+    "torch_cuda": {
+      "run_a": "12.6",
+      "run_b": "12.6",
+      "equal": true
+    },
+    "cudnn": {
+      "run_a": 91002,
+      "run_b": 91002,
+      "equal": true
+    },
+    "cuda_available": {
+      "run_a": true,
+      "run_b": true,
+      "equal": true
+    },
+    "device_name": {
+      "run_a": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "run_b": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "equal": true
+    },
+    "device_capability": {
+      "run_a": [
+        8,
+        6
+      ],
+      "run_b": [
+        8,
+        6
+      ],
+      "equal": true
+    },
+    "cublas_workspace_config": {
+      "run_a": ":4096:8",
+      "run_b": ":4096:8",
+      "equal": true
+    },
+    "pythonhashseed": {
+      "run_a": "0",
+      "run_b": "0",
+      "equal": true
+    },
+    "tf32_matmul": {
+      "run_a": false,
+      "run_b": false,
+      "equal": true
+    },
+    "tf32_cudnn": {
+      "run_a": false,
+      "run_b": false,
+      "equal": true
+    },
+    "cudnn_deterministic": {
+      "run_a": true,
+      "run_b": true,
+      "equal": true
+    },
+    "cudnn_benchmark": {
+      "run_a": false,
+      "run_b": false,
+      "equal": true
+    }
+  },
+  "all_equal": true
+}

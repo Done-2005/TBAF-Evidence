@@ -1,0 +1,74 @@
+{
+  "schema": "tbaf.phase4h.resource_accounting.v1",
+  "date_utc": "2026-12-15",
+  "cumulative_ceiling_gpu_hours": 4.0,
+  "stop_return_at_gpu_hours": 3.8,
+  "used_before_phase4h_gpu_hours": 0.014373966613861502,
+  "gpu_hours_consumed_phase4h_runs": 2.0852745486111113,
+  "cumulative_gpu_hours_after_phase4h": 2.0996485152249726,
+  "remaining_gpu_hours": 1.9003514847750274,
+  "budget_reset_performed": false,
+  "stop_threshold_reached": false,
+  "per_run_gpu_hours": [
+    {
+      "run_id": "rtf_published__seed_20261213",
+      "gpu_hours": 0.16499628472222222,
+      "wall_seconds": 594.1496047973633
+    },
+    {
+      "run_id": "rtf_published__seed_20261214",
+      "gpu_hours": 0.16839374999999998,
+      "wall_seconds": 606.305971622467
+    },
+    {
+      "run_id": "rtf_published__seed_20261215",
+      "gpu_hours": 0.1657237326388889,
+      "wall_seconds": 596.7449004650116
+    },
+    {
+      "run_id": "aww_candidate__seed_20261213",
+      "gpu_hours": 0.17432305555555555,
+      "wall_seconds": 627.6568427085876
+    },
+    {
+      "run_id": "aww_candidate__seed_20261214",
+      "gpu_hours": 0.1720695138888889,
+      "wall_seconds": 619.6009297370911
+    },
+    {
+      "run_id": "aww_candidate__seed_20261215",
+      "gpu_hours": 0.1789179513888889,
+      "wall_seconds": 644.2801015377045
+    },
+    {
+      "run_id": "bpe_reference__seed_20261213",
+      "gpu_hours": 0.1783714236111111,
+      "wall_seconds": 642.180502653122
+    },
+    {
+      "run_id": "bpe_reference__seed_20261214",
+      "gpu_hours": 0.1888204861111111,
+      "wall_seconds": 679.8573117256165
+    },
+    {
+      "run_id": "bpe_reference__seed_20261215",
+      "gpu_hours": 0.18566791666666665,
+      "wall_seconds": 668.4890494346619
+    },
+    {
+      "run_id": "char_reference__seed_20261213",
+      "gpu_hours": 0.17131614583333332,
+      "wall_seconds": 616.8243713378906
+    },
+    {
+      "run_id": "char_reference__seed_20261214",
+      "gpu_hours": 0.15997956597222224,
+      "wall_seconds": 576.2081277370453
+    },
+    {
+      "run_id": "char_reference__seed_20261215",
+      "gpu_hours": 0.1766947222222222,
+      "wall_seconds": 636.2253823280334
+    }
+  ]
+}

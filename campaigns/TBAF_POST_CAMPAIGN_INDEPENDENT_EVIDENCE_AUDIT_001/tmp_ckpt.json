@@ -1,0 +1,434 @@
+[
+  {
+    "run_id": "rtf_published__seed_20261213",
+    "arm_id": "rtf_published",
+    "seed": 20261213,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261213,
+    "ckpt_arm_id": "rtf_published",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261213,
+    "result_arm_id": "rtf_published",
+    "n_params_from_state_dict": 5492224,
+    "n_params_recorded": 5426688,
+    "tok_emb_shape": [
+      2430,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 2430,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "rtf_published__seed_20261214",
+    "arm_id": "rtf_published",
+    "seed": 20261214,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261214,
+    "ckpt_arm_id": "rtf_published",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261214,
+    "result_arm_id": "rtf_published",
+    "n_params_from_state_dict": 5492224,
+    "n_params_recorded": 5426688,
+    "tok_emb_shape": [
+      2430,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 2430,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "rtf_published__seed_20261215",
+    "arm_id": "rtf_published",
+    "seed": 20261215,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261215,
+    "ckpt_arm_id": "rtf_published",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261215,
+    "result_arm_id": "rtf_published",
+    "n_params_from_state_dict": 5492224,
+    "n_params_recorded": 5426688,
+    "tok_emb_shape": [
+      2430,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 2430,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "aww_candidate__seed_20261213",
+    "arm_id": "aww_candidate",
+    "seed": 20261213,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261213,
+    "ckpt_arm_id": "aww_candidate",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261213,
+    "result_arm_id": "aww_candidate",
+    "n_params_from_state_dict": 5690624,
+    "n_params_recorded": 5625088,
+    "tok_emb_shape": [
+      3205,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 3205,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "aww_candidate__seed_20261214",
+    "arm_id": "aww_candidate",
+    "seed": 20261214,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261214,
+    "ckpt_arm_id": "aww_candidate",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261214,
+    "result_arm_id": "aww_candidate",
+    "n_params_from_state_dict": 5690624,
+    "n_params_recorded": 5625088,
+    "tok_emb_shape": [
+      3205,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 3205,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "aww_candidate__seed_20261215",
+    "arm_id": "aww_candidate",
+    "seed": 20261215,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261215,
+    "ckpt_arm_id": "aww_candidate",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261215,
+    "result_arm_id": "aww_candidate",
+    "n_params_from_state_dict": 5690624,
+    "n_params_recorded": 5625088,
+    "tok_emb_shape": [
+      3205,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 3205,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "bpe_reference__seed_20261213",
+    "arm_id": "bpe_reference",
+    "seed": 20261213,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261213,
+    "ckpt_arm_id": "bpe_reference",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261213,
+    "result_arm_id": "bpe_reference",
+    "n_params_from_state_dict": 5394432,
+    "n_params_recorded": 5328896,
+    "tok_emb_shape": [
+      2048,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 2048,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "bpe_reference__seed_20261214",
+    "arm_id": "bpe_reference",
+    "seed": 20261214,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261214,
+    "ckpt_arm_id": "bpe_reference",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261214,
+    "result_arm_id": "bpe_reference",
+    "n_params_from_state_dict": 5394432,
+    "n_params_recorded": 5328896,
+    "tok_emb_shape": [
+      2048,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 2048,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "bpe_reference__seed_20261215",
+    "arm_id": "bpe_reference",
+    "seed": 20261215,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261215,
+    "ckpt_arm_id": "bpe_reference",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261215,
+    "result_arm_id": "bpe_reference",
+    "n_params_from_state_dict": 5394432,
+    "n_params_recorded": 5328896,
+    "tok_emb_shape": [
+      2048,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 2048,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "char_reference__seed_20261213",
+    "arm_id": "char_reference",
+    "seed": 20261213,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261213,
+    "ckpt_arm_id": "char_reference",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261213,
+    "result_arm_id": "char_reference",
+    "n_params_from_state_dict": 4885760,
+    "n_params_recorded": 4820224,
+    "tok_emb_shape": [
+      61,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 61,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "char_reference__seed_20261214",
+    "arm_id": "char_reference",
+    "seed": 20261214,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261214,
+    "ckpt_arm_id": "char_reference",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261214,
+    "result_arm_id": "char_reference",
+    "n_params_from_state_dict": 4885760,
+    "n_params_recorded": 4820224,
+    "tok_emb_shape": [
+      61,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 61,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  },
+  {
+    "run_id": "char_reference__seed_20261215",
+    "arm_id": "char_reference",
+    "seed": 20261215,
+    "checkpoint_loadable_cpu": true,
+    "checkpoint_keys": [
+      "arm_id",
+      "config_sha256",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "seed",
+      "step"
+    ],
+    "ckpt_step": 2441,
+    "ckpt_seed": 20261215,
+    "ckpt_arm_id": "char_reference",
+    "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "result_step_total": 2441,
+    "result_seed": 20261215,
+    "result_arm_id": "char_reference",
+    "n_params_from_state_dict": 4885760,
+    "n_params_recorded": 4820224,
+    "tok_emb_shape": [
+      61,
+      256
+    ],
+    "pos_emb_shape": [
+      256,
+      256
+    ],
+    "vocab_size_recorded": 61,
+    "vocab_matches_tok_emb": true,
+    "context_matches_pos_emb": true,
+    "has_optimizer_state": true
+  }
+]

@@ -1,0 +1,925 @@
+{
+  "schema": "tbaf.figure_completion.provenance.v1",
+  "package": "TBAF_RESEARCH_PAPER_FIGURE_COMPLETION_001",
+  "generated_at_utc": "2026-12-14T01:25:25+00:00",
+  "baseline": {
+    "run_id": "tbaf-20261213T050535Z-607ee1de",
+    "accepted_verdict": "TBAF_IMPLEMENTATION_COMPLETE",
+    "manifest_sha256": "f8bd30f306a58eee58126d90d41a44094b34311b8b39ca3880e661b5cb070802",
+    "accepted_chart_count": 13
+  },
+  "frozen_tree": {
+    "path": "../TBAF",
+    "manifest_sha256": "f8bd30f306a58eee58126d90d41a44094b34311b8b39ca3880e661b5cb070802",
+    "manifest_entries": 105,
+    "modification_policy": "read-only; no file inside TBAF was written by this package"
+  },
+  "derived_data": {
+    "file": "data/figure_data.json",
+    "sha256": "35951fe07186883033fb764755bd37533a4bc0f01ee7bc3dc93f1ca0b2fee4f1",
+    "bytes": 159635,
+    "generated_by": "scripts/extract.py",
+    "source_documents": [
+      {
+        "id": "perf_json",
+        "path": "evidence/performance/performance_raw.json",
+        "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+        "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+        "match": true
+      },
+      {
+        "id": "perf_csv",
+        "path": "evidence/performance/performance_raw.csv",
+        "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+        "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+        "match": true
+      },
+      {
+        "id": "intrinsic_json",
+        "path": "evidence/intrinsic/tokenizer_quality.json",
+        "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+        "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+        "match": true
+      },
+      {
+        "id": "robustness_json",
+        "path": "evidence/robustness/robustness.json",
+        "sha256_recorded": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+        "sha256_recomputed": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+        "match": true
+      },
+      {
+        "id": "identity_json",
+        "path": "evidence/tokenizer_identity/tokenizer_identity.json",
+        "sha256_recorded": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+        "sha256_recomputed": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+        "match": true
+      },
+      {
+        "id": "chart_manifest",
+        "path": "evidence/charts/chart_manifest.json",
+        "sha256_recorded": "9bda83a5bdb4c99f2665c219a8e896e9a2e014c370dd39b15e92f5c1507b4842",
+        "sha256_recomputed": "9bda83a5bdb4c99f2665c219a8e896e9a2e014c370dd39b15e92f5c1507b4842",
+        "match": true
+      }
+    ],
+    "checks": 348,
+    "checks_all_ok": true
+  },
+  "conventions": {
+    "units": "milliseconds for latency, MB/s for throughput, MB (1e6 bytes) for memory, percent for rates and F1 scores where stated, entries for vocabulary size.",
+    "pooled_n": "38 documents x 7 runs = 266 operations; not 266 independent runs.",
+    "run_level": "7 run means are used as replicate units for dispersion and CI.",
+    "percentiles": "nearest-rank; p95/p99 index ceil(n*p)-1.",
+    "missing_values": "NOT SUPPORTED (no contract), NOT MEASURED (no value), NOT APPLICABLE (undefined) are distinct and never plotted as 0.",
+    "no_winner": "No aggregate score, ranking or winner is computed or implied.",
+    "host_dependence": "Timing, throughput and memory are single-host observations and are not transferable performance claims."
+  },
+  "figures": [
+    {
+      "figure_id": "fig01_capability_matrix",
+      "number": 1,
+      "title": "Capability and missing-value matrix by tokenizer identity",
+      "addresses_audit_items": [
+        "F12"
+      ],
+      "file": "figures/fig01_capability_matrix.svg",
+      "sha256": "d36c774b7bb242a9dd8c4a2021944486665431275ca57f391700f7b9358f9c50",
+      "bytes": 39896,
+      "metric": "Declared and measured capability states per arm on the test split.",
+      "sample": "38 test documents per arm; capability states from the sealed identity and intrinsic documents.",
+      "transformations": [
+        "Cell text combines the sealed status with the sealed value where one exists.",
+        "MEASURED_BY_CONSTRUCTION is printed in full; no cell label is abbreviated or clipped."
+      ],
+      "limitations": [
+        "A capability cell reports the adapter contract, not an implementation quality judgement.",
+        "NOT SUPPORTED, NOT MEASURED and NOT APPLICABLE are distinct states and are not zero."
+      ],
+      "sources": [
+        {
+          "id": "intrinsic_json",
+          "path": "evidence/intrinsic/tokenizer_quality.json",
+          "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "match": true
+        },
+        {
+          "id": "identity_json",
+          "path": "evidence/tokenizer_identity/tokenizer_identity.json",
+          "sha256_recorded": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+          "sha256_recomputed": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+          "match": true
+        },
+        {
+          "id": "robustness_json",
+          "path": "evidence/robustness/robustness.json",
+          "sha256_recorded": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+          "sha256_recomputed": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig02_fertility",
+      "number": 2,
+      "title": "Token fertility and information density on the test split",
+      "addresses_audit_items": [
+        "F02",
+        "F03"
+      ],
+      "file": "figures/fig02_fertility.svg",
+      "sha256": "298fd9716571f51c1c828308e410bae7acc4cb44a53e512541f6547b4a728824",
+      "bytes": 20659,
+      "metric": "Tokens per 100 source words (all emitted IDs, including specials) and UTF-8 bytes per token.",
+      "sample": "38 test documents, 1200 source words and 6673 source bytes per arm.",
+      "transformations": [
+        "Panel A error bars are 1 sample SD of the per-document tokens-per-100-words values (38 documents).",
+        "Both panels plot sealed ratios without reweighting or rounding before plotting."
+      ],
+      "limitations": [
+        "Token counts include EOS and other special IDs; they are not pure lexical-subword counts.",
+        "Per-document dispersion exists only for tokens per 100 words, so panel B has no error bars."
+      ],
+      "sources": [
+        {
+          "id": "intrinsic_json",
+          "path": "evidence/intrinsic/tokenizer_quality.json",
+          "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig03_vocabulary_composition",
+      "number": 3,
+      "title": "Vocabulary size and category composition",
+      "addresses_audit_items": [
+        "F01",
+        "M02"
+      ],
+      "file": "figures/fig03_vocabulary_composition.svg",
+      "sha256": "1f65692d12ba6eaaece38de7a5eb3188382e403f6b533057c99be3f1cfbb5c12",
+      "bytes": 19560,
+      "metric": "Declared vocabulary entries, split by sealed category.",
+      "sample": "Declared vocabulary per arm (no corpus resampling).",
+      "transformations": [
+        "Category counts are copied from the sealed vocab_composition.categories object; the total is their sum.",
+        "Segments narrower than the in-bar label threshold are not labelled inside the bar; exact counts are in table 06."
+      ],
+      "limitations": [
+        "Category semantics are tokenizer-specific: a 'value' atom is not a BPE merge or a whole word.",
+        "Stacking shows size composition, not a quality ordering."
+      ],
+      "sources": [
+        {
+          "id": "intrinsic_json",
+          "path": "evidence/intrinsic/tokenizer_quality.json",
+          "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig04_unk_and_oov",
+      "number": 4,
+      "title": "Unknown-token rate and source-word out-of-vocabulary behaviour",
+      "addresses_audit_items": [
+        "F04",
+        "M03"
+      ],
+      "file": "figures/fig04_unk_and_oov.svg",
+      "sha256": "83be3f7dd445d12fc549b1fba8dc5878d601df6eb5aea3d4447cc8acce0fe595",
+      "bytes": 18176,
+      "metric": "Emitted UNK ID share of all tokens; for AWW only, the share of source word types and occurrences unseen at fit time.",
+      "sample": "38 test documents, 1200 source words; AWW lexical OOV over 618 unique source types.",
+      "transformations": [
+        "Rates are multiplied by 100 and plotted in percent.",
+        "AWW unknown types are split into the sealed alphabetic and mixed categories."
+      ],
+      "limitations": [
+        "UNK rate and source-word OOV are different metrics and are not interchangeable.",
+        "Source-word OOV is undefined (NOT APPLICABLE) for RTF, BPE and character arms and is shown as such, not as zero."
+      ],
+      "sources": [
+        {
+          "id": "intrinsic_json",
+          "path": "evidence/intrinsic/tokenizer_quality.json",
+          "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig05_preservation",
+      "number": 5,
+      "title": "Round-trip and surface preservation",
+      "addresses_audit_items": [
+        "F05",
+        "F06",
+        "M04"
+      ],
+      "file": "figures/fig05_preservation.svg",
+      "sha256": "310816424fc99e5c7389393a7f3cdb78edfd12dad1b2137b7bf375735a86e8f6",
+      "bytes": 20015,
+      "metric": "Exact source-text round trip; word multiset F1; character multiset F1; character sequence similarity.",
+      "sample": "38 test documents per arm.",
+      "transformations": [
+        "Rates and F1 scores are multiplied by 100 and plotted on a 0-100% axis; no axis exceeds 100%.",
+        "RTF exact round trip is drawn as a hatched NOT SUPPORTED slot with no bar, never as zero.",
+        "RTF word/character metrics use the sealed derived value-only surface basis, not the declared contract."
+      ],
+      "limitations": [
+        "RTF decode returns typed atom symbols, so exact source-text round trip is not a declared capability.",
+        "Word-form preservation for compositional tokenizers is not the same construct as for word-atom vocabularies."
+      ],
+      "sources": [
+        {
+          "id": "intrinsic_json",
+          "path": "evidence/intrinsic/tokenizer_quality.json",
+          "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig06_encode_latency",
+      "number": 6,
+      "title": "Encode latency: pooled percentiles and run-to-run variation",
+      "addresses_audit_items": [
+        "F07",
+        "M06",
+        "M07"
+      ],
+      "file": "figures/fig06_encode_latency.svg",
+      "sha256": "05ad17a788d32d89b136e79d9036d4b0cad6b520e16fc73030a262ce19a68453",
+      "bytes": 31747,
+      "metric": "Encode latency per fixed-window test document (37 x 32-word windows plus one 16-word tail window), milliseconds, log scale.",
+      "sample": "38 documents x 7 measured runs = 266 pooled operations; 7 run means per arm.",
+      "transformations": [
+        "Panel A: p50 dot and p50-p99 whisker with a p95 tick, copied from sealed percentiles over 266 pooled operations.",
+        "Panel B: one dot per measured run (run mean of 38 documents); bar is mean of the 7 run means with +/-1 SD across runs.",
+        "Logarithmic y axes prevent the BPE arm from compressing the other four arms."
+      ],
+      "limitations": [
+        "266 pooled operations are 38 documents x 7 runs and are not independent.",
+        "Run repeats reuse the same documents, so between-run spread is process noise, not corpus sampling.",
+        "Single-host CPU timing."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        },
+        {
+          "id": "perf_csv",
+          "path": "evidence/performance/performance_raw.csv",
+          "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig07_decode_latency",
+      "number": 7,
+      "title": "Decode latency: pooled percentiles and run-to-run variation",
+      "addresses_audit_items": [
+        "F08",
+        "M06",
+        "M07"
+      ],
+      "file": "figures/fig07_decode_latency.svg",
+      "sha256": "1c3c9b1a27b373dd7d425a55a57b07aabb340429207acce0776be9c1e92184d6",
+      "bytes": 26275,
+      "metric": "Decode latency per fixed-window test document (37 x 32-word windows plus one 16-word tail window), milliseconds, log scale.",
+      "sample": "38 documents x 7 measured runs = 266 pooled operations; 7 run means per arm.",
+      "transformations": [
+        "Panel A: p50 dot and p50-p99 whisker with a p95 tick from sealed percentiles over 266 pooled operations.",
+        "Panel B: one dot per measured run (run mean of 38 documents); bar is mean of run means with +/-1 SD across runs."
+      ],
+      "limitations": [
+        "Decode output differs structurally by tokenizer; RTF returns atom symbols, so decode time is not a text-reconstruction cost.",
+        "Same non-independence caveat as encode: 38 documents x 7 runs."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        },
+        {
+          "id": "perf_csv",
+          "path": "evidence/performance/performance_raw.csv",
+          "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig08_encode_throughput",
+      "number": 8,
+      "title": "Encode throughput by run",
+      "addresses_audit_items": [
+        "F09"
+      ],
+      "file": "figures/fig08_encode_throughput.svg",
+      "sha256": "fb45d5af0b7715d3049a6a12855458333cc85b34938be74eb21b2a3dc3830bc6",
+      "bytes": 20251,
+      "metric": "Source UTF-8 bytes encoded per second, reported as MB/s, log scale.",
+      "sample": "38 documents x 7 runs; 6673 source bytes per run.",
+      "transformations": [
+        "Per-run throughput = sum of the 38 source-byte counts divided by the sum of the 38 encode times in that run.",
+        "Bar is mean of the 7 run throughputs with +/-1 SD across runs; pooled sealed value is annotated for comparison."
+      ],
+      "limitations": [
+        "Throughput is implementation-dependent (different packages, languages and code paths), not a tokenizer property.",
+        "Derived from the same 38 fixed documents in every run."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        },
+        {
+          "id": "perf_csv",
+          "path": "evidence/performance/performance_raw.csv",
+          "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig09_length_scaling",
+      "number": 9,
+      "title": "Encode latency versus input length",
+      "addresses_audit_items": [
+        "F11",
+        "M08"
+      ],
+      "file": "figures/fig09_length_scaling.svg",
+      "sha256": "1217422f3db7f15bf80abc3c74ff6ee5d57a6b90e499d374e9915e1697382dd7",
+      "bytes": 34683,
+      "metric": "Median encode latency for fixed inputs of 8, 16, 32, 64, 128 and 256 words, milliseconds, log-log.",
+      "sample": "6 input lengths x 15 repeats per arm; identical source bytes per length across arms.",
+      "transformations": [
+        "Central value is the sealed median of 15 repeats per length; band spans the sealed minimum and maximum.",
+        "Panel B divides each arm's median by its own 8-word median so curves start at 1.0.",
+        "Slopes are least-squares fits of log2(median ns) on log2(input words)."
+      ],
+      "limitations": [
+        "The 15 repeats reuse one fixed input per length, so the band measures timing noise, not input variability.",
+        "Six points span five doublings; this supports a descriptive curve, not a scaling law.",
+        "The 8-word input is 38 bytes, so short-input overhead dominates the first point."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        },
+        {
+          "id": "perf_csv",
+          "path": "evidence/performance/performance_raw.csv",
+          "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig10_memory",
+      "number": 10,
+      "title": "Peak Python allocation during encode and encode+decode",
+      "addresses_audit_items": [
+        "F10",
+        "M05"
+      ],
+      "file": "figures/fig10_memory.svg",
+      "sha256": "72df7a87ad7d0b5cbe87e7837fe99d553e7fa00b3dc025b7f172d4bd92f00e2c",
+      "bytes": 13686,
+      "metric": "tracemalloc peak Python allocation, MB, linear scale.",
+      "sample": "One full-split measurement per arm (n=1); 38 documents per measurement.",
+      "transformations": [
+        "Byte peaks are divided by 1e6 and plotted in MB on a linear axis from 0 to 0.30 MB.",
+        "Encode and encode+decode peaks are shown together; a decode-only peak was not measured."
+      ],
+      "limitations": [
+        "One full-split measurement per arm (n=1); no dispersion is available.",
+        "tracemalloc covers Python allocations only; it excludes interpreter baseline, native buffers and process RSS.",
+        "AWW encode+decode peak is slightly below its encode peak (74205 vs 74233 bytes) because the allocator reused memory; this is a tracemalloc artefact, not a negative decode cost."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    },
+    {
+      "figure_id": "fig11_robustness",
+      "number": 11,
+      "title": "Robustness probe outcomes and integrity checks",
+      "addresses_audit_items": [
+        "F13",
+        "M09"
+      ],
+      "file": "figures/fig11_robustness.svg",
+      "sha256": "644206b4c5ab797825a5ff7a851440c823e15a375b7c10a45c4344ac05363607",
+      "bytes": 47669,
+      "metric": "Encode/decode outcome per probe; malformed-state acceptance; invalid-ID handling; determinism.",
+      "sample": "6 probe families, 13 adversarial inputs, 9 malformed states and 9 invalid-ID probes per arm.",
+      "transformations": [
+        "Probe outcomes are mapped to ok / error / unexpected-acceptance cells from the sealed probe records.",
+        "Finding text is copied from the sealed findings list; counts are not used as a severity or quality score."
+      ],
+      "limitations": [
+        "These are six probe families per arm, not a fuzz campaign or a security assessment.",
+        "Accepted invalid IDs are recorded as observations; the decode contract does not require an exception.",
+        "RTF round-trip status remains NOT SUPPORTED for every adversarial input."
+      ],
+      "sources": [
+        {
+          "id": "robustness_json",
+          "path": "evidence/robustness/robustness.json",
+          "sha256_recorded": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+          "sha256_recomputed": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/render.py",
+      "render_input": "data/figure_data.json",
+      "layout_check": {
+        "problems": 0,
+        "ok": true
+      },
+      "new_measurements": 0
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "table01_environment",
+      "number": 1,
+      "title": "Hardware, software and measurement environment",
+      "addresses_audit_items": [
+        "M01"
+      ],
+      "markdown": {
+        "file": "tables/table01_environment.md",
+        "sha256": "a908445d52f4f51caf99bf3a6b58842a0554be00c5454a7a74a5faba4b9d2910",
+        "bytes": 2396
+      },
+      "csv": {
+        "file": "tables/table01_environment.csv",
+        "sha256": "add0f1048fc6c2cbce4ea85f74919edb30d60ddfcb22582feb26ac21d46410f6",
+        "bytes": 1294
+      },
+      "metric": "Host and software context recorded with the accepted benchmark.",
+      "transformations": [
+        "Byte memory is converted to GiB; package list is copied verbatim."
+      ],
+      "limitations": [
+        "Point-in-time host observation, not a benchmarked hardware specification.",
+        "Single host; no cross-machine replication."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        },
+        {
+          "id": "identity_json",
+          "path": "evidence/tokenizer_identity/tokenizer_identity.json",
+          "sha256_recorded": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+          "sha256_recomputed": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table02_identity",
+      "number": 2,
+      "title": "Tokenizer arm identity and artifact hashes",
+      "addresses_audit_items": [
+        "M10"
+      ],
+      "markdown": {
+        "file": "tables/table02_tokenizer_identity.md",
+        "sha256": "8d55cbf16c3dafe8c10d7e2952a175b9ec1af233378962e366d317cfcd5f19e7",
+        "bytes": 9331
+      },
+      "csv": {
+        "file": "tables/table02_tokenizer_identity.csv",
+        "sha256": "09cd482b2d11dc02a7058537faa0c6bfcebf8d9e9cf58c4e37aecec3e01e389b",
+        "bytes": 7672
+      },
+      "metric": "Arm role, adapter, version, vocabulary size and sealed hash chain.",
+      "transformations": [
+        "None; values are copied from the sealed identity document."
+      ],
+      "limitations": [
+        "Artifact hashes attest identity, not tokenizer quality."
+      ],
+      "sources": [
+        {
+          "id": "identity_json",
+          "path": "evidence/tokenizer_identity/tokenizer_identity.json",
+          "sha256_recorded": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+          "sha256_recomputed": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table03_latency_summary",
+      "number": 3,
+      "title": "Latency summary: pooled percentiles and run-level dispersion",
+      "addresses_audit_items": [
+        "F07",
+        "F08",
+        "M06"
+      ],
+      "markdown": {
+        "file": "tables/table03_latency_summary.md",
+        "sha256": "e26e25fa9ad2779fa0733db2ed9aa070b267a741fd4c38d5eb7b26212c136483",
+        "bytes": 4108
+      },
+      "csv": {
+        "file": "tables/table03_latency_summary.csv",
+        "sha256": "bf2a80178f00e0808feb6d2ac44af9422c41659100bd06d7c5ac89b04e2ec282",
+        "bytes": 2434
+      },
+      "metric": "Encode, decode and total latency in milliseconds.",
+      "transformations": [
+        "Pooled columns are sealed values; run-level mean/SD/min/max are computed from the 7 run means.",
+        "CI is a normal-approximation 95% interval for the mean of run means, descriptive only."
+      ],
+      "limitations": [
+        "Pooled n=266 = 38 documents x 7 runs; effective independent document units = 38.",
+        "No significance tests; no population inference."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        },
+        {
+          "id": "perf_csv",
+          "path": "evidence/performance/performance_raw.csv",
+          "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table04_run_level_latency",
+      "number": 4,
+      "title": "Per-run latency means and standard deviations",
+      "addresses_audit_items": [
+        "M06"
+      ],
+      "markdown": {
+        "file": "tables/table04_run_level_latency.md",
+        "sha256": "4f1b0b8b718e80bb8aab5bf55fb86b99c7212dfb7bb04b25483d2c110db27b4f",
+        "bytes": 11037
+      },
+      "csv": {
+        "file": "tables/table04_run_level_latency.csv",
+        "sha256": "4a4e1febce725ba195fb5c04516d169d2725ca14483b762c85cc1d73e32821f9",
+        "bytes": 8176
+      },
+      "metric": "Mean and sample SD of 38 document operations per run, milliseconds.",
+      "transformations": [
+        "Arithmetic mean and sample SD (n-1) over the 38 document windows of each run."
+      ],
+      "limitations": [
+        "Documents are identical across runs; the run factor is process noise."
+      ],
+      "sources": [
+        {
+          "id": "perf_csv",
+          "path": "evidence/performance/performance_raw.csv",
+          "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table05_intrinsic_summary",
+      "number": 5,
+      "title": "Intrinsic metrics on the test split",
+      "addresses_audit_items": [
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "markdown": {
+        "file": "tables/table05_intrinsic_summary.md",
+        "sha256": "e7567a7debe8e216c88d70fa66f0a5da2a011e15887bc81eaf5dbae494b85c8c",
+        "bytes": 2562
+      },
+      "csv": {
+        "file": "tables/table05_intrinsic_summary.csv",
+        "sha256": "689524a56fbad4d7c875785f37636de66f2f356e8f5ca26e9566c5effc8e97ae",
+        "bytes": 1423
+      },
+      "metric": "Fertility, bytes/token, UNK rate, round trip, word and character preservation.",
+      "transformations": [
+        "Rates are reported as fractions in the CSV and as percentages in the PDF-facing table.",
+        "NOT SUPPORTED / NOT APPLICABLE cells keep their status text and no numeric zero is substituted."
+      ],
+      "limitations": [
+        "RTF word and character metrics use derived value-only surface text, not the declared decode contract.",
+        "Metrics are tokenizer-intrinsic and do not measure downstream model behaviour."
+      ],
+      "sources": [
+        {
+          "id": "intrinsic_json",
+          "path": "evidence/intrinsic/tokenizer_quality.json",
+          "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table06_vocabulary_composition",
+      "number": 6,
+      "title": "Vocabulary composition by category",
+      "addresses_audit_items": [
+        "M02"
+      ],
+      "markdown": {
+        "file": "tables/table06_vocabulary_composition.md",
+        "sha256": "5b2ff3557b32fb68a12386de8ec553b3d7d89555002e62e7d82aabd92e5fbb18",
+        "bytes": 2448
+      },
+      "csv": {
+        "file": "tables/table06_vocabulary_composition.csv",
+        "sha256": "804429a4134cffaff8c26006c59661fd531450ca3f9b9e8209422385b7735667",
+        "bytes": 1397
+      },
+      "metric": "Declared vocabulary entries by sealed category.",
+      "transformations": [
+        "Long-format rows: arm, category, count, share of arm total."
+      ],
+      "limitations": [
+        "Category semantics are tokenizer-specific and not cross-comparable one-to-one."
+      ],
+      "sources": [
+        {
+          "id": "intrinsic_json",
+          "path": "evidence/intrinsic/tokenizer_quality.json",
+          "sha256_recorded": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "sha256_recomputed": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table07_memory_throughput",
+      "number": 7,
+      "title": "Memory, throughput and determinism",
+      "addresses_audit_items": [
+        "F09",
+        "F10",
+        "M05"
+      ],
+      "markdown": {
+        "file": "tables/table07_memory_throughput.md",
+        "sha256": "37758b11a24f864ebc9224ecf508d5dda153c167dc0ce17bd86800315b11eec4",
+        "bytes": 2281
+      },
+      "csv": {
+        "file": "tables/table07_memory_throughput.csv",
+        "sha256": "75634845c82eb98949d9b5b9ea0d023308102c8fd02ccfffd8bffd8700335898",
+        "bytes": 948
+      },
+      "metric": "Peak Python allocation; encode throughput; repeat-hash determinism.",
+      "transformations": [
+        "Byte peaks are reported in MB (1e6 bytes); throughput is MB/s of source UTF-8 bytes.",
+        "Per-run throughput mean and SD are computed from 7 run totals."
+      ],
+      "limitations": [
+        "Memory n=1 per arm; tracemalloc only; not RSS or native memory.",
+        "Throughput is implementation-dependent single-host measurement."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        },
+        {
+          "id": "perf_csv",
+          "path": "evidence/performance/performance_raw.csv",
+          "sha256_recorded": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "sha256_recomputed": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table08_scaling",
+      "number": 8,
+      "title": "Input-length scaling of encode and decode latency",
+      "addresses_audit_items": [
+        "M08"
+      ],
+      "markdown": {
+        "file": "tables/table08_scaling.md",
+        "sha256": "30e2f703a73c27b96b9a48feafc6c65e1c0152369ddf17db26a5edb324ee50fe",
+        "bytes": 5511
+      },
+      "csv": {
+        "file": "tables/table08_scaling.csv",
+        "sha256": "aa6f1313e1e5f19fa24780e6a6c8d0df6ffceffbd8e9dcae39826f20fb615f15",
+        "bytes": 3495
+      },
+      "metric": "Median latency and min-max range per input length, plus fitted log-log slope.",
+      "transformations": [
+        "Median is the sealed p50 of 15 repeats; range is sealed min/max.",
+        "Slope is a least-squares fit of log2(median ns) on log2(input words)."
+      ],
+      "limitations": [
+        "Fixed input per length; repeats measure timing noise only."
+      ],
+      "sources": [
+        {
+          "id": "perf_json",
+          "path": "evidence/performance/performance_raw.json",
+          "sha256_recorded": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "sha256_recomputed": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    },
+    {
+      "table_id": "table09_robustness",
+      "number": 9,
+      "title": "Robustness probe outcomes and findings",
+      "addresses_audit_items": [
+        "M09",
+        "F13"
+      ],
+      "markdown": {
+        "file": "tables/table09_robustness.md",
+        "sha256": "90c71ce7c9c379e6df1c9a2a2e6e5c23b4d0a203dc84dd7dcc1e2d3a3834727d",
+        "bytes": 12784
+      },
+      "csv": {
+        "file": "tables/table09_robustness.csv",
+        "sha256": "e1b96608f5a2f37e4456a3865dbffa14426e402a0929ff9a5bf4b709079376f2",
+        "bytes": 9889
+      },
+      "metric": "Probe outcome per arm; sealed findings list.",
+      "transformations": [
+        "Long-format rows: arm, probe family, probe, outcome, unexpected_acceptance."
+      ],
+      "limitations": [
+        "Six probe families; not a fuzz campaign and not a security assessment."
+      ],
+      "sources": [
+        {
+          "id": "robustness_json",
+          "path": "evidence/robustness/robustness.json",
+          "sha256_recorded": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+          "sha256_recomputed": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+          "match": true
+        }
+      ],
+      "generated_by": "scripts/tables.py",
+      "render_input": "data/figure_data.json",
+      "new_measurements": 0
+    }
+  ],
+  "layout_audit": {
+    "tool": "scripts/check_layout.py",
+    "method": "text bounding boxes, canvas bounds, text-text overlap and rect bounds",
+    "problems": 0,
+    "ok": true
+  }
+}

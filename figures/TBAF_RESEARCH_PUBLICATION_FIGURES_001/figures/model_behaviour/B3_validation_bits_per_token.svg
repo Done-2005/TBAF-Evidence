@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="Arial, Helvetica, sans-serif">
+<rect width="980" height="620" fill="white"/>
+<text x="490.0" y="30" font-size="20" text-anchor="middle" fill="#111" font-weight="bold">B3. Validation Bits-per-Token by Arm (Per Seed + Mean ± Pop. Std)</text>
+<text x="490.0" y="52" font-size="12" text-anchor="middle" fill="#444" font-weight="normal">Final-checkpoint evaluation on locked 36-word validation windows (34 windows)</text>
+<line x1="90" y1="500.0" x2="700" y2="500.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="80" y="504.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal">15.49</text>
+<line x1="90" y1="430.0" x2="700" y2="430.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="80" y="434.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal">23.76</text>
+<line x1="90" y1="360.0" x2="700" y2="360.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="80" y="364.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal">32.04</text>
+<line x1="90" y1="289.99999999999994" x2="700" y2="289.99999999999994" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="80" y="293.99999999999994" font-size="11" text-anchor="end" fill="#444" font-weight="normal">40.32</text>
+<line x1="90" y1="220.00000000000006" x2="700" y2="220.00000000000006" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="80" y="224.00000000000006" font-size="11" text-anchor="end" fill="#444" font-weight="normal">48.59</text>
+<line x1="90" y1="150.00000000000006" x2="700" y2="150.00000000000006" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="80" y="154.00000000000006" font-size="11" text-anchor="end" fill="#444" font-weight="normal">56.87</text>
+<line x1="90" y1="80.0" x2="700" y2="80.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="80" y="84.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal">65.14</text>
+<line x1="90" y1="80" x2="90" y2="500" stroke="#333" stroke-width="1"/>
+<line x1="90" y1="500" x2="700" y2="500" stroke="#333" stroke-width="1"/>
+<text x="25" y="290.0" font-size="13" text-anchor="middle" fill="#222" font-weight="normal" transform="rotate(-90 25 290.0)">Validation bits/token (per tokenizer token stream)</text>
+<text x="166.25" y="528" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">RTF published (0.2.1)</text>
+<line x1="166.25" y1="450.1200486857286" x2="166.25" y2="441.62783968763375" stroke="#1f77b4" stroke-width="2"/>
+<line x1="158.25" y1="450.1200486857286" x2="174.25" y2="450.1200486857286" stroke="#1f77b4" stroke-width="2"/>
+<line x1="158.25" y1="441.62783968763375" x2="174.25" y2="441.62783968763375" stroke="#1f77b4" stroke-width="2"/>
+<line x1="154.25" y1="445.8739441866812" x2="178.25" y2="445.8739441866812" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="148.25" cy="441.3156966626867" r="5" fill="#1f77b4" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="148.25" y="432.3156966626867" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261213</text>
+<rect x="161.25" y="446.53846153846155" width="10" height="10" fill="#1f77b4" stroke="none" stroke-width="0" fill-opacity="0.9"/>
+<text x="166.25" y="442.53846153846155" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261214</text>
+<polygon points="184.25,439.76767435889525 189.25,444.76767435889525 184.25,449.76767435889525 179.25,444.76767435889525" fill="#1f77b4" fill-opacity="0.9"/>
+<text x="184.25" y="435.76767435889525" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261215</text>
+<text x="318.75" y="528" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">AWW candidate</text>
+<line x1="318.75" y1="171.82963420652158" x2="318.75" y2="133.51058208427833" stroke="#d62728" stroke-width="2"/>
+<line x1="310.75" y1="171.82963420652158" x2="326.75" y2="171.82963420652158" stroke="#d62728" stroke-width="2"/>
+<line x1="310.75" y1="133.51058208427833" x2="326.75" y2="133.51058208427833" stroke="#d62728" stroke-width="2"/>
+<line x1="306.75" y1="152.67010814539992" x2="330.75" y2="152.67010814539992" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="300.75" cy="175.31431821127865" r="5" fill="#d62728" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="300.75" y="166.31431821127865" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261213</text>
+<rect x="313.75" y="149.23446776338278" width="10" height="10" fill="#d62728" stroke="none" stroke-width="0" fill-opacity="0.9"/>
+<text x="318.75" y="145.23446776338278" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261214</text>
+<polygon points="336.75,123.46153846153845 341.75,128.46153846153845 336.75,133.46153846153845 331.75,128.46153846153845" fill="#d62728" fill-opacity="0.9"/>
+<text x="336.75" y="119.46153846153845" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261215</text>
+<text x="471.25" y="528" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">BPE reference</text>
+<line x1="471.25" y1="177.24320648410514" x2="471.25" y2="169.54458219877085" stroke="#ff7f0e" stroke-width="2"/>
+<line x1="463.25" y1="177.24320648410514" x2="479.25" y2="177.24320648410514" stroke="#ff7f0e" stroke-width="2"/>
+<line x1="463.25" y1="169.54458219877085" x2="479.25" y2="169.54458219877085" stroke="#ff7f0e" stroke-width="2"/>
+<line x1="459.25" y1="173.393894341438" x2="483.25" y2="173.393894341438" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="453.25" cy="170.20356472514294" r="5" fill="#ff7f0e" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="453.25" y="161.20356472514294" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261213</text>
+<rect x="466.25" y="166.16909139290624" width="10" height="10" fill="#ff7f0e" stroke="none" stroke-width="0" fill-opacity="0.9"/>
+<text x="471.25" y="162.16909139290624" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261214</text>
+<polygon points="489.25,173.80902690626488 494.25,178.80902690626488 489.25,183.80902690626488 484.25,178.80902690626488" fill="#ff7f0e" fill-opacity="0.9"/>
+<text x="489.25" y="169.80902690626488" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261215</text>
+<text x="623.75" y="528" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">Char reference</text>
+<line x1="623.75" y1="433.45100119498704" x2="623.75" y2="419.2941086538383" stroke="#2ca02c" stroke-width="2"/>
+<line x1="615.75" y1="433.45100119498704" x2="631.75" y2="433.45100119498704" stroke="#2ca02c" stroke-width="2"/>
+<line x1="615.75" y1="419.2941086538383" x2="631.75" y2="419.2941086538383" stroke="#2ca02c" stroke-width="2"/>
+<line x1="611.75" y1="426.37255492441267" x2="635.75" y2="426.37255492441267" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="605.75" cy="429.3708016547673" r="5" fill="#2ca02c" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="605.75" y="420.3708016547673" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261213</text>
+<rect x="618.75" y="411.6021263529181" width="10" height="10" fill="#2ca02c" stroke="none" stroke-width="0" fill-opacity="0.9"/>
+<text x="623.75" y="407.6021263529181" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261214</text>
+<polygon points="641.75,428.1447367655525 646.75,433.1447367655525 641.75,438.1447367655525 636.75,433.1447367655525" fill="#2ca02c" fill-opacity="0.9"/>
+<text x="641.75" y="424.1447367655525" font-size="8" text-anchor="middle" fill="#555" font-weight="normal">20261215</text>
+<text x="720" y="100" font-size="12" text-anchor="start" fill="#111" font-weight="bold">Legend</text>
+<circle cx="728" cy="121" r="5" fill="#555" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="740" y="125" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Seed 20261213</text>
+<rect x="723" y="140" width="10" height="10" fill="#555" stroke="none" stroke-width="0" fill-opacity="0.9"/>
+<text x="740" y="149" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Seed 20261214</text>
+<polygon points="728,164 733,169 728,174 723,169" fill="#555" fill-opacity="0.9"/>
+<text x="740" y="173" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Seed 20261215</text>
+<line x1="720" y1="203" x2="736" y2="203" stroke="#555" stroke-width="2.5"/>
+<text x="740" y="207" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Mean ± pop. std (n=3)</text>
+<text x="90" y="550" font-size="9" text-anchor="start" fill="#555" font-weight="normal">Bits/token is computed on each arm's own tokenizer token stream (different vocabularies/tokenizations); NOT source-text-normalized/comparable as compression or likelihood.</text>
+<text x="90" y="566" font-size="9" text-anchor="start" fill="#555" font-weight="normal">n=3 seeds per arm (20261213, 20261214, 20261215). Error bars = population std (ddof=0). Descriptive only.</text>
+<text x="90" y="582" font-size="9" text-anchor="start" fill="#555" font-weight="normal">Locked model windows: 36-word (train 267 / val 34 / test 34). Tokenizer fit: canonical 32-word train docs (300 docs, feae52ee...). Config SHA-256 1c1c2308...</text>
+<text x="90" y="612" font-size="9" text-anchor="start" fill="#666" font-weight="normal">Descriptive only. No winner/superiority/compression/likelihood-equivalence claim.</text>
+</svg>

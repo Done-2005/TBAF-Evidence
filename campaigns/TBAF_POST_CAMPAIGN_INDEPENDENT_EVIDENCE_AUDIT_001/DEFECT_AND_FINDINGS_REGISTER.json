@@ -1,0 +1,79 @@
+{
+  "schema": "tbaf.post_campaign_audit.findings_register.v1",
+  "date_utc": "2026-12-15",
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "MAJOR",
+      "status": "OPEN_DISCLOSED",
+      "title": "Recorded n_params is trainable-parameter count; checkpoint state_dict includes causal_mask buffer (+65536)",
+      "evidence": [
+        "TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/runs/*/run_result.json field n_params",
+        "TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/runs/*/final_checkpoint.pt state_dict contains causal_mask [256,256] (65536 elements) as persistent buffer",
+        "All 12 runs: n_params_from_state_dict_elements_including_buffer - n_params_recorded = 65536"
+      ],
+      "detail": "The runner computes n_params as sum(p.numel() for p in model.parameters()) (trainable parameters, excludes buffers). The saved state_dict also includes the registered causal_mask buffer (256x256=65536). This yields a consistent +65536 element difference for every run. Both values are internally consistent and the actual trainable architecture/config is unchanged; but the field name 'n_params' is ambiguous (trainable vs state-dict elements). Aggregated results inherit the same number.",
+      "impact": "No effect on training/eval results or compliance. Minor reporting ambiguity for paper/reporting; should be labeled 'trainable parameters' or clarified.",
+      "remediation": "Disclose in report/paper; optionally add clarifying note in evidence package. Do not rewrite historical run records."
+    },
+    {
+      "id": "F-002",
+      "severity": "MINOR",
+      "status": "OPEN_DISCLOSED",
+      "title": "Phase 4H package contains both original blocked-preflight artifacts and post-alignment campaign execution artifacts",
+      "evidence": [
+        "TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/PREFLIGHT_CHECKS.json (original preflight, all_preflight_pass true but predates fit-protocol alignment correction)",
+        "TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/PREFLIGHT_TOKENIZER_SMOKE.json (documents B4H-01 mismatch; blocking=true)",
+        "TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/BLOCKER_STATUS.json now status CLEARED_BY_OPTION_A_ALIGNMENT_AND_EXECUTED",
+        "TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/EXECUTION_START.json references aligned runner/preflight",
+        "TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/PHASE4H_VERIFICATION_REPORT.md updated to CAMPAIGN_COMPLETE"
+      ],
+      "detail": "The same Phase 4H directory preserves the original blocked preflight/smoke (valuable history) and also contains the final campaign execution after Phase 4I alignment. The blocker status was updated in place to CLEARED...; the original blocking state is still visible in PREFLIGHT_TOKENIZER_SMOKE.json and in BLOCKER_STATUS prior content being replaced. This is a packaging/history traceability nuance, not evidence deletion.",
+      "impact": "Auditors must read PREFLIGHT_TOKENIZER_SMOKE + BLOCKER_STATUS + EXECUTION_START together to understand sequence. No data loss observed; original forensic package B4H01 and Phase 4I package preserve the full story.",
+      "remediation": "Disclose sequence in paper/report; consider a short READ_ME/sequence note in future packages."
+    },
+    {
+      "id": "F-003",
+      "severity": "MINOR",
+      "status": "OPEN_DISCLOSED",
+      "title": "B4H-01 root-cause scope note should also mention BPE vocab-hash sensitivity under 36w fit",
+      "evidence": [
+        "TBAF_B4H01_RTF_VOCABULARY_FORENSICS_001/REPRODUCTION_RESULTS.json (bpe_reference 36w vocab hash differs, size same)",
+        "TBAF_B4H01_RTF_VOCABULARY_FORENSICS_001/FORENSIC_REPORT.md notes BPE hash differs under 36w"
+      ],
+      "detail": "Forensic package correctly identified RTF as the blocker (size mismatch) and noted BPE hash differs under 36w. The aligned fix correctly applied canonical 32w fit to all arms. This is already handled; finding is only a documentation completeness note.",
+      "impact": "None; fix was correctly applied to all arms.",
+      "remediation": "No action required."
+    },
+    {
+      "id": "F-004",
+      "severity": "OBSERVATION",
+      "status": "DISCLOSED",
+      "title": "Bits-per-token is tokenizer-stream-dependent (not source-text-comparable across tokenizers)",
+      "evidence": [
+        "AGGREGATED_DESCRIPTIVE_RESULTS.json claims_prohibited includes source_text_compression/source_text_likelihood_equivalence",
+        "PHASE4H_VERIFICATION_REPORT.md states descriptive-only boundaries",
+        "Per-arm val/test bpt values differ across tokenizers with very different vocab sizes/token streams"
+      ],
+      "detail": "Aggregate bpt means differ materially across arms (e.g. rtf val 21.89 vs aww 56.55 vs bpe 54.10 vs char 24.19) but these are bits per tokenizer token on each arm's own token stream; they are not source-text-normalized and must not be used as cross-tokenizer compression/likelihood winners.",
+      "impact": "High risk of misinterpretation if bpt table is presented without the normalization caveat.",
+      "remediation": "Paper/report must keep the preregistered caveat explicit; include token counts/stream context; no winner claim."
+    },
+    {
+      "id": "F-005",
+      "severity": "OBSERVATION",
+      "status": "DISCLOSED",
+      "title": "Determinism evidence is narrow (Phase 4E char_reference only, 100 steps)",
+      "evidence": [
+        "TBAF_PHASE4E_DETERMINISM_EXECUTION_001 (referenced in prereg/history; char_reference seed 20261213, 2 fresh-process runs, 100 steps)"
+      ],
+      "detail": "Determinism gate was explicitly narrow-scope per prereg. Campaign runs are single-run-per-seed (no rerun determinism check per campaign run). This is disclosed/preregistered.",
+      "impact": "Limits reproducibility claims to what was evidenced.",
+      "remediation": "Disclose in paper limitations."
+    }
+  ],
+  "critical_count": 0,
+  "major_count": 1,
+  "minor_count": 2,
+  "observation_count": 2
+}

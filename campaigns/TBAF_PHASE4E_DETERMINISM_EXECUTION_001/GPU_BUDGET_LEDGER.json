@@ -1,0 +1,87 @@
+{
+  "schema": "tbaf.phase4e.gpu_budget_ledger.v1",
+  "phase": "TBAF_PHASE4E_DETERMINISM_EXECUTION_001",
+  "date_utc": "2026-12-15",
+  "cumulative_ceiling_gpu_hours": 4.0,
+  "entries": [
+    {
+      "id": "LEDGER-001",
+      "source": "TBAF_PHASE3_GPU_FEASIBILITY_PILOT_001/PILOT_RESULTS.json",
+      "description": "Phase 3 feasibility pilot (char_reference, 50 steps, seed 20261213)",
+      "gpu_hours": 0.004182726527797058,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED_PRESERVED"
+    },
+    {
+      "id": "LEDGER-002",
+      "source": "TBAF_PHASE3B_OWNER_DECISION_AND_WINDOW_GATE_001",
+      "description": "Phase 3B planning/gate work",
+      "gpu_hours": 0.0,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED_PRESERVED"
+    },
+    {
+      "id": "LEDGER-003",
+      "source": "TBAF_PHASE3C_ISOLATED_ENVIRONMENTS_001",
+      "description": "Phase 3C isolation/window gate",
+      "gpu_hours": 0.0,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED_PRESERVED"
+    },
+    {
+      "id": "LEDGER-004",
+      "source": "TBAF_PHASE3D_AWW_INTEGRATION_001",
+      "description": "Phase 3D AWW direct-wheel integration/smoke (CPU-only smoke)",
+      "gpu_hours": 0.0,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED_PRESERVED"
+    },
+    {
+      "id": "LEDGER-005",
+      "source": "TBAF_PHASE4_FINAL_READINESS_001",
+      "description": "Phase 4 readiness drafting (read-only)",
+      "gpu_hours": 0.0,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED"
+    },
+    {
+      "id": "LEDGER-006",
+      "source": "TBAF_PHASE4B_OWNER_DECISION_GATE_001",
+      "description": "Phase 4B owner-decision package (no execution)",
+      "gpu_hours": 0.0,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED"
+    },
+    {
+      "id": "LEDGER-007",
+      "source": "TBAF_PHASE4C_OWNER_DECISIONS_AND_DETERMINISM_001",
+      "description": "Phase 4C decision record + determinism prep; gate NOT executed (F not granted)",
+      "gpu_hours": 0.0,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED"
+    },
+    {
+      "id": "LEDGER-008",
+      "source": "TBAF_PHASE4D_OWNER_DECISION_RESUMPTION_001",
+      "description": "Phase 4D decision resumption package (no execution)",
+      "gpu_hours": 0.0,
+      "cumulative_after_gpu_hours": 0.004182726527797058,
+      "status": "COUNTED"
+    },
+    {
+      "id": "LEDGER-009",
+      "source": "TBAF_PHASE4E_DETERMINISM_EXECUTION_001",
+      "description": "Phase 4E determinism gate (2 fresh-process runs, char_reference, seed 20261213, 100 steps each)",
+      "gpu_hours": 0.010191340060763889,
+      "cumulative_after_gpu_hours": 0.014374066588560948,
+      "status": "COUNTED"
+    }
+  ],
+  "phase4e_gpu_hours_consumed": 0.010191340060763889,
+  "total_gpu_hours_used": 0.014374066588560948,
+  "remaining_gpu_hours": 3.985625933411439,
+  "max_authorized_for_phase4e_gpu_hours": 0.05,
+  "within_phase4e_authorization": true,
+  "stop_return_threshold_gpu_hours": 3.8,
+  "budget_reset_performed": false
+}

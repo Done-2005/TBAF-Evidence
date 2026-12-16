@@ -1,0 +1,51 @@
+{
+  "schema": "tbaf.post_campaign_audit.protocol_compliance.v1",
+  "prereg_lock_id": "TBAF-PREREG-LOCK-001",
+  "prereg_lock_status": "LOCKED",
+  "prereg_lock_manifest_sha256": "930b8ac8e7304a75ad39e4950e88f934bde256063b74cf655de3ec7e65762284",
+  "arms_expected": [
+    "rtf_published",
+    "aww_candidate",
+    "bpe_reference",
+    "char_reference"
+  ],
+  "seeds_expected": [
+    20261213,
+    20261214,
+    20261215
+  ],
+  "n_runs_expected": 12,
+  "n_runs_actual": 12,
+  "run_set_match": true,
+  "config_sha256_expected": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+  "all_config_sha_match": true,
+  "fit_protocol_expected": {
+    "document_words": 32,
+    "split": "train",
+    "document_count": 300,
+    "total_words": 9600,
+    "documents_sha256": "feae52eeeb94d9192977137c387d4cd3b36411d855f15c330a04b2e6b21059ff"
+  },
+  "all_fit_protocol_match": true,
+  "window_protocol_expected": {
+    "document_words": 36,
+    "source": "windows_36.json",
+    "train_windows": 267,
+    "validation_windows": 34,
+    "test_windows": 34,
+    "windows_sha256": "f95d9dd97a9034de4488d68a449cd097c01a06f1f160067d88843c5b3ca98ad6"
+  },
+  "all_window_protocol_match": true,
+  "windows36_sha256_actual": "f95d9dd97a9034de4488d68a449cd097c01a06f1f160067d88843c5b3ca98ad6",
+  "final_checkpoint_only_eval": true,
+  "no_unregistered_checkpoint_selection_observed": true,
+  "no_silent_retries_observed": true,
+  "no_unregistered_arms_observed": true,
+  "all_runs_used_aligned_runner": true,
+  "aligned_runner": "TBAF_PHASE4I_FIT_PROTOCOL_ALIGNMENT_001/run_campaign_aligned.py",
+  "notes": [
+    "All 12 run logs show the aligned runner (Phase 4I) was used.",
+    "Phase 4I corrected tokenizer-fit input to canonical 32-word protocol while keeping locked 36-word model windows; no prereg/lock/identity/dataset/config change.",
+    "Locked preregistration remains authoritative (TBAF-PREREG-LOCK-001)."
+  ]
+}

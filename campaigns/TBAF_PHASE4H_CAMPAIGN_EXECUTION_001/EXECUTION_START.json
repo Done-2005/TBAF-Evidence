@@ -1,0 +1,25 @@
+{
+  "schema": "tbaf.phase4h.execution_start.v1",
+  "owner_authorization": "Decision I explicitly authorized by owner (in-session). Option A alignment verified.",
+  "prereg_lock": "TBAF-PREREG-LOCK-001",
+  "aligned_runner": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4I_FIT_PROTOCOL_ALIGNMENT_001\\run_campaign_aligned.py",
+  "aligned_preflight": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4I_FIT_PROTOCOL_ALIGNMENT_001\\run_preflight_aligned.py",
+  "budget": {
+    "cumulative_ceiling_gpu_hours": 4.0,
+    "stop_return_at_gpu_hours": 3.8,
+    "used_before_campaign_gpu_hours": 0.014373966613861502,
+    "remaining_before_campaign_gpu_hours": 3.9856260333861386
+  },
+  "arms": [
+    "rtf_published",
+    "aww_candidate",
+    "bpe_reference",
+    "char_reference"
+  ],
+  "seeds": [
+    20261213,
+    20261214,
+    20261215
+  ],
+  "total_runs": 12
+}

@@ -1,0 +1,84 @@
+{
+  "prereg_lock_manifest_ok": true,
+  "prereg_lock_manifest_total": 5,
+  "prereg_lock_manifest_bad": [],
+  "lock_id": "TBAF-PREREG-LOCK-001",
+  "lock_status": "LOCKED",
+  "config_sha256_expected": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+  "config_file_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+  "config_file_match": true,
+  "tokenizer_identity_source_sha256": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+  "tokenizer_identity_source_match": true,
+  "overall_identity_sha256": "3325dae0ab235a9ec32f67b213aaec513498c404885df1cc15d192f186c64f1e",
+  "overall_identity_match": true,
+  "train_sha256": "b56169677a09ecf2e8c31b88b2df40f1c889e545945da712aaffb3d850a26d16",
+  "train_match": true,
+  "val_sha256": "a39996815f6706d406cc0f029313a50e375dcfadd31a992b03f216e5d36022c0",
+  "val_match": true,
+  "test_sha256": "fd39642b93f31c6f919e754828c760733008cc51d81cbabc50494768d0e316e7",
+  "test_match": true,
+  "windows36_sha256": "f95d9dd97a9034de4488d68a449cd097c01a06f1f160067d88843c5b3ca98ad6",
+  "windows36_match": true,
+  "artifacts": [
+    {
+      "arm_id": "rtf_published",
+      "path": "artifacts/share/relational_token_framework-0.2.1-py3-none-any.whl",
+      "resolved": "C:\\Users\\<user>\\RTF-V5\\artifacts\\share\\relational_token_framework-0.2.1-py3-none-any.whl",
+      "expected": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+      "actual": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+      "match": true,
+      "exists": true,
+      "size": 144435
+    },
+    {
+      "arm_id": "rtf_candidate",
+      "path": "RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "resolved": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "expected": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "actual": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "match": true,
+      "exists": true,
+      "size": 149429
+    },
+    {
+      "arm_id": "aww_candidate",
+      "path": "RTF_NRTF_OPTIMIZER_POC/artifacts/nrtf_aww_experiment-0.1.0-py3-none-any.whl",
+      "resolved": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_OPTIMIZER_POC\\artifacts\\nrtf_aww_experiment-0.1.0-py3-none-any.whl",
+      "expected": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+      "actual": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+      "match": true,
+      "exists": true,
+      "size": 6300
+    },
+    {
+      "arm_id": "bpe_reference",
+      "path": "tokenizer_adapters/vendor/bpe_tokenizer.py",
+      "resolved": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF\\tokenizer_adapters\\vendor\\bpe_tokenizer.py",
+      "expected": "f454c166d60b15fe2909008d60886dd4674de6749428a26fbbe4b0de7b42e0ca",
+      "actual": "f454c166d60b15fe2909008d60886dd4674de6749428a26fbbe4b0de7b42e0ca",
+      "match": true,
+      "exists": true,
+      "size": 6542
+    },
+    {
+      "arm_id": "char_reference",
+      "path": "tokenizer_adapters/reference_char.py",
+      "resolved": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF\\tokenizer_adapters\\reference_char.py",
+      "expected": "2bbca865f3014e9433a88cda458dd6efb9a8e3156e2512fc7fb49ec5feed1934",
+      "actual": "2bbca865f3014e9433a88cda458dd6efb9a8e3156e2512fc7fb49ec5feed1934",
+      "match": true,
+      "exists": true,
+      "size": 4475
+    }
+  ],
+  "all_artifacts_match": true,
+  "gpu_env_python": "C:\\Users\\<user>\\gpu_env_rtf\\Scripts\\python.exe",
+  "gpu_env_python_exists": true,
+  "budget": {
+    "cumulative_ceiling_gpu_hours": 4.0,
+    "stop_return_at_gpu_hours": 3.8,
+    "used_before_campaign_gpu_hours": 0.014373966613861502,
+    "remaining_gpu_hours": 3.9856260333861386
+  },
+  "all_preflight_pass": true
+}

@@ -1,0 +1,526 @@
+{
+  "schema": "tbaf.b4h01.reproduction_results.v1",
+  "date_utc": "2026-12-15",
+  "status": "ROOT_CAUSE_IDENTIFIED",
+  "method": "CPU-only, read-only. Loaded hash-verified sealed artifacts. Fit using (A) original 32-word train-window protocol from tbaf_config/tokenizer_identity (300 docs, sha feae52ee...) and (B) 36-word windows from windows_36.json. Compared vocab size, vocab sha256, token membership, and ID mapping.",
+  "inputs_verified": {
+    "rtf_published_wheel_sha256": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+    "rtf_candidate_wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+    "tokenizer_identity_source_sha256": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+    "windows_36_sha256": "f95d9dd97a9034de4488d68a449cd097c01a06f1f160067d88843c5b3ca98ad6",
+    "train_sha256": "b56169677a09ecf2e8c31b88b2df40f1c889e545945da712aaffb3d850a26d16",
+    "lock_manifest_verified": "5/5 BAD=0",
+    "phase4h_manifest_verified": "9/9 BAD=0"
+  },
+  "fit_protocols": {
+    "original_sealed": {
+      "document_words": 32,
+      "split": "train",
+      "document_count": 300,
+      "total_words": 9600,
+      "documents_sha256": "feae52eeeb94d9192977137c387d4cd3b36411d855f15c330a04b2e6b21059ff",
+      "source": "tbaf_config.json fitting + tokenizer_identity.json fit_protocol"
+    },
+    "phase4h_preflight_used": {
+      "document_words": 36,
+      "split": "train",
+      "document_count": 267,
+      "source": "windows_36.json train windows (used by Phase 4H preflight smoke / run_campaign.py)",
+      "note": "36-word windows are the locked windowing/gate/evaluation unit; not the tokenizer fit document size."
+    }
+  },
+  "reproduction_matrix": {
+    "rtf_published": {
+      "expected_vocab_size": 2430,
+      "expected_vocab_sha256": "cd7cbd08f2e05a3bc59cb0d0e7628074540d7754a7f1b1fa585fd9c313a9355c",
+      "v32_size": 2430,
+      "v36_size": 2429,
+      "v32_sha256": "cd7cbd08f2e05a3bc59cb0d0e7628074540d7754a7f1b1fa585fd9c313a9355c",
+      "v36_sha256": "d6984e8a00515c543fbb62186aa8e00ffc070ea05fb578bd1f42c439c98ec48b",
+      "v32_matches_sealed": true,
+      "v36_matches_sealed": false,
+      "missing_in_36": 47,
+      "extra_in_36": 46,
+      "id_mapping_diffs": 1945
+    },
+    "rtf_candidate": {
+      "expected_vocab_size": 2423,
+      "expected_vocab_sha256": "eb4c6944492c9bc2f9c424562e94e0429cf130d7bd7f1fa2765fa4ca1fbfd120",
+      "v32_size": 2423,
+      "v36_size": 2422,
+      "v32_sha256": "eb4c6944492c9bc2f9c424562e94e0429cf130d7bd7f1fa2765fa4ca1fbfd120",
+      "v36_sha256": "2f330847220ff6cd5fafe741ae5f520aebb39b9971f64a8ca8729511671f5fb8",
+      "v32_matches_sealed": true,
+      "v36_matches_sealed": false,
+      "missing_in_36": 47,
+      "extra_in_36": 46,
+      "id_mapping_diffs": 1919
+    },
+    "aww_candidate": {
+      "expected_vocab_size": 3205,
+      "expected_vocab_sha256": "d38257e6b990f26d40cb59bfe10b615b1bed2c245fe030ad5f31f318f546c045",
+      "v32_size": 3205,
+      "v36_size": 3205,
+      "v32_sha256": "d38257e6b990f26d40cb59bfe10b615b1bed2c245fe030ad5f31f318f546c045",
+      "v36_sha256": "d38257e6b990f26d40cb59bfe10b615b1bed2c245fe030ad5f31f318f546c045",
+      "v32_matches_sealed": true,
+      "v36_matches_sealed": true,
+      "missing_in_36": 0,
+      "extra_in_36": 0,
+      "id_mapping_diffs": 0
+    },
+    "bpe_reference": {
+      "expected_vocab_size": 2048,
+      "expected_vocab_sha256": "358b6bc1acdda1c2ac67ab617a5ce7183a2fb57fdbfa60d5a188495fbdf56d2b",
+      "v32_size": 2048,
+      "v36_size": 2048,
+      "v32_sha256": "358b6bc1acdda1c2ac67ab617a5ce7183a2fb57fdbfa60d5a188495fbdf56d2b",
+      "v36_sha256": "4ca75a3b82c08e5779716b8f2478626f8151ad0fde246d691f6d28030190de39",
+      "v32_matches_sealed": true,
+      "v36_matches_sealed": false,
+      "missing_in_36": 182,
+      "extra_in_36": 182,
+      "id_mapping_diffs": 1503
+    },
+    "char_reference": {
+      "expected_vocab_size": 61,
+      "expected_vocab_sha256": "5eedf5ffc01e1e19e647210ea6a61c12aae4e5c35a4cb76ab04da7ad8a839ff1",
+      "v32_size": 61,
+      "v36_size": 61,
+      "v32_sha256": "5eedf5ffc01e1e19e647210ea6a61c12aae4e5c35a4cb76ab04da7ad8a839ff1",
+      "v36_sha256": "5eedf5ffc01e1e19e647210ea6a61c12aae4e5c35a4cb76ab04da7ad8a839ff1",
+      "v32_matches_sealed": true,
+      "v36_matches_sealed": true,
+      "missing_in_36": 0,
+      "extra_in_36": 0,
+      "id_mapping_diffs": 0
+    }
+  },
+  "rtf_details": {
+    "rtf_published": {
+      "expected_vocab_size": 2430,
+      "v32_size": 2430,
+      "v36_size": 2429,
+      "missing_in_36_count": 47,
+      "extra_in_36_count": 46,
+      "missing_in_36": [
+        "V:' my troth, I looked upon him o'",
+        "V:' the field prove flatterers, let courts and cities be Made all of false-faced soothing! When steel grows soft as the parasite'",
+        "V:' the sun When the alarum were struck than idly sit To hear my nothings monster'",
+        "V:' the vaward are the Antiates, Of their best trust; o'",
+        "V:' victory in his pocket? the wounds become him. VOLUMNIA: On'",
+        "V:'They have press'",
+        "V:'Tis not to save labour, nor that I want love. VALERIA: You would be another Penelope: yet, they say, all the yarn she spun in Ulysses'",
+        "V:'We thank the gods Our Rome hath such a soldier.'",
+        "V:'bout her reechy neck, Clambering the walls to eye him: stalls, bulks, windows, Are smother'",
+        "V:'gainst My hate to Marcius: where I find him, were it At home, upon my brother'",
+        "V:'gainst ingratitude, And tent themselves with death. Of all the horses, Whereof we have ta'",
+        "V:'t please you, deliver. MENENIUS: There was a time when all the body'",
+        "V:'twas time for him too, I'",
+        "V:Fore",
+        "V:Sdeath",
+        "V:Since",
+        "V:admire",
+        "V:basest",
+        "V:cormorant",
+        "V:days",
+        "V:dull",
+        "V:en",
+        "V:er",
+        "V:frighted",
+        "V:fusty",
+        "V:gladly",
+        "V:go'st",
+        "V:humility",
+        "V:lately",
+        "V:leader",
+        "V:lowest",
+        "V:manner",
+        "V:mask'd",
+        "V:napless",
+        "V:poorest",
+        "V:quaked",
+        "V:rabble",
+        "V:rebellion",
+        "V:restrain'd",
+        "V:seest",
+        "V:showing",
+        "V:speaks",
+        "V:stinking",
+        "V:thence",
+        "V:unroof'd",
+        "V:vesture",
+        "V:wise"
+      ],
+      "extra_in_36": [
+        "V:' the end admire, where ladies shall be frighted, And, gladly quaked, hear more; where the dull tribunes, That, with the fusty plebeians, hate thine honours, Shall say against their hearts '",
+        "V:' the lowest, basest, poorest, Of this most wise rebellion, thou go'",
+        "V:' the market-place nor on him put The napless vesture of humility; Nor showing, as the manner is, his wounds To the people, beg their stinking breaths. SICINIUS: '",
+        "V:'Fore me, this fellow speaks! What then? what then? First Citizen: Should by the cormorant belly be restrain'",
+        "V:'Sdeath! The rabble should have first unroof'",
+        "V:'Tis not four days gone Since I heard thence; these are the words: I think I have the letter here; yes, here it is. '",
+        "V:'tis a very pretty boy. O'",
+        "V:'tis not my blood Wherein thou seest me mask'",
+        "V:'tis true that you have lately told us; The Volsces are in arms. MARCIUS: They have a leader, Tullus Aufidius, that will put you to '",
+        "V:'tis yours. What is'",
+        "V:Clambering",
+        "V:Made",
+        "V:On's",
+        "V:Penelope",
+        "V:Ulysses",
+        "V:Whereof",
+        "V:alarum",
+        "V:body's",
+        "V:bout",
+        "V:brother's",
+        "V:bulks",
+        "V:cities",
+        "V:courts",
+        "V:faced",
+        "V:false",
+        "V:flatterers",
+        "V:gainst",
+        "V:grows",
+        "V:horses",
+        "V:idly",
+        "V:ingratitude",
+        "V:looked",
+        "V:monster'd",
+        "V:nothings",
+        "V:parasite's",
+        "V:pocket",
+        "V:reechy",
+        "V:smother'd",
+        "V:soothing",
+        "V:spun",
+        "V:stalls",
+        "V:steel",
+        "V:vaward",
+        "V:victory",
+        "V:windows",
+        "V:yarn"
+      ],
+      "id_mapping_diffs_count": 1945,
+      "id_mapping_diffs_sample": [
+        [
+          "R:ELSE_BRANCH",
+          1718,
+          1711
+        ],
+        [
+          "R:VARIABLE_BINDING",
+          90,
+          74
+        ],
+        [
+          "T:MATH",
+          254,
+          246
+        ],
+        [
+          "T:PYTHON",
+          89,
+          73
+        ],
+        [
+          "V:!",
+          74,
+          76
+        ],
+        [
+          "V:' First Senator: Our army'",
+          953,
+          933
+        ],
+        [
+          "V:' What say you to'",
+          538,
+          537
+        ],
+        [
+          "V:' face. What, art thou stiff? stand'",
+          824,
+          809
+        ],
+        [
+          "V:' his bloody brow With his mail'",
+          1090,
+          1071
+        ],
+        [
+          "V:' my word, the father'",
+          1148,
+          1129
+        ],
+        [
+          "V:' the Capitol; who'",
+          677,
+          670
+        ],
+        [
+          "V:' the body. MENENIUS: One i'",
+          2056,
+          2053
+        ],
+        [
+          "V:' the consul'",
+          2363,
+          2362
+        ],
+        [
+          "V:' the midst o'",
+          395,
+          399
+        ],
+        [
+          "V:' the shoulder and i'",
+          2049,
+          2046
+        ],
+        [
+          "V:' the thigh,--there'",
+          2057,
+          2054
+        ],
+        [
+          "V:'O if he Had borne the business!'",
+          898,
+          883
+        ],
+        [
+          "V:'Twere a perpetual spoil: and till we call'",
+          2416,
+          2415
+        ],
+        [
+          "V:'Twill be deliver'",
+          1788,
+          1781
+        ],
+        [
+          "V:'em! They said they were an-hungry; sigh'",
+          719,
+          713
+        ]
+      ],
+      "v32_sha": "cd7cbd08f2e05a3bc59cb0d0e7628074540d7754a7f1b1fa585fd9c313a9355c",
+      "v36_sha": "d6984e8a00515c543fbb62186aa8e00ffc070ea05fb578bd1f42c439c98ec48b",
+      "expected_sha": "cd7cbd08f2e05a3bc59cb0d0e7628074540d7754a7f1b1fa585fd9c313a9355c",
+      "v32_matches_expected": true,
+      "v36_matches_expected": false
+    },
+    "rtf_candidate": {
+      "expected_vocab_size": 2423,
+      "v32_size": 2423,
+      "v36_size": 2422,
+      "missing_in_36_count": 47,
+      "extra_in_36_count": 46,
+      "missing_in_36": [
+        "V:' my troth, I looked upon him o'",
+        "V:' the field prove flatterers, let courts and cities be Made all of false-faced soothing! When steel grows soft as the parasite'",
+        "V:' the sun When the alarum were struck than idly sit To hear my nothings monster'",
+        "V:' the vaward are the Antiates, Of their best trust; o'",
+        "V:' victory in his pocket? the wounds become him. VOLUMNIA: On'",
+        "V:'They have press'",
+        "V:'Tis not to save labour, nor that I want love. VALERIA: You would be another Penelope: yet, they say, all the yarn she spun in Ulysses'",
+        "V:'We thank the gods Our Rome hath such a soldier.'",
+        "V:'bout her reechy neck, Clambering the walls to eye him: stalls, bulks, windows, Are smother'",
+        "V:'gainst My hate to Marcius: where I find him, were it At home, upon my brother'",
+        "V:'gainst ingratitude, And tent themselves with death. Of all the horses, Whereof we have ta'",
+        "V:'t please you, deliver. MENENIUS: There was a time when all the body'",
+        "V:'twas time for him too, I'",
+        "V:Fore",
+        "V:Sdeath",
+        "V:Since",
+        "V:admire",
+        "V:basest",
+        "V:cormorant",
+        "V:days",
+        "V:dull",
+        "V:en",
+        "V:er",
+        "V:frighted",
+        "V:fusty",
+        "V:gladly",
+        "V:go'st",
+        "V:humility",
+        "V:lately",
+        "V:leader",
+        "V:lowest",
+        "V:manner",
+        "V:mask'd",
+        "V:napless",
+        "V:poorest",
+        "V:quaked",
+        "V:rabble",
+        "V:rebellion",
+        "V:restrain'd",
+        "V:seest",
+        "V:showing",
+        "V:speaks",
+        "V:stinking",
+        "V:thence",
+        "V:unroof'd",
+        "V:vesture",
+        "V:wise"
+      ],
+      "extra_in_36": [
+        "V:' the end admire, where ladies shall be frighted, And, gladly quaked, hear more; where the dull tribunes, That, with the fusty plebeians, hate thine honours, Shall say against their hearts '",
+        "V:' the lowest, basest, poorest, Of this most wise rebellion, thou go'",
+        "V:' the market-place nor on him put The napless vesture of humility; Nor showing, as the manner is, his wounds To the people, beg their stinking breaths. SICINIUS: '",
+        "V:'Fore me, this fellow speaks! What then? what then? First Citizen: Should by the cormorant belly be restrain'",
+        "V:'Sdeath! The rabble should have first unroof'",
+        "V:'Tis not four days gone Since I heard thence; these are the words: I think I have the letter here; yes, here it is. '",
+        "V:'tis a very pretty boy. O'",
+        "V:'tis not my blood Wherein thou seest me mask'",
+        "V:'tis true that you have lately told us; The Volsces are in arms. MARCIUS: They have a leader, Tullus Aufidius, that will put you to '",
+        "V:'tis yours. What is'",
+        "V:Clambering",
+        "V:Made",
+        "V:On's",
+        "V:Penelope",
+        "V:Ulysses",
+        "V:Whereof",
+        "V:alarum",
+        "V:body's",
+        "V:bout",
+        "V:brother's",
+        "V:bulks",
+        "V:cities",
+        "V:courts",
+        "V:faced",
+        "V:false",
+        "V:flatterers",
+        "V:gainst",
+        "V:grows",
+        "V:horses",
+        "V:idly",
+        "V:ingratitude",
+        "V:looked",
+        "V:monster'd",
+        "V:nothings",
+        "V:parasite's",
+        "V:pocket",
+        "V:reechy",
+        "V:smother'd",
+        "V:soothing",
+        "V:spun",
+        "V:stalls",
+        "V:steel",
+        "V:vaward",
+        "V:victory",
+        "V:windows",
+        "V:yarn"
+      ],
+      "id_mapping_diffs_count": 1919,
+      "id_mapping_diffs_sample": [
+        [
+          "R:VARIABLE_BINDING",
+          1743,
+          1738
+        ],
+        [
+          "T:MATH",
+          1742,
+          1737
+        ],
+        [
+          "V:' First Senator: Our army'",
+          945,
+          925
+        ],
+        [
+          "V:' What say you to'",
+          530,
+          529
+        ],
+        [
+          "V:' face. What, art thou stiff? stand'",
+          816,
+          801
+        ],
+        [
+          "V:' his bloody brow With his mail'",
+          1082,
+          1063
+        ],
+        [
+          "V:' my word, the father'",
+          1140,
+          1121
+        ],
+        [
+          "V:' the Capitol; who'",
+          669,
+          662
+        ],
+        [
+          "V:' the body. MENENIUS: One i'",
+          2049,
+          2046
+        ],
+        [
+          "V:' the consul'",
+          2356,
+          2355
+        ],
+        [
+          "V:' the midst o'",
+          387,
+          391
+        ],
+        [
+          "V:' the shoulder and i'",
+          2042,
+          2039
+        ],
+        [
+          "V:' the thigh,--there'",
+          2050,
+          2047
+        ],
+        [
+          "V:'O if he Had borne the business!'",
+          890,
+          875
+        ],
+        [
+          "V:'Twere a perpetual spoil: and till we call'",
+          2409,
+          2408
+        ],
+        [
+          "V:'Twill be deliver'",
+          1781,
+          1774
+        ],
+        [
+          "V:'em! They said they were an-hungry; sigh'",
+          711,
+          705
+        ],
+        [
+          "V:'em! They say! They'",
+          665,
+          658
+        ],
+        [
+          "V:'gainst yourself you be incensed, we'",
+          1717,
+          1710
+        ],
+        [
+          "V:'s father'",
+          1163,
+          1145
+        ]
+      ],
+      "v32_sha": "eb4c6944492c9bc2f9c424562e94e0429cf130d7bd7f1fa2765fa4ca1fbfd120",
+      "v36_sha": "2f330847220ff6cd5fafe741ae5f520aebb39b9971f64a8ca8729511671f5fb8",
+      "expected_sha": "eb4c6944492c9bc2f9c424562e94e0429cf130d7bd7f1fa2765fa4ca1fbfd120",
+      "v32_matches_expected": true,
+      "v36_matches_expected": false
+    }
+  },
+  "conclusion": "Sealed RTF vocabularies reproduce EXACTLY (size+sha256) when fit uses the original 32-word train-window protocol (300 docs). When fit uses 36-word train windows (as Phase 4H preflight did), rtf_published becomes 2429 and rtf_candidate 2422 with different vocab sha256s. Same root cause applies to both RTF arms. BPE also shows vocab hash mismatch under 36w (size stays 2048) while AWW/char are stable under both; but Phase 4H blocker was triggered by RTF size mismatch."
+}

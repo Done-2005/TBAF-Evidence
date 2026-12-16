@@ -1,0 +1,30 @@
+{
+  "schema": "tbaf.phase4i.change_register.v1",
+  "date_utc": "2026-12-15",
+  "changes": [
+    {
+      "id": "P4I-001",
+      "type": "CONTROLLED_CORRECTION",
+      "file": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4I_FIT_PROTOCOL_ALIGNMENT_001/run_campaign_aligned.py",
+      "based_on": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4H_CAMPAIGN_EXECUTION_001/run_campaign.py (copied, original preserved)",
+      "description": "Aligned tokenizer fit input to canonical sealed 32-word train-document protocol (300 docs, feae52ee...) for all arms; added explicit fit-doc hash/count guard; kept model training/eval windowing on locked 36-word windows_36.json. Added fit/model window protocol fields to run_result.",
+      "not_changed": [
+        "No tokenizer source/packages/wheels modified",
+        "No sealed tokenizer identity JSON modified",
+        "No corpus/dataset/windows modified",
+        "No preregistration/lock modified",
+        "No M3 config modified",
+        "No Phase 4H evidence modified"
+      ]
+    },
+    {
+      "id": "P4I-002",
+      "type": "NEW_VERIFICATION_SCRIPT",
+      "file": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4I_FIT_PROTOCOL_ALIGNMENT_001/run_preflight_aligned.py",
+      "description": "CPU-only preflight verification: checks fit-doc hash/count (32w), reproduces sealed vocab size+sha256 for all 5 arms, verifies artifact hashes, verifies 36-word model window gate/overflow, verifies config/dataset/identity hashes."
+    }
+  ],
+  "no_prereg_amendment": true,
+  "no_lock_replacement": true,
+  "no_training_executed": true
+}

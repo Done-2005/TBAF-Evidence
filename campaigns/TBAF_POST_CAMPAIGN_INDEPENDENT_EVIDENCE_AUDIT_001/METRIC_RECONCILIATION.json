@@ -1,0 +1,64 @@
+{
+  "schema": "tbaf.post_campaign_audit.metric_reconciliation.v1",
+  "method": "Independent recomputation from raw per-run run_result.json files (no training rerun). Population std used (ddof=0) as reported.",
+  "per_run_mismatches": [],
+  "aggregate_mismatches": [],
+  "resource_mismatches": [],
+  "recomputed_sum_gpu_hours": 2.0852745486111113,
+  "recomputed_cumulative_gpu_hours": 2.0996485152249726,
+  "recomputed_per_arm": [
+    {
+      "arm_id": "rtf_published",
+      "n": 3,
+      "vocab": 2430,
+      "n_params": 5426688,
+      "final_train_loss_mean": 0.05584904516778352,
+      "final_train_loss_pop_std": 0.002135904130977365,
+      "val_bpt_mean": 21.887147924300194,
+      "val_bpt_pop_std": 0.5019882765424746,
+      "test_bpt_mean": 22.387216753243568,
+      "test_bpt_pop_std": 0.624004991634666,
+      "gpu_hours_mean": 0.16637125578703704
+    },
+    {
+      "arm_id": "aww_candidate",
+      "n": 3,
+      "vocab": 3205,
+      "n_params": 5625088,
+      "final_train_loss_mean": 0.01117000632263996,
+      "final_train_loss_pop_std": 0.0032511528484345507,
+      "val_bpt_mean": 56.55065852867298,
+      "val_bpt_pop_std": 2.2651014521547395,
+      "test_bpt_mean": 58.70276761592027,
+      "test_bpt_pop_std": 3.2465182174548817,
+      "gpu_hours_mean": 0.17510350694444443
+    },
+    {
+      "arm_id": "bpe_reference",
+      "n": 3,
+      "vocab": 2048,
+      "n_params": 5328896,
+      "final_train_loss_mean": 0.008023952770651821,
+      "final_train_loss_pop_std": 0.00040868724910890573,
+      "val_bpt_mean": 54.10062515848208,
+      "val_bpt_pop_std": 0.45507819433200014,
+      "test_bpt_mean": 55.28564945197095,
+      "test_bpt_pop_std": 1.2578743602397247,
+      "gpu_hours_mean": 0.1842866087962963
+    },
+    {
+      "arm_id": "char_reference",
+      "n": 3,
+      "vocab": 61,
+      "n_params": 4820224,
+      "final_train_loss_mean": 0.013429116044254214,
+      "final_train_loss_pop_std": 3.005261337596033e-05,
+      "val_bpt_mean": 24.192665555377406,
+      "val_bpt_pop_std": 0.8368369277678603,
+      "test_bpt_mean": 24.54911517320771,
+      "test_bpt_pop_std": 0.9628003725008065,
+      "gpu_hours_mean": 0.16933014467592591
+    }
+  ],
+  "verdict": "MATCH"
+}

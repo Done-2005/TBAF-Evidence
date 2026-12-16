@@ -1,0 +1,56 @@
+{
+  "schema": "tbaf.phase4e.blocker_status.v1",
+  "phase": "TBAF_PHASE4E_DETERMINISM_EXECUTION_001",
+  "date_utc": "2026-12-15",
+  "blockers": [
+    {
+      "id": "B4E-01",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "title": "A7 independent human verifier not designated/review not recorded",
+      "blocks": [
+        "preregistration_lock",
+        "campaign_authorization"
+      ]
+    },
+    {
+      "id": "B4E-02",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "title": "Preregistration not locked (Decision H deferred)",
+      "blocks": [
+        "campaign_start"
+      ]
+    },
+    {
+      "id": "B4E-03",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "title": "Full training campaign not authorized (Decision I deferred)",
+      "blocks": [
+        "training_execution"
+      ]
+    },
+    {
+      "id": "B4E-04",
+      "severity": "INFO",
+      "status": "CLOSED_BY_PASS",
+      "title": "Determinism gate passed (narrow scope: char_reference, seed 20261213, 100 steps, 2 runs). Does not authorize campaign.",
+      "blocks": []
+    },
+    {
+      "id": "B4E-05",
+      "severity": "MAJOR",
+      "status": "CONTROL_REQUIRED",
+      "title": "Campaign must use sealed char_reference vocab 61 and config SHA-256 1c1c2308...; 3.8h stop/return rule applies",
+      "blocks": [
+        "campaign_config_finalization",
+        "campaign_execution_if_authorized"
+      ]
+    }
+  ],
+  "ready_for_campaign": false,
+  "ready_for_prereg_lock": false,
+  "determinism_gate_passed": true,
+  "verdict": "PHASE4E_DETERMINISM_PASSED"
+}

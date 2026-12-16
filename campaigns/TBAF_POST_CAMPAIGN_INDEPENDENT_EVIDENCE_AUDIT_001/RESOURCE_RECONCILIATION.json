@@ -1,0 +1,85 @@
+{
+  "schema": "tbaf.post_campaign_audit.resource_reconciliation.v1",
+  "used_before_campaign_gpu_hours": 0.014373966613861502,
+  "per_run_gpu_hours": [
+    {
+      "run_id": "rtf_published__seed_20261213",
+      "gpu_hours": 0.16499628472222222,
+      "wall_seconds": 594.1496047973633
+    },
+    {
+      "run_id": "rtf_published__seed_20261214",
+      "gpu_hours": 0.16839374999999998,
+      "wall_seconds": 606.305971622467
+    },
+    {
+      "run_id": "rtf_published__seed_20261215",
+      "gpu_hours": 0.1657237326388889,
+      "wall_seconds": 596.7449004650116
+    },
+    {
+      "run_id": "aww_candidate__seed_20261213",
+      "gpu_hours": 0.17432305555555555,
+      "wall_seconds": 627.6568427085876
+    },
+    {
+      "run_id": "aww_candidate__seed_20261214",
+      "gpu_hours": 0.1720695138888889,
+      "wall_seconds": 619.6009297370911
+    },
+    {
+      "run_id": "aww_candidate__seed_20261215",
+      "gpu_hours": 0.1789179513888889,
+      "wall_seconds": 644.2801015377045
+    },
+    {
+      "run_id": "bpe_reference__seed_20261213",
+      "gpu_hours": 0.1783714236111111,
+      "wall_seconds": 642.180502653122
+    },
+    {
+      "run_id": "bpe_reference__seed_20261214",
+      "gpu_hours": 0.1888204861111111,
+      "wall_seconds": 679.8573117256165
+    },
+    {
+      "run_id": "bpe_reference__seed_20261215",
+      "gpu_hours": 0.18566791666666665,
+      "wall_seconds": 668.4890494346619
+    },
+    {
+      "run_id": "char_reference__seed_20261213",
+      "gpu_hours": 0.17131614583333332,
+      "wall_seconds": 616.8243713378906
+    },
+    {
+      "run_id": "char_reference__seed_20261214",
+      "gpu_hours": 0.15997956597222224,
+      "wall_seconds": 576.2081277370453
+    },
+    {
+      "run_id": "char_reference__seed_20261215",
+      "gpu_hours": 0.1766947222222222,
+      "wall_seconds": 636.2253823280334
+    }
+  ],
+  "sum_run_gpu_hours": 2.0852745486111113,
+  "cumulative_gpu_hours": 2.0996485152249726,
+  "recorded_resource_accounting": {
+    "gpu_hours_consumed_phase4h_runs": 2.0852745486111113,
+    "cumulative_gpu_hours_after_phase4h": 2.0996485152249726,
+    "remaining_gpu_hours": 1.9003514847750274
+  },
+  "reconciliation_match": true,
+  "budget_ceiling_gpu_hours": 4.0,
+  "stop_return_threshold_gpu_hours": 3.8,
+  "budget_exceeded": false,
+  "stop_threshold_reached": false,
+  "budget_reset_performed": false,
+  "gpu_snapshots": {
+    "pre": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 45.62, 0, 0, 6144, 6.27",
+    "post": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 60.59, 0, 0, 6144, 10.47",
+    "pre_sha256": "a4ae0438d537a1ed66381eb76f9d34aaf0d92aabf86032aa3978389988179d32",
+    "post_sha256": "f191b5d93ca39f123a666bba9af3257a6ef89b87ff68517fa26d65703f7d3eca"
+  }
+}

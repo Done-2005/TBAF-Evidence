@@ -1,0 +1,365 @@
+{
+  "schema": "tbaf.post_campaign_audit.checkpoint_verification.v1",
+  "method": "CPU-only file/hash inspection + torch.load(map_location=\"cpu\") state_dict inspection. No training, no inference/eval forward pass.",
+  "n_checkpoints": 12,
+  "all_loadable_cpu": true,
+  "all_step_2441": true,
+  "all_seed_match": true,
+  "all_arm_match": true,
+  "all_config_sha_match": true,
+  "all_vocab_match_tok_emb": true,
+  "all_context_match_pos_emb": true,
+  "all_have_optimizer_state": true,
+  "all_sha256_match_record": true,
+  "note_on_n_params": "Recorded n_params equals trainable parameters (sum of model.parameters(), excludes non-parameter causal_mask buffer). Checkpoint state_dict includes causal_mask buffer (+65536 elements = 256x256) so state_dict tensor-element total is recorded_n_params + 65536. This is an internal accounting difference, not a model/config mismatch.",
+  "runs": [
+    {
+      "run_id": "rtf_published__seed_20261213",
+      "checkpoint_sha256_recorded": "32193a4df5bb124901250f05a1f73087bdd2a86199fa89241b227f895443593d",
+      "checkpoint_sha256_actual": "32193a4df5bb124901250f05a1f73087bdd2a86199fa89241b227f895443593d",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 65279244,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261213,
+      "result_seed": 20261213,
+      "ckpt_arm_id": "rtf_published",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5426688,
+      "n_params_state_dict_elements_including_buffer": 5492224,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        2430,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "rtf_published__seed_20261214",
+      "checkpoint_sha256_recorded": "7f5e7f5085d53d6269b87eb041bafe9ea9271cde67a7a8b4deb01748cfb028e8",
+      "checkpoint_sha256_actual": "7f5e7f5085d53d6269b87eb041bafe9ea9271cde67a7a8b4deb01748cfb028e8",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 65279244,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261214,
+      "result_seed": 20261214,
+      "ckpt_arm_id": "rtf_published",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5426688,
+      "n_params_state_dict_elements_including_buffer": 5492224,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        2430,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "rtf_published__seed_20261215",
+      "checkpoint_sha256_recorded": "a3c2431271c28658d60722efd319f7c8fc79f593863f5b085e14e218d52188cd",
+      "checkpoint_sha256_actual": "a3c2431271c28658d60722efd319f7c8fc79f593863f5b085e14e218d52188cd",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 65279244,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261215,
+      "result_seed": 20261215,
+      "ckpt_arm_id": "rtf_published",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5426688,
+      "n_params_state_dict_elements_including_buffer": 5492224,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        2430,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "aww_candidate__seed_20261213",
+      "checkpoint_sha256_recorded": "4b82f81d6232d2164bc30744858623c2e5b0c98f2b2a6525cdddde7b1bee848e",
+      "checkpoint_sha256_actual": "4b82f81d6232d2164bc30744858623c2e5b0c98f2b2a6525cdddde7b1bee848e",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 67660044,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261213,
+      "result_seed": 20261213,
+      "ckpt_arm_id": "aww_candidate",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5625088,
+      "n_params_state_dict_elements_including_buffer": 5690624,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        3205,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "aww_candidate__seed_20261214",
+      "checkpoint_sha256_recorded": "f7d392066b003467dc0167c4e1058977a56bdbc7fd5c764e648c5181787cc5ab",
+      "checkpoint_sha256_actual": "f7d392066b003467dc0167c4e1058977a56bdbc7fd5c764e648c5181787cc5ab",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 67660044,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261214,
+      "result_seed": 20261214,
+      "ckpt_arm_id": "aww_candidate",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5625088,
+      "n_params_state_dict_elements_including_buffer": 5690624,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        3205,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "aww_candidate__seed_20261215",
+      "checkpoint_sha256_recorded": "d2517e90a0b4a2d8c04b2c959f0333f4cfcf99cf9851092858db2c233abe13b3",
+      "checkpoint_sha256_actual": "d2517e90a0b4a2d8c04b2c959f0333f4cfcf99cf9851092858db2c233abe13b3",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 67660044,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261215,
+      "result_seed": 20261215,
+      "ckpt_arm_id": "aww_candidate",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5625088,
+      "n_params_state_dict_elements_including_buffer": 5690624,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        3205,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "bpe_reference__seed_20261213",
+      "checkpoint_sha256_recorded": "354969f04869a6656713a398fe4d0659a330e8d29273a3eda8986cc85117d47e",
+      "checkpoint_sha256_actual": "354969f04869a6656713a398fe4d0659a330e8d29273a3eda8986cc85117d47e",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 64105740,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261213,
+      "result_seed": 20261213,
+      "ckpt_arm_id": "bpe_reference",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5328896,
+      "n_params_state_dict_elements_including_buffer": 5394432,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        2048,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "bpe_reference__seed_20261214",
+      "checkpoint_sha256_recorded": "3a4b65aca07294c0f079bffab479046c22e08ec14a7de82102b7cbde42d9f043",
+      "checkpoint_sha256_actual": "3a4b65aca07294c0f079bffab479046c22e08ec14a7de82102b7cbde42d9f043",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 64105740,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261214,
+      "result_seed": 20261214,
+      "ckpt_arm_id": "bpe_reference",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5328896,
+      "n_params_state_dict_elements_including_buffer": 5394432,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        2048,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "bpe_reference__seed_20261215",
+      "checkpoint_sha256_recorded": "e3482466c33547d1e17f7a27cc3184dc1d7aa9972540c184b18ca44e53ff4647",
+      "checkpoint_sha256_actual": "e3482466c33547d1e17f7a27cc3184dc1d7aa9972540c184b18ca44e53ff4647",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 64105740,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261215,
+      "result_seed": 20261215,
+      "ckpt_arm_id": "bpe_reference",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 5328896,
+      "n_params_state_dict_elements_including_buffer": 5394432,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        2048,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "char_reference__seed_20261213",
+      "checkpoint_sha256_recorded": "b4a3dfef3bc366775fab5230057ff0bb51680822cf4f8024b2447f416495cdd7",
+      "checkpoint_sha256_actual": "b4a3dfef3bc366775fab5230057ff0bb51680822cf4f8024b2447f416495cdd7",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 58001676,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261213,
+      "result_seed": 20261213,
+      "ckpt_arm_id": "char_reference",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 4820224,
+      "n_params_state_dict_elements_including_buffer": 4885760,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        61,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "char_reference__seed_20261214",
+      "checkpoint_sha256_recorded": "ef088635243f378f3cc44fcd13a7a0df153fe16729929c7caaae089f0a6ad1ca",
+      "checkpoint_sha256_actual": "ef088635243f378f3cc44fcd13a7a0df153fe16729929c7caaae089f0a6ad1ca",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 58001676,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261214,
+      "result_seed": 20261214,
+      "ckpt_arm_id": "char_reference",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 4820224,
+      "n_params_state_dict_elements_including_buffer": 4885760,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        61,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    },
+    {
+      "run_id": "char_reference__seed_20261215",
+      "checkpoint_sha256_recorded": "d81d4a4704bae88882059ae9a2726d08e43928b1d867b665b06f0408001bae88",
+      "checkpoint_sha256_actual": "d81d4a4704bae88882059ae9a2726d08e43928b1d867b665b06f0408001bae88",
+      "checkpoint_sha_match": true,
+      "checkpoint_size_bytes": 58001676,
+      "loadable_cpu": true,
+      "ckpt_step": 2441,
+      "result_total_steps": 2441,
+      "ckpt_seed": 20261215,
+      "result_seed": 20261215,
+      "ckpt_arm_id": "char_reference",
+      "ckpt_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "n_params_recorded_trainable": 4820224,
+      "n_params_state_dict_elements_including_buffer": 4885760,
+      "state_dict_minus_recorded": 65536,
+      "tok_emb_shape": [
+        61,
+        256
+      ],
+      "pos_emb_shape": [
+        256,
+        256
+      ],
+      "vocab_matches_tok_emb": true,
+      "context_256_match": true,
+      "has_optimizer_state": true,
+      "keys_count": 6
+    }
+  ]
+}

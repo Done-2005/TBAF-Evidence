@@ -1,0 +1,37 @@
+{
+  "schema": "tbaf.phase4g.d_ident_disposition.v1",
+  "date_utc": "2026-12-15",
+  "status": "RESOLVED_BY_CLARIFICATION_NO_FROZEN_EVIDENCE_CHANGE",
+  "items": [
+    {
+      "id": "D-IDENT-001",
+      "severity": "MAJOR",
+      "disposition": "RESOLVED_BY_CLARIFICATION",
+      "finding": "identity_sha256 differs between TBAF/evidence/tokenizer_identity/tokenizer_identity.json and RESOLVED_MODEL_CONFIGURATION.json for 4 arms (rtf_published, rtf_candidate, bpe_reference, char_reference); aww_candidate matches. artifact_sha256 and vocab_sha256 match for all 5 arms. overall_identity_sha256 and source file sha256 match.",
+      "evidence": {
+        "canonical_source": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF/evidence/tokenizer_identity/tokenizer_identity.json",
+        "canonical_source_sha256": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+        "overall_identity_sha256": "3325dae0ab235a9ec32f67b213aaec513498c404885df1cc15d192f186c64f1e",
+        "artifact_and_vocab_match_all_arms": true,
+        "mismatched_arms": [
+          "rtf_published",
+          "rtf_candidate",
+          "bpe_reference",
+          "char_reference"
+        ],
+        "matching_arm": [
+          "aww_candidate"
+        ]
+      },
+      "resolution": "The canonical per-arm identity record for preregistration lock is TBAF/evidence/tokenizer_identity/tokenizer_identity.json (source sha256 3c57b0fc..., overall 3325dae0...). RESOLVED_MODEL_CONFIGURATION.json per-arm identity_sha256 values for the 4 mismatched arms are treated as a non-canonical transcription/derivation inconsistency; they MUST NOT be used as the locked identity reference. The locked prereg uses: (a) canonical tokenizer_identity.json source+overall+per-arm identity_sha256 values, and (b) artifact_sha256 + vocab_sha256 + vocab_size as the execution-critical sealed identity fields (all match across both sources). No frozen evidence changed. No tokenizer/dataset/model/config change.",
+      "experimental_impact": "None. Determinism gate and all preflight checks used artifact_sha256 + vocab_sha256 + config SHA-256; all passed. No execution used the mismatched identity_sha256 as a runtime selector."
+    },
+    {
+      "id": "D-IDENT-002",
+      "severity": "MINOR",
+      "disposition": "RESOLVED_BY_CLARIFICATION",
+      "finding": "Phase 4C determinism config recorded char_reference identity_sha256 as 4281a0950e8f1441... (matches RESOLVED_MODEL_CONFIGURATION.json) while tokenizer_identity.json records 4281a0950cc3ffff...",
+      "resolution": "Same root cause as D-IDENT-001. Canonical char_reference identity_sha256 is 4281a0950cc3ffff8926ffc578cdd1143814d97c5586ab69f1d413c124fa3074 (tokenizer_identity.json). The Phase 4C/4E configs referenced the non-canonical value in metadata only; execution-critical checks used artifact_sha256 2bbca865... and vocab_sha256 5eedf5ff... (size 61) which match canonically. No frozen evidence changed."
+    }
+  ]
+}

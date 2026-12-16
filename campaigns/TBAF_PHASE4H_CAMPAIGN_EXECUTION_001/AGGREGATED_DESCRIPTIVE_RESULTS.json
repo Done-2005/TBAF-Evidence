@@ -1,0 +1,277 @@
+{
+  "schema": "tbaf.phase4h.aggregated_descriptive_results.v1",
+  "date_utc": "2026-12-15",
+  "status": "COMPLETE_DESCRIPTIVE",
+  "n_arms": 4,
+  "n_seeds": 3,
+  "n_runs": 12,
+  "claims_prohibited": [
+    "tokenizer_winner",
+    "model_superiority",
+    "source_text_compression",
+    "source_text_likelihood_equivalence"
+  ],
+  "note": "Descriptive only. Per-seed values and simple aggregates (mean/min/max/population std) are reported. No unregistered checkpoint selection; final checkpoint only. Small 3-seed sample; interpret as descriptive variation, not inferential ranking.",
+  "per_arm": [
+    {
+      "arm_id": "rtf_published",
+      "n_runs": 3,
+      "seeds": [
+        20261213,
+        20261214,
+        20261215
+      ],
+      "final_train_loss_mean": 0.05584904516778352,
+      "final_train_loss_min": 0.053337719844370954,
+      "final_train_loss_max": 0.05855834586045877,
+      "final_train_loss_pop_std": 0.002135904130977365,
+      "final_train_loss_values": [
+        0.055651069798520844,
+        0.053337719844370954,
+        0.05855834586045877
+      ],
+      "val_bits_per_token_mean": 21.887147924300194,
+      "val_bits_per_token_min": 21.21747026952201,
+      "val_bits_per_token_max": 22.42603876392445,
+      "val_bits_per_token_pop_std": 0.5019882765424746,
+      "val_bits_per_token_values": [
+        22.42603876392445,
+        21.21747026952201,
+        22.017934739454127
+      ],
+      "test_bits_per_token_mean": 22.387216753243568,
+      "test_bits_per_token_min": 21.770298689610982,
+      "test_bits_per_token_max": 23.24214849384808,
+      "test_bits_per_token_pop_std": 0.624004991634666,
+      "test_bits_per_token_values": [
+        23.24214849384808,
+        21.770298689610982,
+        22.14920307627164
+      ],
+      "gpu_hours_mean": 0.16637125578703704,
+      "gpu_hours_min": 0.16499628472222222,
+      "gpu_hours_max": 0.16839374999999998,
+      "gpu_hours_pop_std": 0.0014606293732422639,
+      "gpu_hours_values": [
+        0.16499628472222222,
+        0.16839374999999998,
+        0.1657237326388889
+      ],
+      "wall_seconds_mean": 599.0668256282806,
+      "wall_seconds_min": 594.1496047973633,
+      "wall_seconds_max": 606.305971622467,
+      "wall_seconds_pop_std": 5.227352162391415,
+      "wall_seconds_values": [
+        594.1496047973633,
+        606.305971622467,
+        596.7449004650116
+      ],
+      "peak_alloc_bytes_mean": 711919616.0,
+      "peak_alloc_bytes_min": 711919616,
+      "peak_alloc_bytes_max": 711919616,
+      "peak_alloc_bytes_pop_std": 0.0,
+      "peak_alloc_bytes_values": [
+        711919616,
+        711919616,
+        711919616
+      ],
+      "vocab_size": 2430,
+      "n_params": 5426688
+    },
+    {
+      "arm_id": "aww_candidate",
+      "n_runs": 3,
+      "seeds": [
+        20261213,
+        20261214,
+        20261215
+      ],
+      "final_train_loss_mean": 0.01117000632263996,
+      "final_train_loss_min": 0.007847352160347832,
+      "final_train_loss_max": 0.015583599607149761,
+      "final_train_loss_pop_std": 0.0032511528484345507,
+      "final_train_loss_values": [
+        0.007847352160347832,
+        0.015583599607149761,
+        0.010079067200422287
+      ],
+      "val_bits_per_token_mean": 56.55065852867298,
+      "val_bits_per_token_min": 53.87358640593405,
+      "val_bits_per_token_max": 59.41267433065957,
+      "val_bits_per_token_pop_std": 2.2651014521547395,
+      "val_bits_per_token_values": [
+        53.87358640593405,
+        56.36571484942532,
+        59.41267433065957
+      ],
+      "test_bits_per_token_mean": 58.70276761592027,
+      "test_bits_per_token_min": 54.16975362891849,
+      "test_bits_per_token_max": 61.600669057951,
+      "test_bits_per_token_pop_std": 3.2465182174548817,
+      "test_bits_per_token_values": [
+        54.16975362891849,
+        60.337880160891324,
+        61.600669057951
+      ],
+      "gpu_hours_mean": 0.17510350694444443,
+      "gpu_hours_min": 0.1720695138888889,
+      "gpu_hours_max": 0.1789179513888889,
+      "gpu_hours_pop_std": 0.0028498072830357743,
+      "gpu_hours_values": [
+        0.17432305555555555,
+        0.1720695138888889,
+        0.1789179513888889
+      ],
+      "wall_seconds_mean": 630.5126246611277,
+      "wall_seconds_min": 619.6009297370911,
+      "wall_seconds_max": 644.2801015377045,
+      "wall_seconds_pop_std": 10.27560211087046,
+      "wall_seconds_values": [
+        627.6568427085876,
+        619.6009297370911,
+        644.2801015377045
+      ],
+      "peak_alloc_bytes_mean": 752872448.0,
+      "peak_alloc_bytes_min": 752872448,
+      "peak_alloc_bytes_max": 752872448,
+      "peak_alloc_bytes_pop_std": 0.0,
+      "peak_alloc_bytes_values": [
+        752872448,
+        752872448,
+        752872448
+      ],
+      "vocab_size": 3205,
+      "n_params": 5625088
+    },
+    {
+      "arm_id": "bpe_reference",
+      "n_runs": 3,
+      "seeds": [
+        20261213,
+        20261214,
+        20261215
+      ],
+      "final_train_loss_mean": 0.008023952770651821,
+      "final_train_loss_min": 0.007539504872332174,
+      "final_train_loss_max": 0.008539161292153315,
+      "final_train_loss_pop_std": 0.00040868724910890573,
+      "final_train_loss_values": [
+        0.007539504872332174,
+        0.008539161292153315,
+        0.007993192147469973
+      ],
+      "val_bits_per_token_mean": 54.10062515848208,
+      "val_bits_per_token_min": 53.46043058388405,
+      "val_bits_per_token_max": 54.47779629641466,
+      "val_bits_per_token_pop_std": 0.45507819433200014,
+      "val_bits_per_token_values": [
+        54.47779629641466,
+        54.36364859514754,
+        53.46043058388405
+      ],
+      "test_bits_per_token_mean": 55.28564945197095,
+      "test_bits_per_token_min": 53.64315383826108,
+      "test_bits_per_token_max": 56.69852888275299,
+      "test_bits_per_token_pop_std": 1.2578743602397247,
+      "test_bits_per_token_values": [
+        56.69852888275299,
+        55.515265634898775,
+        53.64315383826108
+      ],
+      "gpu_hours_mean": 0.1842866087962963,
+      "gpu_hours_min": 0.1783714236111111,
+      "gpu_hours_max": 0.1888204861111111,
+      "gpu_hours_pop_std": 0.00437620348070386,
+      "gpu_hours_values": [
+        0.1783714236111111,
+        0.1888204861111111,
+        0.18566791666666665
+      ],
+      "wall_seconds_mean": 663.5089546044668,
+      "wall_seconds_min": 642.180502653122,
+      "wall_seconds_max": 679.8573117256165,
+      "wall_seconds_pop_std": 15.779448529856868,
+      "wall_seconds_values": [
+        642.180502653122,
+        679.8573117256165,
+        668.4890494346619
+      ],
+      "peak_alloc_bytes_mean": 690556928.0,
+      "peak_alloc_bytes_min": 690556928,
+      "peak_alloc_bytes_max": 690556928,
+      "peak_alloc_bytes_pop_std": 0.0,
+      "peak_alloc_bytes_values": [
+        690556928,
+        690556928,
+        690556928
+      ],
+      "vocab_size": 2048,
+      "n_params": 5328896
+    },
+    {
+      "arm_id": "char_reference",
+      "n_runs": 3,
+      "seeds": [
+        20261213,
+        20261214,
+        20261215
+      ],
+      "final_train_loss_mean": 0.013429116044254214,
+      "final_train_loss_min": 0.013396378843812683,
+      "final_train_loss_max": 0.013468956886304973,
+      "final_train_loss_pop_std": 3.005261337596033e-05,
+      "final_train_loss_values": [
+        0.013422012402644984,
+        0.013468956886304973,
+        0.013396378843812683
+      ],
+      "val_bits_per_token_mean": 24.192665555377406,
+      "val_bits_per_token_min": 23.392036204020485,
+      "val_bits_per_token_max": 25.347757381493846,
+      "val_bits_per_token_pop_std": 0.8368369277678603,
+      "val_bits_per_token_values": [
+        23.838203080617895,
+        25.347757381493846,
+        23.392036204020485
+      ],
+      "test_bits_per_token_mean": 24.54911517320771,
+      "test_bits_per_token_min": 23.68568215120443,
+      "test_bits_per_token_max": 25.89260983612858,
+      "test_bits_per_token_pop_std": 0.9628003725008065,
+      "test_bits_per_token_values": [
+        23.68568215120443,
+        25.89260983612858,
+        24.06905353229012
+      ],
+      "gpu_hours_mean": 0.16933014467592591,
+      "gpu_hours_min": 0.15997956597222224,
+      "gpu_hours_max": 0.1766947222222222,
+      "gpu_hours_pop_std": 0.006966934407776778,
+      "gpu_hours_values": [
+        0.17131614583333332,
+        0.15997956597222224,
+        0.1766947222222222
+      ],
+      "wall_seconds_mean": 609.7526271343231,
+      "wall_seconds_min": 576.2081277370453,
+      "wall_seconds_max": 636.2253823280334,
+      "wall_seconds_pop_std": 25.006997510302195,
+      "wall_seconds_values": [
+        616.8243713378906,
+        576.2081277370453,
+        636.2253823280334
+      ],
+      "peak_alloc_bytes_mean": 604805632.0,
+      "peak_alloc_bytes_min": 604805632,
+      "peak_alloc_bytes_max": 604805632,
+      "peak_alloc_bytes_pop_std": 0.0,
+      "peak_alloc_bytes_values": [
+        604805632,
+        604805632,
+        604805632
+      ],
+      "vocab_size": 61,
+      "n_params": 4820224
+    }
+  ]
+}

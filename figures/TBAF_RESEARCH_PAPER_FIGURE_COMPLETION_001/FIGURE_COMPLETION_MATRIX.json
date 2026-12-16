@@ -1,0 +1,433 @@
+{
+  "schema": "tbaf.figure_completion.matrix.v1",
+  "package": "TBAF_RESEARCH_PAPER_FIGURE_COMPLETION_001",
+  "created_at_utc": "2026-12-14T01:25:25+00:00",
+  "baseline_run_id": "tbaf-20261213T050535Z-607ee1de",
+  "baseline_manifest_sha256": "f8bd30f306a58eee58126d90d41a44094b34311b8b39ca3880e661b5cb070802",
+  "verdict": "RESEARCH_FIGURES_COMPLETE",
+  "verdict_scope": "All 13 audit findings (F01-F13) are addressed and all 10 missing items (M01-M10) are delivered from sealed evidence. M05 carries a disclosed evidence gap: decode-only peak memory was not measured, so it is labelled NOT MEASURED rather than fabricated. No derivable item is left unproduced. No aggregate score or winner is claimed.",
+  "counts": {
+    "historical_figures_reviewed": 13,
+    "historical_figures_with_defects_resolved": 12,
+    "missing_items_delivered": 9,
+    "missing_items_with_disclosed_gap": [
+      "M05"
+    ],
+    "figures_delivered": 11,
+    "tables_delivered": 9,
+    "layout_problems": 0
+  },
+  "historical_figures": [
+    {
+      "audit_item": "F01",
+      "kind": "historical_figure",
+      "title": "Vocabulary size by tokenizer identity",
+      "audit_findings": [
+        "Plots total size only; category composition is not shown (see M02)."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig03_vocabulary_composition.svg"
+      ],
+      "delivered_tables": [],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F02",
+      "kind": "historical_figure",
+      "title": "Token fertility: tokens per 100 words",
+      "audit_findings": [
+        "Includes EOS/special tokens, disclosed in the subtitle."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig02_fertility.svg"
+      ],
+      "delivered_tables": [
+        "tables/table05_intrinsic_summary.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F03",
+      "kind": "historical_figure",
+      "title": "Bytes per token",
+      "audit_findings": [],
+      "addresses": [
+        "no defect recorded; retained content"
+      ],
+      "status": "NO_DEFECT_RECORDED",
+      "delivered_figures": [
+        "figures/fig02_fertility.svg"
+      ],
+      "delivered_tables": [
+        "tables/table05_intrinsic_summary.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F04",
+      "kind": "historical_figure",
+      "title": "Unknown-token rate",
+      "audit_findings": [
+        "Source-word OOV is a separate metric and is not shown (see M03)."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig04_unk_and_oov.svg"
+      ],
+      "delivered_tables": [
+        "tables/table05_intrinsic_summary.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F05",
+      "kind": "historical_figure",
+      "title": "Exact round-trip rate under each declared contract",
+      "audit_findings": [
+        "Y axis extends to 115%, above the mathematical maximum of 100% for a rate.",
+        "Legend says 'NM = NOT MEASURED' while the sealed status for RTF is NOT SUPPORTED; the subtitle uses NOT SUPPORTED. Two distinct states are conflated."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig05_preservation.svg"
+      ],
+      "delivered_tables": [],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F06",
+      "kind": "historical_figure",
+      "title": "Character preservation (multiset F1)",
+      "audit_findings": [
+        "Y axis extends to 115%, above the mathematical maximum of 100% for an F1 score."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig05_preservation.svg"
+      ],
+      "delivered_tables": [],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F07",
+      "kind": "historical_figure",
+      "title": "Encode latency percentiles",
+      "audit_findings": [
+        "Linear axis is dominated by BPE (17-36 ms); the other four arms are visually compressed to near zero.",
+        "n=266 and per-run dispersion are absent from the figure; the subtitle 'runs=7' does not state the pooling rule.",
+        "The 266 samples are 38 documents measured 7 times, not 266 independent observations."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig06_encode_latency.svg"
+      ],
+      "delivered_tables": [
+        "tables/table03_latency_summary.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F08",
+      "kind": "historical_figure",
+      "title": "Decode latency percentiles",
+      "audit_findings": [
+        "Linear axis compresses the sub-0.05 ms arms relative to BPE/char.",
+        "No n and no per-run dispersion; pooling rule not stated.",
+        "266 samples are repeated measures over 38 documents."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig07_decode_latency.svg"
+      ],
+      "delivered_tables": [
+        "tables/table03_latency_summary.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F09",
+      "kind": "historical_figure",
+      "title": "Encode throughput",
+      "audit_findings": [
+        "Linear axis makes the BPE bar (about 0.009 MB/s) invisible next to 21.6 MB/s.",
+        "Derived from pooled totals; no per-run dispersion or confidence interval.",
+        "Throughput is implementation-dependent (different languages/libraries), as the report itself notes."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig08_encode_throughput.svg"
+      ],
+      "delivered_tables": [
+        "tables/table07_memory_throughput.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F10",
+      "kind": "historical_figure",
+      "title": "Peak allocation during full-split encode",
+      "audit_findings": [
+        "Single full-split measurement (n=1); no repeats or dispersion, and n is not shown.",
+        "Encode only; decode peak and encode+decode peaks exist in the sealed JSON but are not plotted (see M05).",
+        "Tracemalloc is not process RSS, which the subtitle states correctly."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig10_memory.svg"
+      ],
+      "delivered_tables": [
+        "tables/table07_memory_throughput.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F11",
+      "kind": "historical_figure",
+      "title": "Encode latency vs input length",
+      "audit_findings": [
+        "Linear axis compresses four arms beneath BPE.",
+        "Fifteen repeats use the same fixed input per length, so the repeats measure timing noise, not input variability.",
+        "No error bands or confidence intervals; six doublings give a descriptive curve only."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig09_length_scaling.svg"
+      ],
+      "delivered_tables": [],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F12",
+      "kind": "historical_figure",
+      "title": "Capability status matrix",
+      "audit_findings": [
+        "One cell label is visually clipped ('MEASURED_BY_CONSTR')."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig01_capability_matrix.svg"
+      ],
+      "delivered_tables": [],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    },
+    {
+      "audit_item": "F13",
+      "kind": "historical_figure",
+      "title": "Robustness findings by tokenizer identity",
+      "audit_findings": [
+        "Counts findings rather than showing probe-level outcomes; a count is not a severity or quality measure.",
+        "Axis tick labels include duplicate/non-integer values (0, 0.46, 0.92, 1, 2, 2) for a count metric."
+      ],
+      "addresses": [
+        "all recorded findings"
+      ],
+      "status": "RESOLVED",
+      "delivered_figures": [
+        "figures/fig11_robustness.svg"
+      ],
+      "delivered_tables": [
+        "tables/table09_robustness.md"
+      ],
+      "note": "Corrected figure supersedes the historical chart; the original SVG is unchanged."
+    }
+  ],
+  "missing_items": [
+    {
+      "audit_item": "M01",
+      "kind": "missing_item",
+      "title": "Hardware, software and environment table",
+      "requested_type": "table",
+      "priority": "high",
+      "data_source": "evidence/performance/performance_raw.json (environment, hardware)",
+      "delivered_figures": [],
+      "delivered_tables": [
+        "tables/table01_environment.md"
+      ],
+      "status": "COMPLETED",
+      "note": "Delivered as table."
+    },
+    {
+      "audit_item": "M02",
+      "kind": "missing_item",
+      "title": "Vocabulary composition by category (stacked bars)",
+      "requested_type": "figure",
+      "priority": "high",
+      "data_source": "evidence/intrinsic/tokenizer_quality.json -> results[arm].splits.test.vocab_composition",
+      "delivered_figures": [
+        "figures/fig03_vocabulary_composition.svg"
+      ],
+      "delivered_tables": [
+        "tables/table06_vocabulary_composition.md"
+      ],
+      "status": "COMPLETED",
+      "note": "Delivered as both figure and table."
+    },
+    {
+      "audit_item": "M03",
+      "kind": "missing_item",
+      "title": "Source-word OOV rate and type rate (AWW only, N/A elsewhere)",
+      "requested_type": "figure",
+      "priority": "medium",
+      "data_source": "evidence/intrinsic/tokenizer_quality.json -> source_word_oov",
+      "delivered_figures": [
+        "figures/fig04_unk_and_oov.svg"
+      ],
+      "delivered_tables": [],
+      "status": "COMPLETED",
+      "note": "Delivered as figure."
+    },
+    {
+      "audit_item": "M04",
+      "kind": "missing_item",
+      "title": "Word-multiset F1 and char sequence similarity alongside char multiset F1",
+      "requested_type": "figure",
+      "priority": "medium",
+      "data_source": "evidence/intrinsic/tokenizer_quality.csv (mean_word_multiset_f1, mean_char_sequence_similarity)",
+      "delivered_figures": [
+        "figures/fig05_preservation.svg"
+      ],
+      "delivered_tables": [],
+      "status": "COMPLETED",
+      "note": "Delivered as figure."
+    },
+    {
+      "audit_item": "M05",
+      "kind": "missing_item",
+      "title": "Memory: encode, decode and combined peaks",
+      "requested_type": "figure",
+      "priority": "medium",
+      "data_source": "evidence/performance/performance_raw.json -> results[arm].memory",
+      "delivered_figures": [
+        "figures/fig10_memory.svg"
+      ],
+      "delivered_tables": [
+        "tables/table07_memory_throughput.md"
+      ],
+      "status": "COMPLETED_WITH_DISCLOSED_GAP",
+      "note": "Encode and encode+decode peaks are plotted; a decode-only peak was never measured in the sealed run, so it is labelled NOT MEASURED and no value was invented."
+    },
+    {
+      "audit_item": "M06",
+      "kind": "missing_item",
+      "title": "Latency by run: per-run mean with min-max or SD, log scale",
+      "requested_type": "figure",
+      "priority": "high",
+      "data_source": "evidence/performance/performance_raw.csv (document rows grouped by run_index)",
+      "delivered_figures": [
+        "figures/fig06_encode_latency.svg",
+        "figures/fig07_decode_latency.svg"
+      ],
+      "delivered_tables": [
+        "tables/table03_latency_summary.md",
+        "tables/table04_run_level_latency.md"
+      ],
+      "status": "COMPLETED",
+      "note": "Delivered as both figure and table."
+    },
+    {
+      "audit_item": "M07",
+      "kind": "missing_item",
+      "title": "Encode and decode latency small multiples or log scale",
+      "requested_type": "figure",
+      "priority": "high",
+      "data_source": "existing performance data",
+      "delivered_figures": [
+        "figures/fig06_encode_latency.svg",
+        "figures/fig07_decode_latency.svg"
+      ],
+      "delivered_tables": [],
+      "status": "COMPLETED",
+      "note": "Delivered as figure."
+    },
+    {
+      "audit_item": "M08",
+      "kind": "missing_item",
+      "title": "Input-length scaling with min-max bands on log-log axes",
+      "requested_type": "figure",
+      "priority": "medium",
+      "data_source": "evidence/performance/performance_raw.csv (scaling rows)",
+      "delivered_figures": [
+        "figures/fig09_length_scaling.svg"
+      ],
+      "delivered_tables": [
+        "tables/table08_scaling.md"
+      ],
+      "status": "COMPLETED",
+      "note": "Delivered as both figure and table."
+    },
+    {
+      "audit_item": "M09",
+      "kind": "missing_item",
+      "title": "Robustness probe matrix (pass/fail/unexpected accept)",
+      "requested_type": "figure",
+      "priority": "medium",
+      "data_source": "evidence/robustness/robustness.json -> results[arm].probes",
+      "delivered_figures": [
+        "figures/fig11_robustness.svg"
+      ],
+      "delivered_tables": [
+        "tables/table09_robustness.md"
+      ],
+      "status": "COMPLETED",
+      "note": "Delivered as both figure and table."
+    },
+    {
+      "audit_item": "M10",
+      "kind": "missing_item",
+      "title": "Tokenizer identity table (version, artifact SHA, vocab, identity SHA)",
+      "requested_type": "table",
+      "priority": "high",
+      "data_source": "evidence/tokenizer_identity/tokenizer_identity.json",
+      "delivered_figures": [],
+      "delivered_tables": [
+        "tables/table02_tokenizer_identity.md"
+      ],
+      "status": "COMPLETED",
+      "note": "Delivered as table."
+    }
+  ],
+  "non_claims": [
+    "No new measurement was taken; every number is copied or recomputed from sealed evidence.",
+    "No chart was regenerated or edited.",
+    "No tokenizer is ranked; no aggregate score exists.",
+    "Publication readiness is a presentation judgement, not a scientific validity claim.",
+    "This package re-plots sealed measurements; it does not re-run benchmarks, tokenizers or models.",
+    "Absolute timings, throughput and memory are host-dependent and not comparable across machines.",
+    "No tokenizer is declared better, faster overall, or the winner."
+  ]
+}

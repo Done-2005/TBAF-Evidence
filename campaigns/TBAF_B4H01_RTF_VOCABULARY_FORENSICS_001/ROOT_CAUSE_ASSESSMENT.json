@@ -1,0 +1,23 @@
+{
+  "schema": "tbaf.b4h01.root_cause_assessment.v1",
+  "date_utc": "2026-12-15",
+  "verdict": "ROOT_CAUSE_IDENTIFIED",
+  "root_cause": "Phase 4H preflight/campaign runner used 36-word train windows (windows_36.json) as tokenizer FIT input, but the sealed tokenizer identities were produced by the original TBAF fit protocol: 32-word train windows (document_words=32, 300 docs, total_words=9600, documents_sha256=feae52eeeb94d9192977137c387d4cd3b36411d855f15c330a04b2e6b21059ff) as declared in tbaf_config.json and tokenizer_identity.json.",
+  "why_both_rtf_arms_match_same_pattern": true,
+  "evidence": [
+    "tokenizer_identity.json fit_protocol: method='fit on word-window documents built from the declared training split only; no test data is used for fitting', split=train, document_words=32, document_count=300, total_words=9600, documents_sha256=feae52ee...",
+    "tbaf_config.json fitting.document_words=32.",
+    "32w fit reproduces sealed vocab sha256+size exactly for rtf_published (2430, cd7cbd08...) and rtf_candidate (2423, eb4c6944...).",
+    "36w fit reproduces observed Phase 4H mismatch: rtf_published 2429 (d6984e8a...), rtf_candidate 2422 (2f330847...).",
+    "Token diff shows boundary/segmentation-driven atom inventory changes (48 missing/47 extra, widespread ID remap), not a special-token rule bug.",
+    "Phase 4H run_campaign.py / smoke called tok.fit(list(train_windows_36)) for RTF arms (and also used 36w for other arms), conflating evaluation/window-gate window size (36) with tokenizer fit document_words (32)."
+  ],
+  "not_the_cause": [
+    "Not a wheel artifact/hash corruption (artifact hashes match).",
+    "Not a special-token inclusion rule defect in the RTF wheel (32w reproduction is exact).",
+    "Not non-determinism (32w reproduction is exact/deterministic).",
+    "Not a corpus content difference (same train.txt hash).",
+    "Not an adapter vocab-hash formula mismatch for RTF (32w reproduction matches sealed hash exactly)."
+  ],
+  "scope_note": "This identifies the cause of B4H-01. It does not authorize campaign execution, prereg amendment, or code changes."
+}

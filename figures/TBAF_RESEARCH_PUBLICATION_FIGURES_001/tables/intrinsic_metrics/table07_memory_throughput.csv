@@ -1,0 +1,6 @@
+arm,arm_id,encode_peak_mb,encode_plus_decode_peak_mb,decode_only_status,n,throughput_mean_mb_s,throughput_sd_mb_s,throughput_min_mb_s,throughput_max_mb_s,sealed_pooled_mb_s,determinism_repeats,all_identical,cross_process_match,ids_sha256_prefix
+RTF published 0.2.1,rtf_published,0.150345,0.15042,NOT MEASURED,1,1.430658,0.373003,0.855743,1.862822,1.329582,3,true,true,4abd980fc5cf1dfd
+RTF candidate 0.2.2-rc1,rtf_candidate,0.212439,0.275102,NOT MEASURED,1,1.729576,0.153637,1.392035,1.818702,1.715809,3,true,true,495f94fa4b9ba49e
+AWW atom candidate,aww_candidate,0.074233,0.074205,NOT MEASURED,1,22.5732,4.213665,13.292829,24.908548,21.57552,3,true,true,fe54420ab6023240
+BPE reference,bpe_reference,0.113012,0.216195,NOT MEASURED,1,0.009285,8.420e-04,0.007984,0.010619,0.009219,3,true,true,4e876d8c28de56c2
+Character reference,char_reference,0.119624,0.186834,NOT MEASURED,1,7.018005,1.10141,4.956548,8.082607,6.844103,3,true,true,c2be56df436dae8b

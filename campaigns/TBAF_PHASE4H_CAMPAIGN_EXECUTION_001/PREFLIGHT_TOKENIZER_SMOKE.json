@@ -1,0 +1,54 @@
+{
+  "schema": "tbaf.phase4h.preflight_smoke.v1",
+  "date_utc": "2026-12-15",
+  "purpose": "Preflight tokenizer identity reproduction check (CPU-only; no training/GPU compute).",
+  "method": "Loaded sealed wheel/source artifacts (hash-verified), fit per arm protocol, compared vocab size/hash to canonical tokenizer_identity.json.",
+  "results": [
+    {
+      "arm_id": "rtf_published",
+      "artifact_sha256_match": true,
+      "expected_vocab_size": 2430,
+      "actual_vocab_size": 2429,
+      "vocab_sha256_match": false,
+      "expected_vocab_sha256": "cd7cbd08f2e05a3bc59cb0d0e7628074540d7754a7f1b1fa585fd9c313a9355c",
+      "actual_vocab_sha256": "d6984e8a00515c543fbb62186aa8e00ffc070ea05fb578bd1f42c439c98ec48b"
+    },
+    {
+      "arm_id": "rtf_candidate",
+      "artifact_sha256_match": true,
+      "expected_vocab_size": 2423,
+      "actual_vocab_size": 2422,
+      "vocab_sha256_match": false,
+      "expected_vocab_sha256": "eb4c6944492c9bc2f9c424562e94e0429cf130d7bd7f1fa2765fa4ca1fbfd120",
+      "actual_vocab_sha256": "2f330847220ff6cd5fafe741ae5f520aebb39b9971f64a8ca8729511671f5fb8"
+    },
+    {
+      "arm_id": "aww_candidate",
+      "artifact_sha256_match": true,
+      "expected_vocab_size": 3205,
+      "actual_vocab_size": 3205,
+      "vocab_sha256_match": null,
+      "note": "vocab size matched; vocab hash not recomputed in smoke"
+    },
+    {
+      "arm_id": "bpe_reference",
+      "artifact_sha256_match": true,
+      "expected_vocab_size": 2048,
+      "actual_vocab_size": 2048,
+      "vocab_sha256_match": null,
+      "note": "vocab size matched"
+    },
+    {
+      "arm_id": "char_reference",
+      "artifact_sha256_match": true,
+      "expected_vocab_size": 61,
+      "actual_vocab_size": 61,
+      "vocab_sha256_match": null,
+      "note": "vocab size matched"
+    }
+  ],
+  "blocking": true,
+  "blocking_arms_in_primary_panel": [
+    "rtf_published"
+  ]
+}

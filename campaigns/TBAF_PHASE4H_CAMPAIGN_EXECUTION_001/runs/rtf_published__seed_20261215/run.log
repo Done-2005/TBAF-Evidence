@@ -1,0 +1,2 @@
+CMD: <python_env>/python.exe -u <workspace>/TBAF_PHASE4I_FIT_PROTOCOL_ALIGNMENT_001\run_campaign_aligned.py --arm rtf_published --seed 20261215 --out-dir <workspace>/TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\runs\rtf_published__seed_20261215 --workspace <user_home>/RTF-V5
+{"status": "COMPLETED", "run_id": "rtf_published__seed_20261215", "gpu_hours": 0.1657237326388889, "final_loss": 0.05855834586045877, "val_bpb": 22.017934739454127, "test_bpb": 22.14920307627164}

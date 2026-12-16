@@ -1,0 +1,135 @@
+{
+  "schema": "tbaf.preregistration_lock.v1",
+  "lock_id": "TBAF-PREREG-LOCK-001",
+  "phase": "TBAF_PHASE4G_PREREGISTRATION_LOCK_001",
+  "date_utc": "2026-12-15",
+  "status": "LOCKED",
+  "lock_scope": "Preregistration lock for TBAF M3 descriptive 4-arm / 3-seed model-behavior study. Locks design/identities/analysis/boundaries. Does NOT authorize campaign execution (Decision I remains deferred).",
+  "owner_authorization": {
+    "preregistration_lock_h_authorized": true,
+    "authorized_by": "DONE MS Maso (owner, in-session explicit authorization)",
+    "authorization_date_utc": "2026-12-15",
+    "campaign_i_authorized": false,
+    "gpu_training_authorized": false
+  },
+  "independent_human_review": {
+    "a7_satisfied_by_text_attestation": true,
+    "reviewer_name": "DONE MS Maso (as provided in-session)",
+    "review_record": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4F_INDEPENDENT_HUMAN_REVIEW_PACKAGE_001/REVIEWER_DECISION_FORM.md",
+    "independence_declaration": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4F_INDEPENDENT_HUMAN_REVIEW_PACKAGE_001/REVIEWER_INDEPENDENCE_DECLARATION.md",
+    "note": "Text attestation recorded at reviewer explicit request; no handwritten/image signature capability. This records review/attestation; it is not a fabricated handwritten signature."
+  },
+  "study_design": {
+    "type": "descriptive_only",
+    "primary_arms": [
+      "rtf_published",
+      "aww_candidate",
+      "bpe_reference",
+      "char_reference"
+    ],
+    "deferred_conditional_ablation": [
+      "rtf_candidate"
+    ],
+    "rtf_candidate_primary": false,
+    "represent_4arm_as_5arm": false,
+    "seeds": [
+      20261213,
+      20261214,
+      20261215
+    ],
+    "total_primary_runs": 12
+  },
+  "config": {
+    "corrected_m3_config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "config_source": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4_FINAL_READINESS_001/RESOLVED_MODEL_CONFIGURATION.json",
+    "pilot_vocab62_excluded": true,
+    "sealed_char_reference_vocab_size": 61
+  },
+  "canonical_identities": {
+    "tokenizer_identity_source": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF/evidence/tokenizer_identity/tokenizer_identity.json",
+    "tokenizer_identity_source_sha256": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+    "overall_identity_sha256": "3325dae0ab235a9ec32f67b213aaec513498c404885df1cc15d192f186c64f1e",
+    "arms": {
+      "rtf_published": {
+        "arm_id": "rtf_published",
+        "artifact_sha256": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+        "vocab_sha256": "cd7cbd08f2e05a3bc59cb0d0e7628074540d7754a7f1b1fa585fd9c313a9355c",
+        "vocab_size": 2430,
+        "identity_sha256": "ea97039a6cec795c2ac6c43da9cc1a74c65ab8ee86ecca0628eeadf4e7e51efb",
+        "identity_sha256_source": "tokenizer_identity.json (canonical)"
+      },
+      "rtf_candidate": {
+        "arm_id": "rtf_candidate",
+        "artifact_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "vocab_sha256": "eb4c6944492c9bc2f9c424562e94e0429cf130d7bd7f1fa2765fa4ca1fbfd120",
+        "vocab_size": 2423,
+        "identity_sha256": "b608ffaa1a243f328b868a06a7e998f33b1ae0925e2d2c8b1b2c68c3899cd3bc",
+        "identity_sha256_source": "tokenizer_identity.json (canonical)"
+      },
+      "aww_candidate": {
+        "arm_id": "aww_candidate",
+        "artifact_sha256": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+        "vocab_sha256": "d38257e6b990f26d40cb59bfe10b615b1bed2c245fe030ad5f31f318f546c045",
+        "vocab_size": 3205,
+        "identity_sha256": "a10b5d01f8407cc0e7756d8e600800a0b9c153d22c05cff83ebeeaf19db8e62b",
+        "identity_sha256_source": "tokenizer_identity.json (canonical)"
+      },
+      "bpe_reference": {
+        "arm_id": "bpe_reference",
+        "artifact_sha256": "f454c166d60b15fe2909008d60886dd4674de6749428a26fbbe4b0de7b42e0ca",
+        "vocab_sha256": "358b6bc1acdda1c2ac67ab617a5ce7183a2fb57fdbfa60d5a188495fbdf56d2b",
+        "vocab_size": 2048,
+        "identity_sha256": "009b6cc47f3a2373de8154476263dc59a89ba29bb82ab4f2a8eee993d05d3772",
+        "identity_sha256_source": "tokenizer_identity.json (canonical)"
+      },
+      "char_reference": {
+        "arm_id": "char_reference",
+        "artifact_sha256": "2bbca865f3014e9433a88cda458dd6efb9a8e3156e2512fc7fb49ec5feed1934",
+        "vocab_sha256": "5eedf5ffc01e1e19e647210ea6a61c12aae4e5c35a4cb76ab04da7ad8a839ff1",
+        "vocab_size": 61,
+        "identity_sha256": "4281a0950cc3ffff8926ffc578cdd1143814d97c5586ab69f1d413c124fa3074",
+        "identity_sha256_source": "tokenizer_identity.json (canonical)"
+      }
+    }
+  },
+  "dataset": {
+    "train_sha256": "b56169677a09ecf2e8c31b88b2df40f1c889e545945da712aaffb3d850a26d16",
+    "validation_sha256": "a39996815f6706d406cc0f029313a50e375dcfadd31a992b03f216e5d36022c0",
+    "test_sha256": "fd39642b93f31c6f919e754828c760733008cc51d81cbabc50494768d0e316e7",
+    "windows36_sha256": "f95d9dd97a9034de4488d68a449cd097c01a06f1f160067d88843c5b3ca98ad6",
+    "window_gate_authoritative": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE3C_ISOLATED_ENVIRONMENTS_001/WINDOW_GATE_RESULTS.json",
+    "window_gate_status": "PASS"
+  },
+  "determinism_gate": {
+    "test_id": "TBAF-PHASE4C-DETERMINISM-REPEAT-GATE-001",
+    "status": "PASSED",
+    "scope": "narrow: char_reference, seed 20261213, 2 fresh-process runs, 100 steps, checkpoints 50/100",
+    "evidence": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4E_DETERMINISM_EXECUTION_001/",
+    "does_not_authorize_campaign": true
+  },
+  "budget": {
+    "cumulative_ceiling_gpu_hours": 4.0,
+    "stop_return_at_gpu_hours": 3.8,
+    "used_before_lock_gpu_hours": 0.014373966613861502,
+    "remaining_gpu_hours": 3.9856260333861386,
+    "no_reset": true
+  },
+  "statistical_methods": {
+    "post_hoc_only": true,
+    "descriptive_only": true,
+    "no_winner_claim": true,
+    "no_superiority_claim": true,
+    "no_source_text_compression_claim": true,
+    "no_likelihood_equivalence_claim": true
+  },
+  "limitations": [
+    "Descriptive 3-seed design; not powered for superiority claims.",
+    "Narrow determinism gate does not prove campaign-wide determinism for all arms/seeds/lengths.",
+    "Small corpus (TinyShakespeare subset) and single hardware/precision context.",
+    "rtf_candidate deferred (non-independent RTF pair); 4-arm primary panel only.",
+    "AWW integration validated as direct-wheel compatibility demo; wheel filename/metadata mismatch unresolved (no wheel modification)."
+  ],
+  "d_ident_disposition": "D_IDENT_DISPOSITION.json",
+  "d_ident_001": "RESOLVED_BY_CLARIFICATION",
+  "d_ident_002": "RESOLVED_BY_CLARIFICATION"
+}

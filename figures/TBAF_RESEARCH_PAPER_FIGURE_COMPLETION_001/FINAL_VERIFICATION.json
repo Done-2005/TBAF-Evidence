@@ -1,0 +1,829 @@
+{
+  "schema": "tbaf.figure_completion.final_verification.v1",
+  "package": "TBAF_RESEARCH_PAPER_FIGURE_COMPLETION_001",
+  "verified_at_utc": "2026-12-14T01:25:26+00:00",
+  "baseline": {
+    "run_id": "tbaf-20261213T050535Z-607ee1de",
+    "manifest_sha256": "f8bd30f306a58eee58126d90d41a44094b34311b8b39ca3880e661b5cb070802",
+    "manifest_sha256_expected": "f8bd30f306a58eee58126d90d41a44094b34311b8b39ca3880e661b5cb070802",
+    "manifest_entries": 105,
+    "byte_identical": true
+  },
+  "sources": [
+    {
+      "id": "perf_json",
+      "path": "evidence/performance/performance_raw.json",
+      "expected": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+      "actual": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+      "match": true
+    },
+    {
+      "id": "perf_csv",
+      "path": "evidence/performance/performance_raw.csv",
+      "expected": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+      "actual": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+      "match": true
+    },
+    {
+      "id": "intrinsic_json",
+      "path": "evidence/intrinsic/tokenizer_quality.json",
+      "expected": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+      "actual": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+      "match": true
+    },
+    {
+      "id": "robustness_json",
+      "path": "evidence/robustness/robustness.json",
+      "expected": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+      "actual": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+      "match": true
+    },
+    {
+      "id": "identity_json",
+      "path": "evidence/tokenizer_identity/tokenizer_identity.json",
+      "expected": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+      "actual": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+      "match": true
+    },
+    {
+      "id": "chart_manifest",
+      "path": "evidence/charts/chart_manifest.json",
+      "expected": "9bda83a5bdb4c99f2665c219a8e896e9a2e014c370dd39b15e92f5c1507b4842",
+      "actual": "9bda83a5bdb4c99f2665c219a8e896e9a2e014c370dd39b15e92f5c1507b4842",
+      "match": true
+    }
+  ],
+  "independent_recomputation": {
+    "max_abs_diff": {
+      "latency_pooled": 4.887218044979935e-07,
+      "latency_runs": 5.644013820749194e-07,
+      "throughput": 6.393694303996611e-07,
+      "scaling": 0.0,
+      "slope": 4.301193514688606e-07
+    },
+    "tolerance_ms_or_mb_s": 1e-05,
+    "notes": "Recomputed directly from performance_raw.csv/json; figure_data.json is only compared against, never used as an input to the recomputation."
+  },
+  "counts": {
+    "checks": 125,
+    "passed": 125,
+    "failed": 0,
+    "figures": 11,
+    "tables": 9,
+    "package_manifest_entries": 41
+  },
+  "checks": [
+    {
+      "check": "TBAF manifest sha256",
+      "ok": true,
+      "detail": "f8bd30f306a58eee58126d90d41a44094b34311b8b39ca3880e661b5cb070802"
+    },
+    {
+      "check": "TBAF manifest entry count",
+      "ok": true,
+      "detail": "105"
+    },
+    {
+      "check": "TBAF manifest files verified",
+      "ok": true,
+      "detail": "105 entries, 0 problems"
+    },
+    {
+      "check": "TBAF manifest has no unlisted files",
+      "ok": true,
+      "detail": "0 unlisted"
+    },
+    {
+      "check": "audit matrix unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "source perf_json",
+      "ok": true,
+      "detail": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11"
+    },
+    {
+      "check": "source perf_csv",
+      "ok": true,
+      "detail": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c"
+    },
+    {
+      "check": "source intrinsic_json",
+      "ok": true,
+      "detail": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b"
+    },
+    {
+      "check": "source robustness_json",
+      "ok": true,
+      "detail": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b"
+    },
+    {
+      "check": "source identity_json",
+      "ok": true,
+      "detail": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7"
+    },
+    {
+      "check": "source chart_manifest",
+      "ok": true,
+      "detail": "9bda83a5bdb4c99f2665c219a8e896e9a2e014c370dd39b15e92f5c1507b4842"
+    },
+    {
+      "check": "data baseline run id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "data baseline manifest sha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "derived data integrity checks",
+      "ok": true,
+      "detail": "348 checks"
+    },
+    {
+      "check": "package manifest files verified",
+      "ok": true,
+      "detail": "41 entries, 0 problems"
+    },
+    {
+      "check": "package manifest has no unlisted files",
+      "ok": true,
+      "detail": "0 unlisted"
+    },
+    {
+      "check": "package manifest sha matches provenance record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "provenance figure count",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "check": "provenance table count",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "check": "provenance output hashes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "provenance source references",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "provenance records 0 new measurements",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "13 historical charts unchanged",
+      "ok": true,
+      "detail": "13 charts, 0 changed"
+    },
+    {
+      "check": "latency document count rtf_published",
+      "ok": true,
+      "detail": "266"
+    },
+    {
+      "check": "latency document count rtf_candidate",
+      "ok": true,
+      "detail": "266"
+    },
+    {
+      "check": "latency document count aww_candidate",
+      "ok": true,
+      "detail": "266"
+    },
+    {
+      "check": "latency document count bpe_reference",
+      "ok": true,
+      "detail": "266"
+    },
+    {
+      "check": "latency document count char_reference",
+      "ok": true,
+      "detail": "266"
+    },
+    {
+      "check": "pooled percentiles/mean/SD reproduced",
+      "ok": true,
+      "detail": "max diff 4.89e-07 ms"
+    },
+    {
+      "check": "run-level means/SD reproduced",
+      "ok": true,
+      "detail": "max diff 5.64e-07 ms"
+    },
+    {
+      "check": "throughput reproduced",
+      "ok": true,
+      "detail": "max diff 6.39e-07 MB/s"
+    },
+    {
+      "check": "memory conversion rtf_published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "memory conversion rtf_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "memory conversion aww_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "memory conversion bpe_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "memory conversion char_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "memory decode-only disclosed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "scaling medians reproduced",
+      "ok": true,
+      "detail": "max diff 0 ms"
+    },
+    {
+      "check": "scaling log-log slopes reproduced",
+      "ok": true,
+      "detail": "max diff 4.301e-07"
+    },
+    {
+      "check": "intrinsic scalars rtf_published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "vocab composition rtf_published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "round trip status rtf_published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "word/char metrics rtf_published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "intrinsic scalars rtf_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "vocab composition rtf_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "round trip status rtf_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "word/char metrics rtf_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "intrinsic scalars aww_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "vocab composition aww_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "round trip status aww_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "word/char metrics aww_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "intrinsic scalars bpe_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "vocab composition bpe_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "round trip status bpe_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "word/char metrics bpe_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "intrinsic scalars char_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "vocab composition char_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "round trip status char_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "word/char metrics char_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "AWW source-word OOV recomputation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "source-word OOV statuses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "robustness counts rtf_published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "robustness counts rtf_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "robustness counts aww_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "robustness counts bpe_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "robustness counts char_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "invalid-ID outcomes match sealed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sealed finding count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "identity rtf_published",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "identity rtf_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "identity aww_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "identity bpe_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "identity char_reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "environment cpu/memory",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure content fig01_capability_matrix",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig01_capability_matrix",
+      "ok": true,
+      "detail": "1800x1550, 138 texts"
+    },
+    {
+      "check": "figure content fig02_fertility",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig02_fertility",
+      "ok": true,
+      "detail": "1800x1400, 64 texts"
+    },
+    {
+      "check": "figure content fig03_vocabulary_composition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig03_vocabulary_composition",
+      "ok": true,
+      "detail": "1800x1450, 68 texts"
+    },
+    {
+      "check": "figure content fig04_unk_and_oov",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig04_unk_and_oov",
+      "ok": true,
+      "detail": "1800x1450, 61 texts"
+    },
+    {
+      "check": "figure content fig05_preservation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig05_preservation",
+      "ok": true,
+      "detail": "1800x1450, 68 texts"
+    },
+    {
+      "check": "figure content fig06_encode_latency",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig06_encode_latency",
+      "ok": true,
+      "detail": "1800x1500, 57 texts"
+    },
+    {
+      "check": "figure content fig07_decode_latency",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig07_decode_latency",
+      "ok": true,
+      "detail": "1800x1500, 53 texts"
+    },
+    {
+      "check": "figure content fig08_encode_throughput",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig08_encode_throughput",
+      "ok": true,
+      "detail": "1800x1350, 40 texts"
+    },
+    {
+      "check": "figure content fig09_length_scaling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig09_length_scaling",
+      "ok": true,
+      "detail": "1800x1500, 46 texts"
+    },
+    {
+      "check": "figure content fig10_memory",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig10_memory",
+      "ok": true,
+      "detail": "1800x1300, 44 texts"
+    },
+    {
+      "check": "figure content fig11_robustness",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "figure geometry fig11_robustness",
+      "ok": true,
+      "detail": "1800x1650, 180 texts"
+    },
+    {
+      "check": "no forbidden ranking language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table01_environment.csv",
+      "ok": true,
+      "detail": "28 data rows"
+    },
+    {
+      "check": "table clean values table01_environment.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table02_tokenizer_identity.csv",
+      "ok": true,
+      "detail": "95 data rows"
+    },
+    {
+      "check": "table clean values table02_tokenizer_identity.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table03_latency_summary.csv",
+      "ok": true,
+      "detail": "15 data rows"
+    },
+    {
+      "check": "table clean values table03_latency_summary.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table04_run_level_latency.csv",
+      "ok": true,
+      "detail": "105 data rows"
+    },
+    {
+      "check": "table clean values table04_run_level_latency.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table05_intrinsic_summary.csv",
+      "ok": true,
+      "detail": "5 data rows"
+    },
+    {
+      "check": "table clean values table05_intrinsic_summary.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table06_vocabulary_composition.csv",
+      "ok": true,
+      "detail": "24 data rows"
+    },
+    {
+      "check": "table clean values table06_vocabulary_composition.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table07_memory_throughput.csv",
+      "ok": true,
+      "detail": "5 data rows"
+    },
+    {
+      "check": "table clean values table07_memory_throughput.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table08_scaling.csv",
+      "ok": true,
+      "detail": "30 data rows"
+    },
+    {
+      "check": "table clean values table08_scaling.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table rows table09_robustness.csv",
+      "ok": true,
+      "detail": "129 data rows"
+    },
+    {
+      "check": "table clean values table09_robustness.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "missing-value semantics preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "robustness findings present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "table provenance footers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "matrix verdict",
+      "ok": true,
+      "detail": "RESEARCH_FIGURES_COMPLETE"
+    },
+    {
+      "check": "matrix figure/table counts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "all F01-F13 accounted for",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "all M01-M10 delivered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "M05 gap disclosed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report contains verdict and gap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report no forbidden ranking language",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "details": {
+    "sources": [
+      {
+        "id": "perf_json",
+        "path": "evidence/performance/performance_raw.json",
+        "expected": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+        "actual": "d91d7f65234d7f96811c7dbc1f4f89665dc48120cd401fcef15e97c7cb80bd11",
+        "match": true
+      },
+      {
+        "id": "perf_csv",
+        "path": "evidence/performance/performance_raw.csv",
+        "expected": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+        "actual": "d0b8d7db4af7cf6d6fd4548e5306d67be89f8a4f25010ce4eaba083c74379b8c",
+        "match": true
+      },
+      {
+        "id": "intrinsic_json",
+        "path": "evidence/intrinsic/tokenizer_quality.json",
+        "expected": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+        "actual": "52a560ccf36fb33788328416502316ca05a51efbc8b851ac36290b6af585082b",
+        "match": true
+      },
+      {
+        "id": "robustness_json",
+        "path": "evidence/robustness/robustness.json",
+        "expected": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+        "actual": "3f49c3fed21651e4a4d98338779c65fe76142222d60e327210fce8ad23657b4b",
+        "match": true
+      },
+      {
+        "id": "identity_json",
+        "path": "evidence/tokenizer_identity/tokenizer_identity.json",
+        "expected": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+        "actual": "3c57b0fcd8f7f6ecdb47948d8893f5d0afe5df61792e465f85e9a3e7481724f7",
+        "match": true
+      },
+      {
+        "id": "chart_manifest",
+        "path": "evidence/charts/chart_manifest.json",
+        "expected": "9bda83a5bdb4c99f2665c219a8e896e9a2e014c370dd39b15e92f5c1507b4842",
+        "actual": "9bda83a5bdb4c99f2665c219a8e896e9a2e014c370dd39b15e92f5c1507b4842",
+        "match": true
+      }
+    ],
+    "svg_geometry": {
+      "fig01_capability_matrix": {
+        "width": 1800.0,
+        "height": 1550.0,
+        "texts": 138,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig02_fertility": {
+        "width": 1800.0,
+        "height": 1400.0,
+        "texts": 64,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig03_vocabulary_composition": {
+        "width": 1800.0,
+        "height": 1450.0,
+        "texts": 68,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig04_unk_and_oov": {
+        "width": 1800.0,
+        "height": 1450.0,
+        "texts": 61,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig05_preservation": {
+        "width": 1800.0,
+        "height": 1450.0,
+        "texts": 68,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig06_encode_latency": {
+        "width": 1800.0,
+        "height": 1500.0,
+        "texts": 57,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig07_decode_latency": {
+        "width": 1800.0,
+        "height": 1500.0,
+        "texts": 53,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig08_encode_throughput": {
+        "width": 1800.0,
+        "height": 1350.0,
+        "texts": 40,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig09_length_scaling": {
+        "width": 1800.0,
+        "height": 1500.0,
+        "texts": 46,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig10_memory": {
+        "width": 1800.0,
+        "height": 1300.0,
+        "texts": 44,
+        "out_of_bounds": [],
+        "overlaps": 0
+      },
+      "fig11_robustness": {
+        "width": 1800.0,
+        "height": 1650.0,
+        "texts": 180,
+        "out_of_bounds": [],
+        "overlaps": 0
+      }
+    }
+  },
+  "verdict": "VERIFIED",
+  "conclusion": "All packaged figures and tables reproduce the sealed statistics, every source and output hash matches, the frozen TBAF manifest is unchanged, and no aggregate score or winner is present."
+}

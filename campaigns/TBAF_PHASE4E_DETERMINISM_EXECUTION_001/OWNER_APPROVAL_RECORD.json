@@ -1,0 +1,75 @@
+{
+  "phase": "TBAF_PHASE4E_DETERMINISM_EXECUTION_001",
+  "date_utc": "2026-12-15",
+  "record_type": "EXPLICIT_OWNER_APPROVAL_RECORD",
+  "owner_approvals": [
+    {
+      "id": "A",
+      "decision": "Accept four-arm primary panel (rtf_published, aww_candidate, bpe_reference, char_reference)",
+      "owner_approved": true,
+      "owner_disposition": "ACCEPT"
+    },
+    {
+      "id": "B",
+      "decision": "Defer rtf_candidate as a separate conditional ablation",
+      "owner_approved": true,
+      "owner_disposition": "ACCEPT"
+    },
+    {
+      "id": "C",
+      "decision": "Accept three seeds (20261213, 20261214, 20261215)",
+      "owner_approved": true,
+      "owner_disposition": "ACCEPT"
+    },
+    {
+      "id": "D",
+      "decision": "Accept 4.0 cumulative GPU-hour ceiling and 3.8-hour stop/return threshold",
+      "owner_approved": true,
+      "owner_disposition": "ACCEPT"
+    },
+    {
+      "id": "E",
+      "decision": "Accept corrected M3 configuration SHA-256 1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+      "owner_approved": true,
+      "owner_disposition": "ACCEPT"
+    },
+    {
+      "id": "F",
+      "decision": "Authorize narrowly scoped determinism gate only, maximum 0.05 GPU-hours",
+      "owner_approved": true,
+      "owner_disposition": "AUTHORIZE"
+    },
+    {
+      "id": "G",
+      "decision": "Independent human reviewer required",
+      "owner_approved": false,
+      "owner_disposition": "REQUIRED_NOT_YET_DESIGNATED",
+      "status": "OUTSTANDING"
+    },
+    {
+      "id": "H",
+      "decision": "Defer preregistration lock",
+      "owner_approved": true,
+      "owner_disposition": "DEFER"
+    },
+    {
+      "id": "I",
+      "decision": "Defer full training campaign authorization",
+      "owner_approved": true,
+      "owner_disposition": "DEFER"
+    }
+  ],
+  "explicit_non_authorizations": {
+    "full_training_campaign_authorized": false,
+    "preregistration_locked": false,
+    "additional_training_seeds_authorized": false,
+    "additional_tokenizer_arms_authorized": false,
+    "architecture_changes_authorized": false,
+    "dataset_changes_authorized": false,
+    "tokenizer_changes_authorized": false,
+    "publication_authorized": false,
+    "git_commit_push_authorized": false,
+    "frozen_evidence_modification_authorized": false
+  },
+  "scope_note": "Approval F authorizes ONLY the determinism gate (TBAF-PHASE4C-DETERMINISM-REPEAT-GATE-001), max 0.05 GPU-hours, counted against 4.0 cumulative ceiling. It does NOT authorize Decision I or H."
+}

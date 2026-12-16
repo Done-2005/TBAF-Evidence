@@ -1,0 +1,13 @@
+{
+  "schema": "tbaf.phase4h.failure_deviation_register.v1",
+  "deviations": [
+    {
+      "id": "D4H-01",
+      "type": "CONTROLLED_PRE_EXECUTION_ALIGNMENT",
+      "description": "B4H-01 identified fit-protocol mismatch (36w used for tokenizer fit vs sealed 32w). Owner authorized Option A. Aligned runner/preflight created in Phase 4I; manifests 4G/4I verified; aligned preflight passed before execution. No prereg/lock/identity/dataset/config change.",
+      "impact": "Prevented invalid campaign; enabled faithful sealed-identity reproduction."
+    }
+  ],
+  "failures": [],
+  "run_issues_detected": []
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "CAMPAIGN_COMPLETE",
+  "stop_reason": null,
+  "cumulative_gpu_hours": 2.0996485152249726,
+  "used_before": 0.014373966613861502,
+  "budget_ceiling": 4.0,
+  "stop_at": 3.8
+}

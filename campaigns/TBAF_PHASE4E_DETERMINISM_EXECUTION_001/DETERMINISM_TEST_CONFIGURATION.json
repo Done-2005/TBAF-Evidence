@@ -1,0 +1,113 @@
+{
+  "schema": "tbaf.phase4e.determinism_test_configuration.v1",
+  "test_id": "TBAF-PHASE4C-DETERMINISM-REPEAT-GATE-001",
+  "phase": "TBAF_PHASE4E_DETERMINISM_EXECUTION_001",
+  "date_utc": "2026-12-15",
+  "status": "EXECUTED",
+  "authorization": {
+    "owner_decision_f_granted": true,
+    "gpu_authorized_for_this_test": true,
+    "max_additional_gpu_hours": 0.05,
+    "counts_against_cumulative_ceiling_gpu_hours": 4.0,
+    "cumulative_gpu_used_before_test_gpu_hours": 0.004182726527797058
+  },
+  "scope": {
+    "arm": "char_reference",
+    "seed": 20261213,
+    "runs": [
+      "run_a",
+      "run_b"
+    ],
+    "independent_fresh_process_per_run": true,
+    "optimizer_steps_per_run": 100,
+    "checkpoint_steps": [
+      50,
+      100
+    ]
+  },
+  "exact_config_reference": {
+    "resolved_model_configuration_path": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4_FINAL_READINESS_001/RESOLVED_MODEL_CONFIGURATION.json",
+    "config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8"
+  },
+  "model": {
+    "architecture": "decoder_only_causal_transformer_pre_norm",
+    "d_model": 256,
+    "n_layers": 6,
+    "n_heads": 8,
+    "head_dim": 32,
+    "ffn_dim": 1024,
+    "activation": "GELU",
+    "normalization": "LayerNorm_affine",
+    "position": "learned_absolute",
+    "context_length": 256,
+    "dropout": 0.0,
+    "bias": {
+      "attention_qkv": true,
+      "attention_output": true,
+      "mlp": true,
+      "layernorm": true,
+      "lm_head": false
+    },
+    "tied_input_output_embeddings": true,
+    "vocab_size_char_reference": 61,
+    "parameter_count_char_reference": 4820224
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.1,
+    "weight_decay_exclusions": [
+      "norms",
+      "biases"
+    ],
+    "learning_rate_peak": 0.0003,
+    "learning_rate_min": 3e-05,
+    "schedule": "cosine",
+    "warmup_fraction": 0.02,
+    "warmup_steps": 49,
+    "total_optimizer_steps": 100,
+    "gradient_clip_global_norm": 1.0,
+    "micro_batch_sequences": 16,
+    "tokens_per_sequence": 256,
+    "gradient_accumulation": 2,
+    "tokens_per_optimizer_step": 8192,
+    "precision": "float32",
+    "tf32": false
+  },
+  "determinism_controls": {
+    "pythonhashseed": "0",
+    "cublas_workspace_config": ":4096:8",
+    "torch_deterministic_algorithms": true,
+    "torch_deterministic_warn_only": false,
+    "tf32_disabled": true,
+    "repeat_tolerance_bits_per_byte": 1e-05
+  },
+  "tokenizer_identity": {
+    "arm": "char_reference",
+    "artifact_sha256": "2bbca865f3014e9433a88cda458dd6efb9a8e3156e2512fc7fb49ec5feed1934",
+    "identity_sha256": "4281a0950e8f1441e5d3884bd254c4b509b2896251c638c2ea72ef1bfa3950c2",
+    "vocab_sha256": "5eedf5ffc01e1e19e647210ea6a61c12aae4e5c35a4cb76ab04da7ad8a839ff1",
+    "vocab_size_sealed": 61,
+    "vocab_size_pilot_only_do_not_use": 62
+  },
+  "comparisons_required": [
+    "initial_model_state_hash",
+    "first_10_batch_token_hashes",
+    "per_step_loss_steps_1_10_50_100",
+    "final_model_state_hash_or_max_abs_diff",
+    "checkpoint_hash_step_50",
+    "checkpoint_hash_step_100",
+    "checkpoint_reload_eval_loss_step_100",
+    "environment_package_identity",
+    "nan_inf_overflow_flags"
+  ],
+  "tolerances": {
+    "loss_abs_diff_max": 1e-05,
+    "param_max_abs_diff_max": 1e-06,
+    "checkpoint_reload_loss_abs_diff_max": 0.0001
+  }
+}

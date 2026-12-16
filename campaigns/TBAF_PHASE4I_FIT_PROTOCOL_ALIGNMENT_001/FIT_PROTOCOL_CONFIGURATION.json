@@ -1,0 +1,40 @@
+{
+  "schema": "tbaf.phase4i.fit_protocol_configuration.v1",
+  "date_utc": "2026-12-15",
+  "purpose": "Separate tokenizer vocabulary-fit protocol from model 36-word windowing protocol (B4H-01 controlled correction).",
+  "tokenizer_fit_protocol": {
+    "applies_to_arms": [
+      "rtf_published",
+      "rtf_candidate",
+      "aww_candidate",
+      "bpe_reference",
+      "char_reference"
+    ],
+    "source_of_truth": "TBAF/configs/tbaf_config.json + TBAF/evidence/tokenizer_identity/tokenizer_identity.json",
+    "split": "train",
+    "document_words": 32,
+    "document_count": 300,
+    "total_words": 9600,
+    "documents_sha256": "feae52eeeb94d9192977137c387d4cd3b36411d855f15c330a04b2e6b21059ff",
+    "notes": [
+      "All five arms share the same sealed fit protocol in tokenizer_identity.json (document_words=32, 300 docs, feae52ee...).",
+      "Fit uses train split only; no validation/test data."
+    ]
+  },
+  "model_window_protocol": {
+    "source": "TBAF_PHASE3C_ISOLATED_ENVIRONMENTS_001/windows_36.json",
+    "windows_sha256": "f95d9dd97a9034de4488d68a449cd097c01a06f1f160067d88843c5b3ca98ad6",
+    "document_words": 36,
+    "train_windows": 267,
+    "validation_windows": 34,
+    "test_windows": 34,
+    "max_context_length": 256,
+    "gate_status": "PASS (unchanged; verified in preflight)"
+  },
+  "locked_preregistration": {
+    "lock_id": "TBAF-PREREG-LOCK-001",
+    "lock_path": "RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001/TBAF_PHASE4G_PREREGISTRATION_LOCK_001/",
+    "config_sha256": "1c1c2308b10a5b9bd837d9b69488ab1c45a02fffb4c7a6fafd867a4c232a3ce8",
+    "unchanged": true
+  }
+}

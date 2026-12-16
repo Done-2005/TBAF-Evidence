@@ -1,0 +1,8 @@
+{
+  "schema": "tbaf.phase4h.blocker_status.v1",
+  "date_utc": "2026-12-15",
+  "status": "CLEARED_BY_OPTION_A_ALIGNMENT_AND_EXECUTED",
+  "prior_blocker": "B4H-01 resolved by controlled fit-protocol alignment (Phase 4I). Campaign executed.",
+  "runs_executed": 12,
+  "verdict": "CAMPAIGN_COMPLETE"
+}

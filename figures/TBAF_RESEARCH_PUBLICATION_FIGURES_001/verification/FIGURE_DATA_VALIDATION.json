@@ -1,0 +1,280 @@
+{
+  "schema": "tbaf.pubfigs.figure_data_validation.v1",
+  "all_mean_match": true,
+  "all_pop_std_match": true,
+  "n_checks": 24,
+  "checks": [
+    {
+      "arm": "rtf_published",
+      "metric": "final_train_loss",
+      "n": 3,
+      "recomputed_mean": 0.05584904516778352,
+      "recorded_mean": 0.05584904516778352,
+      "mean_match": true,
+      "recomputed_pop_std": 0.002135904130977365,
+      "recorded_pop_std": 0.002135904130977365,
+      "pop_std_match": true
+    },
+    {
+      "arm": "rtf_published",
+      "metric": "val_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 21.887147924300194,
+      "recorded_mean": 21.887147924300194,
+      "mean_match": true,
+      "recomputed_pop_std": 0.5019882765424746,
+      "recorded_pop_std": 0.5019882765424746,
+      "pop_std_match": true
+    },
+    {
+      "arm": "rtf_published",
+      "metric": "test_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 22.387216753243568,
+      "recorded_mean": 22.387216753243568,
+      "mean_match": true,
+      "recomputed_pop_std": 0.624004991634666,
+      "recorded_pop_std": 0.624004991634666,
+      "pop_std_match": true
+    },
+    {
+      "arm": "rtf_published",
+      "metric": "gpu_hours",
+      "n": 3,
+      "recomputed_mean": 0.16637125578703704,
+      "recorded_mean": 0.16637125578703704,
+      "mean_match": true,
+      "recomputed_pop_std": 0.0014606293732422639,
+      "recorded_pop_std": 0.0014606293732422639,
+      "pop_std_match": true
+    },
+    {
+      "arm": "rtf_published",
+      "metric": "wall_seconds",
+      "n": 3,
+      "recomputed_mean": 599.0668256282806,
+      "recorded_mean": 599.0668256282806,
+      "mean_match": true,
+      "recomputed_pop_std": 5.227352162391415,
+      "recorded_pop_std": 5.227352162391415,
+      "pop_std_match": true
+    },
+    {
+      "arm": "rtf_published",
+      "metric": "peak_alloc_bytes",
+      "n": 3,
+      "recomputed_mean": 711919616.0,
+      "recorded_mean": 711919616.0,
+      "mean_match": true,
+      "recomputed_pop_std": 0.0,
+      "recorded_pop_std": 0.0,
+      "pop_std_match": true
+    },
+    {
+      "arm": "aww_candidate",
+      "metric": "final_train_loss",
+      "n": 3,
+      "recomputed_mean": 0.01117000632263996,
+      "recorded_mean": 0.01117000632263996,
+      "mean_match": true,
+      "recomputed_pop_std": 0.0032511528484345507,
+      "recorded_pop_std": 0.0032511528484345507,
+      "pop_std_match": true
+    },
+    {
+      "arm": "aww_candidate",
+      "metric": "val_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 56.55065852867298,
+      "recorded_mean": 56.55065852867298,
+      "mean_match": true,
+      "recomputed_pop_std": 2.2651014521547395,
+      "recorded_pop_std": 2.2651014521547395,
+      "pop_std_match": true
+    },
+    {
+      "arm": "aww_candidate",
+      "metric": "test_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 58.70276761592027,
+      "recorded_mean": 58.70276761592027,
+      "mean_match": true,
+      "recomputed_pop_std": 3.2465182174548817,
+      "recorded_pop_std": 3.2465182174548817,
+      "pop_std_match": true
+    },
+    {
+      "arm": "aww_candidate",
+      "metric": "gpu_hours",
+      "n": 3,
+      "recomputed_mean": 0.17510350694444443,
+      "recorded_mean": 0.17510350694444443,
+      "mean_match": true,
+      "recomputed_pop_std": 0.0028498072830357743,
+      "recorded_pop_std": 0.0028498072830357743,
+      "pop_std_match": true
+    },
+    {
+      "arm": "aww_candidate",
+      "metric": "wall_seconds",
+      "n": 3,
+      "recomputed_mean": 630.5126246611277,
+      "recorded_mean": 630.5126246611277,
+      "mean_match": true,
+      "recomputed_pop_std": 10.27560211087046,
+      "recorded_pop_std": 10.27560211087046,
+      "pop_std_match": true
+    },
+    {
+      "arm": "aww_candidate",
+      "metric": "peak_alloc_bytes",
+      "n": 3,
+      "recomputed_mean": 752872448.0,
+      "recorded_mean": 752872448.0,
+      "mean_match": true,
+      "recomputed_pop_std": 0.0,
+      "recorded_pop_std": 0.0,
+      "pop_std_match": true
+    },
+    {
+      "arm": "bpe_reference",
+      "metric": "final_train_loss",
+      "n": 3,
+      "recomputed_mean": 0.008023952770651821,
+      "recorded_mean": 0.008023952770651821,
+      "mean_match": true,
+      "recomputed_pop_std": 0.00040868724910890573,
+      "recorded_pop_std": 0.00040868724910890573,
+      "pop_std_match": true
+    },
+    {
+      "arm": "bpe_reference",
+      "metric": "val_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 54.10062515848208,
+      "recorded_mean": 54.10062515848208,
+      "mean_match": true,
+      "recomputed_pop_std": 0.45507819433200014,
+      "recorded_pop_std": 0.45507819433200014,
+      "pop_std_match": true
+    },
+    {
+      "arm": "bpe_reference",
+      "metric": "test_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 55.28564945197095,
+      "recorded_mean": 55.28564945197095,
+      "mean_match": true,
+      "recomputed_pop_std": 1.2578743602397247,
+      "recorded_pop_std": 1.2578743602397247,
+      "pop_std_match": true
+    },
+    {
+      "arm": "bpe_reference",
+      "metric": "gpu_hours",
+      "n": 3,
+      "recomputed_mean": 0.1842866087962963,
+      "recorded_mean": 0.1842866087962963,
+      "mean_match": true,
+      "recomputed_pop_std": 0.00437620348070386,
+      "recorded_pop_std": 0.00437620348070386,
+      "pop_std_match": true
+    },
+    {
+      "arm": "bpe_reference",
+      "metric": "wall_seconds",
+      "n": 3,
+      "recomputed_mean": 663.5089546044668,
+      "recorded_mean": 663.5089546044668,
+      "mean_match": true,
+      "recomputed_pop_std": 15.779448529856868,
+      "recorded_pop_std": 15.779448529856868,
+      "pop_std_match": true
+    },
+    {
+      "arm": "bpe_reference",
+      "metric": "peak_alloc_bytes",
+      "n": 3,
+      "recomputed_mean": 690556928.0,
+      "recorded_mean": 690556928.0,
+      "mean_match": true,
+      "recomputed_pop_std": 0.0,
+      "recorded_pop_std": 0.0,
+      "pop_std_match": true
+    },
+    {
+      "arm": "char_reference",
+      "metric": "final_train_loss",
+      "n": 3,
+      "recomputed_mean": 0.013429116044254214,
+      "recorded_mean": 0.013429116044254214,
+      "mean_match": true,
+      "recomputed_pop_std": 3.005261337596033e-05,
+      "recorded_pop_std": 3.005261337596033e-05,
+      "pop_std_match": true
+    },
+    {
+      "arm": "char_reference",
+      "metric": "val_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 24.192665555377406,
+      "recorded_mean": 24.192665555377406,
+      "mean_match": true,
+      "recomputed_pop_std": 0.8368369277678603,
+      "recorded_pop_std": 0.8368369277678603,
+      "pop_std_match": true
+    },
+    {
+      "arm": "char_reference",
+      "metric": "test_bits_per_token",
+      "n": 3,
+      "recomputed_mean": 24.54911517320771,
+      "recorded_mean": 24.54911517320771,
+      "mean_match": true,
+      "recomputed_pop_std": 0.9628003725008065,
+      "recorded_pop_std": 0.9628003725008065,
+      "pop_std_match": true
+    },
+    {
+      "arm": "char_reference",
+      "metric": "gpu_hours",
+      "n": 3,
+      "recomputed_mean": 0.16933014467592591,
+      "recorded_mean": 0.16933014467592591,
+      "mean_match": true,
+      "recomputed_pop_std": 0.006966934407776778,
+      "recorded_pop_std": 0.006966934407776778,
+      "pop_std_match": true
+    },
+    {
+      "arm": "char_reference",
+      "metric": "wall_seconds",
+      "n": 3,
+      "recomputed_mean": 609.7526271343231,
+      "recorded_mean": 609.7526271343231,
+      "mean_match": true,
+      "recomputed_pop_std": 25.006997510302195,
+      "recorded_pop_std": 25.006997510302195,
+      "pop_std_match": true
+    },
+    {
+      "arm": "char_reference",
+      "metric": "peak_alloc_bytes",
+      "n": 3,
+      "recomputed_mean": 604805632.0,
+      "recorded_mean": 604805632.0,
+      "mean_match": true,
+      "recomputed_pop_std": 0.0,
+      "recorded_pop_std": 0.0,
+      "pop_std_match": true
+    }
+  ],
+  "audit_metric_reconciliation_verdict": "MATCH",
+  "audit_per_run_mismatches": 0,
+  "audit_aggregate_mismatches": 0,
+  "notes": [
+    "All figure values were sourced from RUN_RESULTS.json / AGGREGATED_DESCRIPTIVE_RESULTS.json and independently recomputed here.",
+    "Independent post-campaign audit found 0 per-run and 0 aggregate mismatches (METRIC_RECONCILIATION.json).",
+    "B1 uses recorded step_records from run_result.json (sparse sampled points) and was not reconstructed."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "cumulative_gpu_hours": 2.0996485152249726,
+  "used_before": 0.014373966613861502,
+  "budget_ceiling": 4.0,
+  "stop_at": 3.8,
+  "runs": [
+    {
+      "run_id": "rtf_published__seed_20261213",
+      "status": "COMPLETED",
+      "gpu_hours": 0.16499628472222222,
+      "cumulative_after": 0.17937025133608372,
+      "wall_seconds": 613.3260452747345
+    },
+    {
+      "run_id": "rtf_published__seed_20261214",
+      "status": "COMPLETED",
+      "gpu_hours": 0.16839374999999998,
+      "cumulative_after": 0.34776400133608365,
+      "wall_seconds": 625.5099039077759
+    },
+    {
+      "run_id": "rtf_published__seed_20261215",
+      "status": "COMPLETED",
+      "gpu_hours": 0.1657237326388889,
+      "cumulative_after": 0.5134877339749726,
+      "wall_seconds": 609.1362152099609
+    },
+    {
+      "run_id": "aww_candidate__seed_20261213",
+      "status": "COMPLETED",
+      "gpu_hours": 0.17432305555555555,
+      "cumulative_after": 0.6878107895305281,
+      "wall_seconds": 642.1143817901611
+    },
+    {
+      "run_id": "aww_candidate__seed_20261214",
+      "status": "COMPLETED",
+      "gpu_hours": 0.1720695138888889,
+      "cumulative_after": 0.859880303419417,
+      "wall_seconds": 638.6563220024109
+    },
+    {
+      "run_id": "aww_candidate__seed_20261215",
+      "status": "COMPLETED",
+      "gpu_hours": 0.1789179513888889,
+      "cumulative_after": 1.0387982548083061,
+      "wall_seconds": 663.5465500354767
+    },
+    {
+      "run_id": "bpe_reference__seed_20261213",
+      "status": "COMPLETED",
+      "gpu_hours": 0.1783714236111111,
+      "cumulative_after": 1.217169678419417,
+      "wall_seconds": 652.8115606307983
+    },
+    {
+      "run_id": "bpe_reference__seed_20261214",
+      "status": "COMPLETED",
+      "gpu_hours": 0.1888204861111111,
+      "cumulative_after": 1.4059901645305282,
+      "wall_seconds": 699.4265577793121
+    },
+    {
+      "run_id": "bpe_reference__seed_20261215",
+      "status": "COMPLETED",
+      "gpu_hours": 0.18566791666666665,
+      "cumulative_after": 1.591658081197195,
+      "wall_seconds": 686.0407226085663
+    },
+    {
+      "run_id": "char_reference__seed_20261213",
+      "status": "COMPLETED",
+      "gpu_hours": 0.17131614583333332,
+      "cumulative_after": 1.7629742270305282,
+      "wall_seconds": 633.4350533485413
+    },
+    {
+      "run_id": "char_reference__seed_20261214",
+      "status": "COMPLETED",
+      "gpu_hours": 0.15997956597222224,
+      "cumulative_after": 1.9229537930027505,
+      "wall_seconds": 590.3829765319824
+    },
+    {
+      "run_id": "char_reference__seed_20261215",
+      "status": "COMPLETED",
+      "gpu_hours": 0.1766947222222222,
+      "cumulative_after": 2.0996485152249726,
+      "wall_seconds": 656.2810208797455
+    }
+  ]
+}

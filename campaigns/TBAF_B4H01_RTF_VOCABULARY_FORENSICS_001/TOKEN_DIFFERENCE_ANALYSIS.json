@@ -1,0 +1,434 @@
+{
+  "schema": "tbaf.b4h01.token_difference_analysis.v1",
+  "date_utc": "2026-12-15",
+  "scope": "RTF published/candidate vocabs: sealed 32-word fit vs 36-word fit",
+  "rtf_published": {
+    "sealed_expected_vocab_size": 2430,
+    "reproduced_32w_vocab_size": 2430,
+    "reproduced_32w_vocab_sha256_match": true,
+    "reproduced_36w_vocab_size": 2429,
+    "reproduced_36w_vocab_sha256_match": false,
+    "missing_in_36w_count": 48,
+    "extra_in_36w_count": 47,
+    "net_size_delta_36w_minus_32w": -1,
+    "missing_in_36w": [
+      "V:' my troth, I looked upon him o'",
+      "V:' the field prove flatterers, let courts and cities be Made all of false-faced soothing! When steel grows soft as the parasite'",
+      "V:' the sun When the alarum were struck than idly sit To hear my nothings monster'",
+      "V:' the vaward are the Antiates, Of their best trust; o'",
+      "V:' victory in his pocket? the wounds become him. VOLUMNIA: On'",
+      "V:'They have press'",
+      "V:'Tis not to save labour, nor that I want love. VALERIA: You would be another Penelope: yet, they say, all the yarn she spun in Ulysses'",
+      "V:'We thank the gods Our Rome hath such a soldier.'",
+      "V:'bout her reechy neck, Clambering the walls to eye him: stalls, bulks, windows, Are smother'",
+      "V:'gainst My hate to Marcius: where I find him, were it At home, upon my brother'",
+      "V:'gainst ingratitude, And tent themselves with death. Of all the horses, Whereof we have ta'",
+      "V:'t please you, deliver. MENENIUS: There was a time when all the body'",
+      "V:'twas time for him too, I'",
+      "V:Fore",
+      "V:Sdeath",
+      "V:Since",
+      "V:admire",
+      "V:basest",
+      "V:cormorant",
+      "V:days",
+      "V:dull",
+      "V:en",
+      "V:er",
+      "V:frighted",
+      "V:fusty",
+      "V:gladly",
+      "V:go'st",
+      "V:humility",
+      "V:lately",
+      "V:leader",
+      "V:lowest",
+      "V:manner",
+      "V:mask'd",
+      "V:napless",
+      "V:poorest",
+      "V:quaked",
+      "V:rabble",
+      "V:rebellion",
+      "V:restrain'd",
+      "V:seest",
+      "V:showing",
+      "V:speaks",
+      "V:stinking",
+      "V:thence",
+      "V:unroof'd",
+      "V:vesture",
+      "V:wise"
+    ],
+    "extra_in_36w": [
+      "V:' the end admire, where ladies shall be frighted, And, gladly quaked, hear more; where the dull tribunes, That, with the fusty plebeians, hate thine honours, Shall say against their hearts '",
+      "V:' the lowest, basest, poorest, Of this most wise rebellion, thou go'",
+      "V:' the market-place nor on him put The napless vesture of humility; Nor showing, as the manner is, his wounds To the people, beg their stinking breaths. SICINIUS: '",
+      "V:'Fore me, this fellow speaks! What then? what then? First Citizen: Should by the cormorant belly be restrain'",
+      "V:'Sdeath! The rabble should have first unroof'",
+      "V:'Tis not four days gone Since I heard thence; these are the words: I think I have the letter here; yes, here it is. '",
+      "V:'tis a very pretty boy. O'",
+      "V:'tis not my blood Wherein thou seest me mask'",
+      "V:'tis true that you have lately told us; The Volsces are in arms. MARCIUS: They have a leader, Tullus Aufidius, that will put you to '",
+      "V:'tis yours. What is'",
+      "V:Clambering",
+      "V:Made",
+      "V:On's",
+      "V:Penelope",
+      "V:Ulysses",
+      "V:Whereof",
+      "V:alarum",
+      "V:body's",
+      "V:bout",
+      "V:brother's",
+      "V:bulks",
+      "V:cities",
+      "V:courts",
+      "V:faced",
+      "V:false",
+      "V:flatterers",
+      "V:gainst",
+      "V:grows",
+      "V:horses",
+      "V:idly",
+      "V:ingratitude",
+      "V:looked",
+      "V:monster'd",
+      "V:nothings",
+      "V:parasite's",
+      "V:pocket",
+      "V:reechy",
+      "V:smother'd",
+      "V:soothing",
+      "V:spun",
+      "V:stalls",
+      "V:steel",
+      "V:vaward",
+      "V:victory",
+      "V:windows",
+      "V:yarn"
+    ],
+    "id_mapping_diffs_count": 1945,
+    "id_mapping_diffs_sample": [
+      [
+        "R:ELSE_BRANCH",
+        1718,
+        1711
+      ],
+      [
+        "R:VARIABLE_BINDING",
+        90,
+        74
+      ],
+      [
+        "T:MATH",
+        254,
+        246
+      ],
+      [
+        "T:PYTHON",
+        89,
+        73
+      ],
+      [
+        "V:!",
+        74,
+        76
+      ],
+      [
+        "V:' First Senator: Our army'",
+        953,
+        933
+      ],
+      [
+        "V:' What say you to'",
+        538,
+        537
+      ],
+      [
+        "V:' face. What, art thou stiff? stand'",
+        824,
+        809
+      ],
+      [
+        "V:' his bloody brow With his mail'",
+        1090,
+        1071
+      ],
+      [
+        "V:' my word, the father'",
+        1148,
+        1129
+      ],
+      [
+        "V:' the Capitol; who'",
+        677,
+        670
+      ],
+      [
+        "V:' the body. MENENIUS: One i'",
+        2056,
+        2053
+      ],
+      [
+        "V:' the consul'",
+        2363,
+        2362
+      ],
+      [
+        "V:' the midst o'",
+        395,
+        399
+      ],
+      [
+        "V:' the shoulder and i'",
+        2049,
+        2046
+      ],
+      [
+        "V:' the thigh,--there'",
+        2057,
+        2054
+      ],
+      [
+        "V:'O if he Had borne the business!'",
+        898,
+        883
+      ],
+      [
+        "V:'Twere a perpetual spoil: and till we call'",
+        2416,
+        2415
+      ],
+      [
+        "V:'Twill be deliver'",
+        1788,
+        1781
+      ],
+      [
+        "V:'em! They said they were an-hungry; sigh'",
+        719,
+        713
+      ]
+    ],
+    "interpretation": "The 36-word windowing changes text segmentation boundaries, causing RTF atom extraction to produce a different set of V: atoms (47 new, 48 missing) and widespread ID remapping. This is a fit-input boundary/segmentation effect, not a missing special token."
+  },
+  "rtf_candidate": {
+    "sealed_expected_vocab_size": 2423,
+    "reproduced_32w_vocab_size": 2423,
+    "reproduced_32w_vocab_sha256_match": true,
+    "reproduced_36w_vocab_size": 2422,
+    "reproduced_36w_vocab_sha256_match": false,
+    "missing_in_36w_count": 48,
+    "extra_in_36w_count": 47,
+    "net_size_delta_36w_minus_32w": -1,
+    "missing_in_36w": [
+      "V:' my troth, I looked upon him o'",
+      "V:' the field prove flatterers, let courts and cities be Made all of false-faced soothing! When steel grows soft as the parasite'",
+      "V:' the sun When the alarum were struck than idly sit To hear my nothings monster'",
+      "V:' the vaward are the Antiates, Of their best trust; o'",
+      "V:' victory in his pocket? the wounds become him. VOLUMNIA: On'",
+      "V:'They have press'",
+      "V:'Tis not to save labour, nor that I want love. VALERIA: You would be another Penelope: yet, they say, all the yarn she spun in Ulysses'",
+      "V:'We thank the gods Our Rome hath such a soldier.'",
+      "V:'bout her reechy neck, Clambering the walls to eye him: stalls, bulks, windows, Are smother'",
+      "V:'gainst My hate to Marcius: where I find him, were it At home, upon my brother'",
+      "V:'gainst ingratitude, And tent themselves with death. Of all the horses, Whereof we have ta'",
+      "V:'t please you, deliver. MENENIUS: There was a time when all the body'",
+      "V:'twas time for him too, I'",
+      "V:Fore",
+      "V:Sdeath",
+      "V:Since",
+      "V:admire",
+      "V:basest",
+      "V:cormorant",
+      "V:days",
+      "V:dull",
+      "V:en",
+      "V:er",
+      "V:frighted",
+      "V:fusty",
+      "V:gladly",
+      "V:go'st",
+      "V:humility",
+      "V:lately",
+      "V:leader",
+      "V:lowest",
+      "V:manner",
+      "V:mask'd",
+      "V:napless",
+      "V:poorest",
+      "V:quaked",
+      "V:rabble",
+      "V:rebellion",
+      "V:restrain'd",
+      "V:seest",
+      "V:showing",
+      "V:speaks",
+      "V:stinking",
+      "V:thence",
+      "V:unroof'd",
+      "V:vesture",
+      "V:wise"
+    ],
+    "extra_in_36w": [
+      "V:' the end admire, where ladies shall be frighted, And, gladly quaked, hear more; where the dull tribunes, That, with the fusty plebeians, hate thine honours, Shall say against their hearts '",
+      "V:' the lowest, basest, poorest, Of this most wise rebellion, thou go'",
+      "V:' the market-place nor on him put The napless vesture of humility; Nor showing, as the manner is, his wounds To the people, beg their stinking breaths. SICINIUS: '",
+      "V:'Fore me, this fellow speaks! What then? what then? First Citizen: Should by the cormorant belly be restrain'",
+      "V:'Sdeath! The rabble should have first unroof'",
+      "V:'Tis not four days gone Since I heard thence; these are the words: I think I have the letter here; yes, here it is. '",
+      "V:'tis a very pretty boy. O'",
+      "V:'tis not my blood Wherein thou seest me mask'",
+      "V:'tis true that you have lately told us; The Volsces are in arms. MARCIUS: They have a leader, Tullus Aufidius, that will put you to '",
+      "V:'tis yours. What is'",
+      "V:Clambering",
+      "V:Made",
+      "V:On's",
+      "V:Penelope",
+      "V:Ulysses",
+      "V:Whereof",
+      "V:alarum",
+      "V:body's",
+      "V:bout",
+      "V:brother's",
+      "V:bulks",
+      "V:cities",
+      "V:courts",
+      "V:faced",
+      "V:false",
+      "V:flatterers",
+      "V:gainst",
+      "V:grows",
+      "V:horses",
+      "V:idly",
+      "V:ingratitude",
+      "V:looked",
+      "V:monster'd",
+      "V:nothings",
+      "V:parasite's",
+      "V:pocket",
+      "V:reechy",
+      "V:smother'd",
+      "V:soothing",
+      "V:spun",
+      "V:stalls",
+      "V:steel",
+      "V:vaward",
+      "V:victory",
+      "V:windows",
+      "V:yarn"
+    ],
+    "id_mapping_diffs_count": 1919,
+    "id_mapping_diffs_sample": [
+      [
+        "R:VARIABLE_BINDING",
+        1743,
+        1738
+      ],
+      [
+        "T:MATH",
+        1742,
+        1737
+      ],
+      [
+        "V:' First Senator: Our army'",
+        945,
+        925
+      ],
+      [
+        "V:' What say you to'",
+        530,
+        529
+      ],
+      [
+        "V:' face. What, art thou stiff? stand'",
+        816,
+        801
+      ],
+      [
+        "V:' his bloody brow With his mail'",
+        1082,
+        1063
+      ],
+      [
+        "V:' my word, the father'",
+        1140,
+        1121
+      ],
+      [
+        "V:' the Capitol; who'",
+        669,
+        662
+      ],
+      [
+        "V:' the body. MENENIUS: One i'",
+        2049,
+        2046
+      ],
+      [
+        "V:' the consul'",
+        2356,
+        2355
+      ],
+      [
+        "V:' the midst o'",
+        387,
+        391
+      ],
+      [
+        "V:' the shoulder and i'",
+        2042,
+        2039
+      ],
+      [
+        "V:' the thigh,--there'",
+        2050,
+        2047
+      ],
+      [
+        "V:'O if he Had borne the business!'",
+        890,
+        875
+      ],
+      [
+        "V:'Twere a perpetual spoil: and till we call'",
+        2409,
+        2408
+      ],
+      [
+        "V:'Twill be deliver'",
+        1781,
+        1774
+      ],
+      [
+        "V:'em! They said they were an-hungry; sigh'",
+        711,
+        705
+      ],
+      [
+        "V:'em! They say! They'",
+        665,
+        658
+      ],
+      [
+        "V:'gainst yourself you be incensed, we'",
+        1717,
+        1710
+      ],
+      [
+        "V:'s father'",
+        1163,
+        1145
+      ]
+    ],
+    "interpretation": "Same root cause/pattern as rtf_published (same delta shape: 48 missing, 47 extra, -1 net)."
+  },
+  "bpe_reference_note": {
+    "vocab_size_same_2048_under_32w_and_36w": true,
+    "vocab_sha256_matches_sealed_under_32w": true,
+    "vocab_sha256_matches_sealed_under_36w": false,
+    "interpretation": "BPE vocab size remains 2048 but token inventory/hash differs under 36w fit input; also sensitive to fit-window size. Not the reported B4H-01 blocker but same fit-procedure mismatch class."
+  },
+  "aww_char_note": "AWW and char_reference reproduced exact sealed size+hash under both 32w and 36w in this check (stable for these fit inputs)."
+}

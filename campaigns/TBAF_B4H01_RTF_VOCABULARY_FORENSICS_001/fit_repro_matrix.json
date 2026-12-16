@@ -1,0 +1,82 @@
+[
+  {
+    "arm": "rtf_published",
+    "fit": "32w",
+    "vocab_size": 2430,
+    "vocab_sha256": "cd7cbd08f2e05a3bc59cb0d0e7628074540d7754a7f1b1fa585fd9c313a9355c",
+    "matches_expected_vocab_sha": true,
+    "matches_expected_size": true
+  },
+  {
+    "arm": "rtf_published",
+    "fit": "36w",
+    "vocab_size": 2429,
+    "vocab_sha256": "d6984e8a00515c543fbb62186aa8e00ffc070ea05fb578bd1f42c439c98ec48b",
+    "matches_expected_vocab_sha": false,
+    "matches_expected_size": false
+  },
+  {
+    "arm": "rtf_candidate",
+    "fit": "32w",
+    "vocab_size": 2423,
+    "vocab_sha256": "eb4c6944492c9bc2f9c424562e94e0429cf130d7bd7f1fa2765fa4ca1fbfd120",
+    "matches_expected_vocab_sha": true,
+    "matches_expected_size": true
+  },
+  {
+    "arm": "rtf_candidate",
+    "fit": "36w",
+    "vocab_size": 2422,
+    "vocab_sha256": "2f330847220ff6cd5fafe741ae5f520aebb39b9971f64a8ca8729511671f5fb8",
+    "matches_expected_vocab_sha": false,
+    "matches_expected_size": false
+  },
+  {
+    "arm": "aww_candidate",
+    "fit": "32w",
+    "vocab_size": 3205,
+    "vocab_sha256": "d38257e6b990f26d40cb59bfe10b615b1bed2c245fe030ad5f31f318f546c045",
+    "matches_expected_vocab_sha": true,
+    "matches_expected_size": true
+  },
+  {
+    "arm": "aww_candidate",
+    "fit": "36w",
+    "vocab_size": 3205,
+    "vocab_sha256": "d38257e6b990f26d40cb59bfe10b615b1bed2c245fe030ad5f31f318f546c045",
+    "matches_expected_vocab_sha": true,
+    "matches_expected_size": true
+  },
+  {
+    "arm": "bpe_reference",
+    "fit": "32w",
+    "vocab_size": 2048,
+    "vocab_sha256": "358b6bc1acdda1c2ac67ab617a5ce7183a2fb57fdbfa60d5a188495fbdf56d2b",
+    "matches_expected_vocab_sha": true,
+    "matches_expected_size": true
+  },
+  {
+    "arm": "bpe_reference",
+    "fit": "36w",
+    "vocab_size": 2048,
+    "vocab_sha256": "4ca75a3b82c08e5779716b8f2478626f8151ad0fde246d691f6d28030190de39",
+    "matches_expected_vocab_sha": false,
+    "matches_expected_size": true
+  },
+  {
+    "arm": "char_reference",
+    "fit": "32w",
+    "vocab_size": 61,
+    "vocab_sha256": "5eedf5ffc01e1e19e647210ea6a61c12aae4e5c35a4cb76ab04da7ad8a839ff1",
+    "matches_expected_vocab_sha": true,
+    "matches_expected_size": true
+  },
+  {
+    "arm": "char_reference",
+    "fit": "36w",
+    "vocab_size": 61,
+    "vocab_sha256": "5eedf5ffc01e1e19e647210ea6a61c12aae4e5c35a4cb76ab04da7ad8a839ff1",
+    "matches_expected_vocab_sha": true,
+    "matches_expected_size": true
+  }
+]

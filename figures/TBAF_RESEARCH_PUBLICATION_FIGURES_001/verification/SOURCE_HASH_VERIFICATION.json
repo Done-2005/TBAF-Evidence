@@ -1,0 +1,132 @@
+{
+  "schema": "tbaf.pubfigs.source_hash_verification.v1",
+  "sources": {
+    "PHASE4H_MANIFEST": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\MANIFEST.sha256",
+      "sha256": "8fd371bf9817f004590e05f7664e428fa0dcc0a7a7d5c50607bbb146eef3aa0b",
+      "verified": "52/52 BAD=0 (prior verified)"
+    },
+    "PHASE4G_MANIFEST": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4G_PREREGISTRATION_LOCK_001\\MANIFEST.sha256",
+      "sha256": "930b8ac8e7304a75ad39e4950e88f934bde256063b74cf655de3ec7e65762284",
+      "verified": "5/5 BAD=0"
+    },
+    "PHASE4I_MANIFEST": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4I_FIT_PROTOCOL_ALIGNMENT_001\\MANIFEST.sha256",
+      "sha256": "d789384535173a59ecdde93fee340806e9ff01582f86f41339d93edb9ef3afde",
+      "verified": "7/7 BAD=0"
+    },
+    "AUDIT_MANIFEST": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_POST_CAMPAIGN_INDEPENDENT_EVIDENCE_AUDIT_001\\MANIFEST.sha256",
+      "sha256": "f7b41d995c9aa037f21e5c6ed06964cf1909d63c245ed1faa6ccc98b1411beef",
+      "verified": "12/12 BAD=0"
+    },
+    "FIGURE_COMPLETION_MANIFEST": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_RESEARCH_PAPER_FIGURE_COMPLETION_001\\MANIFEST.sha256",
+      "sha256": "031a37822a72a757d187f3326e59f5e631a9d800088e099acae07ac893cfcc7d",
+      "verified": "41/41 BAD=0"
+    },
+    "RUN_RESULTS": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\RUN_RESULTS.json",
+      "sha256": "6ed66756aa77c6d7ad45181a451994222242dddcbfa333aa9006c1a04973c506"
+    },
+    "AGGREGATED_DESCRIPTIVE_RESULTS": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\AGGREGATED_DESCRIPTIVE_RESULTS.json",
+      "sha256": "e67c48e6039b0e052232ed55f01f7ef3d55548aa8b632ad82c3d58ed3fbb9912"
+    },
+    "RESOURCE_ACCOUNTING": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\RESOURCE_ACCOUNTING.json",
+      "sha256": "c07d43271d1f4441a7efb8638d43565ade987c388578de2df14efcfdc76985aa"
+    },
+    "EXECUTION_START": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\EXECUTION_START.json",
+      "sha256": "5168e3125a47a4af9f1512966ebf0b458d97ed775f61223b09b98258d3e657f1"
+    },
+    "EXECUTION_ENV": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\EXECUTION_ENV.json",
+      "sha256": "002c1a95873c0c07090597ef772c2a8d2b10e318200852963235f933dcc6324f"
+    },
+    "RUN_LEDGER": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\RUN_LEDGER.json",
+      "sha256": "e7dc9b06477bc1e840a415e2085eb01a64e5ef2a0b881dddece98af1451c19ca"
+    },
+    "RUN_INVENTORY": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\RUN_INVENTORY.json",
+      "sha256": "58f39f759f3fb6b458913f8377305129276127481a3e64f6cc0fbb6eed6ec172"
+    },
+    "METRIC_RECONCILIATION": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_POST_CAMPAIGN_INDEPENDENT_EVIDENCE_AUDIT_001\\METRIC_RECONCILIATION.json",
+      "sha256": "f6a513c5d917f3cd5ff518bbd9483fb25a871184dffdf7830c5beb415b7b4465"
+    },
+    "INTRINSIC_FIGURE_DATA": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_RESEARCH_PAPER_FIGURE_COMPLETION_001\\data\\figure_data.json",
+      "sha256": "35951fe07186883033fb764755bd37533a4bc0f01ee7bc3dc93f1ca0b2fee4f1"
+    },
+    "INTRINSIC_FIGURE_PROVENANCE": {
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_RESEARCH_PAPER_FIGURE_COMPLETION_001\\FIGURE_DATA_PROVENANCE.json",
+      "sha256": "c9fd6067c151d6851a04938e031e207f1623822d7951c155c866942df9d16af1"
+    }
+  },
+  "run_result_hashes": [
+    {
+      "run_id": "rtf_published__seed_20261213",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\rtf_published__seed_20261213\\run_result.json",
+      "sha256": "7696284a8c02eafdecfbe9bc9a6abda2c6cff21755039cb13d9d79a308fece22"
+    },
+    {
+      "run_id": "rtf_published__seed_20261214",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\rtf_published__seed_20261214\\run_result.json",
+      "sha256": "3b8e13c4955ef81e7ba85e0c3658610030a08a90e45e190836112049bc4c95a5"
+    },
+    {
+      "run_id": "rtf_published__seed_20261215",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\rtf_published__seed_20261215\\run_result.json",
+      "sha256": "b63bd2fac95602ed637a0ae07c949b3d9d74b90322343ea92eb822b16f7b9619"
+    },
+    {
+      "run_id": "aww_candidate__seed_20261213",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\aww_candidate__seed_20261213\\run_result.json",
+      "sha256": "53fee8d9532f0a8841cd4ad957e0e21151ed3d74a693a76fabf1446760271746"
+    },
+    {
+      "run_id": "aww_candidate__seed_20261214",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\aww_candidate__seed_20261214\\run_result.json",
+      "sha256": "5e4bf07b76db598f36a07e17247c5bd430f6a1f9386810d8c171a73c33547e40"
+    },
+    {
+      "run_id": "aww_candidate__seed_20261215",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\aww_candidate__seed_20261215\\run_result.json",
+      "sha256": "6e113759ddc60d6eb9f8073ca090f3b6abcbb0731e3ae902775cf70c071ea1a7"
+    },
+    {
+      "run_id": "bpe_reference__seed_20261213",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\bpe_reference__seed_20261213\\run_result.json",
+      "sha256": "8f17f6175761c796db29fcbdb5527ffe0edb1359761d05f979b23193387a7b28"
+    },
+    {
+      "run_id": "bpe_reference__seed_20261214",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\bpe_reference__seed_20261214\\run_result.json",
+      "sha256": "5cb2dabdc4956882f9042aef84b446d7d6dde6a886cafdfd7208a788508cb464"
+    },
+    {
+      "run_id": "bpe_reference__seed_20261215",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\bpe_reference__seed_20261215\\run_result.json",
+      "sha256": "ad4b54b2e0fc7f77ba4ac9458d3a1234b690767eec3457fc71590d3cebdf1c95"
+    },
+    {
+      "run_id": "char_reference__seed_20261213",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\char_reference__seed_20261213\\run_result.json",
+      "sha256": "5c27a9bff906ebd3dc0d0d6a1ce10f81747a6dc8343566a9e9fd8527646813a3"
+    },
+    {
+      "run_id": "char_reference__seed_20261214",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\char_reference__seed_20261214\\run_result.json",
+      "sha256": "09b05c61f3f97db40f550eb2da056240843e9ec665dd112dc204f2fe11aed637"
+    },
+    {
+      "run_id": "char_reference__seed_20261215",
+      "path": "C:\\Users\\<user>\\RTF-V5\\RTF_NRTF_PHASE5_DEFECT_RESOLUTION_001\\TBAF_PHASE4H_CAMPAIGN_EXECUTION_001\\runs\\char_reference__seed_20261215\\run_result.json",
+      "sha256": "a70952fb84300d83f441752e0ee1b2b4f7e3acde6b4df242d7eb60945eaaddef"
+    }
+  ]
+}
