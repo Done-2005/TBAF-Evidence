@@ -1,0 +1,12 @@
+# Phase 8 Architecture Change Register (`RTF v0.4.0` & `NRTF v0.3.0`)
+
+Preserves `RTF 0.2.1`, `RTF 0.3.0`, `NRTF 0.1.0`, and `NRTF 0.2.0` untouched.
+
+| Change ID | Track & Version | Category | Problem Addressed | Technical Mechanism | Compatibility & Evidence |
+|---|---|---|---|---|---|
+| `P8-RTF-01` | Track A / `RTF 0.4.0` | Speed Optimization | `decode_source()` 3-pass string/hex overhead (`4.18 MB/s`) | Precomputed `_id_to_literal_bytes`, `_id_to_ws_bytes`, `_id_to_byte_val` + `_r_byte_id`/`_r_ws_id` disambiguation (`WS_20` variable collision safe!) | Byte-compatible output; Stdlib decode `4.18 -> 12.73 MB/s` (`3.05x`), `100.0%` SHA-256 RT |
+| `P8-RTF-02` | Track A / `RTF 0.4.0` | Compression + Speed | `31.54%` byte fallback + `f"R:{}"` / `.fullmatch()` encode churn | `_WS_CHUNK_RE` greedy indent splitting + `_LITERAL_PIECE_RE` string subwords + `_fast_classify` + `_rv` cache & `_byte_pair_ids` tuple | Backward-compatible `[T,R,V]` stream; Stdlib `tok/B` `1.127 -> 0.698`, fallback `31.5% -> 4.7%`, enc `+96.6%` |
+| `P8-RTF-03` | Track A / `RTF 0.4.0` | Correctness & Caps | Raw bytes/NUL, lone surrogates, `max_vocab` overflow, odd-stream handling | Added `encode_bytes()`/`decode_bytes(strict=...)`, surrogate check, strict `max_vocab` floor, `split_subwords` `"fallback"\|"always"\|"never"` | `test_rtf_v4.py` (`5/5` PASS); snapshot JSON `v4` omits duplicate `stoi` (`-22%` to `-60%` smaller) |
+| `P8-NRTF-01` | Track B / `NRTF 0.3.0` | Speed Optimization | Decode `isinstance`/`startswith`/`encode` churn (`5.61 MB/s`) | Immutable `_id_to_bytes: tuple[bytes, ...]` built once on `_set_vocab()` + `type(i) is int` check | Stdlib decode `5.61 -> 22.28 MB/s` (`3.97x`), GSM8K `6.24 -> 16.41 MB/s`, `100%` SHA-256 RT |
+| `P8-NRTF-02` | Track B / `NRTF 0.3.0` | Compression + Speed | `30.0%` `<0x..>` byte fallback + `_segment()` list churn | Extended `_SPAN_RE`/`_CORE_WS_SEED` (indents `8`/`12`/`16`, `\n+indent`, ops) + lossless `_SUBCHUNK_RE` fallback + `s[0] == "<"` check + miss cache | Stdlib `tok/B` `0.511 -> 0.405`, `<0x..>` `30.0% -> 17.1%`, enc `+27.7%`; capped `V <= 8,192` |
+| `P8-NRTF-03` | Track B / `NRTF 0.3.0` | Correctness & Safety | Global UNK `errors="replace"`, partial byte maps, `\x00`, JSON bloat | Strict UTF-8 with per-slot UNK `\ufffd`, `encode_bytes()`/`decode_bytes()`, strict 256-byte & contiguity checks on `load()`, `itos`-only v3 snapshot | `test_nrtf_v3.py` (`4/4` PASS); Stdlib snapshot `-37.3%`; retains `NON_CANONICAL_INTERNAL_PROTOTYPE_0_3_0` |
