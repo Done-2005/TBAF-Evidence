@@ -1,0 +1,34 @@
+{
+  "byte_rows": 58,
+  "byte_rows_by_phase": {
+    "P8_FINAL_CLOSURE": 21,
+    "P6_CONFIRMATORY": 12,
+    "P7_CPU_VALIDATION": 15,
+    "P6_TOKEN_CACHE": 10
+  },
+  "byte_aggregate_status": {
+    "VERIFIED_FROM_DERIVED_EVIDENCE": 48,
+    "NOT_APPLICABLE_NO_RECONSTRUCTION_CLAIM": 10
+  },
+  "byte_direct_status": {
+    "NOT_VERIFIABLE_FROM_AVAILABLE_EVIDENCE": 58
+  },
+  "byte_class_counts": {
+    "LOSSY_MODE_legacy_string_or_sym_decode": 9,
+    "LOSSLESS_MODE_raw_byte_decode": 12,
+    "LOSSLESS_SOURCE_CONTRACT_EXACT": 6,
+    "LOSSY_SOURCE_NOT_SUPPORTED_STRUCTURED_CONTRACT_EXACT": 3,
+    "LOSSY_SOURCE_CONTRACT_COUNTS_LOSSY_PLUS_EXACT_WS_NFC": 3,
+    "LOSSY_OR_NON_EXACT_VALIDATION_VARIANT": 9,
+    "LOSSLESS_VALIDATION_VARIANT": 6,
+    "RAW_TOKEN_CACHE_ONLY": 10
+  },
+  "hash_rows": 23376,
+  "hash_rows_by_phase": {
+    "P8": 12285,
+    "P6_FIG2": 2316,
+    "P7_CPU": 8775
+  },
+  "hash_status": "NOT_VERIFIABLE_FROM_AVAILABLE_EVIDENCE",
+  "boundary_rows": 72
+}

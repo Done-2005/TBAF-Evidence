@@ -1,0 +1,31 @@
+{
+  "throughput_rows": 264,
+  "throughput_rows_by_harness": {
+    "P6_REMEDIATION_CPU_SCALING": 192,
+    "P8_CONTROLLED_BENCHMARK": 42,
+    "P7_CPU_VALIDATION": 30
+  },
+  "throughput_rows_by_status": {
+    "PARTIALLY_VERIFIED": 192,
+    "NOT_INDEPENDENTLY_REPRODUCIBLE": 72
+  },
+  "throughput_rows_by_rate_status": {
+    "VERIFIED_FROM_DERIVED_EVIDENCE": 192,
+    "NOT_INDEPENDENTLY_REPRODUCIBLE": 72
+  },
+  "p6_scaling_rows_verified": 192,
+  "p6_scaling_max_rate_abs_diff": 0.0,
+  "p6_aux_failures": [],
+  "p8_rows": 42,
+  "p7_rows": 30,
+  "master_throughput_populated": 26,
+  "master_throughput_blank": 2,
+  "master_throughput_mismatches": [],
+  "harness_rows": 10,
+  "harness_comparability_classes": {
+    "DIRECTLY_COMPARABLE": 4,
+    "SAME_PHASE_HARNESS_ONLY": 1,
+    "NOT_COMPARABLE": 2,
+    "DESCRIPTIVE_ONLY": 3
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "master_rows": 28,
+  "bpb_rows": 28,
+  "density_rows": 28,
+  "density_full_precision_rows": 19,
+  "density_4dp_rows": 9,
+  "density_max_abs_diff": 4.012829650745786e-05,
+  "density_max_abs_diff_4dp": 4.012829650745786e-05,
+  "density_max_abs_diff_full": 0.0,
+  "bpb_measured_groups": 14,
+  "bpb_not_measured_rows": 8,
+  "bpb_not_comparable_lossy_rows": 6,
+  "bpb_measured_max_mean_abs_diff": 0.0,
+  "bpb_measured_max_sd_abs_diff": 0.0,
+  "bpb_measured_max_per_run_abs_diff": 0.0,
+  "recon_rows": 28,
+  "recon_max_pct_abs_diff": 0.0,
+  "ledger_rows": 84,
+  "raw_runs_total": 92,
+  "raw_runs_measured": 50,
+  "evidence_tier_counts": {
+    "RAW_TOKEN_AND_BYTE_COUNTS": 28,
+    "RAW_RUN_NLL_BITS_AND_RAW_TEST_BYTES": 14,
+    "MISSING_BY_DESIGN": 8,
+    "RAW_RUNS_PRESERVED_NON_COMPARABLE": 6,
+    "AGGREGATE_SUMMARY_COUNTS_NO_RAW_STREAMS": 28
+  }
+}
