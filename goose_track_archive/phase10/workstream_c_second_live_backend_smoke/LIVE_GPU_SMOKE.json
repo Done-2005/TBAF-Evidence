@@ -1,0 +1,66 @@
+{
+  "record_utc": "2026-12-11T00:49:33.126710Z",
+  "test_type": "bounded_live_persistent_nvidia_gpu_smoke",
+  "launcher": "run002_windows_persistent_responder.py --enable-windows-telemetry (explicit opt-in)",
+  "sample_count_requested": 2,
+  "bounded_timeout_s": 10.0,
+  "samples": [
+    {
+      "sample_index": 0,
+      "elapsed_ms": 688.582,
+      "status": "OK",
+      "error": null,
+      "payload": {
+        "gpu_util_pct": 0.0,
+        "gpu_memory_util_pct": 0.0,
+        "gpu_memory_used_bytes": 0.0,
+        "gpu_memory_total_bytes": 6442450944.0
+      }
+    },
+    {
+      "sample_index": 1,
+      "elapsed_ms": 128.252,
+      "status": "OK",
+      "error": null,
+      "payload": {
+        "gpu_util_pct": 0.0,
+        "gpu_memory_util_pct": 0.0,
+        "gpu_memory_used_bytes": 0.0,
+        "gpu_memory_total_bytes": 6442450944.0
+      }
+    }
+  ],
+  "status_observed": "OK",
+  "actual_values_obtained": true,
+  "observed_values_summary": {
+    "gpu_util_pct": [
+      0.0,
+      0.0
+    ],
+    "gpu_memory_util_pct": [
+      0.0,
+      0.0
+    ],
+    "gpu_memory_used_bytes": [
+      0.0,
+      0.0
+    ],
+    "gpu_memory_total_bytes": [
+      6442450944.0,
+      6442450944.0
+    ],
+    "gpu_memory_total_mib": 6144.0
+  },
+  "unavailable_or_error_reason": null,
+  "detected_gpu_name_from_nvidia_smi_preflight": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "nvidia_smi_visible": true,
+  "nvml_pynvml_used": false,
+  "handler_path": "persistent responder handle_collect_gpu -> WindowsGpuCollector (nvidia-smi) -> JSON payload mapped by make_gpu_worker_from_session",
+  "intel_igpu_coverage_claim": "NOT_CLAIMED",
+  "limitations": [
+    "GPU values were observed at idle (0% util / 0% memory util / 0 bytes used) during bounded smoke; this validates live handler plumbing and value mapping, not load behavior.",
+    "Only the nvidia-smi-visible NVIDIA GPU was exercised; no Intel iGPU coverage is claimed.",
+    "No NVML/pynvml path was exercised.",
+    "No continuous monitoring or performance claim is made."
+  ]
+}

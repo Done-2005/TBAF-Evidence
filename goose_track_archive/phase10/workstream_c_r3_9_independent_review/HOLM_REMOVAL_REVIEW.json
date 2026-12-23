@@ -1,0 +1,51 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_independent_review.holm_removal_review.v1",
+  "result": "PASS",
+  "config": {
+    "holm_alpha_required": false,
+    "holm_family_required": false,
+    "legacy_holm_alpha_rejected": true,
+    "legacy_holm_family_rejected": true,
+    "evidence": "run002_config.py: _require(k not in stats, f\"{k} must be absent ...\") for holm_alpha/holm_family; rejects Holm/p-value active controls if present as not False."
+  },
+  "analysis_report_runner": {
+    "p_values_generated_or_consumed": false,
+    "adjusted_p_values_generated_or_consumed": false,
+    "holm_sequence_or_decision_used": false,
+    "alpha_decision_gate_active": false,
+    "deprecated_helper_reachable_from_authoritative_path": false,
+    "evidence": "analysis emits p_values_computed/holm_adjusted_p_values_computed/alpha_decision_threshold_used/holm_procedure_used False and holm_adjusted_p_values None; no holm_alpha/holm_family emitted. report sets holm_p_value_status REMOVED...; no alpha gate. runner does not compute stats. stats keeps holm_adjust/sign_test_pvalue_greater as deprecated/non-authoritative only, not imported by analysis/config/report/runner."
+  },
+  "residual_reference_classification": [
+    {
+      "reference": "run002_stats.holm_adjust / sign_test_pvalue_greater",
+      "classification": "deprecated_non_authoritative_unreachable_from_decision_path",
+      "executable": true,
+      "reachable_from_authoritative_decision": false
+    },
+    {
+      "reference": "config rejection messages mentioning Holm/p-value/alpha",
+      "classification": "enforcement_metadata",
+      "executable": true,
+      "reachable_from_authoritative_decision": false,
+      "note": "protective rejection only"
+    },
+    {
+      "reference": "analysis/report status strings REMOVED_BY_C_R3_7_AMEND_01_HOLM_C / no p-values notes",
+      "classification": "metadata_traceability",
+      "executable": true,
+      "reachable_from_authoritative_decision": false
+    }
+  ],
+  "transparency_scope": {
+    "four_metric_scope_intact": true,
+    "metrics": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "new_winner_criterion_added": false
+  },
+  "observed_output_no_holm_fields": true
+}

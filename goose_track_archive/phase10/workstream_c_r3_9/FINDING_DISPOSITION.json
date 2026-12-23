@@ -1,0 +1,79 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.finding_disposition.v1",
+  "reviewed_review_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8_independent_review",
+  "reviewed_author_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8",
+  "remediation_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9",
+  "findings": [
+    {
+      "id": "F-C38-IR-001",
+      "severity": "MAJOR",
+      "blocks_acceptance": true,
+      "disposition": "REMEDIATED",
+      "summary": "A7 CI half-width is now computed and gated independently per schedule A and per schedule B; both must pass. Pooled A+B bootstrap remains descriptive only and is not used in per_metric_pass/winner_candidate.",
+      "evidence": [
+        "run_002_impl/run002_analysis.py: per-schedule bootstrap loop sets a7_halfwidth_by_schedule[SCHEDULE_A/B] with ratio_hat/ci_lower/ci_upper/ci_halfwidth_pct/ci_halfwidth_pass and per_metric_pass requires a7_halfwidth_gate_pass (both schedules) and cv_ok",
+        "run_002_impl/tests/test_c_r3_9.py: pooled-pass/schedule-fail mandatory regression and A/B independent pass/fail cases",
+        "SYNTHETIC_TEST_RESULTS.json"
+      ]
+    },
+    {
+      "id": "F-C38-IR-002",
+      "severity": "MODERATE",
+      "blocks_acceptance": true,
+      "disposition": "REMEDIATED",
+      "summary": "holm_alpha and holm_family removed from active config requirements/validation and from emitted comparison metadata. Config rejects legacy holm_alpha/holm_family presence. No Holm/p-value/alpha decision logic added.",
+      "evidence": [
+        "run_002_impl/run002_config.py rejects holm_alpha/holm_family presence and keeps Holm/p-value controls false-only",
+        "run_002_impl/run002_analysis.py no longer emits holm_alpha/holm_family",
+        "run_002_impl/tests/test_c_r3_9.py config rejects legacy fields and output contains no holm_alpha/holm_family/p-values"
+      ]
+    },
+    {
+      "id": "F-C38-IR-003",
+      "severity": "MINOR",
+      "blocks_acceptance": false,
+      "disposition": "REMEDIATED",
+      "summary": "CV_SCHEDULE_ERROR is emitted for missing/malformed schedule median structures in CV evaluation; legacy pooled CV fields retained but explicitly descriptive/non-gating in code/comments and not used by cv_gate_pass/per_metric_pass.",
+      "evidence": [
+        "run_002_impl/run002_analysis.py emits CV_SCHEDULE_ERROR for missing/malformed schedule medians",
+        "CV_A_VALIDATION_AND_ERROR_HANDLING.json"
+      ]
+    },
+    {
+      "id": "F-C38-IR-004",
+      "severity": "MINOR",
+      "blocks_acceptance": false,
+      "disposition": "REMEDIATED",
+      "summary": "paired_bootstrap_ratio_ci defaults to strict_locked=True enforcing B=10000, seed=20261205, alpha=0.05/ci_level 0.95; rejects invalid types/values. Config layer continues to enforce same locked values.",
+      "evidence": [
+        "run_002_impl/run002_stats.py strict_locked checks",
+        "run_002_impl/tests/test_c_r3_9.py rejects unlocked params",
+        "run_002_impl/tests/test_c_r3_8.py updated to use explicit strict_locked=False only for small-resample determinism unit test (documented)"
+      ]
+    },
+    {
+      "id": "F-C38-IR-005",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "disposition": "NOT_APPLICABLE",
+      "summary": "Observation only; no remediation required. Historical test semantic-alignment edits remain narrow and are further documented here (C-R3.9 copy includes minor compatibility updates in c_r3_4 note assertion and c_r3_8 strict_locked test invocation).",
+      "evidence": [
+        "IMPLEMENTATION_CHANGELOG.md",
+        "HISTORICAL_TEST_CHANGE_REVIEW.json context preserved"
+      ]
+    },
+    {
+      "id": "F-C38-IR-006",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "disposition": "PARTIALLY_REMEDIATED",
+      "summary": "Added bounded malformed-input hardening: explicit object/list/type checks for blocks/schedule medians/probes, CV_SCHEDULE_ERROR on malformed schedule medians, bootstrap strict param/type validation. Deep adversarial nested-schema fuzzing not performed; residual risk remains.",
+      "evidence": [
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/run002_stats.py",
+        "run_002_impl/tests/test_c_r3_9.py malformed/nan/inf/duplicate/empty cases",
+        "OUTSTANDING_BLOCKER_REGISTER.json"
+      ]
+    }
+  ]
+}

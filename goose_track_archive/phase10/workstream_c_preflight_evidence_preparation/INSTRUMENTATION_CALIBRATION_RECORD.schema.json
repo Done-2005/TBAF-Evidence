@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phase10.workstream_c.preflight.instrumentation_calibration_record.schema.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "controlling_lock",
+    "runtime_freeze_ref",
+    "components",
+    "overall_result",
+    "review"
+  ],
+  "properties": {
+    "schema": {
+      "const": "phase10.workstream_c.preflight.instrumentation_calibration_record.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TEMPLATE_NOT_PERFORMED",
+        "PERFORMED_PENDING_REVIEW",
+        "APPROVED",
+        "INVALIDATED"
+      ]
+    },
+    "controlling_lock": {
+      "type": "object"
+    },
+    "runtime_freeze_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "components": {
+      "type": "array"
+    },
+    "overall_result": {
+      "type": "string",
+      "enum": [
+        "NOT_PERFORMED",
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "review": {
+      "type": "object"
+    }
+  }
+}

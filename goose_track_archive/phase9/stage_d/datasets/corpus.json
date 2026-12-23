@@ -1,0 +1,1816 @@
+{
+  "name": "stage_d_synth_research_corpus_v1",
+  "generated": "2026-12-03",
+  "seed": 20261203,
+  "note": "Deterministic synthetic research corpus; NOT representative natural-language benchmark. Created for controlled tokenizer/model pipeline comparison.",
+  "docs": [
+    {
+      "id": "doc_0346",
+      "text": "the robot finds a cup because the dog sees a cup."
+    },
+    {
+      "id": "doc_0129",
+      "text": "the cat finds the book because the robot holds a map."
+    },
+    {
+      "id": "doc_0212",
+      "text": "a bird likes the key."
+    },
+    {
+      "id": "doc_0089",
+      "text": "a bird finds the key carefully."
+    },
+    {
+      "id": "doc_0151",
+      "text": "a child sees the book."
+    },
+    {
+      "id": "doc_0095",
+      "text": "the cat moves the key because a child finds the book."
+    },
+    {
+      "id": "doc_0302",
+      "text": "when a child sees the key, the dog moves the key."
+    },
+    {
+      "id": "doc_0080",
+      "text": "a child sees a ball."
+    },
+    {
+      "id": "doc_0083",
+      "text": "when the robot sees a cup, a child likes a map."
+    },
+    {
+      "id": "doc_0125",
+      "text": "a child likes a ball."
+    },
+    {
+      "id": "doc_0142",
+      "text": "a bird likes a ball because a bird holds a cup."
+    },
+    {
+      "id": "doc_0034",
+      "text": "the dog sees the key."
+    },
+    {
+      "id": "doc_0002",
+      "text": "the dog holds a map because the robot holds the book."
+    },
+    {
+      "id": "doc_0246",
+      "text": "the robot finds the key slowly."
+    },
+    {
+      "id": "doc_0225",
+      "text": "a bird finds the key because the cat holds a cup."
+    },
+    {
+      "id": "doc_0237",
+      "text": "the robot holds a cup because the dog moves a ball."
+    },
+    {
+      "id": "doc_0014",
+      "text": "when the cat holds a cup, the cat likes a ball."
+    },
+    {
+      "id": "doc_0118",
+      "text": "when the cat holds a cup, a bird finds the book."
+    },
+    {
+      "id": "doc_0323",
+      "text": "the cat holds a cup because the robot sees the key."
+    },
+    {
+      "id": "doc_0004",
+      "text": "when the dog finds a map, a bird finds a map."
+    },
+    {
+      "id": "doc_0258",
+      "text": "a bird sees a cup quickly."
+    },
+    {
+      "id": "doc_0247",
+      "text": "the cat holds a map because the robot finds the key."
+    },
+    {
+      "id": "doc_0058",
+      "text": "the robot moves a cup."
+    },
+    {
+      "id": "doc_0056",
+      "text": "the dog likes a ball carefully."
+    },
+    {
+      "id": "doc_0159",
+      "text": "the cat likes the key."
+    },
+    {
+      "id": "doc_0344",
+      "text": "a child likes the book quickly."
+    },
+    {
+      "id": "doc_0007",
+      "text": "the cat holds a ball."
+    },
+    {
+      "id": "doc_0016",
+      "text": "the robot moves a map."
+    },
+    {
+      "id": "doc_0235",
+      "text": "the cat likes the key because the dog likes a cup."
+    },
+    {
+      "id": "doc_0134",
+      "text": "the cat finds the book because the robot finds a map."
+    },
+    {
+      "id": "doc_0284",
+      "text": "the dog finds the key slowly."
+    },
+    {
+      "id": "doc_0257",
+      "text": "when the cat likes a ball, the robot sees a ball."
+    },
+    {
+      "id": "doc_0082",
+      "text": "a bird likes the key slowly."
+    },
+    {
+      "id": "doc_0012",
+      "text": "a bird likes a map because a child holds the key."
+    },
+    {
+      "id": "doc_0027",
+      "text": "the dog moves a ball because the dog finds the book."
+    },
+    {
+      "id": "doc_0040",
+      "text": "the dog sees a map because a bird likes a map."
+    },
+    {
+      "id": "doc_0133",
+      "text": "when a child holds a cup, a bird moves a map."
+    },
+    {
+      "id": "doc_0195",
+      "text": "a child holds a ball."
+    },
+    {
+      "id": "doc_0075",
+      "text": "the dog moves a map."
+    },
+    {
+      "id": "doc_0054",
+      "text": "the dog likes a cup."
+    },
+    {
+      "id": "doc_0188",
+      "text": "a child finds the book carefully."
+    },
+    {
+      "id": "doc_0166",
+      "text": "a child finds the book."
+    },
+    {
+      "id": "doc_0239",
+      "text": "the cat moves a ball because a bird moves the book."
+    },
+    {
+      "id": "doc_0070",
+      "text": "when the dog likes a ball, a child sees the key."
+    },
+    {
+      "id": "doc_0139",
+      "text": "when a child holds a cup, the cat likes a map."
+    },
+    {
+      "id": "doc_0065",
+      "text": "when the dog sees the book, a bird holds a cup."
+    },
+    {
+      "id": "doc_0327",
+      "text": "a child sees a map today."
+    },
+    {
+      "id": "doc_0155",
+      "text": "the dog likes a cup."
+    },
+    {
+      "id": "doc_0273",
+      "text": "the robot moves a cup."
+    },
+    {
+      "id": "doc_0194",
+      "text": "a bird moves the book."
+    },
+    {
+      "id": "doc_0164",
+      "text": "a child finds a ball quickly."
+    },
+    {
+      "id": "doc_0062",
+      "text": "the cat finds the key."
+    },
+    {
+      "id": "doc_0357",
+      "text": "the robot finds a map because the dog moves the key."
+    },
+    {
+      "id": "doc_0009",
+      "text": "a child holds the book."
+    },
+    {
+      "id": "doc_0205",
+      "text": "the dog likes a cup."
+    },
+    {
+      "id": "doc_0008",
+      "text": "the dog holds the key because the dog likes the key."
+    },
+    {
+      "id": "doc_0231",
+      "text": "the cat holds a cup."
+    },
+    {
+      "id": "doc_0206",
+      "text": "the robot sees a ball today."
+    },
+    {
+      "id": "doc_0085",
+      "text": "a child holds the key."
+    },
+    {
+      "id": "doc_0135",
+      "text": "the dog likes the book because a bird likes a ball."
+    },
+    {
+      "id": "doc_0266",
+      "text": "the cat finds a cup because a bird moves a map."
+    },
+    {
+      "id": "doc_0120",
+      "text": "the dog likes a cup slowly."
+    },
+    {
+      "id": "doc_0318",
+      "text": "a child likes a map nearby."
+    },
+    {
+      "id": "doc_0050",
+      "text": "a bird likes the book because the cat sees a ball."
+    },
+    {
+      "id": "doc_0256",
+      "text": "a child holds a map today."
+    },
+    {
+      "id": "doc_0117",
+      "text": "a child finds the book slowly."
+    },
+    {
+      "id": "doc_0248",
+      "text": "a bird holds a cup."
+    },
+    {
+      "id": "doc_0022",
+      "text": "the robot likes the key because a child likes a map."
+    },
+    {
+      "id": "doc_0074",
+      "text": "the dog moves the book today."
+    },
+    {
+      "id": "doc_0199",
+      "text": "when the cat holds a cup, the cat sees the book."
+    },
+    {
+      "id": "doc_0307",
+      "text": "the robot holds the book today."
+    },
+    {
+      "id": "doc_0178",
+      "text": "the dog likes a map carefully."
+    },
+    {
+      "id": "doc_0279",
+      "text": "a child likes the key carefully."
+    },
+    {
+      "id": "doc_0086",
+      "text": "a bird holds a cup because a bird holds a ball."
+    },
+    {
+      "id": "doc_0130",
+      "text": "when a bird sees a map, the cat moves the key."
+    },
+    {
+      "id": "doc_0193",
+      "text": "when the cat finds a cup, a bird sees a ball."
+    },
+    {
+      "id": "doc_0061",
+      "text": "the dog likes a ball."
+    },
+    {
+      "id": "doc_0141",
+      "text": "when a child sees a cup, the cat moves a cup."
+    },
+    {
+      "id": "doc_0287",
+      "text": "when a bird finds a map, a child sees the book."
+    },
+    {
+      "id": "doc_0329",
+      "text": "a bird sees a map because the dog moves the book."
+    },
+    {
+      "id": "doc_0111",
+      "text": "a bird finds a cup because the cat likes a ball."
+    },
+    {
+      "id": "doc_0108",
+      "text": "the dog likes the key carefully."
+    },
+    {
+      "id": "doc_0169",
+      "text": "a bird finds the book nearby."
+    },
+    {
+      "id": "doc_0115",
+      "text": "when a bird finds the key, a child finds the key."
+    },
+    {
+      "id": "doc_0010",
+      "text": "when the dog sees a cup, the dog finds the book."
+    },
+    {
+      "id": "doc_0208",
+      "text": "a bird finds a ball."
+    },
+    {
+      "id": "doc_0269",
+      "text": "when the dog moves a cup, a child likes a ball."
+    },
+    {
+      "id": "doc_0057",
+      "text": "a bird holds the book nearby."
+    },
+    {
+      "id": "doc_0345",
+      "text": "the cat sees a ball."
+    },
+    {
+      "id": "doc_0277",
+      "text": "when the dog moves a map, the dog moves the key."
+    },
+    {
+      "id": "doc_0170",
+      "text": "when a child holds the key, the robot sees a cup."
+    },
+    {
+      "id": "doc_0260",
+      "text": "when a bird holds a ball, the dog moves the book."
+    },
+    {
+      "id": "doc_0245",
+      "text": "a bird holds the book."
+    },
+    {
+      "id": "doc_0339",
+      "text": "when a bird likes the key, the cat finds the key."
+    },
+    {
+      "id": "doc_0230",
+      "text": "the cat sees a ball because a child likes a ball."
+    },
+    {
+      "id": "doc_0200",
+      "text": "the cat holds a map slowly."
+    },
+    {
+      "id": "doc_0211",
+      "text": "the dog moves the book."
+    },
+    {
+      "id": "doc_0311",
+      "text": "when the robot moves a cup, the cat sees the book."
+    },
+    {
+      "id": "doc_0332",
+      "text": "a child moves a map because the robot holds the book."
+    },
+    {
+      "id": "doc_0243",
+      "text": "when a child holds the key, the robot likes the book."
+    },
+    {
+      "id": "doc_0128",
+      "text": "the robot sees a map because the cat sees a cup."
+    },
+    {
+      "id": "doc_0163",
+      "text": "when a child finds a cup, the cat likes the book."
+    },
+    {
+      "id": "doc_0149",
+      "text": "when the robot sees the book, a bird moves the book."
+    },
+    {
+      "id": "doc_0270",
+      "text": "the robot holds a cup today."
+    },
+    {
+      "id": "doc_0201",
+      "text": "the dog holds a ball."
+    },
+    {
+      "id": "doc_0051",
+      "text": "when a bird finds a ball, the dog likes the book."
+    },
+    {
+      "id": "doc_0104",
+      "text": "a child moves a map nearby."
+    },
+    {
+      "id": "doc_0303",
+      "text": "the dog sees the key."
+    },
+    {
+      "id": "doc_0325",
+      "text": "a child finds a cup."
+    },
+    {
+      "id": "doc_0355",
+      "text": "the dog sees a ball carefully."
+    },
+    {
+      "id": "doc_0347",
+      "text": "when the robot finds a map, the dog moves a ball."
+    },
+    {
+      "id": "doc_0220",
+      "text": "a bird likes a cup today."
+    },
+    {
+      "id": "doc_0183",
+      "text": "the cat sees the book nearby."
+    },
+    {
+      "id": "doc_0103",
+      "text": "a child finds a cup."
+    },
+    {
+      "id": "doc_0078",
+      "text": "the robot holds a cup."
+    },
+    {
+      "id": "doc_0265",
+      "text": "a bird likes a map quickly."
+    },
+    {
+      "id": "doc_0198",
+      "text": "a bird sees the book quickly."
+    },
+    {
+      "id": "doc_0255",
+      "text": "the robot sees the key."
+    },
+    {
+      "id": "doc_0154",
+      "text": "the cat sees a cup nearby."
+    },
+    {
+      "id": "doc_0099",
+      "text": "a bird moves a cup quickly."
+    },
+    {
+      "id": "doc_0069",
+      "text": "the robot finds a map quickly."
+    },
+    {
+      "id": "doc_0356",
+      "text": "the dog finds the key slowly."
+    },
+    {
+      "id": "doc_0172",
+      "text": "the cat moves a cup because the dog likes the key."
+    },
+    {
+      "id": "doc_0098",
+      "text": "the dog sees a map."
+    },
+    {
+      "id": "doc_0216",
+      "text": "the dog moves a map today."
+    },
+    {
+      "id": "doc_0351",
+      "text": "a bird moves a ball because a bird holds a cup."
+    },
+    {
+      "id": "doc_0191",
+      "text": "the cat likes a cup."
+    },
+    {
+      "id": "doc_0152",
+      "text": "a child finds a map."
+    },
+    {
+      "id": "doc_0066",
+      "text": "the cat sees a map."
+    },
+    {
+      "id": "doc_0324",
+      "text": "a child sees a ball today."
+    },
+    {
+      "id": "doc_0076",
+      "text": "the robot finds the key."
+    },
+    {
+      "id": "doc_0300",
+      "text": "the dog likes a map."
+    },
+    {
+      "id": "doc_0204",
+      "text": "the cat moves a map because a child holds a ball."
+    },
+    {
+      "id": "doc_0310",
+      "text": "the dog finds a map."
+    },
+    {
+      "id": "doc_0312",
+      "text": "the robot sees the book."
+    },
+    {
+      "id": "doc_0005",
+      "text": "the robot sees a ball."
+    },
+    {
+      "id": "doc_0132",
+      "text": "a bird moves a ball carefully."
+    },
+    {
+      "id": "doc_0192",
+      "text": "when a child moves the key, the robot holds a ball."
+    },
+    {
+      "id": "doc_0146",
+      "text": "when the robot moves the book, a bird moves the book."
+    },
+    {
+      "id": "doc_0207",
+      "text": "when the cat moves a ball, the dog sees the book."
+    },
+    {
+      "id": "doc_0171",
+      "text": "a bird holds a cup because the dog moves the key."
+    },
+    {
+      "id": "doc_0213",
+      "text": "the dog sees a map."
+    },
+    {
+      "id": "doc_0036",
+      "text": "a child likes the key nearby."
+    },
+    {
+      "id": "doc_0338",
+      "text": "a child sees the key because the dog sees the key."
+    },
+    {
+      "id": "doc_0079",
+      "text": "a bird holds a cup today."
+    },
+    {
+      "id": "doc_0181",
+      "text": "the robot moves the book."
+    },
+    {
+      "id": "doc_0122",
+      "text": "a bird likes a map because the robot holds a ball."
+    },
+    {
+      "id": "doc_0119",
+      "text": "a bird holds a map slowly."
+    },
+    {
+      "id": "doc_0210",
+      "text": "the cat finds the book because a child holds the book."
+    },
+    {
+      "id": "doc_0251",
+      "text": "when a child sees the book, the dog holds the key."
+    },
+    {
+      "id": "doc_0281",
+      "text": "a bird sees a cup."
+    },
+    {
+      "id": "doc_0121",
+      "text": "a bird sees a ball today."
+    },
+    {
+      "id": "doc_0224",
+      "text": "the dog finds the key nearby."
+    },
+    {
+      "id": "doc_0088",
+      "text": "the robot likes a ball because the cat sees the book."
+    },
+    {
+      "id": "doc_0064",
+      "text": "the robot finds the book."
+    },
+    {
+      "id": "doc_0359",
+      "text": "a bird sees the key because the dog likes the book."
+    },
+    {
+      "id": "doc_0309",
+      "text": "the dog likes the key."
+    },
+    {
+      "id": "doc_0161",
+      "text": "the dog finds a cup."
+    },
+    {
+      "id": "doc_0278",
+      "text": "when the dog finds the book, a bird finds the key."
+    },
+    {
+      "id": "doc_0018",
+      "text": "a child finds a cup."
+    },
+    {
+      "id": "doc_0006",
+      "text": "a child finds the book."
+    },
+    {
+      "id": "doc_0315",
+      "text": "the robot finds a cup slowly."
+    },
+    {
+      "id": "doc_0093",
+      "text": "when the cat holds a ball, a bird likes the book."
+    },
+    {
+      "id": "doc_0326",
+      "text": "a bird sees a map."
+    },
+    {
+      "id": "doc_0137",
+      "text": "when a bird finds a cup, the cat likes the book."
+    },
+    {
+      "id": "doc_0275",
+      "text": "the robot sees a ball."
+    },
+    {
+      "id": "doc_0348",
+      "text": "the dog moves a map quickly."
+    },
+    {
+      "id": "doc_0000",
+      "text": "when the dog sees the book, a bird finds a ball."
+    },
+    {
+      "id": "doc_0182",
+      "text": "a bird sees the key nearby."
+    },
+    {
+      "id": "doc_0308",
+      "text": "a child moves a map because the dog moves a ball."
+    },
+    {
+      "id": "doc_0336",
+      "text": "the dog finds a map."
+    },
+    {
+      "id": "doc_0087",
+      "text": "the cat likes the key."
+    },
+    {
+      "id": "doc_0028",
+      "text": "the dog sees a map quickly."
+    },
+    {
+      "id": "doc_0290",
+      "text": "a child finds the book today."
+    },
+    {
+      "id": "doc_0112",
+      "text": "the robot moves the book."
+    },
+    {
+      "id": "doc_0053",
+      "text": "the robot holds a cup."
+    },
+    {
+      "id": "doc_0017",
+      "text": "the dog likes a map quickly."
+    },
+    {
+      "id": "doc_0352",
+      "text": "a bird holds the key because a child sees the key."
+    },
+    {
+      "id": "doc_0249",
+      "text": "the robot sees a map."
+    },
+    {
+      "id": "doc_0184",
+      "text": "a child holds the book."
+    },
+    {
+      "id": "doc_0162",
+      "text": "when a child sees the key, a child moves the key."
+    },
+    {
+      "id": "doc_0341",
+      "text": "a bird likes a cup because the dog sees the key."
+    },
+    {
+      "id": "doc_0026",
+      "text": "a bird moves a ball."
+    },
+    {
+      "id": "doc_0186",
+      "text": "the dog moves the key."
+    },
+    {
+      "id": "doc_0240",
+      "text": "a bird moves a map because the robot sees the key."
+    },
+    {
+      "id": "doc_0264",
+      "text": "a bird holds the key today."
+    },
+    {
+      "id": "doc_0241",
+      "text": "the robot sees a map."
+    },
+    {
+      "id": "doc_0143",
+      "text": "the robot finds the book nearby."
+    },
+    {
+      "id": "doc_0227",
+      "text": "a bird finds a ball because the cat sees the key."
+    },
+    {
+      "id": "doc_0116",
+      "text": "a child sees the book nearby."
+    },
+    {
+      "id": "doc_0013",
+      "text": "the robot finds the book."
+    },
+    {
+      "id": "doc_0244",
+      "text": "a bird moves a cup because the robot finds a map."
+    },
+    {
+      "id": "doc_0173",
+      "text": "when a child sees a map, a bird holds a map."
+    },
+    {
+      "id": "doc_0167",
+      "text": "the cat finds a ball today."
+    },
+    {
+      "id": "doc_0261",
+      "text": "when the cat moves a ball, the dog holds a ball."
+    },
+    {
+      "id": "doc_0131",
+      "text": "when the dog sees the key, a child finds a cup."
+    },
+    {
+      "id": "doc_0176",
+      "text": "the cat moves a ball because a child sees the key."
+    },
+    {
+      "id": "doc_0305",
+      "text": "a bird likes a cup because the cat finds a ball."
+    },
+    {
+      "id": "doc_0081",
+      "text": "a child sees a cup."
+    },
+    {
+      "id": "doc_0144",
+      "text": "a child holds the book because the cat holds the key."
+    },
+    {
+      "id": "doc_0252",
+      "text": "a bird moves a ball."
+    },
+    {
+      "id": "doc_0094",
+      "text": "a child sees a map because the dog sees a map."
+    },
+    {
+      "id": "doc_0136",
+      "text": "a child likes a map because a child likes a map."
+    },
+    {
+      "id": "doc_0107",
+      "text": "the dog likes a map nearby."
+    },
+    {
+      "id": "doc_0283",
+      "text": "a child finds a cup."
+    },
+    {
+      "id": "doc_0001",
+      "text": "when the dog sees a cup, the robot likes the key."
+    },
+    {
+      "id": "doc_0072",
+      "text": "the cat sees a cup carefully."
+    },
+    {
+      "id": "doc_0067",
+      "text": "the dog holds the book quickly."
+    },
+    {
+      "id": "doc_0340",
+      "text": "the robot finds the book."
+    },
+    {
+      "id": "doc_0150",
+      "text": "when the dog moves a map, a child likes a cup."
+    },
+    {
+      "id": "doc_0291",
+      "text": "a bird sees a map."
+    },
+    {
+      "id": "doc_0003",
+      "text": "the cat moves a cup because the cat moves a ball."
+    },
+    {
+      "id": "doc_0306",
+      "text": "when a child holds the key, the robot moves the key."
+    },
+    {
+      "id": "doc_0168",
+      "text": "when a bird holds a map, the cat finds a cup."
+    },
+    {
+      "id": "doc_0219",
+      "text": "the dog finds a ball because a bird moves a ball."
+    },
+    {
+      "id": "doc_0328",
+      "text": "when the dog likes a cup, the robot moves a map."
+    },
+    {
+      "id": "doc_0045",
+      "text": "a child holds the book because the dog likes the key."
+    },
+    {
+      "id": "doc_0021",
+      "text": "when the cat finds the key, the cat moves a ball."
+    },
+    {
+      "id": "doc_0038",
+      "text": "when the dog sees the book, a child holds the book."
+    },
+    {
+      "id": "doc_0059",
+      "text": "the cat moves a map."
+    },
+    {
+      "id": "doc_0097",
+      "text": "when the dog sees a ball, the cat finds the book."
+    },
+    {
+      "id": "doc_0271",
+      "text": "the cat sees the book because the cat sees a map."
+    },
+    {
+      "id": "doc_0091",
+      "text": "the dog likes the book."
+    },
+    {
+      "id": "doc_0106",
+      "text": "the dog moves the book nearby."
+    },
+    {
+      "id": "doc_0180",
+      "text": "the dog finds a ball because a bird moves the book."
+    },
+    {
+      "id": "doc_0296",
+      "text": "when a bird holds a map, the cat moves the book."
+    },
+    {
+      "id": "doc_0304",
+      "text": "the robot finds a ball nearby."
+    },
+    {
+      "id": "doc_0221",
+      "text": "the robot holds the book because the dog finds a cup."
+    },
+    {
+      "id": "doc_0110",
+      "text": "when the dog sees a map, a bird holds a cup."
+    },
+    {
+      "id": "doc_0209",
+      "text": "the cat sees a cup because a bird moves the key."
+    },
+    {
+      "id": "doc_0267",
+      "text": "when the robot likes a ball, the dog sees a map."
+    },
+    {
+      "id": "doc_0226",
+      "text": "the dog moves a cup slowly."
+    },
+    {
+      "id": "doc_0071",
+      "text": "the cat holds a cup because the cat likes a cup."
+    },
+    {
+      "id": "doc_0140",
+      "text": "the cat holds a ball."
+    },
+    {
+      "id": "doc_0102",
+      "text": "a child holds the key."
+    },
+    {
+      "id": "doc_0334",
+      "text": "the dog holds a cup slowly."
+    },
+    {
+      "id": "doc_0042",
+      "text": "the dog holds a map today."
+    },
+    {
+      "id": "doc_0353",
+      "text": "when the robot holds the key, a child sees the book."
+    },
+    {
+      "id": "doc_0293",
+      "text": "the robot moves a map today."
+    },
+    {
+      "id": "doc_0223",
+      "text": "a child moves a cup quickly."
+    },
+    {
+      "id": "doc_0234",
+      "text": "when the cat finds the book, a child sees a cup."
+    },
+    {
+      "id": "doc_0100",
+      "text": "a child finds a ball."
+    },
+    {
+      "id": "doc_0101",
+      "text": "the robot finds a map."
+    },
+    {
+      "id": "doc_0335",
+      "text": "the dog moves a cup because the cat sees a cup."
+    },
+    {
+      "id": "doc_0189",
+      "text": "when a bird finds a cup, a bird finds a cup."
+    },
+    {
+      "id": "doc_0263",
+      "text": "a bird holds a map because a child holds a map."
+    },
+    {
+      "id": "doc_0319",
+      "text": "the dog likes the book because a child sees a ball."
+    },
+    {
+      "id": "doc_0196",
+      "text": "the dog likes the book quickly."
+    },
+    {
+      "id": "doc_0055",
+      "text": "a bird sees a cup because a child sees the key."
+    },
+    {
+      "id": "doc_0015",
+      "text": "when the cat moves a ball, a child sees a cup."
+    },
+    {
+      "id": "doc_0126",
+      "text": "when the cat moves a map, a bird finds a ball."
+    },
+    {
+      "id": "doc_0349",
+      "text": "a bird holds a map nearby."
+    },
+    {
+      "id": "doc_0156",
+      "text": "the robot moves a cup nearby."
+    },
+    {
+      "id": "doc_0043",
+      "text": "when the dog holds the key, the dog sees a ball."
+    },
+    {
+      "id": "doc_0090",
+      "text": "the robot holds the key."
+    },
+    {
+      "id": "doc_0236",
+      "text": "when the cat sees a cup, the cat likes the book."
+    },
+    {
+      "id": "doc_0011",
+      "text": "the dog likes a cup quickly."
+    },
+    {
+      "id": "doc_0177",
+      "text": "a child moves the book nearby."
+    },
+    {
+      "id": "doc_0197",
+      "text": "the cat sees a map nearby."
+    },
+    {
+      "id": "doc_0145",
+      "text": "a child sees a cup today."
+    },
+    {
+      "id": "doc_0228",
+      "text": "the robot moves a map because the cat holds the book."
+    },
+    {
+      "id": "doc_0158",
+      "text": "the cat finds the key because a child sees the book."
+    },
+    {
+      "id": "doc_0330",
+      "text": "the cat holds a ball because a child likes a map."
+    },
+    {
+      "id": "doc_0033",
+      "text": "the cat holds the book quickly."
+    },
+    {
+      "id": "doc_0242",
+      "text": "the dog sees the key because a bird moves the book."
+    },
+    {
+      "id": "doc_0138",
+      "text": "when a bird finds a ball, the robot sees the key."
+    },
+    {
+      "id": "doc_0047",
+      "text": "the robot sees the book."
+    },
+    {
+      "id": "doc_0342",
+      "text": "the dog finds a map."
+    },
+    {
+      "id": "doc_0233",
+      "text": "when the dog holds the key, a child holds the key."
+    },
+    {
+      "id": "doc_0301",
+      "text": "the cat sees the key because the dog moves a cup."
+    },
+    {
+      "id": "doc_0179",
+      "text": "a child finds the key because the dog holds a ball."
+    },
+    {
+      "id": "doc_0174",
+      "text": "when the dog likes a cup, a child sees a map."
+    },
+    {
+      "id": "doc_0331",
+      "text": "the dog likes the book."
+    },
+    {
+      "id": "doc_0039",
+      "text": "when a bird moves a cup, a child sees a map."
+    },
+    {
+      "id": "doc_0020",
+      "text": "a child finds the key because the cat finds a cup."
+    },
+    {
+      "id": "doc_0215",
+      "text": "the robot holds the book because the robot moves the book."
+    },
+    {
+      "id": "doc_0250",
+      "text": "a bird finds a map carefully."
+    },
+    {
+      "id": "doc_0358",
+      "text": "a child finds the book because the robot likes the key."
+    },
+    {
+      "id": "doc_0314",
+      "text": "when a child finds a map, the robot holds a map."
+    },
+    {
+      "id": "doc_0084",
+      "text": "when the robot sees a cup, the dog holds the book."
+    },
+    {
+      "id": "doc_0320",
+      "text": "a bird likes a cup."
+    },
+    {
+      "id": "doc_0262",
+      "text": "when the cat holds a cup, the robot holds the book."
+    },
+    {
+      "id": "doc_0317",
+      "text": "when a bird moves a cup, the dog moves a cup."
+    },
+    {
+      "id": "doc_0354",
+      "text": "the robot moves the book because the dog holds a map."
+    },
+    {
+      "id": "doc_0147",
+      "text": "the dog holds the key because the robot moves the key."
+    },
+    {
+      "id": "doc_0229",
+      "text": "the dog holds a ball because the dog sees a map."
+    },
+    {
+      "id": "doc_0175",
+      "text": "when the robot likes a cup, the robot sees the key."
+    },
+    {
+      "id": "doc_0253",
+      "text": "the cat likes a cup."
+    },
+    {
+      "id": "doc_0268",
+      "text": "when the dog moves the key, a child sees a cup."
+    },
+    {
+      "id": "doc_0294",
+      "text": "the cat moves the book because a child sees the key."
+    },
+    {
+      "id": "doc_0041",
+      "text": "the robot likes the book carefully."
+    },
+    {
+      "id": "doc_0124",
+      "text": "the cat sees a map."
+    },
+    {
+      "id": "doc_0313",
+      "text": "when the dog finds a cup, a child likes the key."
+    },
+    {
+      "id": "doc_0127",
+      "text": "the cat sees a ball."
+    },
+    {
+      "id": "doc_0153",
+      "text": "a child moves a map."
+    },
+    {
+      "id": "doc_0185",
+      "text": "the cat sees a map slowly."
+    },
+    {
+      "id": "doc_0232",
+      "text": "a child likes a ball."
+    },
+    {
+      "id": "doc_0238",
+      "text": "a bird finds a cup slowly."
+    },
+    {
+      "id": "doc_0160",
+      "text": "the cat finds a cup because a child sees a cup."
+    },
+    {
+      "id": "doc_0218",
+      "text": "a bird holds the book today."
+    },
+    {
+      "id": "doc_0272",
+      "text": "the cat sees a ball because the robot moves a ball."
+    },
+    {
+      "id": "doc_0254",
+      "text": "the cat likes the book because the cat holds a map."
+    },
+    {
+      "id": "doc_0105",
+      "text": "a bird likes the book because the robot moves the key."
+    },
+    {
+      "id": "doc_0337",
+      "text": "the cat finds the key slowly."
+    },
+    {
+      "id": "doc_0288",
+      "text": "the dog finds the key quickly."
+    },
+    {
+      "id": "doc_0032",
+      "text": "a child sees a cup."
+    },
+    {
+      "id": "doc_0280",
+      "text": "when the cat holds the key, the robot finds a ball."
+    },
+    {
+      "id": "doc_0049",
+      "text": "a child likes a map today."
+    },
+    {
+      "id": "doc_0190",
+      "text": "the robot sees the book."
+    },
+    {
+      "id": "doc_0096",
+      "text": "the cat likes a map because a child finds the book."
+    },
+    {
+      "id": "doc_0316",
+      "text": "a child moves a map."
+    },
+    {
+      "id": "doc_0297",
+      "text": "the cat finds the book nearby."
+    },
+    {
+      "id": "doc_0052",
+      "text": "a child likes the key."
+    },
+    {
+      "id": "doc_0092",
+      "text": "a child moves a cup slowly."
+    },
+    {
+      "id": "doc_0286",
+      "text": "the cat moves a map because a child finds the book."
+    },
+    {
+      "id": "doc_0157",
+      "text": "the cat finds the book because a child holds the book."
+    },
+    {
+      "id": "doc_0292",
+      "text": "a bird sees a cup because a bird moves a cup."
+    },
+    {
+      "id": "doc_0060",
+      "text": "when the cat sees the key, a child holds the book."
+    },
+    {
+      "id": "doc_0276",
+      "text": "the robot holds a cup."
+    },
+    {
+      "id": "doc_0073",
+      "text": "when the cat sees the key, a bird finds a cup."
+    },
+    {
+      "id": "doc_0343",
+      "text": "the cat finds a map."
+    },
+    {
+      "id": "doc_0148",
+      "text": "the dog sees a ball."
+    },
+    {
+      "id": "doc_0068",
+      "text": "the dog holds a map."
+    },
+    {
+      "id": "doc_0285",
+      "text": "when a bird holds the book, a child sees the book."
+    },
+    {
+      "id": "doc_0023",
+      "text": "the robot moves a ball."
+    },
+    {
+      "id": "doc_0113",
+      "text": "the robot moves a cup."
+    },
+    {
+      "id": "doc_0025",
+      "text": "a child holds a map because a child sees a map."
+    },
+    {
+      "id": "doc_0203",
+      "text": "a bird sees a cup because a child likes the book."
+    },
+    {
+      "id": "doc_0299",
+      "text": "the dog sees a cup because a child finds the book."
+    },
+    {
+      "id": "doc_0295",
+      "text": "when the cat moves the key, a child sees a map."
+    },
+    {
+      "id": "doc_0031",
+      "text": "a child moves a cup because the robot finds a cup."
+    },
+    {
+      "id": "doc_0350",
+      "text": "when a child sees a cup, the dog likes a cup."
+    },
+    {
+      "id": "doc_0321",
+      "text": "the robot likes the key because a bird likes a cup."
+    },
+    {
+      "id": "doc_0322",
+      "text": "when the cat finds a ball, a bird holds a ball."
+    },
+    {
+      "id": "doc_0114",
+      "text": "a child holds a ball because the robot sees the book."
+    },
+    {
+      "id": "doc_0063",
+      "text": "the cat sees the book because the robot sees the key."
+    },
+    {
+      "id": "doc_0289",
+      "text": "when a child finds the book, the dog moves the book."
+    },
+    {
+      "id": "doc_0030",
+      "text": "the cat likes the key nearby."
+    },
+    {
+      "id": "doc_0217",
+      "text": "when the cat holds the book, the dog finds a ball."
+    },
+    {
+      "id": "doc_0282",
+      "text": "a bird moves a ball nearby."
+    },
+    {
+      "id": "doc_0046",
+      "text": "the robot likes the key."
+    },
+    {
+      "id": "doc_0123",
+      "text": "the robot moves the key because the cat sees a cup."
+    },
+    {
+      "id": "doc_0035",
+      "text": "when the dog holds a map, the dog finds the key."
+    },
+    {
+      "id": "doc_0214",
+      "text": "a bird moves a cup slowly."
+    },
+    {
+      "id": "doc_0222",
+      "text": "the cat sees a cup because a child likes the key."
+    },
+    {
+      "id": "doc_0044",
+      "text": "the dog likes a ball."
+    },
+    {
+      "id": "doc_0019",
+      "text": "the robot moves a cup today."
+    },
+    {
+      "id": "doc_0109",
+      "text": "the robot finds a cup."
+    },
+    {
+      "id": "doc_0259",
+      "text": "a bird likes the book because a child likes a cup."
+    },
+    {
+      "id": "doc_0029",
+      "text": "the dog likes the key because the cat moves a cup."
+    },
+    {
+      "id": "doc_0298",
+      "text": "the robot holds a ball because a bird sees the book."
+    },
+    {
+      "id": "doc_0187",
+      "text": "when the cat holds a cup, a bird moves the key."
+    },
+    {
+      "id": "doc_0048",
+      "text": "when the cat finds the book, a child likes the book."
+    },
+    {
+      "id": "doc_0274",
+      "text": "a child finds the key."
+    },
+    {
+      "id": "doc_0037",
+      "text": "a bird finds the key because the cat sees the book."
+    },
+    {
+      "id": "doc_0024",
+      "text": "a bird finds the key because the cat holds a cup."
+    },
+    {
+      "id": "doc_0333",
+      "text": "a child holds the book."
+    },
+    {
+      "id": "doc_0202",
+      "text": "the robot sees the book today."
+    },
+    {
+      "id": "doc_0077",
+      "text": "the cat moves a map."
+    },
+    {
+      "id": "doc_0165",
+      "text": "when the cat finds a map, a bird finds a cup."
+    }
+  ],
+  "split": {
+    "train": [
+      "doc_0346",
+      "doc_0129",
+      "doc_0212",
+      "doc_0089",
+      "doc_0151",
+      "doc_0095",
+      "doc_0302",
+      "doc_0080",
+      "doc_0083",
+      "doc_0125",
+      "doc_0142",
+      "doc_0034",
+      "doc_0002",
+      "doc_0246",
+      "doc_0225",
+      "doc_0237",
+      "doc_0014",
+      "doc_0118",
+      "doc_0323",
+      "doc_0004",
+      "doc_0258",
+      "doc_0247",
+      "doc_0058",
+      "doc_0056",
+      "doc_0159",
+      "doc_0344",
+      "doc_0007",
+      "doc_0016",
+      "doc_0235",
+      "doc_0134",
+      "doc_0284",
+      "doc_0257",
+      "doc_0082",
+      "doc_0012",
+      "doc_0027",
+      "doc_0040",
+      "doc_0133",
+      "doc_0195",
+      "doc_0075",
+      "doc_0054",
+      "doc_0188",
+      "doc_0166",
+      "doc_0239",
+      "doc_0070",
+      "doc_0139",
+      "doc_0065",
+      "doc_0327",
+      "doc_0155",
+      "doc_0273",
+      "doc_0194",
+      "doc_0164",
+      "doc_0062",
+      "doc_0357",
+      "doc_0009",
+      "doc_0205",
+      "doc_0008",
+      "doc_0231",
+      "doc_0206",
+      "doc_0085",
+      "doc_0135",
+      "doc_0266",
+      "doc_0120",
+      "doc_0318",
+      "doc_0050",
+      "doc_0256",
+      "doc_0117",
+      "doc_0248",
+      "doc_0022",
+      "doc_0074",
+      "doc_0199",
+      "doc_0307",
+      "doc_0178",
+      "doc_0279",
+      "doc_0086",
+      "doc_0130",
+      "doc_0193",
+      "doc_0061",
+      "doc_0141",
+      "doc_0287",
+      "doc_0329",
+      "doc_0111",
+      "doc_0108",
+      "doc_0169",
+      "doc_0115",
+      "doc_0010",
+      "doc_0208",
+      "doc_0269",
+      "doc_0057",
+      "doc_0345",
+      "doc_0277",
+      "doc_0170",
+      "doc_0260",
+      "doc_0245",
+      "doc_0339",
+      "doc_0230",
+      "doc_0200",
+      "doc_0211",
+      "doc_0311",
+      "doc_0332",
+      "doc_0243",
+      "doc_0128",
+      "doc_0163",
+      "doc_0149",
+      "doc_0270",
+      "doc_0201",
+      "doc_0051",
+      "doc_0104",
+      "doc_0303",
+      "doc_0325",
+      "doc_0355",
+      "doc_0347",
+      "doc_0220",
+      "doc_0183",
+      "doc_0103",
+      "doc_0078",
+      "doc_0265",
+      "doc_0198",
+      "doc_0255",
+      "doc_0154",
+      "doc_0099",
+      "doc_0069",
+      "doc_0356",
+      "doc_0172",
+      "doc_0098",
+      "doc_0216",
+      "doc_0351",
+      "doc_0191",
+      "doc_0152",
+      "doc_0066",
+      "doc_0324",
+      "doc_0076",
+      "doc_0300",
+      "doc_0204",
+      "doc_0310",
+      "doc_0312",
+      "doc_0005",
+      "doc_0132",
+      "doc_0192",
+      "doc_0146",
+      "doc_0207",
+      "doc_0171",
+      "doc_0213",
+      "doc_0036",
+      "doc_0338",
+      "doc_0079",
+      "doc_0181",
+      "doc_0122",
+      "doc_0119",
+      "doc_0210",
+      "doc_0251",
+      "doc_0281",
+      "doc_0121",
+      "doc_0224",
+      "doc_0088",
+      "doc_0064",
+      "doc_0359",
+      "doc_0309",
+      "doc_0161",
+      "doc_0278",
+      "doc_0018",
+      "doc_0006",
+      "doc_0315",
+      "doc_0093",
+      "doc_0326",
+      "doc_0137",
+      "doc_0275",
+      "doc_0348",
+      "doc_0000",
+      "doc_0182",
+      "doc_0308",
+      "doc_0336",
+      "doc_0087",
+      "doc_0028",
+      "doc_0290",
+      "doc_0112",
+      "doc_0053",
+      "doc_0017",
+      "doc_0352",
+      "doc_0249",
+      "doc_0184",
+      "doc_0162",
+      "doc_0341",
+      "doc_0026",
+      "doc_0186",
+      "doc_0240",
+      "doc_0264",
+      "doc_0241",
+      "doc_0143",
+      "doc_0227",
+      "doc_0116",
+      "doc_0013",
+      "doc_0244",
+      "doc_0173",
+      "doc_0167",
+      "doc_0261",
+      "doc_0131",
+      "doc_0176",
+      "doc_0305",
+      "doc_0081",
+      "doc_0144",
+      "doc_0252",
+      "doc_0094",
+      "doc_0136",
+      "doc_0107",
+      "doc_0283",
+      "doc_0001",
+      "doc_0072",
+      "doc_0067",
+      "doc_0340",
+      "doc_0150",
+      "doc_0291",
+      "doc_0003",
+      "doc_0306",
+      "doc_0168",
+      "doc_0219",
+      "doc_0328",
+      "doc_0045",
+      "doc_0021",
+      "doc_0038",
+      "doc_0059",
+      "doc_0097",
+      "doc_0271",
+      "doc_0091",
+      "doc_0106",
+      "doc_0180",
+      "doc_0296",
+      "doc_0304",
+      "doc_0221",
+      "doc_0110",
+      "doc_0209",
+      "doc_0267",
+      "doc_0226",
+      "doc_0071",
+      "doc_0140",
+      "doc_0102",
+      "doc_0334",
+      "doc_0042",
+      "doc_0353",
+      "doc_0293",
+      "doc_0223",
+      "doc_0234",
+      "doc_0100",
+      "doc_0101",
+      "doc_0335",
+      "doc_0189",
+      "doc_0263",
+      "doc_0319",
+      "doc_0196",
+      "doc_0055",
+      "doc_0015",
+      "doc_0126"
+    ],
+    "val": [
+      "doc_0349",
+      "doc_0156",
+      "doc_0043",
+      "doc_0090",
+      "doc_0236",
+      "doc_0011",
+      "doc_0177",
+      "doc_0197",
+      "doc_0145",
+      "doc_0228",
+      "doc_0158",
+      "doc_0330",
+      "doc_0033",
+      "doc_0242",
+      "doc_0138",
+      "doc_0047",
+      "doc_0342",
+      "doc_0233",
+      "doc_0301",
+      "doc_0179",
+      "doc_0174",
+      "doc_0331",
+      "doc_0039",
+      "doc_0020",
+      "doc_0215",
+      "doc_0250",
+      "doc_0358",
+      "doc_0314",
+      "doc_0084",
+      "doc_0320",
+      "doc_0262",
+      "doc_0317",
+      "doc_0354",
+      "doc_0147",
+      "doc_0229",
+      "doc_0175",
+      "doc_0253",
+      "doc_0268",
+      "doc_0294",
+      "doc_0041",
+      "doc_0124",
+      "doc_0313",
+      "doc_0127",
+      "doc_0153",
+      "doc_0185",
+      "doc_0232",
+      "doc_0238",
+      "doc_0160",
+      "doc_0218",
+      "doc_0272",
+      "doc_0254",
+      "doc_0105",
+      "doc_0337",
+      "doc_0288"
+    ],
+    "test": [
+      "doc_0032",
+      "doc_0280",
+      "doc_0049",
+      "doc_0190",
+      "doc_0096",
+      "doc_0316",
+      "doc_0297",
+      "doc_0052",
+      "doc_0092",
+      "doc_0286",
+      "doc_0157",
+      "doc_0292",
+      "doc_0060",
+      "doc_0276",
+      "doc_0073",
+      "doc_0343",
+      "doc_0148",
+      "doc_0068",
+      "doc_0285",
+      "doc_0023",
+      "doc_0113",
+      "doc_0025",
+      "doc_0203",
+      "doc_0299",
+      "doc_0295",
+      "doc_0031",
+      "doc_0350",
+      "doc_0321",
+      "doc_0322",
+      "doc_0114",
+      "doc_0063",
+      "doc_0289",
+      "doc_0030",
+      "doc_0217",
+      "doc_0282",
+      "doc_0046",
+      "doc_0123",
+      "doc_0035",
+      "doc_0214",
+      "doc_0222",
+      "doc_0044",
+      "doc_0019",
+      "doc_0109",
+      "doc_0259",
+      "doc_0029",
+      "doc_0298",
+      "doc_0187",
+      "doc_0048",
+      "doc_0274",
+      "doc_0037",
+      "doc_0024",
+      "doc_0333",
+      "doc_0202",
+      "doc_0077",
+      "doc_0165"
+    ]
+  }
+}

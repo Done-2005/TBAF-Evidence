@@ -1,0 +1,25 @@
+{
+  "generated": "2026-12-04T07:38:14.654906+05:30",
+  "corpus": {
+    "id": "stage_d_synth_research_corpus_v1",
+    "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "seed": 20261203,
+    "generated_date": "2026-12-03",
+    "note": "Deterministic synthetic research corpus; NOT representative natural-language benchmark. Created for controlled tokenizer/model pipeline comparison.",
+    "split_hashes": {
+      "train": "91619bc00ebaaea443130c4be3cebe415c5e4f92c95a76d25471508cbf4c29a7",
+      "val": "614bed1deabc8f04f5d9900b1a05f463ed8ff2f36551a82d46bb6e882e0a33d8",
+      "test": "81acaabbfdb99a454fb452a02e0959bf3502220562d546e172f5f09e050aaeea"
+    },
+    "leakage": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "interchange_manifest": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json",
+    "sha256": "ddb09b2767adfca778b11b36adc2efefc4807490b6df3a1d8a756d07091c35c0"
+  },
+  "preservation": "Original Stage D corpus and interchange files preserved; no silent replacement."
+}

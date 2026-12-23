@@ -1,0 +1,153 @@
+{
+  "schema": "phase10.c_r3.static_validation_report.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "overall_pass": true,
+  "checks": [
+    {
+      "check": "amendment_conditions_sha256_bound",
+      "pass": true,
+      "detail": "cond_sha256=e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e"
+    },
+    {
+      "check": "all_45_conditions_present",
+      "pass": true,
+      "detail": "count=45 unique=45"
+    },
+    {
+      "check": "cond_02_02_pending_execution",
+      "pass": true,
+      "detail": "COND-02-02 remains PENDING_EXECUTION"
+    },
+    {
+      "check": "pilot_artifact_not_created",
+      "pass": true,
+      "detail": "no pilot artifact"
+    },
+    {
+      "check": "od05_resolved_documentary",
+      "pass": true,
+      "detail": "RESOLVED_BY_C_R3_POLICY_DECISION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "check": "od08_resolved_documentary",
+      "pass": true,
+      "detail": "RESOLVED_BY_C_R3_POLICY_DECISION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "check": "blk07_present",
+      "pass": true,
+      "detail": "present"
+    },
+    {
+      "check": "plan_lock_binds_conditions_hash",
+      "pass": true,
+      "detail": "bound"
+    },
+    {
+      "check": "plan_lock_no_execution_authorization",
+      "pass": true,
+      "detail": "false"
+    },
+    {
+      "check": "historical_manifests_unchanged",
+      "pass": true,
+      "detail": "all match before/after"
+    },
+    {
+      "check": "lock_pending_conditions_have_disposition",
+      "pass": true,
+      "detail": "all lock-pending have closure disposition"
+    },
+    {
+      "check": "execution_pending_conditions_remain_open",
+      "pass": true,
+      "detail": "execution pending remain open"
+    },
+    {
+      "check": "no_run_002_artifacts",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "check": "no_historical_manifests_modified",
+      "pass": true,
+      "detail": "C-R3 wrote only under workstream_c_r3"
+    }
+  ],
+  "historical_manifest_verification": {
+    "before": {
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_MANIFEST.sha256": {
+        "entries": 17,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_MANIFEST.sha256": {
+        "entries": 10,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256": {
+        "entries": 11,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256": {
+        "entries": 326,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256": {
+        "entries": 6,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256": {
+        "entries": 5,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.sha256": {
+        "entries": 19,
+        "bad": [],
+        "all_match": true
+      }
+    },
+    "after": {
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_MANIFEST.sha256": {
+        "entries": 17,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_MANIFEST.sha256": {
+        "entries": 10,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256": {
+        "entries": 11,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256": {
+        "entries": 326,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256": {
+        "entries": 6,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256": {
+        "entries": 5,
+        "bad": [],
+        "all_match": true
+      },
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.sha256": {
+        "entries": 19,
+        "bad": [],
+        "all_match": true
+      }
+    }
+  }
+}

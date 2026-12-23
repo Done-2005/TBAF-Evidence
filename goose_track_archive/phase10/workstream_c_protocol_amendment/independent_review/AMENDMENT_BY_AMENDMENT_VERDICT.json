@@ -1,0 +1,242 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.amendment_by_amendment_verdict.v1",
+  "review_id": "C-R2-IR-01",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "reviewed_verdict": "C_R2_AMENDMENT_READY_FOR_INDEPENDENT_REVIEW",
+  "review_verdict": "C_R2_REVISION_REQUIRED",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "verdict_vocabulary": {
+    "ACCEPT": "Technically sound, sufficiently specified and suitable for pre-launch locking without a required correction.",
+    "ACCEPT_WITH_CONDITIONS": "Directionally sound, but a named condition must be satisfied before the amendment is lock-ready or before execution.",
+    "REJECT": "Not technically sound or contrary to the controlling protocol; must not be implemented.",
+    "INSUFFICIENT_EVIDENCE": "The amendment cannot be judged from the available evidence."
+  },
+  "amendments": [
+    {
+      "id": "AMD-01",
+      "title": "Batch sub-millisecond cells into timed units of at least 50 ms",
+      "c_r2_disposition": "ACCEPT",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "A_measurement_granularity",
+      "rationale": "The timed-unit approach is technically sound and directly addresses the sub-millisecond timing noise documented in C-R1. Batching identical stateless calls changes the aggregation window, not the tokenizer work, and the per-call derivation is reproducible. However, the amendment relaxes the original per-metric CV rule through AC-01e, omits a minimum measured-unit count, and does not derive the unit/block budget from a pilot variance decomposition.",
+      "finding_ids": ["F-02", "F-03", "F-15"],
+      "conditions": [
+        "Replace AC-01e with a per-metric uncertainty gate; the 80% aggregate may be descriptive only.",
+        "Add a minimum measured timed-unit count per block and per cell, or a pilot-based rule that guarantees a within-block variance estimate.",
+        "Label all COARSE cells and exclude them from the winner family unless the achieved unit duration supports the target.",
+        "Freeze K, the unit target, the cap and the unit budget in the plan lock before measurement."
+      ],
+      "positive_findings": [
+        "Preflight calibration and immutable K are correctly specified.",
+        "The per-call derivation is auditable from unit_start_ns, unit_end_ns and call_count.",
+        "The 10 ms hard floor is a useful invalidation rule."
+      ],
+      "residual_risk": "If K is calibrated after seeing results, it becomes a result-dependent knob. The preflight-only rule must be enforced by the plan lock and reviewed."
+    },
+    {
+      "id": "AMD-02",
+      "title": "Block-level hierarchical statistics with explicit between-process variance",
+      "c_r2_disposition": "ACCEPT",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "B_between_process_variance",
+      "rationale": "Treating the worker process as a random effect is the correct remedy for the pseudoreplication that produced the 108/108 CV failures. The model, block bootstrap and ICC decomposition are appropriate. The amendment is incomplete because it does not define the cross-tokenizer ratio estimator or the block pairing, and the minimum block counts are floors rather than pilot-derived power calculations.",
+      "finding_ids": ["F-04", "F-05", "F-06", "F-07", "F-15"],
+      "conditions": [
+        "Define the cross-tokenizer ratio estimand, the AB/BA or other block pairing, and the paired block-bootstrap CI.",
+        "Derive B from a preflight tau^2/sigma^2 estimate; treat 5/8 as absolute minima only.",
+        "Report uncertainty for tau^2 and sigma^2 (or at least ICC) rather than point estimates alone.",
+        "Add explicit preservation rows for the original fixed seed, corpus order and interleaved/randomized schedule.",
+        "Reclassify OD-08 (block and unit budget) as blocking for plan-lock readiness."
+      ],
+      "positive_findings": [
+        "The model directly separates between-block and within-block variance.",
+        "The block bootstrap resamples independent blocks, not pseudoreplicates.",
+        "The 10% rule is correctly moved to the block-level estimate.",
+        "No pooling across run_001 and run_002 is explicitly forbidden."
+      ],
+      "residual_risk": "With 5-8 blocks, tau^2 and the bootstrap CI are unstable. The pilot and the underpowered label are essential; without them the model may be correct but still uninformative."
+    },
+    {
+      "id": "AMD-03",
+      "title": "Define warm-process state and bounded call-count policy",
+      "c_r2_disposition": "ACCEPT_WITH_CONDITIONS",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "B_between_process_variance",
+      "rationale": "Separating steady-state from fresh-process warm measurement is the right response to the 1.63x and 2.43x between-block differences in run_001. The two-mode design and the drift probe are sound. The conditions are not enumerated in the disposition, the numeric drift threshold is not set, and the primary-mode choice (OD-05) is marked non-blocking even though it changes the reported number.",
+      "finding_ids": ["F-01", "F-06"],
+      "conditions": [
+        "Add an explicit conditions array with testable predicates for the warm-mode acceptance.",
+        "Set a numeric drift threshold and a decision rule (for example > 10% reference-call change from first to last probe) and freeze it.",
+        "Resolve the primary-mode choice (OD-05) before the plan lock and reclassify it as blocking for lock readiness.",
+        "Define R_max, the probe interval n, and the wall-time cap.",
+        "Require both modes to be reported where the cap allows and forbid mixing them in any estimate."
+      ],
+      "positive_findings": [
+        "The reference-call probe is a sound way to detect drift without relying on the tokenizer under test.",
+        "FRESH_PROCESS_WARM is the correct conservative estimand for state-sensitive large cells.",
+        "Mode is treated as a fixed factor, preventing conflation."
+      ],
+      "residual_risk": "The term 'FRESH_PROCESS_WARM' is internally contradictory (a fresh process is not warm); it should be defined explicitly to avoid misinterpretation. This is a naming clarity issue, not a design rejection."
+    },
+    {
+      "id": "AMD-04",
+      "title": "Environment eligibility gate: quiet window, fixed frequency, process exclusion",
+      "c_r2_disposition": "ACCEPT_WITH_CONDITIONS",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "C_environment_eligibility",
+      "rationale": "A hard pre-launch gate is necessary and the 5%/8%/10% idle thresholds are a material improvement over the 23% idle baseline. The failure handling is honest. The gate is not fully enforceable because High Performance is accepted as fixed-frequency, the during-run ceiling is looser than the pre-launch gate, and harness/AV/sync activity has no measurable detection threshold.",
+      "finding_ids": ["F-01", "F-08", "F-09", "F-10"],
+      "conditions": [
+        "Add an explicit conditions array with testable predicates for environment eligibility.",
+        "Require a genuinely fixed-frequency plan, or record effective clock, turbo state and throttle events and apply a stability tolerance.",
+        "Align the during-run CPU ceiling with the pre-launch standard, or pre-register and justify a band.",
+        "Define the harness/AV/sync detection method and the numeric activity thresholds that fail the gate.",
+        "Retain the failure consequence: no launch, or DESCRIPTIVE_ONLY with no performance claim."
+      ],
+      "positive_findings": [
+        "The 120 s observation and 5%/8%/10% limits are objective and measurable.",
+        "The process snapshot and exclusions are the right control set.",
+        "Host substitution is constrained to the same CPU class and frequency policy.",
+        "run_001 is correctly left as a descriptive run, not retroactively declared ineligible."
+      ],
+      "residual_risk": "A quiet host may be unavailable. That is an execution blocker (BLK-03), not a defect in the gate itself. The gate must not be relaxed after seeing results."
+    },
+    {
+      "id": "AMD-05",
+      "title": "Add license-reviewed natural-language and independent multilingual corpora",
+      "c_r2_disposition": "ACCEPT_WITH_CONDITIONS",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "D_corpus_coverage",
+      "rationale": "The corpus requirements correctly close the C-R1 gaps and explicitly prohibit substitution. The provenance and licence fields are appropriate. The conditions are not enumerated, the longform size/document regime is internally inconsistent, and the traceability matrix does not explicitly preserve the original corpus-ordering and evidence-output requirements. The absence of the corpora is an execution blocker, not a reason to reject the amendment.",
+      "finding_ids": ["F-01", "F-07", "F-13"],
+      "conditions": [
+        "Add an explicit conditions array with testable predicates for corpus acceptance.",
+        "Reconcile the NL-longform minimum size and document regime into a consistent set of predicates.",
+        "Require a licence register and explicit source approval before any download; no download during C-R2.",
+        "Preserve the original same-provenance-class rule for NL-small and NL-medium, and the same-input rule for both tokenizers.",
+        "Declare any missing slice NOT_AVAILABLE and remove the corresponding claim; substitution is prohibited."
+      ],
+      "positive_findings": [
+        "The slice set covers NL-small, NL-medium, NL-longform, multilingual and code/mixed.",
+        "The licence allowlist and provenance fields are specified.",
+        "The synthetic corpus is retained as a separately labelled control class.",
+        "No natural-language claim can be supported by synthetic-derived text."
+      ],
+      "residual_risk": "Licence compatibility and corpus representativeness remain reviewer judgements. The amendment can be accepted as a specification while execution remains blocked by BLK-01 and BLK-02."
+    },
+    {
+      "id": "AMD-06",
+      "title": "Add optional validated tokenizer-isolated instrumentation as a secondary metric",
+      "c_r2_disposition": "ACCEPT_WITH_CONDITIONS",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "E_instrumentation",
+      "rationale": "The primary/secondary hierarchy is correct and the labels are appropriately conservative: process_time is attributed, tracemalloc is Python-only, and RSS delta is not tokenizer-isolated. The amendment is not fully safe because it allows secondary instrumentation to share the primary timed run subject to a 5% overhead allowance, which is too loose to guarantee no contamination.",
+      "finding_ids": ["F-01", "F-11"],
+      "conditions": [
+        "Add an explicit conditions array with testable predicates for instrumentation acceptance.",
+        "Run secondary instrumentation in a separate diagnostic pass or separate process; do not interleave it with the primary timed units.",
+        "If interleaving is unavoidable, set the overhead tolerance to <= 1% and demonstrate it on the exact cell.",
+        "Freeze the validation report and the feature flag before the primary run.",
+        "Exclude secondary metrics from the winner family and from primary acceptance."
+      ],
+      "positive_findings": [
+        "Process-wide CPU and RSS remain primary.",
+        "The labels correctly avoid claiming tokenizer isolation.",
+        "The validation protocol includes no-op overhead, linearity and repeatability.",
+        "Failure maps to NOT_AVAILABLE and exclusion from acceptance."
+      ],
+      "residual_risk": "tracemalloc and process_time can still bias the primary timing if the separation rule is not enforced. The separate-pass rule is the safest correction."
+    },
+    {
+      "id": "AMD-07",
+      "title": "Preregister uncertainty target, multiplicity control and winner policy",
+      "c_r2_disposition": "ACCEPT",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "F_statistical_acceptance_and_H_cross_tokenizer_comparability",
+      "rationale": "The uncertainty target, minimum meaningful effect, Holm control, default NOT_DECLARED and comparability guard are the right ingredients for a conservative winner policy. The policy is not executable as written because the ratio CI and block pairing are undefined, the replication unit is ambiguous, and the per-metric versus aggregate acceptance rule is inconsistent with AMD-01 AC-01e.",
+      "finding_ids": ["F-02", "F-04", "F-05"],
+      "conditions": [
+        "Specify the cross-tokenizer ratio estimand and paired block-bootstrap CI.",
+        "Define the replication unit: two pre-registered schedules within run_002, or a separate authorized run_003; do not leave it ambiguous.",
+        "Apply the uncertainty gate per metric; no aggregate percentage can satisfy it.",
+        "Specify the Holm family exactly, including which cells and metrics enter it.",
+        "Keep the default NOT_DECLARED when any gate fails and preserve tokenizer-native non-ranking."
+      ],
+      "positive_findings": [
+        "The 10% CI half-width target and 10% MME separate detectability from practical significance.",
+        "Holm control prevents a lucky cell from becoming a winner.",
+        "The comparability partition is preserved and enforced by the decision rule.",
+        "run_001's NOT_DECLARED status is preserved."
+      ],
+      "residual_risk": "The replication requirement may make a winner impossible within run_002. That is acceptable if stated explicitly; it is not acceptable to leave the interpretation open after results."
+    },
+    {
+      "id": "AMD-08",
+      "title": "Clarify cold-cache semantics: fresh process is not cold disk",
+      "c_r2_disposition": "ACCEPT",
+      "reviewer_verdict": "ACCEPT",
+      "mandatory_area": "B_between_process_variance",
+      "rationale": "The clarification is correct and low-risk. It preserves the fresh-process definition, renames the label to COLD_FRESH_PROCESS, states the page-cache caveat, and separates COLD_DISK as a different estimand. No technical defect was found.",
+      "finding_ids": [],
+      "conditions": [],
+      "positive_findings": [
+        "Fresh-process cold is not misrepresented as cold disk.",
+        "COLD_DISK is separated and requires its own preregistered procedure.",
+        "run_001 data are not changed, only the documentation label is clarified."
+      ],
+      "residual_risk": "The term COLD_FRESH_PROCESS may still be read as disk-cold by a careless reader; the caveat must appear in every table that uses it."
+    },
+    {
+      "id": "AMD-09",
+      "title": "Version and retain any rerun without overwriting run_001",
+      "c_r2_disposition": "ACCEPT",
+      "reviewer_verdict": "ACCEPT",
+      "mandatory_area": "G_tool_provenance",
+      "rationale": "The versioned-directory, no-overwrite and lineage requirements are correct and consistent with the original interruption/rerun policy. The only gap is that the full original evidence-output list is not restated, which is a traceability issue already captured under F-07 rather than a defect in this procedural amendment.",
+      "finding_ids": ["F-07"],
+      "conditions": [
+        "Restate the required run_002 evidence outputs or explicitly inherit the original list."
+      ],
+      "positive_findings": [
+        "run_002 is required to live in a new directory, not workstream_c/.",
+        "run_001 must remain byte-identical before and after.",
+        "Lineage links the run to the amendment, plan lock, corpus manifest and tool manifest.",
+        "A self-excluding manifest is required."
+      ],
+      "residual_risk": "Accidental overwrite is the only risk; the pre/post 830/830 check is an adequate control."
+    },
+    {
+      "id": "AMD-10",
+      "title": "Re-freeze all tool hashes after the final edit and enforce a hard pre-launch gate",
+      "c_r2_disposition": "ACCEPT",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "G_tool_provenance",
+      "rationale": "The two-sided hash gate is the correct prospective closure of C-R1-PF-01. The tool manifest, aggregate hash, preserved executed copies and hard STOP/INVALID rules are enforceable. The gate stops too early, however: it does not cover the analysis script after the post-run gate and before the statistical analysis.",
+      "finding_ids": ["F-12"],
+      "conditions": [
+        "Add a pre-analysis hash gate or freeze the analysis environment.",
+        "Preserve the exact executed analysis script with the statistical outputs.",
+        "Verify the analysis script hash after the statistical summary is produced.",
+        "Include the Python interpreter, package wheels and any shims in the tool inventory."
+      ],
+      "positive_findings": [
+        "The tool manifest records path, size, mtime and SHA-256.",
+        "The aggregate hash is embedded in the plan lock.",
+        "A mismatch is a hard STOP before launch or INVALID after launch.",
+        "The exact executed tools are preserved with the raw evidence.",
+        "C-R1-PF-01 is correctly treated as non-blocking and prospectively closed."
+      ],
+      "residual_risk": "An edit to the analysis script after the post-run gate would not be detected by the reviewed procedure. The pre-analysis gate closes that window."
+    }
+  ],
+  "summary": {
+    "total_amendments": 10,
+    "reviewer_accept": 2,
+    "reviewer_accept_with_conditions": 8,
+    "reviewer_reject": 0,
+    "reviewer_insufficient_evidence": 0,
+    "amendments_requiring_a_package_revision": ["AMD-01", "AMD-02", "AMD-03", "AMD-04", "AMD-05", "AMD-06", "AMD-07", "AMD-10"],
+    "amendments_accepted_without_revision": ["AMD-08", "AMD-09"],
+    "note": "Accept-with-conditions means the amendment direction is accepted but the named conditions must be encoded and frozen before the package is lock-ready. It does not authorize execution."
+  }
+}

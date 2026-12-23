@@ -1,0 +1,71 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V3",
+  "generated": "2026-12-04T10:14:23.572583+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "declared_boundary": "All regular files under stage_d_completion recursively at V3 generation time, with explicit self-exclusion only",
+  "v3_self_exclusion": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256",
+  "current_inventory_count_excluding_v3_self": 170,
+  "v3_entry_count": 168,
+  "missing_from_v3_count": 2,
+  "extra_in_v3_count": 0,
+  "missing_from_v3": [
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md",
+      "mtime_utc": "2026-12-04T04:05:41.595567+00:00",
+      "v3_mtime_utc": "2026-12-04T04:05:07.363156+00:00",
+      "classification": "Created after the V3 snapshot boundary"
+    },
+    {
+      "path": "reviews/INDEPENDENT_REVIEW_20261204_C4_V3/V3_MANIFEST_INTEGRITY_AUDIT.json",
+      "mtime_utc": "2026-12-04T04:43:55.676950+00:00",
+      "v3_mtime_utc": "2026-12-04T04:05:07.363156+00:00",
+      "classification": "Created after the V3 snapshot boundary"
+    }
+  ],
+  "extra_in_v3": [],
+  "five_remediation_artifacts": [
+    {
+      "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.md",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "c4e453c0714c5b5608a36cb9c37b520ec7836449d04c31c02b9cb35bcfa177f2",
+      "current_hash": "c4e453c0714c5b5608a36cb9c37b520ec7836449d04c31c02b9cb35bcfa177f2",
+      "current_matches_v3": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "d0103c752daa8799f8384377bb2029aea48f43c87ea69b9533a63d1d8dd659cb",
+      "current_hash": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8",
+      "current_matches_v3": false
+    },
+    {
+      "path": "cycle4/reports/CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V1.json",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "7ee3ba72fb0c7ad4241cd4e8f890c0f33d64be4510d5bb9b439c7967d00f257f",
+      "current_hash": "7ee3ba72fb0c7ad4241cd4e8f890c0f33d64be4510d5bb9b439c7967d00f257f",
+      "current_matches_v3": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "e6900562e963fae3e0cab90e1511e8252503cb5b2af4d80fbdbc537f7bff34af",
+      "current_hash": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1",
+      "current_matches_v3": false
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md",
+      "exists": true,
+      "in_v3": false,
+      "v3_manifest_hash": null,
+      "current_hash": "655ca439d8e40ea4fe5d0dff4b496317d48d461460d1bf1e5503b2a1c1bab188",
+      "current_matches_v3": false
+    }
+  ],
+  "all_five_included_and_matching": false,
+  "snapshot_closure_passes_declared_boundary": false,
+  "notes": "Files created after V3 generation are outside V3 point-in-time snapshot but inside current tree; a new manifest would be needed if final closure is claimed after their creation."
+}

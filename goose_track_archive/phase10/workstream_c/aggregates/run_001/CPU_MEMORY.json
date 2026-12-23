@@ -1,0 +1,1219 @@
+{
+  "schema": "phase10.workstream_c.cpu_memory.v1",
+  "run_id": "run_001",
+  "note": "Process-wide CPU and RSS; tokenizer-isolated CPU/memory NOT_AVAILABLE.",
+  "cells": {
+    "adversarial_boundary": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.061145,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 102.21604383023958,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0538176,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 58.066506124390536,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.09375,
+        "aggregate_cell_wall_s": 0.1149626,
+        "aggregate_cpu_of_one_core_pct": 81.54826004283132,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 24014848,
+        "peak_rss_mb_max": 22.90234375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.317874,
+            "cell_cpu_s": 0.3125,
+            "cpu_of_one_core_pct": 98.30939302994268,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.2456144,
+            "cell_cpu_s": 0.25,
+            "cpu_of_one_core_pct": 101.78556306144917,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.5625,
+        "aggregate_cell_wall_s": 0.5634884,
+        "aggregate_cpu_of_one_core_pct": 99.82459266242215,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 31838208,
+        "peak_rss_mb_max": 30.36328125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "code_mixed_1mb": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.2507168,
+            "cell_cpu_s": 0.265625,
+            "cpu_of_one_core_pct": 105.94623096657263,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.2166487,
+            "cell_cpu_s": 0.21875,
+            "cpu_of_one_core_pct": 100.96991119725158,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.484375,
+        "aggregate_cell_wall_s": 0.4673655,
+        "aggregate_cpu_of_one_core_pct": 103.6394427915625,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 25096192,
+        "peak_rss_mb_max": 23.93359375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 1.0609225,
+            "cell_cpu_s": 1.03125,
+            "cpu_of_one_core_pct": 97.20314160553669,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 1.1200675,
+            "cell_cpu_s": 1.0625,
+            "cpu_of_one_core_pct": 94.86035439828403,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 2.09375,
+        "aggregate_cell_wall_s": 2.18099,
+        "aggregate_cpu_of_one_core_pct": 95.99998165970499,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 33390592,
+        "peak_rss_mb_max": 31.84375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "derived_medium_10mb": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 24.6560979,
+            "cell_cpu_s": 23.328125,
+            "cpu_of_one_core_pct": 94.61401838447438,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 14.5447069,
+            "cell_cpu_s": 14.421875,
+            "cpu_of_one_core_pct": 99.15548727901833,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 37.75,
+        "aggregate_cell_wall_s": 39.2008048,
+        "aggregate_cpu_of_one_core_pct": 96.2990433298451,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 63049728,
+        "peak_rss_mb_max": 60.12890625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 124.0636189,
+            "cell_cpu_s": 119.4375,
+            "cpu_of_one_core_pct": 96.2711720478436,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 76.0159623,
+            "cell_cpu_s": 75.21875,
+            "cpu_of_one_core_pct": 98.95125671519651,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 194.65625,
+        "aggregate_cell_wall_s": 200.0795812,
+        "aggregate_cpu_of_one_core_pct": 97.2894129588472,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 125292544,
+        "peak_rss_mb_max": 119.48828125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "len_long": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0543329,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 115.03159227650282,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0389123,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 120.46319544205816,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0849498,
+            "cell_cpu_s": 0.078125,
+            "cpu_of_one_core_pct": 91.96607879006189,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.1875,
+        "aggregate_cell_wall_s": 0.178195,
+        "aggregate_cpu_of_one_core_pct": 105.22180757035832,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22253568,
+        "peak_rss_mb_max": 21.22265625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.234746,
+            "cell_cpu_s": 0.21875,
+            "cpu_of_one_core_pct": 93.18582638255816,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.1278457,
+            "cell_cpu_s": 0.125,
+            "cpu_of_one_core_pct": 97.77411363855022,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.1169174,
+            "cell_cpu_s": 0.109375,
+            "cpu_of_one_core_pct": 93.54894994243799,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.453125,
+        "aggregate_cell_wall_s": 0.4795091,
+        "aggregate_cpu_of_one_core_pct": 94.49768523683909,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 25194496,
+        "peak_rss_mb_max": 24.02734375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "len_medium": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0354226,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 88.22051458673276,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0387673,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 80.60917319493491,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0230746,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 135.43029998353165,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.09375,
+        "aggregate_cell_wall_s": 0.0972645,
+        "aggregate_cpu_of_one_core_pct": 96.38665700229787,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22188032,
+        "peak_rss_mb_max": 21.16015625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0732482,
+            "cell_cpu_s": 0.078125,
+            "cpu_of_one_core_pct": 106.65791104764348,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0595067,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 78.77264240833385,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.114529,
+            "cell_cpu_s": 0.109375,
+            "cpu_of_one_core_pct": 95.4998297374464,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.234375,
+        "aggregate_cell_wall_s": 0.2472839,
+        "aggregate_cpu_of_one_core_pct": 94.77972484257972,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 25042944,
+        "peak_rss_mb_max": 23.8828125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "len_short": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0773269,
+            "cell_cpu_s": 0.078125,
+            "cpu_of_one_core_pct": 101.0321117230873,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0506469,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 92.55255504285553,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0372519,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 83.8883385813878,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.15625,
+        "aggregate_cell_wall_s": 0.1652257,
+        "aggregate_cpu_of_one_core_pct": 94.5676126655841,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22265856,
+        "peak_rss_mb_max": 21.234375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.117902,
+            "cell_cpu_s": 0.125,
+            "cpu_of_one_core_pct": 106.02025410934503,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.2195662,
+            "cell_cpu_s": 0.1875,
+            "cpu_of_one_core_pct": 85.39565743725584,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.1815696,
+            "cell_cpu_s": 0.1875,
+            "cpu_of_one_core_pct": 103.26618552885505,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.5,
+        "aggregate_cell_wall_s": 0.5190378,
+        "aggregate_cpu_of_one_core_pct": 96.33209758518552,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 25034752,
+        "peak_rss_mb_max": 23.875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "longform_100x10k": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.568138,
+            "cell_cpu_s": 0.546875,
+            "cpu_of_one_core_pct": 96.25742337249048,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.5187809,
+            "cell_cpu_s": 0.515625,
+            "cpu_of_one_core_pct": 99.39166997088752,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 1.0625,
+        "aggregate_cell_wall_s": 1.0869189000000001,
+        "aggregate_cpu_of_one_core_pct": 97.75338344010763,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 26615808,
+        "peak_rss_mb_max": 25.3828125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 3.8052387,
+            "cell_cpu_s": 3.703125,
+            "cpu_of_one_core_pct": 97.3164968599736,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 8.8201064,
+            "cell_cpu_s": 7.796875,
+            "cpu_of_one_core_pct": 88.39887691150756,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 11.5,
+        "aggregate_cell_wall_s": 12.6253451,
+        "aggregate_cpu_of_one_core_pct": 91.08661908972294,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 35438592,
+        "peak_rss_mb_max": 33.796875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "multilingual_11docs": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0190651,
+            "cell_cpu_s": 0,
+            "cpu_of_one_core_pct": 0.0,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0179615,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 86.99162096706846,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0191887,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 81.42813218196126,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.03125,
+        "aggregate_cell_wall_s": 0.056215299999999996,
+        "aggregate_cpu_of_one_core_pct": 55.589848315316296,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22392832,
+        "peak_rss_mb_max": 21.35546875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0819437,
+            "cell_cpu_s": 0.078125,
+            "cpu_of_one_core_pct": 95.3398491891384,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0335052,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 46.634552248606184,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0698774,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 89.44236620137555,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.15625,
+        "aggregate_cell_wall_s": 0.1853263,
+        "aggregate_cpu_of_one_core_pct": 84.31075351960298,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 25133056,
+        "peak_rss_mb_max": 23.96875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "nl_all_360": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0415368,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 75.23449086111593,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0410799,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 114.10689899439872,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0555306,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 112.55055771052356,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.140625,
+        "aggregate_cell_wall_s": 0.1381473,
+        "aggregate_cpu_of_one_core_pct": 101.79352039453539,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22364160,
+        "peak_rss_mb_max": 21.328125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.4134249,
+            "cell_cpu_s": 0.375,
+            "cpu_of_one_core_pct": 90.7057122103676,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.2173157,
+            "cell_cpu_s": 0.171875,
+            "cpu_of_one_core_pct": 79.09000592225965,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.2554181,
+            "cell_cpu_s": 0.234375,
+            "cpu_of_one_core_pct": 91.761312138803,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.78125,
+        "aggregate_cell_wall_s": 0.8861587,
+        "aggregate_cpu_of_one_core_pct": 88.1614094631131,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 25280512,
+        "peak_rss_mb_max": 24.109375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "nl_train_251": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.065564,
+            "cell_cpu_s": 0.078125,
+            "cpu_of_one_core_pct": 119.15837959856019,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0319644,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 97.7650135776051,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.046399,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 101.02588417853833,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.15625,
+        "aggregate_cell_wall_s": 0.14392739999999998,
+        "aggregate_cpu_of_one_core_pct": 108.56167762357968,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22347776,
+        "peak_rss_mb_max": 21.3125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.1181475,
+            "cell_cpu_s": 0.109375,
+            "cpu_of_one_core_pct": 92.57495926701792,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.1361438,
+            "cell_cpu_s": 0.109375,
+            "cpu_of_one_core_pct": 80.33784865708171,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.2397494,
+            "cell_cpu_s": 0.203125,
+            "cpu_of_one_core_pct": 84.72388252066533,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.421875,
+        "aggregate_cell_wall_s": 0.4940407,
+        "aggregate_cpu_of_one_core_pct": 85.39276217526208,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 25063424,
+        "peak_rss_mb_max": 23.90234375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_1024": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0186718,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 167.36468899624032,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0264946,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 117.94856310342485,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0356642,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 131.43432349526975,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.109375,
+        "aggregate_cell_wall_s": 0.0808306,
+        "aggregate_cpu_of_one_core_pct": 135.31385391176113,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22220800,
+        "peak_rss_mb_max": 21.19140625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0758864,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 82.35994855468172,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0283913,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 110.06892956645169,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0341511,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 91.50510525283228,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.125,
+        "aggregate_cell_wall_s": 0.13842880000000002,
+        "aggregate_cpu_of_one_core_pct": 90.29912850505096,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 24887296,
+        "peak_rss_mb_max": 23.734375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_1048576": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.7670109,
+            "cell_cpu_s": 0.734375,
+            "cpu_of_one_core_pct": 95.74505394903775,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.7611187,
+            "cell_cpu_s": 0.734375,
+            "cpu_of_one_core_pct": 96.48626423184714,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 1.46875,
+        "aggregate_cell_wall_s": 1.5281296000000002,
+        "aggregate_cpu_of_one_core_pct": 96.11423010194946,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 39792640,
+        "peak_rss_mb_max": 37.94921875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 9.3867911,
+            "cell_cpu_s": 9.078125,
+            "cpu_of_one_core_pct": 96.71169735523357,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 10.9489843,
+            "cell_cpu_s": 10.828125,
+            "cpu_of_one_core_pct": 98.89615971044913,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 19.90625,
+        "aggregate_cell_wall_s": 20.3357754,
+        "aggregate_cpu_of_one_core_pct": 97.88783367463824,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 85102592,
+        "peak_rss_mb_max": 81.16015625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_16384": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0858309,
+            "cell_cpu_s": 0.09375,
+            "cpu_of_one_core_pct": 109.22639748622001,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0741575,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 84.28007956039511,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0314698,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 99.30155259963522,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.1875,
+        "aggregate_cell_wall_s": 0.1914582,
+        "aggregate_cpu_of_one_core_pct": 97.93260356568693,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22818816,
+        "peak_rss_mb_max": 21.76171875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.1734494,
+            "cell_cpu_s": 0.171875,
+            "cpu_of_one_core_pct": 99.09230011749824,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.1594022,
+            "cell_cpu_s": 0.140625,
+            "cpu_of_one_core_pct": 88.22023786371832,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.1949805,
+            "cell_cpu_s": 0.203125,
+            "cpu_of_one_core_pct": 104.17708437510417,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.515625,
+        "aggregate_cell_wall_s": 0.5278321,
+        "aggregate_cpu_of_one_core_pct": 97.68731382574117,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 25759744,
+        "peak_rss_mb_max": 24.56640625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_256": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0356086,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 87.75969849980062,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0216271,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 72.24731933546337,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0282534,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 110.60615713507048,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.078125,
+        "aggregate_cell_wall_s": 0.0854891,
+        "aggregate_cpu_of_one_core_pct": 91.38591937451676,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22208512,
+        "peak_rss_mb_max": 21.1796875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0851491,
+            "cell_cpu_s": 0.078125,
+            "cpu_of_one_core_pct": 91.7508229681817,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0440319,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 70.97127309972997,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0672476,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 69.70508984707261,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.15625,
+        "aggregate_cell_wall_s": 0.1964286,
+        "aggregate_cpu_of_one_core_pct": 79.54544297520829,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 24952832,
+        "peak_rss_mb_max": 23.796875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_262144": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.1161896,
+            "cell_cpu_s": 0.109375,
+            "cpu_of_one_core_pct": 94.13493118144825,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.1255318,
+            "cell_cpu_s": 0.125,
+            "cpu_of_one_core_pct": 99.57636232412823,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.234375,
+        "aggregate_cell_wall_s": 0.2417214,
+        "aggregate_cpu_of_one_core_pct": 96.96079867152847,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 26669056,
+        "peak_rss_mb_max": 25.43359375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.6940525,
+            "cell_cpu_s": 0.6875,
+            "cpu_of_one_core_pct": 99.05590715399772,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 1.0264218,
+            "cell_cpu_s": 0.984375,
+            "cpu_of_one_core_pct": 95.90355543890435,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 1.671875,
+        "aggregate_cell_wall_s": 1.7204743,
+        "aggregate_cpu_of_one_core_pct": 97.17523824680205,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 41078784,
+        "peak_rss_mb_max": 39.17578125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_4096": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0286436,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 54.54970743900907,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.1176167,
+            "cell_cpu_s": 0.109375,
+            "cpu_of_one_core_pct": 92.99274677830613,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0239639,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 65.20224170523163,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.140625,
+        "aggregate_cell_wall_s": 0.1702242,
+        "aggregate_cpu_of_one_core_pct": 82.6116380632131,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22458368,
+        "peak_rss_mb_max": 21.41796875,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.1468096,
+            "cell_cpu_s": 0.15625,
+            "cpu_of_one_core_pct": 106.43036967609747,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.1379304,
+            "cell_cpu_s": 0.109375,
+            "cpu_of_one_core_pct": 79.29723976730293,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0798926,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 78.23002380696084,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.328125,
+        "aggregate_cell_wall_s": 0.36463260000000003,
+        "aggregate_cpu_of_one_core_pct": 89.98783981465178,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 25255936,
+        "peak_rss_mb_max": 24.0859375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_64": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0349907,
+            "cell_cpu_s": 0.046875,
+            "cpu_of_one_core_pct": 133.96416762168232,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0218041,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 71.66083443022184,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0198956,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 78.53495245179839,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.078125,
+        "aggregate_cell_wall_s": 0.07669039999999999,
+        "aggregate_cpu_of_one_core_pct": 101.87063830675027,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 22183936,
+        "peak_rss_mb_max": 21.15625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0813597,
+            "cell_cpu_s": 0.0625,
+            "cpu_of_one_core_pct": 76.81935897010436,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0325126,
+            "cell_cpu_s": 0.03125,
+            "cpu_of_one_core_pct": 96.11658249417148,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.0281829,
+            "cell_cpu_s": 0.015625,
+            "cpu_of_one_core_pct": 55.44142015193611,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.109375,
+        "aggregate_cell_wall_s": 0.1420552,
+        "aggregate_cpu_of_one_core_pct": 76.99471754641858,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 24834048,
+        "peak_rss_mb_max": 23.68359375,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    },
+    "scaling_65536": {
+      "nrtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.0827714,
+            "cell_cpu_s": 0.078125,
+            "cpu_of_one_core_pct": 94.3864668230814,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.0987454,
+            "cell_cpu_s": 0.09375,
+            "cpu_of_one_core_pct": 94.9411314349833,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.1616346,
+            "cell_cpu_s": 0.125,
+            "cpu_of_one_core_pct": 77.33492705151002,
+            "measurement_quality": "CPU_MEASUREMENT_COARSE"
+          }
+        ],
+        "aggregate_cell_cpu_s": 0.296875,
+        "aggregate_cell_wall_s": 0.3431514,
+        "aggregate_cpu_of_one_core_pct": 86.51429077660765,
+        "aggregate_quality": "CPU_MEASUREMENT_COARSE",
+        "peak_rss_bytes_max": 23924736,
+        "peak_rss_mb_max": 22.81640625,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      },
+      "rtf": {
+        "blocks": [
+          {
+            "block": "block_00.json",
+            "cell_wall_s": 0.5855016,
+            "cell_cpu_s": 0.546875,
+            "cpu_of_one_core_pct": 93.4028190529283,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_01.json",
+            "cell_wall_s": 0.5978519,
+            "cell_cpu_s": 0.59375,
+            "cpu_of_one_core_pct": 99.31389362482581,
+            "measurement_quality": "OK"
+          },
+          {
+            "block": "block_02.json",
+            "cell_wall_s": 0.5964842,
+            "cell_cpu_s": 0.59375,
+            "cpu_of_one_core_pct": 99.5416140108992,
+            "measurement_quality": "OK"
+          }
+        ],
+        "aggregate_cell_cpu_s": 1.734375,
+        "aggregate_cell_wall_s": 1.7798376999999999,
+        "aggregate_cpu_of_one_core_pct": 97.44568282827137,
+        "aggregate_quality": "OK",
+        "peak_rss_bytes_max": 28581888,
+        "peak_rss_mb_max": 27.2578125,
+        "process_cpu_source": "windows_GetProcessTimes_user_and_kernel",
+        "process_rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+        "tokenizer_isolated_memory": "NOT_AVAILABLE"
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "generated": "2026-12-04T08:10:03.217145+05:30",
+  "ledger_cases_nrtf": 58,
+  "ledger_cases_rtf": 58,
+  "nrtf": {
+    "artifact": "results/cycle2/suite1_nrtf_cycle2.json",
+    "experiment_id": "S1-C2-NRTF-002",
+    "summary_reported": {
+      "total": 58,
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0
+    },
+    "results_count": 58,
+    "reconciles": true,
+    "by_group_reported": {
+      "functional": {
+        "total": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0
+      },
+      "unicode": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "reliability": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "robustness": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "unique_ids": true,
+    "missing_required_fields": [],
+    "generic_pass_cases": [],
+    "provenance": {
+      "ok": true,
+      "in_site_packages": true,
+      "wheel_sha256_ok": true,
+      "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+      "dist_version_meta": "0.1.0"
+    }
+  },
+  "rtf": {
+    "artifact": "results/cycle2/suite1_rtf_cycle2.json",
+    "experiment_id": "S1-C2-RTF-002",
+    "summary_reported": {
+      "total": 58,
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0
+    },
+    "results_count": 58,
+    "reconciles": true,
+    "by_group_reported": {
+      "functional": {
+        "total": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0
+      },
+      "unicode": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "reliability": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "robustness": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "unique_ids": true,
+    "missing_required_fields": [],
+    "generic_pass_cases": [],
+    "provenance": {
+      "ok": true,
+      "in_site_packages": true,
+      "wheel_sha256_ok": true,
+      "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+      "dist_version_meta": "0.2.2rc1"
+    }
+  },
+  "ledger_matches_nrtf": true,
+  "ledger_matches_rtf": true
+}

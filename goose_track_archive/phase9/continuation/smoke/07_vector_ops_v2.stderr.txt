@@ -1,0 +1,6 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\07_vector_ops_v2.goose:2: error: expected ';' in variable declaration, found '<'
+    let v: f32<4> = {1.0, 2.0, 3.0, 4.0};
+              ^
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\07_vector_ops_v2.goose:3: error: expected ';' in variable declaration, found '<'
+    let w: f32<4> = {2.0, 0.5, 1.0, 2.0};
+              ^

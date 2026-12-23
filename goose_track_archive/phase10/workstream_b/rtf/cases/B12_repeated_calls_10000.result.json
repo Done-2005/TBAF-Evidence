@@ -1,0 +1,32 @@
+{
+  "case_id": "B12_repeated_calls_10000",
+  "category": "B-12",
+  "op": "resource_repeat",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "056187627cd6b13423fc0b551427d5ba368e08c5f62a03385812dfebdfadc542",
+  "input_len_bytes": 22,
+  "input_len_chars": 22,
+  "encode_ok": true,
+  "decode_ok": null,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "resource_repeated_calls",
+  "token_count": 20,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 401.435,
+  "repeat_index": null,
+  "details": {
+    "calls_target": 10000,
+    "calls_completed": 10000,
+    "elapsed_ms": 401.41,
+    "per_call_us": 40.141
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.549425,
+  "peak_rss_bytes": 29364224,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

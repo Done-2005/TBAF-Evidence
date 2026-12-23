@@ -1,0 +1,50 @@
+{
+  "generated": "2026-12-04T20:56:42.940548+05:30",
+  "task": "IR-C4-001 V4 remediation readiness",
+  "status": "READY_FOR_V4_GENERATION_PENDING_FINAL_WRITE",
+  "v3_defects": {
+    "hash_mismatches": [
+      {
+        "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+        "v3_manifest_hash": "d0103c752daa8799f8384377bb2029aea48f43c87ea69b9533a63d1d8dd659cb",
+        "current_hash": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8",
+        "matches": false
+      },
+      {
+        "path": "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json",
+        "v3_manifest_hash": "e6900562e963fae3e0cab90e1511e8252503cb5b2af4d80fbdbc537f7bff34af",
+        "current_hash": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1",
+        "matches": false
+      }
+    ],
+    "missing_required_artifact": {
+      "path": "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md",
+      "in_v3": false,
+      "exists": true,
+      "current_hash": "655ca439d8e40ea4fe5d0dff4b496317d48d461460d1bf1e5503b2a1c1bab188"
+    },
+    "cause_assessment": "Determinable from execution sequence: IR_C4_001_MANIFEST_REMEDIATION.json and IR_C4_001_V3_STATIC_VALIDATION.json were updated after V3 manifest generation (post-V3 status/verification updates), changing their raw bytes and SHA-256. IR_C4_001_V3_REMEDIATION_REPORT.md was created after V3 generation and therefore omitted from V3. V3 was preserved unchanged per instruction."
+  },
+  "five_earlier_remediation_artifacts": [
+    "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.md",
+    "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+    "cycle4/reports/CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V1.json",
+    "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json",
+    "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md"
+  ],
+  "v4_new_artifacts": [
+    "cycle4/reports/IR_C4_001_V4_REMEDIATION.md",
+    "cycle4/reports/IR_C4_001_V4_REMEDIATION.json",
+    "cycle4/reports/CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V2.json",
+    "cycle4/reports/IR_C4_001_V4_PRE_MANIFEST_READINESS.json"
+  ],
+  "historical_manifests_precheck": {
+    "V1": true,
+    "V2": true,
+    "V3": true
+  },
+  "inventory_count_excluding_v4": 179,
+  "intended_v4_snapshot_boundary": "All regular files under stage_d_completion recursively at V4 generation time, excluding V4 itself only.",
+  "all_intended_in_scope_artifacts_finalized": true,
+  "note": "V4 must be generated after this readiness file is written. No files inside stage_d_completion will be modified after V4 generation."
+}

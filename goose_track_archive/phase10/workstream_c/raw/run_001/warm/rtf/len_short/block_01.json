@@ -1,0 +1,199 @@
+{
+  "mode": "warm",
+  "adapter": "rtf_canonical",
+  "kind": "canonical_typed_atom",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "provenance": {
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c",
+    "dist_name": "relational-token-framework",
+    "dist_version": "0.2.2rc1",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "hashes": {
+          "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+    }
+  },
+  "network_guard": "PROCESS_SOCKET_BLOCK",
+  "workload_id": "len_short",
+  "workload_sha256": "b9304dc9d32b0a683c91c600395ff18ce69f483fbea53f11ed4ed6b4a9ecb754",
+  "snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+  "n_docs": 171,
+  "total_chars": 4105,
+  "total_utf8_bytes": 4105,
+  "import_ns": 502359600,
+  "load_ns": 5255000,
+  "warmup_reps": 5,
+  "measured_reps": 10,
+  "cell_cpu": {
+    "cpu_user_s": 0.171875,
+    "cpu_system_s": 0.015625,
+    "wall_ns": 219566200,
+    "cpu_resolution_note": "Windows GetProcessTimes resolves to ~15.6 ms; cell-level CPU is the reliable aggregate"
+  },
+  "reps": [
+    {
+      "rep": 0,
+      "encode_ns": 11007000,
+      "decode_ns": 2236100,
+      "e2e_ns": 13243100,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24834048,
+      "working_set_end_bytes": 24924160,
+      "peak_rss_bytes": 24924160,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 1,
+      "encode_ns": 9496400,
+      "decode_ns": 794000,
+      "e2e_ns": 10290400,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24928256,
+      "working_set_end_bytes": 24928256,
+      "peak_rss_bytes": 24928256,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 2,
+      "encode_ns": 7781400,
+      "decode_ns": 1015300,
+      "e2e_ns": 8796700,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24928256,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 3,
+      "encode_ns": 5710700,
+      "decode_ns": 741900,
+      "e2e_ns": 6452600,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24932352,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 4,
+      "encode_ns": 6191500,
+      "decode_ns": 594700,
+      "e2e_ns": 6786200,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24932352,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 5,
+      "encode_ns": 12838300,
+      "decode_ns": 1211900,
+      "e2e_ns": 14050200,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24932352,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 6,
+      "encode_ns": 11430600,
+      "decode_ns": 699300,
+      "e2e_ns": 12129900,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24932352,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 7,
+      "encode_ns": 9344200,
+      "decode_ns": 593100,
+      "e2e_ns": 9937300,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.015625,
+      "working_set_start_bytes": 24932352,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 8,
+      "encode_ns": 29075600,
+      "decode_ns": 1098000,
+      "e2e_ns": 30173600,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.03125,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24932352,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 9,
+      "encode_ns": 19267200,
+      "decode_ns": 2751900,
+      "e2e_ns": 22019100,
+      "token_count": 3564,
+      "decoded_chars": 10162,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24932352,
+      "working_set_end_bytes": 24932352,
+      "peak_rss_bytes": 24932352,
+      "gc_enabled_during_rep": true
+    }
+  ],
+  "memory": {
+    "sampling_interval_seconds": 1.0,
+    "samples": [],
+    "final_working_set_bytes": 24932352,
+    "peak_rss_bytes": 24932352,
+    "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+    "cpu_source": "windows_GetProcessTimes_user_and_kernel",
+    "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+    "tokenizer_isolated_memory": "NOT_AVAILABLE"
+  },
+  "timer": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "worker_process_wall_ns": 953214300
+}

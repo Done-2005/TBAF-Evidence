@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 20, in <module>
+  File "C:\Users\Done m s\RTF-V5\rtf\tokenizer.py", line 193, in encode_text
+    raise ValueError("tokenizer is not fitted")
+ValueError: tokenizer is not fitted

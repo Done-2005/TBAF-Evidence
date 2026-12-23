@@ -1,0 +1,64 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.a7_per_schedule_gate_binding.v1",
+  "binding_id": "BIND-A7-001",
+  "base_lock_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "base_lock_sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+  "normative_rule": {
+    "estimand": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+    "point_definition": "exponentiated median of matched log-ratios (NOT ratio of independent medians)",
+    "forbidden_point_definition": "ratio of two independent block-level medians",
+    "paired_joint_resampling": true,
+    "resampling_scope": "independently within Schedule A and Schedule B (no cross-schedule pair mixing)",
+    "B": 10000,
+    "seed": 20261205,
+    "confidence_level": 0.95,
+    "ci_method": "percentile",
+    "statistic_per_resample": "median(log(m_rtf_p/m_nrtf_p)) over resampled matched pairs for the evaluated schedule",
+    "endpoint_transform": "exp",
+    "halfwidth_formula": "((CI_upper-CI_lower)/2)/ratio_hat*100",
+    "halfwidth_threshold_pct_max": 10.0,
+    "boundary_inclusive": true,
+    "evaluation": "per warm directly comparable cell-metric, independently per schedule A and per schedule B; BOTH must pass",
+    "acceptance_rule": "A7_CI_HALF_WIDTH_PASS_SCHEDULE_A AND A7_CI_HALF_WIDTH_PASS_SCHEDULE_B for the eligible metric; A7 is one required gate and does not override CV-A/A5/A6.2/A10/other preserved gates",
+    "pooled_ab_policy": "Pooled A+B CI/halfwidth may be computed for descriptive reporting only. It MUST NOT influence per-metric pass/fail, winner candidacy, winner selection, or execution authorization. A pooled pass MUST NOT compensate for a failing schedule.",
+    "fail_closed_conditions": [
+      "missing schedule",
+      "missing required fields",
+      "malformed structure",
+      "non-finite value",
+      "NaN",
+      "inf",
+      "non-positive median/input where invalid for log-ratio",
+      "mismatched pair counts/IDs",
+      "insufficient matched pairs (<2)",
+      "bootstrap param mismatch in strict/locked mode",
+      "any schedule evaluation invalid"
+    ]
+  },
+  "implementation_binding": {
+    "accepted_implementation_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9",
+    "accepted_implementation_manifest_sha256": "1c760a457d90f145164e1690959981ff184af344d3ce967eb659915146954976",
+    "code_paths": [
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py"
+    ],
+    "required_decision_fields": {
+      "per_schedule": "a7_halfwidth_by_schedule.SCHEDULE_A|SCHEDULE_B.{ratio_hat,ci_lower,ci_upper,ci_halfwidth_pct,ci_halfwidth_pass,per_schedule_ci_halfwidth_pass,n_pairs,n_resamples,seed,ci_level}",
+      "gate": "a7_halfwidth_gate_pass (true only when both SCHEDULE_A and SCHEDULE_B pass)",
+      "per_metric": "per_metric_pass requires a7_halfwidth_gate_pass AND cv_ok",
+      "descriptive_only": "pooled_descriptive_only.* (descriptive only; no gate use)"
+    },
+    "prohibited_decision_inputs": [
+      "pooled_descriptive_only.ratio_hat",
+      "pooled_descriptive_only.ci_halfwidth_pct",
+      "pooled_descriptive_only.ci_halfwidth_pass",
+      "any pooled A+B CI/halfwidth field"
+    ]
+  },
+  "independent_review_evidence": {
+    "review_report": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+    "review_manifest_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+    "finding_closed": "F-C38-IR-001"
+  }
+}

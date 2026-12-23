@@ -1,0 +1,4 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\numerical\07_cross_entropy.goose:9: error: unknown function: math::exp
+    for i in 0..3 { sum_exp += math::exp(logits[i]-m); }
+                               ^~~~~~~~~~~~~~~~~~~~~~
+  in fn main() instantiated from C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\numerical\07_cross_entropy.goose:3

@@ -1,0 +1,13 @@
+{
+  "name": "09_struct",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\09_struct.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\09_struct.goose"
+  ],
+  "rc": 0,
+  "expect_rc": 0,
+  "seconds": 0.03862786293029785,
+  "stdout": "7\n",
+  "stderr": ""
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "phase10.c_r3.benchmark_tool_inventory.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "status": "DOCUMENTARY_FROZEN_PENDING_REVIEW",
+  "tools": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/tools/verify_manifest.py",
+      "exists": true,
+      "size_bytes": 2068,
+      "sha256": "b35c02b52deb270522ada4e9796d622e7bd00f33ed27fc7071a63e546b95a258",
+      "role": "Manifest verification tool (pre/post gate)."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/make_manifest.py",
+      "exists": true,
+      "size_bytes": 1155,
+      "sha256": "38cf0d41f7cda15c0f34e5857fc123ae15ff4660d27ce4db088f6a1c25840984",
+      "role": "Manifest generation tool."
+    }
+  ],
+  "runtime_tools": [
+    {
+      "tool": "python_interpreter",
+      "canonical_path": "TBD_AT_LOCK_FREEZE (exact venv interpreter used for run)",
+      "version": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "REQUIRED_AT_PRELAUNCH",
+      "role": "Executes worker/orchestrator/analysis; version and hash must be frozen in TOOL_MANIFEST.sha256 before launch.",
+      "required_for_execution": true,
+      "required_for_independent_reproduction": true,
+      "status": "UNRESOLVED_PENDING_ENVIRONMENT_LOCK"
+    },
+    {
+      "tool": "psutil_or_windows_counters",
+      "canonical_path": "TBD_AT_LOCK_FREEZE",
+      "version": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "REQUIRED_AT_PRELAUNCH",
+      "role": "Primary/fallback CPU sampling per protocol lock; must be pre-installed (no download during run).",
+      "required_for_execution": true,
+      "required_for_independent_reproduction": true,
+      "status": "UNRESOLVED_PENDING_ENVIRONMENT_LOCK"
+    }
+  ],
+  "notes": [
+    "Runtime interpreter/wheel/package hashes must be captured in execution-environment TOOL_MANIFEST.sha256 at pre-launch; not available/authorized now."
+  ]
+}

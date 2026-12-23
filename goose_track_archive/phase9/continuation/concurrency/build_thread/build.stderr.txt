@@ -1,0 +1,4 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\concurrency\build_thread\main.goose:13: warning: redundant `as i64`: i is already i64
+    for i in 0..5 { qput(Job { n: i as i64 }); }
+                                  ^~~~~~~~
+cannot find a C compiler (looked for cl, clang-cl and clang on PATH and in Visual Studio, for clang in Program Files\LLVM, and for gcc and cc on PATH); install Visual Studio with C++ or LLVM, or set GOOSE_CC

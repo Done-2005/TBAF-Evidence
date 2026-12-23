@@ -1,0 +1,42 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.web_cmd_installation_verification.v1",
+  "query": "Web CMD (also checked web-cmd, webcmd, WebCMD)",
+  "exact_product_tool_name": "NOT FOUND / NOT IDENTIFIED",
+  "vendor_or_package_identity": "NOT ESTABLISHED (no matching local tool/package/config found)",
+  "installation_status": "NOT INSTALLED (no matching executable found on PATH)",
+  "configuration_status": "NOT CONFIGURED (no OpenCode/MCP config entry found)",
+  "opencode_can_invoke": false,
+  "relevant_executable_or_server_identifier": null,
+  "evidence": [
+    {
+      "check": "PATH/command lookup",
+      "commands": [
+        "Get-Command web-cmd/webcmd/WebCMD/web_cmd (PowerShell)",
+        "where.exe webcmd/web-cmd/WebCMD"
+      ],
+      "result": "no matches / exit 1 from where.exe"
+    },
+    {
+      "check": "OpenCode user config",
+      "path": "C:/Users/Done m s/.config/opencode/opencode.json",
+      "result": "file not present"
+    },
+    {
+      "check": "OpenCode user config dir contents",
+      "path": "C:/Users/Done m s/.config/opencode/",
+      "result": "contains service.json (password only) and skills/; no mcp/tool config files"
+    },
+    {
+      "check": "Workspace opencode config",
+      "path": "C:/Users/Done m s/RTF-V5/opencode.json",
+      "result": "file not present"
+    },
+    {
+      "check": "Workspace name scan",
+      "path": "C:/Users/Done m s/RTF-V5",
+      "result": "no webcmd-named config/file found by targeted scan"
+    }
+  ],
+  "ambiguity": "The name \"Web CMD\" is ambiguous as provided; no local evidence confirms any tool/product with this exact or common alias name. No similarly named tool was assumed to be the same product.",
+  "actions_taken": "Read-only inspection only. No install/update/config/enable/authorization performed."
+}

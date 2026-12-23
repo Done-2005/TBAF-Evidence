@@ -1,0 +1,135 @@
+{
+  "record_utc": "2026-12-11T01:15:20.624010Z",
+  "schema": "phase10.workstream_c.post_smoke_readiness.operational_blocker_register.v1",
+  "status": "COMPLETE_WITH_BLOCKERS",
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  },
+  "technical_blockers": [
+    {
+      "id": "BLK-OD05",
+      "status": "OPEN",
+      "category": "technical_measurement",
+      "summary": "OD-05 numeric parameters unresolved (probe_interval_n, r_max, wall_time_cap_s all UNSET/MEASUREMENT_REQUIRED).",
+      "evidence": "C-R3.9 consolidated lock OUTSTANDING_BLOCKER_REGISTER.json; protocol_owner_decisions register marks numeric values not responsibly recommendable without authorized preflight measurements on frozen target.",
+      "blocks": [
+        "final prelaunch bindings",
+        "pilot authorization review",
+        "RUN_002 authorization review"
+      ]
+    },
+    {
+      "id": "BLK-INSTRUMENTATION-CAL",
+      "status": "OPEN",
+      "category": "technical_measurement",
+      "summary": "Live instrumentation calibration evidence missing (CAL-005/CAL-007 not performed). Synthetic/structural checks and bounded live backend smokes exist, but no approved calibration capture.",
+      "evidence": "C-R3.9 lock blocker OPEN; runtime_corpus_evidence_closure unchanged; PDH live smoke is not calibration.",
+      "blocks": [
+        "quiet-window eligibility confidence",
+        "final prelaunch bindings",
+        "execution authorization review"
+      ]
+    },
+    {
+      "id": "BLK-QUIET-WINDOW",
+      "status": "OPEN",
+      "category": "technical_measurement",
+      "summary": "Live quiet-window/background-load evidence missing. No QW capture performed.",
+      "evidence": "C-R3.9 lock blocker OPEN; no QW capture package exists.",
+      "blocks": [
+        "final prelaunch bindings",
+        "execution authorization review"
+      ]
+    },
+    {
+      "id": "BLK-RUNTIME-HASHES",
+      "status": "PARTIALLY_EVIDENCED_STILL_BLOCKED",
+      "category": "technical_evidence",
+      "summary": "Runtime identity captured but execution-environment freeze/reproducibility evidence incomplete (no lockfile/immutable image/package artifact hashes/CUDA toolkit capture/thermal-power-state/freeze approval).",
+      "evidence": "workstream_c_runtime_corpus_evidence_closure/RUNTIME_FREEZE_RECORD.json (CAPTURED_PENDING_REVIEW, not frozen/approved) and UPDATED_BLOCKER_MATRIX.json.",
+      "blocks": [
+        "approved runtime freeze",
+        "pilot/RUN_002 authorization review"
+      ]
+    },
+    {
+      "id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "status": "OPEN",
+      "category": "technical_administrative",
+      "summary": "Final approved prelaunch bindings / complete approved controlling prelaunch lock for execution incomplete.",
+      "evidence": "C-R3.9 lock; depends on OD-05/calibration/quiet-window/runtime-freeze/legal/approvals.",
+      "blocks": [
+        "pilot/RUN_002 authorization review"
+      ]
+    },
+    {
+      "id": "BLK-SCHEMA-HARDENING-R39-IR-002",
+      "status": "CLOSED_BOUNDED_WITH_DISCLOSED_RESIDUAL_LIMITATIONS",
+      "category": "technical_review",
+      "summary": "R39-IR-002 condition closed by final independent review (bounded). Residual limitations disclosed: no exhaustive adversarial fuzzing/property-based testing; no authoritative numeric size/depth limits; minor A-03 allowlist notes. Not an execution blocker by itself but exhaustive robustness not claimed.",
+      "evidence": "workstream_c_r39_ir_002_final_independent_review FINAL_INDEPENDENT_REVIEW_REPORT.md / manifest 1ed16dc7...",
+      "blocks": []
+    }
+  ],
+  "legal_administrative_blockers": [
+    {
+      "id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "status": "TECHNICAL_IDENTITY_VERIFIED_LEGAL_CLEARANCE_PENDING",
+      "category": "legal_administrative",
+      "summary": "Corpus/workload technical identity hashes verified; legal provenance/license/redistribution/use clearance and formal freeze/change-control owner approval still missing.",
+      "evidence": "CORPUS_PROVENANCE_LICENSE_REVIEW_RECORD.json (REVIEWED_PENDING_HUMAN_LEGAL_APPROVAL_NOT_CLEARED_NOT_FROZEN) and UPDATED_BLOCKER_MATRIX.json.",
+      "blocks": [
+        "corpus freeze approval",
+        "pilot/RUN_002 authorization review"
+      ]
+    },
+    {
+      "id": "BLK-PILOT-BUDGET",
+      "status": "OPEN",
+      "category": "administrative",
+      "summary": "Pilot variance/budget not measured/approved (PILOT_VARIANCE_AND_BUDGET.json missing).",
+      "evidence": "C-R3.9 lock blocker register.",
+      "blocks": [
+        "pilot authorization review"
+      ]
+    },
+    {
+      "id": "BLK-PILOT-AUTH",
+      "status": "OPEN_NOT_GRANTED",
+      "category": "authorization",
+      "summary": "Separate explicit pilot authorization required.",
+      "evidence": "controlling lock + all packages preserve PILOT_AUTHORIZATION=NOT_GRANTED.",
+      "blocks": [
+        "any pilot execution"
+      ]
+    },
+    {
+      "id": "BLK-RUN002-AUTH",
+      "status": "OPEN_NOT_GRANTED",
+      "category": "authorization",
+      "summary": "Separate explicit RUN_002 authorization required.",
+      "evidence": "controlling lock + all packages preserve RUN_002_AUTHORIZATION=NONE.",
+      "blocks": [
+        "any RUN_002 execution"
+      ]
+    },
+    {
+      "id": "BLK-WORKSTREAM-D-E",
+      "status": "OPEN_NOT_STARTED",
+      "category": "authorization_scope",
+      "summary": "Workstream D/E remain not started and blocked.",
+      "evidence": "controlling lock and authorization boundary.",
+      "blocks": [
+        "Workstream D/E start"
+      ]
+    }
+  ],
+  "notes": [
+    "No blocker closed by smoke tests except the specific PDH path defect was corrected and live PDH handler smoke passed; calibration/QW/OD-05/legal/authorization remain open.",
+    "Smoke pass does not equal calibration pass or quiet-window pass.",
+    "No numeric OD-05 values invented."
+  ]
+}

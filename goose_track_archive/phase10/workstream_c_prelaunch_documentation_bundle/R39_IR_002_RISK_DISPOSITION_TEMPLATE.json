@@ -1,0 +1,64 @@
+{
+  "schema": "phase10.workstream_c.prelaunch.r39_ir_002_risk_disposition_template.v1",
+  "status": "TEMPLATE_ONLY_NO_ROUTE_SELECTED",
+  "controlling_lock_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "assessment_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_readiness_assessment/PRELAUNCH_READINESS_REPORT.md",
+  "condition_id": "R39-IR-002",
+  "condition_summary": "Nested malformed-input/schema hardening remains partial; bounded hardening exists; exhaustive adversarial fuzzing not performed; complete closure NOT claimed.",
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE"
+  },
+  "selection": {
+    "selected_route": null,
+    "selected_by": null,
+    "selection_date": null,
+    "approval_record": null
+  },
+  "routes": {
+    "ROUTE_A_BOUNDED_HARDENING": {
+      "description": "Perform bounded additional hardening and targeted tests, followed by independent review.",
+      "selected": false,
+      "required_actions": [
+        "Define bounded nested malformed-input cases in scope (explicit list).",
+        "Implement/fix only targeted hardening (no unrelated redesign).",
+        "Run targeted synthetic/unit tests; capture results.",
+        "Produce evidence package and raw-byte SHA-256 manifest.",
+        "Obtain independent review verdict for closure scope.",
+        "Record explicit statement of what remains out of scope (no exhaustive fuzz claim unless actually performed)."
+      ],
+      "required_evidence": [],
+      "closure_criteria": [
+        "Targeted cases pass/fail-closed as specified.",
+        "Independent review accepts bounded closure scope.",
+        "Residual out-of-scope risks documented."
+      ],
+      "residual_risk_statement": null
+    },
+    "ROUTE_B_EXPLICIT_RISK_ACCEPTANCE": {
+      "description": "Explicit protocol-owner risk acceptance with documented scope, limitations, rationale, and residual risk.",
+      "selected": false,
+      "required_actions": [
+        "Protocol owner explicitly selects this route (named decision-maker).",
+        "Document accepted scope and unaccepted scope.",
+        "Document known limitations and exploitation/failure modes not covered.",
+        "Document rationale for accepting residual risk before pilot/RUN_002.",
+        "Record compensating controls/monitoring if any.",
+        "Record expiry/review trigger for acceptance."
+      ],
+      "required_evidence": [],
+      "closure_criteria": [
+        "Explicit signed/recorded protocol-owner decision exists.",
+        "Scope/limitations/rationale/residual risk are documented.",
+        "Decision states applicability to pilot and/or RUN_002 scope."
+      ],
+      "residual_risk_statement": null
+    }
+  },
+  "constraints": [
+    "Do not select either route on behalf of protocol owner.",
+    "Do not claim exhaustive adversarial fuzzing.",
+    "R39-IR-002 remains OPEN until a route is completed with required evidence/approval.",
+    "No execution authorization may be inferred from this template."
+  ]
+}

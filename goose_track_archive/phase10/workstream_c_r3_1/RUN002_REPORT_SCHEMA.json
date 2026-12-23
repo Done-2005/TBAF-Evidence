@@ -1,0 +1,42 @@
+{
+  "schema": "phase10.c_r3_1.run002_report_schema.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "required_fields": [
+    "schema",
+    "run_id",
+    "execution_performed",
+    "execution_authorized",
+    "pilot_authorized",
+    "run_002_authorization",
+    "winner",
+    "analyses",
+    "breach_classification",
+    "provenance",
+    "notes"
+  ],
+  "analysis_row_required": [
+    "cell_id",
+    "metric",
+    "status",
+    "pair_count",
+    "ratio_hat",
+    "ratio_ci_low",
+    "ratio_ci_high",
+    "favorable_ratio",
+    "favorable_ratio_ci_low",
+    "favorable_ratio_ci_high",
+    "ci_halfwidth_pct",
+    "winner_eligible",
+    "winner_decision"
+  ],
+  "winner_rules": [
+    "warm-only family",
+    "favorable_ratio>=1.10 point and CI lower",
+    "CI excludes 1.0",
+    "same sign both schedules favorable",
+    "per-metric PASS (CI half-width<=10% of block-level median and CV<=10%)",
+    "all gates pass",
+    "Holm adjusted family as preregistered",
+    "cold/decode/e2e/tokens-per-second never winner evidence"
+  ]
+}

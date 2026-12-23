@@ -1,0 +1,17 @@
+{
+  "schema": "phase10.c_r3_4.tool_inventory.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "tools": [
+    {
+      "name": "python",
+      "version": "3.12.10",
+      "use": "static/synthetic tests only"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "use": "synthetic tests only"
+    }
+  ],
+  "no_real_workloads": true
+}

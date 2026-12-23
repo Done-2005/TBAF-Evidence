@@ -1,0 +1,208 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "source": "live persistent Python responder process using authoritative serve_jsonl + PersistentJsonlSubprocessSession",
+  "events": [
+    {
+      "utc": "2026-12-11T00:09:03.049795Z",
+      "local": "2026-12-11T05:39:03.049795+05:30",
+      "event": "start",
+      "pid": 17460,
+      "startup_ms": 9.320100070908666
+    },
+    {
+      "utc": "2026-12-11T00:09:03.187501Z",
+      "local": "2026-12-11T05:39:03.187501+05:30",
+      "event": "ping",
+      "response": {
+        "id": "a74949ed-9b76-4864-94f7-abe4801ff875",
+        "status": "OK",
+        "payload": {
+          "pong": true
+        }
+      },
+      "request_response_ms": 137.75440002791584
+    },
+    {
+      "utc": "2026-12-11T00:09:03.189626Z",
+      "local": "2026-12-11T05:39:03.189626+05:30",
+      "event": "multiple_requests",
+      "responses": [
+        {
+          "op": "ping",
+          "response": {
+            "id": "734e4b41-a6ba-471a-8447-8c6b538c915c",
+            "status": "OK",
+            "payload": {
+              "pong": true
+            }
+          },
+          "elapsed_ms": 0.2980999415740371
+        },
+        {
+          "op": "collect_disk",
+          "response": {
+            "id": "f8116937-e4b9-450e-a964-e8a7caed015f",
+            "status": "UNAVAILABLE",
+            "error": "persistent_disk_counter_handler_not_configured",
+            "payload": {
+              "status": "UNAVAILABLE",
+              "error": "persistent_disk_counter_handler_not_configured"
+            }
+          },
+          "elapsed_ms": 0.19779999274760485
+        },
+        {
+          "op": "collect_gpu",
+          "response": {
+            "id": "dfee716a-9856-483c-912c-488b997e835d",
+            "status": "UNAVAILABLE",
+            "error": "persistent_gpu_handler_not_configured",
+            "payload": {
+              "status": "UNAVAILABLE",
+              "error": "persistent_gpu_handler_not_configured"
+            }
+          },
+          "elapsed_ms": 0.9347000159323215
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-11T00:09:03.251957Z",
+      "local": "2026-12-11T05:39:03.251957+05:30",
+      "event": "request_timeout",
+      "timeout": {
+        "raised": true,
+        "type": "TimeoutError",
+        "message": "read_timeout:0.05s"
+      },
+      "elapsed_ms": 62.354099936783314
+    },
+    {
+      "utc": "2026-12-11T00:09:03.653191Z",
+      "local": "2026-12-11T05:39:03.653191+05:30",
+      "event": "restart",
+      "old_pid": 17460,
+      "new_pid": 10384,
+      "restart_count": 1,
+      "restart_ms": 401.74370002932847
+    },
+    {
+      "utc": "2026-12-11T00:09:03.744691Z",
+      "local": "2026-12-11T05:39:03.744691+05:30",
+      "event": "post_restart_ping",
+      "response": {
+        "id": "968ad1b0-904a-425f-874c-4ba1c67f8961",
+        "status": "OK",
+        "payload": {
+          "pong": true
+        }
+      }
+    },
+    {
+      "utc": "2026-12-11T00:09:03.798984Z",
+      "local": "2026-12-11T05:39:03.798984+05:30",
+      "event": "child_termination_detected",
+      "pid": 10384,
+      "result": {
+        "raised": true,
+        "type": "SessionProtocolError",
+        "message": "child_exited:1"
+      }
+    },
+    {
+      "utc": "2026-12-11T00:09:03.818533Z",
+      "local": "2026-12-11T05:39:03.818533+05:30",
+      "event": "restart_after_child_termination",
+      "pid": 15664,
+      "restart_count": 2
+    },
+    {
+      "utc": "2026-12-11T00:09:04.052028Z",
+      "local": "2026-12-11T05:39:04.052028+05:30",
+      "event": "shutdown_response",
+      "pid": 15664,
+      "response": {
+        "id": "1c2af850-7e00-401a-9dcf-297beaa127f3",
+        "status": "OK",
+        "payload": {
+          "shutdown": true
+        }
+      }
+    },
+    {
+      "utc": "2026-12-11T00:09:04.052028Z",
+      "local": "2026-12-11T05:39:04.052028+05:30",
+      "event": "stop",
+      "before": {
+        "pid": 15664,
+        "returncode": 0
+      },
+      "stop_ms": 0.13910001143813133,
+      "session_started": false
+    }
+  ],
+  "raw_protocol_stream_tests": [
+    {
+      "case": "malformed",
+      "response": {
+        "id": null,
+        "status": "ERROR",
+        "error": "malformed_json:JSONDecodeError",
+        "error_type": "invalid_json"
+      }
+    },
+    {
+      "case": "valid_after_malformed",
+      "response": {
+        "id": "after",
+        "status": "OK",
+        "payload": {
+          "pong": true
+        }
+      }
+    },
+    {
+      "case": "unknown",
+      "response": {
+        "id": "u",
+        "status": "ERROR",
+        "error": "unknown_op:unknown",
+        "error_type": "unknown_op"
+      }
+    },
+    {
+      "case": "invalid_id",
+      "response": {
+        "id": "",
+        "status": "ERROR",
+        "error": "missing_or_invalid_request_id",
+        "error_type": "invalid_request"
+      }
+    },
+    {
+      "case": "shutdown",
+      "response": {
+        "id": "bye",
+        "status": "OK",
+        "payload": {
+          "shutdown": true
+        }
+      }
+    }
+  ],
+  "raw_responder_exit_code": 0,
+  "stderr_diagnostics": "malformed_json:Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n",
+  "cleanup_verified_for_tracked_pids": [
+    10384,
+    14276,
+    15664,
+    17460
+  ],
+  "tracked_pids_absent_after_cleanup": true,
+  "request_correlation_verified": true,
+  "single_persistent_session_multiple_requests": true,
+  "timeout_recovery_verified": true,
+  "child_termination_detection_verified": true,
+  "restart_limit_exhaustion": "not run live; controlled failure policy remains covered by existing synthetic tests",
+  "orphan_status": "No tracked responder PID remained after cleanup; OS-wide unrelated PowerShell processes were not touched."
+}

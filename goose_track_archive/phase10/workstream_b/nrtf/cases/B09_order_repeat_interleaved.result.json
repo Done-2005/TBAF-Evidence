@@ -1,0 +1,30 @@
+{
+  "case_id": "B09_order_repeat_interleaved",
+  "category": "B-09",
+  "op": "ordering_repeat",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "58313618753abd869bb3ee1b3ddb96d71896a2952d9de57a24683eaffeb80597",
+  "input_len_bytes": 375,
+  "input_len_chars": 10,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "interleaved_repeat_per_item_stable",
+  "token_count": 91,
+  "output_sha256": "5fc34724617cd0e2a5c78226d0dab7f70020b7c18a9a4183fccf9e2ee1370f01",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.112,
+  "repeat_index": null,
+  "details": {
+    "n_items": 10,
+    "interleaved_ok": true
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.019843,
+  "peak_rss_bytes": 26062848,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

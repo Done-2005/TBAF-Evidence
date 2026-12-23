@@ -1,0 +1,29 @@
+{
+  "case_id": "B11_invalid_config",
+  "category": "B-11",
+  "op": "invalid_config",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "input_len_bytes": 0,
+  "input_len_chars": 0,
+  "encode_ok": null,
+  "decode_ok": null,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "invalid_config_rejected",
+  "token_count": null,
+  "output_sha256": null,
+  "exception_type": "TokenizerError",
+  "exception_message_redacted": "unsupported unknown_policy: 'bogus'",
+  "duration_ms": 0.043,
+  "repeat_index": null,
+  "details": {
+    "explicit_exception": true
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.047758,
+  "peak_rss_bytes": 26038272,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

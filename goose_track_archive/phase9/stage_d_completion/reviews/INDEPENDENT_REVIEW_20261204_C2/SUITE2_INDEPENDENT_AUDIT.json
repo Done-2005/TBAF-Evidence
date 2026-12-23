@@ -1,0 +1,157 @@
+{
+  "generated": "2026-12-04T08:10:03.217145+05:30",
+  "nrtf": {
+    "artifact": "results/cycle2/suite2_nrtf_cycle2.json",
+    "experiment_id": "S2-C2-NRTF-001",
+    "warmup": 2,
+    "reps": 9,
+    "n_docs": 360,
+    "total_chars": 13191,
+    "total_utf8_bytes": 13191,
+    "provenance_ok": true,
+    "throughput_check": {
+      "enc_reported": 317893.2702779604,
+      "enc_calc": 317893.2702779604,
+      "enc_match": true,
+      "dec_reported": 211520.00626725945,
+      "dec_calc": 211520.00626725945,
+      "dec_match": true
+    },
+    "per_doc_n": 3240,
+    "per_run_n": 9,
+    "memory": {
+      "process_wide": {
+        "available": true,
+        "scope": "process_wide_windows_counters",
+        "PeakWorkingSetSize": 30736384,
+        "WorkingSetSize": 30183424,
+        "PeakPagefileUsage": 17412096,
+        "PagefileUsage": 17412096
+      },
+      "tokenizer_isolated_rss": "NOT_AVAILABLE - psutil unavailable; no reliable isolated RSS in this harness",
+      "cpu_utilization": "NOT_AVAILABLE - psutil unavailable; no reliable per-process CPU sampling"
+    },
+    "cold_process": {
+      "runs_seconds": [
+        0.05462230000011914,
+        0.22500169999966602,
+        0.053850499999498425
+      ],
+      "note": "Fresh Python process: import+fit+encode 20 docs. Includes interpreter/import overhead; not pure tokenizer cold-start."
+    },
+    "scaling_tiers": [
+      {
+        "target": 64,
+        "actual": 64,
+        "n_tokens": 15,
+        "mean_s": 1.162e-05,
+        "n": 5
+      },
+      {
+        "target": 256,
+        "actual": 256,
+        "n_tokens": 55,
+        "mean_s": 8.04e-06,
+        "n": 5
+      },
+      {
+        "target": 1024,
+        "actual": 1024,
+        "n_tokens": 222,
+        "mean_s": 2.7e-05,
+        "n": 5
+      },
+      {
+        "target": 4096,
+        "actual": 4096,
+        "n_tokens": 890,
+        "mean_s": 0.00010242,
+        "n": 5
+      },
+      {
+        "target": 16384,
+        "actual": 16384,
+        "n_tokens": 3555,
+        "mean_s": 0.00039536000000000004,
+        "n": 5
+      }
+    ]
+  },
+  "rtf": {
+    "artifact": "results/cycle2/suite2_rtf_cycle2.json",
+    "experiment_id": "S2-C2-RTF-001",
+    "warmup": 2,
+    "reps": 9,
+    "n_docs": 360,
+    "total_chars": 13191,
+    "total_utf8_bytes": 13191,
+    "provenance_ok": true,
+    "throughput_check": {
+      "enc_reported": 26178.07392397209,
+      "enc_calc": 26178.07392397209,
+      "enc_match": true,
+      "dec_reported": 182783.38476466638,
+      "dec_calc": 182783.38476466638,
+      "dec_match": true
+    },
+    "per_doc_n": 3240,
+    "per_run_n": 9,
+    "memory": {
+      "process_wide": {
+        "available": true,
+        "scope": "process_wide_windows_counters",
+        "PeakWorkingSetSize": 34684928,
+        "WorkingSetSize": 34058240,
+        "PeakPagefileUsage": 21647360,
+        "PagefileUsage": 21647360
+      },
+      "tokenizer_isolated_rss": "NOT_AVAILABLE - psutil unavailable; no reliable isolated RSS in this harness",
+      "cpu_utilization": "NOT_AVAILABLE - psutil unavailable; no reliable per-process CPU sampling"
+    },
+    "cold_process": {
+      "runs_seconds": [
+        0.15792120000060095,
+        0.4912497000004805,
+        0.16269999999985885
+      ],
+      "note": "Fresh Python process: import+fit+encode 20 docs. Includes interpreter/import overhead; not pure tokenizer cold-start."
+    },
+    "scaling_tiers": [
+      {
+        "target": 64,
+        "actual": 64,
+        "n_tokens": 38,
+        "mean_s": 4.686e-05,
+        "n": 5
+      },
+      {
+        "target": 256,
+        "actual": 256,
+        "n_tokens": 128,
+        "mean_s": 0.00017446,
+        "n": 5
+      },
+      {
+        "target": 1024,
+        "actual": 1024,
+        "n_tokens": 512,
+        "mean_s": 0.00110154,
+        "n": 5
+      },
+      {
+        "target": 4096,
+        "actual": 4096,
+        "n_tokens": 2054,
+        "mean_s": 0.00294566,
+        "n": 5
+      },
+      {
+        "target": 16384,
+        "actual": 16384,
+        "n_tokens": 8180,
+        "mean_s": 0.00966232,
+        "n": 5
+      }
+    ]
+  }
+}

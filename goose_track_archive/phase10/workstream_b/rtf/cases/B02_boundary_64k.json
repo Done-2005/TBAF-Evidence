@@ -1,0 +1,11 @@
+{
+  "case_id": "B02_boundary_64k",
+  "category": "B-02",
+  "op": "encode_decode",
+  "input": {
+    "kind": "repeat_to_chars",
+    "base": "the robot finds a cup because the dog sees a cup. ",
+    "chars": 65536
+  },
+  "note": ""
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "B07_contract_punctuation",
+  "category": "B-07",
+  "op": "roundtrip",
+  "input": {
+    "kind": "literal",
+    "text": "Hello, world! (test): a-b; c/d?"
+  },
+  "note": ""
+}

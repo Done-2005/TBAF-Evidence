@@ -1,0 +1,3 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\probes\probe_struct_dyn.goose:2: error: resizable field data of struct Tensor must be the final field; use root struct for independently stored fields
+struct Tensor { data: f64[>..], shape: i64[>..] }
+^

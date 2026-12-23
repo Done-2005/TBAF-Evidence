@@ -1,0 +1,78 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.a7_statistical_review.v1",
+  "result": "FAIL",
+  "checks": [
+    {
+      "check": "estimand_exp_median_log_ratios",
+      "pass": true,
+      "evidence": "ratio_hat_from_pairs/paired_bootstrap_ratio_ci use median(log(r/n)) then exp. Independent calc rtf=[1,9,100],nrtf=[1,1,100] => 1.0; ratio of independent medians=9.0."
+    },
+    {
+      "check": "not_ratio_of_independent_medians",
+      "pass": true,
+      "evidence": "No median(rtf)/median(nrtf) A7 estimator used."
+    },
+    {
+      "check": "joint_matched_pair_resampling",
+      "pass": true,
+      "evidence": "Resamples index over paired log list (logs[idx]); pairing preserved. length mismatch/non-positive/non-finite fail closed."
+    },
+    {
+      "check": "bootstrap_count_10000",
+      "pass": true,
+      "evidence": "Default 10000; config validates 10000; analysis passes config."
+    },
+    {
+      "check": "seed_20261205",
+      "pass": true,
+      "evidence": "Default/config/analysis use 20261205."
+    },
+    {
+      "check": "ci_95_percentile",
+      "pass": true,
+      "evidence": "alpha 0.05 / ci_level 0.95 percentile over sorted log stats."
+    },
+    {
+      "check": "endpoints_exponentiated",
+      "pass": true,
+      "evidence": "ci_lower/upper = exp(percentile log stat)."
+    },
+    {
+      "check": "halfwidth_formula_and_10pct_inclusive",
+      "pass": true,
+      "evidence": "((ci_upper-ci_lower)/2)/point*100; gate uses <=10.0."
+    },
+    {
+      "check": "per_schedule_independent_halfwidth_evaluation",
+      "pass": false,
+      "evidence": "Per-schedule CI-excludes-1/MME independent, but halfwidth computed only on pooled A+B bootstrap and used for per_metric_pass. Violates A7 requirement (per schedule A and B independently, both must pass)."
+    },
+    {
+      "check": "invalid_nonpositive_nonfinite_missing_malformed_fail_closed",
+      "pass": true,
+      "evidence": "StatsError on bad inputs; analysis raises on malformed/incomplete schedule evidence."
+    },
+    {
+      "check": "rng_local_reproducible",
+      "pass": true,
+      "evidence": "local random.Random(seed); deterministic repeat observed."
+    }
+  ],
+  "independent_calculations": {
+    "rtf": [
+      1,
+      9,
+      100
+    ],
+    "nrtf": [
+      1,
+      1,
+      100
+    ],
+    "function_ratio_hat": 1.0,
+    "ratio_of_independent_medians": 9.0,
+    "sample_point": 1.2,
+    "sample_hw_pct": 16.666666666666664,
+    "deterministic_repeat": true
+  }
+}

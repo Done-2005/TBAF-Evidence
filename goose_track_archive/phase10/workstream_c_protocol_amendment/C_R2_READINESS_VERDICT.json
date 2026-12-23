@@ -1,0 +1,107 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.readiness_verdict.v1",
+  "amendment_id": "C-R2",
+  "parent_review": "C-R1",
+  "parent_review_verdict": "C_PROTOCOL_AMENDMENT_REQUIRED",
+  "generated": "2026-12-05T06:43:02+05:30",
+  "verdict": "C_R2_AMENDMENT_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict_scope": "Readiness of the C-R2 amendment package for fresh read-only independent review. This verdict does not approve the amendments, does not authorize execution and does not declare a winner.",
+  "review_readiness": {
+    "status": "READY",
+    "all_ten_amendments_specified": true,
+    "all_eight_mandatory_areas_addressed": true,
+    "required_fields_present_for_all_amendments": true,
+    "deliverables_complete": true,
+    "manifest_pending_at_write_time": false,
+    "package_manifest": {
+      "path": "SHA256SUMS.txt",
+      "self_excluding": true,
+      "entries": 12,
+      "verified_ok": 12,
+      "missing": 0,
+      "mismatch": 0
+    },
+    "independent_acceptance_self_declared": false
+  },
+  "execution_readiness": {
+    "status": "BLOCKED_PENDING_OPEN_BLOCKERS",
+    "blocking_ids": ["BLK-01", "BLK-02", "BLK-03", "BLK-05", "BLK-06"],
+    "non_blocking_ids": ["BLK-04", "BLK-07"],
+    "reason": "Natural-language and independent multilingual corpora are unavailable, the quiet-window environment gate has not been demonstrated, independent review has not yet occurred, and no run_002 execution authorization exists."
+  },
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_status_preserved": "NOT_DECLARED",
+  "performance_winner": "NOT_DECLARED",
+  "benchmark_executed": false,
+  "run_002_created": false,
+  "packages_modified": false,
+  "environment_modified": false,
+  "corpora_downloaded": false,
+  "git_or_publication_performed": false,
+  "amendment_dispositions": {
+    "ACCEPT": ["AMD-01", "AMD-02", "AMD-07", "AMD-08", "AMD-09", "AMD-10"],
+    "ACCEPT_WITH_CONDITIONS": ["AMD-03", "AMD-04", "AMD-05", "AMD-06"],
+    "REJECT": [],
+    "PARTIAL": []
+  },
+  "mandatory_area_status": {
+    "A_measurement_granularity": "RESOLVED",
+    "B_between_process_variance": "RESOLVED_WITH_CONDITIONS",
+    "C_environment_eligibility": "RESOLVED_WITH_CONDITIONS",
+    "D_corpus_coverage": "RESOLVED_WITH_CONDITIONS",
+    "E_instrumentation": "RESOLVED_WITH_CONDITIONS",
+    "F_statistical_acceptance": "RESOLVED",
+    "G_tool_provenance": "RESOLVED",
+    "H_cross_tokenizer_comparability": "RESOLVED"
+  },
+  "deliverables": [
+    "C_R2_AMENDMENT_PROPOSAL.md",
+    "AMENDMENT_TRACEABILITY_MATRIX.json",
+    "AMD_01_TO_10_DISPOSITION.json",
+    "STATISTICAL_DESIGN.md",
+    "ENVIRONMENT_ACCEPTANCE_SPEC.md",
+    "CORPUS_REQUIREMENTS.md",
+    "INSTRUMENTATION_VALIDATION_SPEC.md",
+    "TOOL_PROVENANCE_LOCK_SPEC.md",
+    "HISTORICAL_COMPARABILITY_ASSESSMENT.md",
+    "OPEN_DECISIONS_AND_BLOCKERS.json",
+    "C_R2_READINESS_VERDICT.json",
+    "COMMAND_LOG.json",
+    "SHA256SUMS.txt"
+  ],
+  "controlling_inputs_verified": {
+    "workstream_c_manifest": "830/830 OK",
+    "workstream_a_manifest": "11/11 OK",
+    "workstream_b_manifest": "326/326 OK",
+    "pre_execution_locks_manifest": "6/6 OK",
+    "planning_independent_review_manifest": "5/5 OK",
+    "c_r1_review_manifest": "12/12 OK"
+  },
+  "verdict_reasons": [
+    "All ten C-R1 amendments are individually dispositioned with the original requirement, observed problem, replacement, technical justification, statistical justification, comparability impact, historical comparability, independent-review need, acceptance criteria and implementation/verification procedure.",
+    "All eight mandatory areas A-H are explicitly mapped and resolved, with conditions recorded where the resolution depends on unavailable inputs.",
+    "The original WORKSTREAM_C_INCONCLUSIVE verdict and the NOT_DECLARED winner status are preserved unchanged.",
+    "The package is constructed only from read-only control evidence and does not execute, modify, download or publish anything.",
+    "The remaining blockers are execution and approval blockers, not gaps in the amendment specification; they are registered explicitly rather than hidden."
+  ],
+  "conditions_for_independent_acceptance": [
+    "Reviewer confirms every AMD disposition against the original protocol and lock text.",
+    "Reviewer confirms the statistical design removes the pseudoreplication and measurement-granularity defects.",
+    "Reviewer confirms the environment and corpus gates are preregistered and cannot be relaxed after results.",
+    "Reviewer confirms the comparability partition is preserved and no tokenizer-native metric can rank a winner.",
+    "Reviewer confirms the historical evidence is preserved and run_001 is not reclassified.",
+    "Reviewer issues a separate verdict; this package does not self-declare acceptance."
+  ],
+  "explicitly_not_authorized": [
+    "Executing run_002 or any benchmark or smoke test",
+    "Downloading or substituting corpora",
+    "Installing dependencies or changing the environment",
+    "Modifying workstream_c/ or the C-R1 package",
+    "Workstreams D or E",
+    "Goose training or inference",
+    "Git operations or publication",
+    "Declaring a performance winner"
+  ],
+  "next_step": "Commission a fresh read-only independent review of this package and the controlling evidence. Do not execute a benchmark.",
+  "stop_state": "STOP_AFTER_C_R2_AMENDMENT_PACKAGE"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "verification.interchange.v1",
+  "files": {
+    "nrtf_cleanroom": {
+      "sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+      "matches_manifest": true,
+      "matches_campaign": true,
+      "tokenizer": "nrtf_aww_cleanroom",
+      "version_field": "0.1.0",
+      "vocab_size": 37,
+      "n_encoded": 360,
+      "roundtrip_rate": 1.0,
+      "note": null,
+      "special_ids": {
+        "PAD": 0,
+        "UNK": 1,
+        "EOS": 2
+      },
+      "unknown_policy": "unk"
+    },
+    "rtf_frozen": {
+      "sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "matches_manifest": true,
+      "matches_campaign": true,
+      "tokenizer": "relational_token_framework_canonical",
+      "version_field": "0.2.2rc1",
+      "vocab_size": 37,
+      "n_encoded": 360,
+      "roundtrip_rate": 0.0,
+      "note": "CanonicalTokenizer fit_texts/encode_text/decode used. decode returns token strings (atom/stream representation), not original raw text; roundtrip_exact_original is therefore not the primary NRTF-equivalent metric. See D1 report.",
+      "special_ids": null,
+      "unknown_policy": null
+    }
+  },
+  "manifest_sha256": "ddb09b2767adfca778b11b36adc2efefc4807490b6df3a1d8a756d07091c35c0",
+  "all_hashes_match": true,
+  "authority_record_present": false,
+  "semantic_equivalence_to_historical_audited": false
+}

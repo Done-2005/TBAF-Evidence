@@ -1,0 +1,106 @@
+{
+  "generated": "2026-12-04T21:43:01.285431+05:30",
+  "artifact_id": "rtf_022rc1_wheel",
+  "artifact_path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+  "artifact_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+  "venv": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1",
+  "python_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+  "install_command": "python -m pip install --disable-pip-version-check --no-input <local wheel>",
+  "install_exit_code": 0,
+  "pip_freeze": [
+    "relational-token-framework @ file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl#sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+  ],
+  "pip_show": {
+    "Name": "relational-token-framework",
+    "Version": "0.2.2rc1",
+    "Location": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages"
+  },
+  "import_provenance": {
+    "cwd": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "sys_path_first8": [
+      "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312",
+      "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1",
+      "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages"
+    ],
+    "rtf.__file__": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+    "rtf.__version__": "0.2.2-rc1",
+    "distribution_name": "relational-token-framework",
+    "distribution_version": "0.2.2rc1",
+    "direct_url_hash_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+    "canonical_tokenizer_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\canonical\\tokenizer.py",
+    "rtf_tokenizer_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\tokenizer.py"
+  },
+  "contamination_checks": {
+    "module_under_venv_site_packages": true,
+    "module_not_repo_source": true,
+    "no_aww_package_installed": true,
+    "no_nrtf_package_installed_in_rtf_venv": true,
+    "direct_url_points_to_selected_wheel": true
+  },
+  "smoke_probe": {
+    "status": "LIMITED_NONBENCHMARK_IDENTITY_SMOKE",
+    "canonical_encode_text_unfitted": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "tokenizer is not fitted"
+    },
+    "canonical_encode_unfitted": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "tokenizer is not fitted"
+    },
+    "canonical_fit_minimal_probe": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "too many values to unpack (expected 3)"
+    },
+    "note": "Minimal smoke confirms import/identity and expected unfitted guard. Minimal fit attempt failed with ValueError; not debugged/repaired (outside A minimal smoke / no source change). Full functional behavior deferred to Workstream B."
+  },
+  "interface_identity": {
+    "canonical_tokenizer_class": "rtf.canonical.tokenizer.CanonicalTokenizer",
+    "canonical_methods_observed": [
+      "build_pairs",
+      "cross_domain",
+      "decode",
+      "decode_triples",
+      "definition_answer_stream",
+      "definition_stream",
+      "deserialize",
+      "domains",
+      "encode",
+      "encode_question",
+      "encode_report",
+      "encode_text",
+      "fit",
+      "fit_texts",
+      "id_to_token",
+      "itos",
+      "kind",
+      "load",
+      "make_pair",
+      "procedural_stream",
+      "records",
+      "relation_stream",
+      "relationships",
+      "respond_relation",
+      "save",
+      "serialize",
+      "specials",
+      "stoi",
+      "token_to_id",
+      "validate",
+      "vocab",
+      "vocab_size"
+    ],
+    "rtf_tokenizer_has_encode_text": true,
+    "rtf_tokenizer_has_encode": false,
+    "canonical_has_encode": true,
+    "canonical_has_encode_text": true,
+    "contract_note": "Stage D records CanonicalTokenizer as free-text adapter (RTFTokenizer structured encode_text unsupported for free text). Workstream B must lock contract/adapter per A4."
+  }
+}

@@ -1,0 +1,1143 @@
+{
+  "started_utc": "2026-12-11T00:47:32.484329Z",
+  "started_local": "2026-12-11T06:17:32.484329+05:30",
+  "commands_executed": [
+    {
+      "name": "launch_persistent_responder_windows_telemetry",
+      "cmd": [
+        "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r3_9\\run_002_impl\\run002_windows_persistent_responder.py",
+        "--enable-windows-telemetry"
+      ]
+    }
+  ],
+  "source_hashes": {
+    "run002_windows_collectors.py": "613ec9f1dc21a6bd6b728d4c677bfdccba533e9d6ab16b8df423fa97353e48d3",
+    "run002_windows_persistent_responder.py": "afc4bcff43d4d95c395d623424ce5541b3b4ed2e14af7bead1454e44ff632d40",
+    "run002_persistent_windows_backend.py": "843aafdfbf417009e9720a65ca5855abbe9feb6a06f1abe97e771907c93a086d",
+    "run002_persistent_collectors.py": "2d93a30472d0dabba4bfb5432a0cf332560297f1627e644e0b97eb58ea23e162",
+    "run002_collector_coordinator.py": "8aec54ce08d3f6cb00f555c7da7d88f8452a1829e502fe3d1bb8d0d58f4a23a2",
+    "run002_drift.py": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+  },
+  "responder": {
+    "events": [
+      {
+        "utc": "2026-12-11T00:47:32.494212Z",
+        "local": "2026-12-11T06:17:32.494212+05:30",
+        "event": "start",
+        "pid": 11128,
+        "startup_ms": 8.285899995826185,
+        "cmd": [
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r3_9\\run_002_impl\\run002_windows_persistent_responder.py",
+          "--enable-windows-telemetry"
+        ]
+      },
+      {
+        "utc": "2026-12-11T00:47:32.597541Z",
+        "local": "2026-12-11T06:17:32.597541+05:30",
+        "event": "collect_disk",
+        "i": 0,
+        "elapsed_ms": 103.13299996778369,
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+      },
+      {
+        "utc": "2026-12-11T00:47:32.797818Z",
+        "local": "2026-12-11T06:17:32.797818+05:30",
+        "event": "collect_disk",
+        "i": 1,
+        "elapsed_ms": 0.4170999163761735,
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+      },
+      {
+        "utc": "2026-12-11T00:47:32.999224Z",
+        "local": "2026-12-11T06:17:32.999224+05:30",
+        "event": "collect_disk",
+        "i": 2,
+        "elapsed_ms": 0.6209999555721879,
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+      },
+      {
+        "utc": "2026-12-11T00:47:33.200552Z",
+        "local": "2026-12-11T06:17:33.200552+05:30",
+        "event": "collect_disk",
+        "i": 3,
+        "elapsed_ms": 1.043400028720498,
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+      },
+      {
+        "utc": "2026-12-11T00:47:33.401399Z",
+        "local": "2026-12-11T06:17:33.401399+05:30",
+        "event": "unknown_op",
+        "elapsed_ms": 0.6028000498190522,
+        "response": {
+          "id": "d17e301c-826b-40dc-81a8-fdb0d0d2fdcb",
+          "status": "ERROR",
+          "error": "unknown_op:unknown_op",
+          "error_type": "unknown_op"
+        }
+      },
+      {
+        "utc": "2026-12-11T00:47:34.089730Z",
+        "local": "2026-12-11T06:17:34.089730+05:30",
+        "event": "collect_gpu",
+        "i": 0,
+        "elapsed_ms": 688.5815999703482,
+        "status": "OK",
+        "error": null
+      },
+      {
+        "utc": "2026-12-11T00:47:34.418533Z",
+        "local": "2026-12-11T06:17:34.418533+05:30",
+        "event": "collect_gpu",
+        "i": 1,
+        "elapsed_ms": 128.25210008304566,
+        "status": "OK",
+        "error": null
+      },
+      {
+        "utc": "2026-12-11T00:47:34.620123Z",
+        "local": "2026-12-11T06:17:34.620123+05:30",
+        "event": "ping_after_malformed_raw_line",
+        "elapsed_ms": 0.8589000208303332,
+        "response": {
+          "id": "f6a4587d-7a59-469a-ae0c-9175fbea58a4",
+          "status": "OK",
+          "payload": {
+            "pong": true
+          }
+        }
+      },
+      {
+        "utc": "2026-12-11T00:47:34.620123Z",
+        "local": "2026-12-11T06:17:34.620123+05:30",
+        "event": "request_timeout_zero",
+        "elapsed_ms": 0.1962999813258648,
+        "raised": true,
+        "type": "TimeoutError",
+        "message": "read_timeout:0.0s"
+      },
+      {
+        "utc": "2026-12-11T00:47:34.667942Z",
+        "local": "2026-12-11T06:17:34.667942+05:30",
+        "event": "restart",
+        "old_pid": 11128,
+        "new_pid": 22472,
+        "restart_count": 1,
+        "restart_ms": 47.42349998559803
+      },
+      {
+        "utc": "2026-12-11T00:47:34.796651Z",
+        "local": "2026-12-11T06:17:34.796651+05:30",
+        "event": "post_restart_ping",
+        "elapsed_ms": 129.56260005012155,
+        "response": {
+          "id": "a7c548e5-0c06-4151-a30f-5526083cc88b",
+          "status": "OK",
+          "payload": {
+            "pong": true
+          }
+        }
+      },
+      {
+        "utc": "2026-12-11T00:47:34.797646Z",
+        "local": "2026-12-11T06:17:34.797646+05:30",
+        "event": "shutdown_response",
+        "elapsed_ms": 0.23010000586509705,
+        "pid": 22472,
+        "response": {
+          "id": "8bc55146-d977-4814-8213-45df3c57f2dd",
+          "status": "OK",
+          "payload": {
+            "shutdown": true
+          }
+        }
+      },
+      {
+        "utc": "2026-12-11T00:47:34.898771Z",
+        "local": "2026-12-11T06:17:34.898771+05:30",
+        "event": "stop",
+        "elapsed_ms": 1.1205000337213278,
+        "returncode_before_stop": 0,
+        "session_started": false,
+        "final_proc": null
+      }
+    ],
+    "pdh_samples": [
+      {
+        "i": 0,
+        "elapsed_ms": 103.13299996778369,
+        "response": {
+          "id": "ebddbfe3-d6e1-461c-beb1-e0e7e670e0e1",
+          "status": "ERROR",
+          "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+          "error_type": "collector_error",
+          "payload": {
+            "status": "ERROR",
+            "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+            "disk_read_bytes_per_s": null,
+            "disk_write_bytes_per_s": null,
+            "disk_util_pct": null
+          }
+        }
+      },
+      {
+        "i": 1,
+        "elapsed_ms": 0.4170999163761735,
+        "response": {
+          "id": "63b40b05-7ad3-49b9-a46f-3104f1522c5c",
+          "status": "ERROR",
+          "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+          "error_type": "collector_error",
+          "payload": {
+            "status": "ERROR",
+            "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+            "disk_read_bytes_per_s": null,
+            "disk_write_bytes_per_s": null,
+            "disk_util_pct": null
+          }
+        }
+      },
+      {
+        "i": 2,
+        "elapsed_ms": 0.6209999555721879,
+        "response": {
+          "id": "fc11f083-dbe1-4c16-8d32-0b42b2932393",
+          "status": "ERROR",
+          "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+          "error_type": "collector_error",
+          "payload": {
+            "status": "ERROR",
+            "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+            "disk_read_bytes_per_s": null,
+            "disk_write_bytes_per_s": null,
+            "disk_util_pct": null
+          }
+        }
+      },
+      {
+        "i": 3,
+        "elapsed_ms": 1.043400028720498,
+        "response": {
+          "id": "07dd3ac3-eae6-434b-a096-952e390e6fb9",
+          "status": "ERROR",
+          "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+          "error_type": "collector_error",
+          "payload": {
+            "status": "ERROR",
+            "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+            "disk_read_bytes_per_s": null,
+            "disk_write_bytes_per_s": null,
+            "disk_util_pct": null
+          }
+        }
+      }
+    ],
+    "gpu_samples": [
+      {
+        "i": 0,
+        "elapsed_ms": 688.5815999703482,
+        "response": {
+          "id": "0d84de98-7424-4274-9c29-3c01198b3325",
+          "status": "OK",
+          "payload": {
+            "gpu_util_pct": 0.0,
+            "gpu_memory_util_pct": 0.0,
+            "gpu_memory_used_bytes": 0.0,
+            "gpu_memory_total_bytes": 6442450944.0
+          }
+        }
+      },
+      {
+        "i": 1,
+        "elapsed_ms": 128.25210008304566,
+        "response": {
+          "id": "d543a8c5-e21a-4a2d-89c6-faaad6d097bf",
+          "status": "OK",
+          "payload": {
+            "gpu_util_pct": 0.0,
+            "gpu_memory_util_pct": 0.0,
+            "gpu_memory_used_bytes": 0.0,
+            "gpu_memory_total_bytes": 6442450944.0
+          }
+        }
+      }
+    ],
+    "tracked_pids": [
+      11128,
+      22472,
+      11128,
+      22472
+    ]
+  },
+  "scheduler": {
+    "elapsed_ms": 3003.2196999527514,
+    "n_records": 4,
+    "summary": {
+      "n_scheduled": 4,
+      "n_missing": 0,
+      "n_collected": 4,
+      "n_evaluator_reset_events": 4,
+      "n_tick_exceedances_gt_max_tick_delta_s": 0,
+      "tick_abs_delta_s": {
+        "n": 4,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max_abs": 0.0,
+        "stddev": 0.0
+      },
+      "overhead_s": {
+        "n": 4,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max_abs": 0.0,
+        "stddev": 0.0
+      },
+      "collector_error_count": 0
+    },
+    "records": [
+      {
+        "sequence_index": 0,
+        "scheduled_t_s": 602709.203,
+        "actual_t_s": 602709.203,
+        "actual_start_t_s": 602709.203,
+        "actual_end_t_s": 602709.203,
+        "actual_perf_start_s": 602719.8653701,
+        "actual_perf_end_s": 602719.865515,
+        "timestamp_utc": "2026-12-11T00:47:34.986018Z",
+        "tick_delta_s": 0.0,
+        "abs_tick_delta_s": 0.0,
+        "overhead_s": 0.0,
+        "missing": false,
+        "missing_reason": null,
+        "collector_errors": [],
+        "metrics": {
+          "cpu_total_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "cpu_not_requested"
+          },
+          "memory_used_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "memory_not_requested"
+          },
+          "disk_read_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_write_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_util_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "gpu_util_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "stale_or_unavailable_gpu_data_age_s=None"
+          },
+          "gpu_memory_util_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "stale_or_unavailable_gpu_data_age_s=None"
+          },
+          "process_count": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "count",
+            "error": "process_count_collector_not_configured"
+          }
+        },
+        "normalized_cpu_pct": 0.0,
+        "cpu_metric_usable": false,
+        "evaluator_reset_event": true,
+        "evaluator_eligible_sample": false,
+        "per_collector_overhead": {
+          "cpu_total_pct": {
+            "duration_ms": 0.012199976481497288,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "memory_used_pct": {
+            "duration_ms": 0.005400041118264198,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "disk_worker": {
+            "duration_ms": 0.0,
+            "status": "STALE_OR_UNAVAILABLE",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": null
+          },
+          "gpu_worker": {
+            "duration_ms": 0.0,
+            "status": "STALE_OR_UNAVAILABLE",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": null
+          },
+          "process_snapshot_worker": {
+            "duration_ms": 0.0,
+            "status": "NO_RESULT_YET",
+            "measured": true,
+            "source": "async_cache_nonblocking",
+            "age_s": null,
+            "due": false
+          }
+        },
+        "disk_worker": {
+          "status": "STALE_OR_UNAVAILABLE",
+          "stale": true,
+          "age_s": null,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "disk_counter_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": null,
+            "last_error": null,
+            "last_duration_ms": null,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": null
+        },
+        "gpu_worker": {
+          "status": "STALE_OR_UNAVAILABLE",
+          "stale": true,
+          "age_s": null,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "gpu_collector_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": null,
+            "last_error": null,
+            "last_duration_ms": null,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": null
+        },
+        "sample_collection_duration_ms": 0.0,
+        "schedule_lateness_s": 0.0,
+        "abs_schedule_error_s": 0.0,
+        "process_snapshot_latest": null,
+        "process_snapshot_due": false,
+        "process_snapshot_meta": {
+          "status": "NO_RESULT_YET",
+          "due": false,
+          "stale": true,
+          "age_s": null,
+          "produced_monotonic_s": null,
+          "worker_health": {
+            "name": "process_snapshot_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": null,
+            "last_error": null,
+            "last_duration_ms": null,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "in_progress": false
+        }
+      },
+      {
+        "sequence_index": 1,
+        "scheduled_t_s": 602710.203,
+        "actual_t_s": 602710.203,
+        "actual_start_t_s": 602710.203,
+        "actual_end_t_s": 602710.203,
+        "actual_perf_start_s": 602720.8665986,
+        "actual_perf_end_s": 602720.8669962,
+        "timestamp_utc": "2026-12-11T00:47:35.987891Z",
+        "tick_delta_s": 0.0,
+        "abs_tick_delta_s": 0.0,
+        "overhead_s": 0.0,
+        "missing": false,
+        "missing_reason": null,
+        "collector_errors": [],
+        "metrics": {
+          "cpu_total_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "cpu_not_requested"
+          },
+          "memory_used_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "memory_not_requested"
+          },
+          "disk_read_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_write_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_util_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "gpu_util_pct": {
+            "status": "OK",
+            "value": 0.0,
+            "unit": "pct",
+            "error": null
+          },
+          "gpu_memory_util_pct": {
+            "status": "OK",
+            "value": 0.0,
+            "unit": "pct",
+            "error": null
+          },
+          "process_count": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "count",
+            "error": "process_count_collector_not_configured"
+          }
+        },
+        "normalized_cpu_pct": 0.0,
+        "cpu_metric_usable": false,
+        "evaluator_reset_event": true,
+        "evaluator_eligible_sample": false,
+        "per_collector_overhead": {
+          "cpu_total_pct": {
+            "duration_ms": 0.029000104404985905,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "memory_used_pct": {
+            "duration_ms": 0.010699965059757233,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "disk_worker": {
+            "duration_ms": 0.0,
+            "status": "STALE_OR_UNAVAILABLE",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": null
+          },
+          "gpu_worker": {
+            "duration_ms": 812.0000000344589,
+            "status": "OK_CACHED",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": 0.23499999998603016
+          },
+          "process_snapshot_worker": {
+            "duration_ms": 0.0,
+            "status": "NO_RESULT_YET",
+            "measured": true,
+            "source": "async_cache_nonblocking",
+            "age_s": null,
+            "due": true
+          }
+        },
+        "disk_worker": {
+          "status": "STALE_OR_UNAVAILABLE",
+          "stale": true,
+          "age_s": null,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "disk_counter_worker",
+            "status": "ERROR",
+            "restarts": 1,
+            "last_success_monotonic_s": null,
+            "last_error": "read:RuntimeError:disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+            "last_duration_ms": 0.0,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": null
+        },
+        "gpu_worker": {
+          "status": "OK",
+          "stale": false,
+          "age_s": 0.23499999998603016,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "gpu_collector_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": 602709.968,
+            "last_error": null,
+            "last_duration_ms": 812.0000000344589,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": 602709.968,
+          "worker_last_duration_ms": 812.0000000344589
+        },
+        "sample_collection_duration_ms": 0.0,
+        "schedule_lateness_s": 0.0,
+        "abs_schedule_error_s": 0.0,
+        "process_snapshot_latest": null,
+        "process_snapshot_due": true,
+        "process_snapshot_meta": {
+          "status": "NO_RESULT_YET",
+          "due": true,
+          "stale": true,
+          "age_s": null,
+          "request": {
+            "accepted": true,
+            "reason": "scheduled",
+            "request_count": 1
+          },
+          "produced_monotonic_s": null,
+          "worker_health": {
+            "name": "process_snapshot_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": null,
+            "last_error": null,
+            "last_duration_ms": null,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "in_progress": false
+        }
+      },
+      {
+        "sequence_index": 2,
+        "scheduled_t_s": 602711.203,
+        "actual_t_s": 602711.203,
+        "actual_start_t_s": 602711.203,
+        "actual_end_t_s": 602711.203,
+        "actual_perf_start_s": 602721.8677148,
+        "actual_perf_end_s": 602721.8677655,
+        "timestamp_utc": "2026-12-11T00:47:36.988902Z",
+        "tick_delta_s": 0.0,
+        "abs_tick_delta_s": 0.0,
+        "overhead_s": 0.0,
+        "missing": false,
+        "missing_reason": null,
+        "collector_errors": [],
+        "metrics": {
+          "cpu_total_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "cpu_not_requested"
+          },
+          "memory_used_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "memory_not_requested"
+          },
+          "disk_read_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_write_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_util_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "gpu_util_pct": {
+            "status": "OK",
+            "value": 0.0,
+            "unit": "pct",
+            "error": null
+          },
+          "gpu_memory_util_pct": {
+            "status": "OK",
+            "value": 0.0,
+            "unit": "pct",
+            "error": null
+          },
+          "process_count": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "count",
+            "error": "process_count_collector_not_configured"
+          }
+        },
+        "normalized_cpu_pct": 0.0,
+        "cpu_metric_usable": false,
+        "evaluator_reset_event": true,
+        "evaluator_eligible_sample": false,
+        "per_collector_overhead": {
+          "cpu_total_pct": {
+            "duration_ms": 0.006300047971308231,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "memory_used_pct": {
+            "duration_ms": 0.00100000761449337,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "disk_worker": {
+            "duration_ms": 0.0,
+            "status": "STALE_OR_UNAVAILABLE",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": null
+          },
+          "gpu_worker": {
+            "duration_ms": 812.0000000344589,
+            "status": "OK_CACHED",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": 1.2349999999860302
+          },
+          "process_snapshot_worker": {
+            "duration_ms": 0.0,
+            "status": "OK",
+            "measured": true,
+            "source": "async_cache_nonblocking",
+            "age_s": 0.9849999999860302,
+            "due": false
+          }
+        },
+        "disk_worker": {
+          "status": "STALE_OR_UNAVAILABLE",
+          "stale": true,
+          "age_s": null,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "disk_counter_worker",
+            "status": "ERROR",
+            "restarts": 1,
+            "last_success_monotonic_s": null,
+            "last_error": "read:RuntimeError:disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+            "last_duration_ms": 0.0,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": null
+        },
+        "gpu_worker": {
+          "status": "OK",
+          "stale": false,
+          "age_s": 1.2349999999860302,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "gpu_collector_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": 602709.968,
+            "last_error": null,
+            "last_duration_ms": 812.0000000344589,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": 602709.968,
+          "worker_last_duration_ms": 812.0000000344589
+        },
+        "sample_collection_duration_ms": 0.0,
+        "schedule_lateness_s": 0.0,
+        "abs_schedule_error_s": 0.0,
+        "process_snapshot_latest": {
+          "timestamp_utc": "2026-12-11T00:47:35.987891Z",
+          "monotonic_s": 602710.203,
+          "limitation": "30s process snapshots cannot prove absence of short-lived activity between snapshots",
+          "worker_health": {
+            "name": "process_snapshot_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": 602710.218,
+            "last_error": null,
+            "last_duration_ms": 15.000000013969839,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "collector_status": "OK",
+          "error": null,
+          "total_process_count": 282,
+          "top_cpu": [
+            {
+              "pid": 20996,
+              "name": "opencode-cli.exe",
+              "memory_bytes": 1161674752,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 19244,
+              "name": "Discord.exe",
+              "memory_bytes": 584949760,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 18560,
+              "name": "ChatGPT.exe",
+              "memory_bytes": 458477568,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            }
+          ],
+          "top_memory": [
+            {
+              "pid": 20996,
+              "name": "opencode-cli.exe",
+              "memory_bytes": 1161674752,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 19244,
+              "name": "Discord.exe",
+              "memory_bytes": 584949760,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 18560,
+              "name": "ChatGPT.exe",
+              "memory_bytes": 458477568,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            }
+          ],
+          "collection_duration_ms": 15.000000013969839,
+          "produced_monotonic_s": 602710.218,
+          "requested_monotonic_s": 602710.203
+        },
+        "process_snapshot_due": false,
+        "process_snapshot_meta": {
+          "status": "OK",
+          "due": false,
+          "stale": false,
+          "age_s": 0.9849999999860302,
+          "produced_monotonic_s": 602710.218,
+          "worker_health": {
+            "name": "process_snapshot_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": 602710.218,
+            "last_error": null,
+            "last_duration_ms": 15.000000013969839,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "in_progress": false
+        }
+      },
+      {
+        "sequence_index": 3,
+        "scheduled_t_s": 602712.203,
+        "actual_t_s": 602712.203,
+        "actual_start_t_s": 602712.203,
+        "actual_end_t_s": 602712.203,
+        "actual_perf_start_s": 602722.8683003,
+        "actual_perf_end_s": 602722.868346,
+        "timestamp_utc": "2026-12-11T00:47:37.989571Z",
+        "tick_delta_s": 0.0,
+        "abs_tick_delta_s": 0.0,
+        "overhead_s": 0.0,
+        "missing": false,
+        "missing_reason": null,
+        "collector_errors": [],
+        "metrics": {
+          "cpu_total_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "cpu_not_requested"
+          },
+          "memory_used_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "memory_not_requested"
+          },
+          "disk_read_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_write_bytes_per_s": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "bytes_per_s",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "disk_util_pct": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "pct",
+            "error": "stale_or_unavailable_disk_data_age_s=None"
+          },
+          "gpu_util_pct": {
+            "status": "OK",
+            "value": 0.0,
+            "unit": "pct",
+            "error": null
+          },
+          "gpu_memory_util_pct": {
+            "status": "OK",
+            "value": 0.0,
+            "unit": "pct",
+            "error": null
+          },
+          "process_count": {
+            "status": "UNAVAILABLE",
+            "value": null,
+            "unit": "count",
+            "error": "process_count_collector_not_configured"
+          }
+        },
+        "normalized_cpu_pct": 0.0,
+        "cpu_metric_usable": false,
+        "evaluator_reset_event": true,
+        "evaluator_eligible_sample": false,
+        "per_collector_overhead": {
+          "cpu_total_pct": {
+            "duration_ms": 0.004600035026669502,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "memory_used_pct": {
+            "duration_ms": 0.0007998896762728691,
+            "status": "UNAVAILABLE",
+            "measured": true,
+            "source": "in_process_callable_perf_counter"
+          },
+          "disk_worker": {
+            "duration_ms": 0.0,
+            "status": "STALE_OR_UNAVAILABLE",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": null
+          },
+          "gpu_worker": {
+            "duration_ms": 625.0,
+            "status": "OK_CACHED",
+            "measured": true,
+            "source": "latest_cache_nonblocking",
+            "age_s": 0.6099999999860302
+          },
+          "process_snapshot_worker": {
+            "duration_ms": 0.0,
+            "status": "OK",
+            "measured": true,
+            "source": "async_cache_nonblocking",
+            "age_s": 1.9849999999860302,
+            "due": true
+          }
+        },
+        "disk_worker": {
+          "status": "STALE_OR_UNAVAILABLE",
+          "stale": true,
+          "age_s": null,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "disk_counter_worker",
+            "status": "ERROR",
+            "restarts": 1,
+            "last_success_monotonic_s": null,
+            "last_error": "read:RuntimeError:disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+            "last_duration_ms": 0.0,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": null
+        },
+        "gpu_worker": {
+          "status": "OK",
+          "stale": false,
+          "age_s": 0.6099999999860302,
+          "duration_ms": 0.0,
+          "measured": true,
+          "worker_health": {
+            "name": "gpu_collector_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": 602711.593,
+            "last_error": null,
+            "last_duration_ms": 625.0,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "produced_monotonic_s": 602711.593,
+          "worker_last_duration_ms": 625.0
+        },
+        "sample_collection_duration_ms": 0.0,
+        "schedule_lateness_s": 0.0,
+        "abs_schedule_error_s": 0.0,
+        "process_snapshot_latest": {
+          "timestamp_utc": "2026-12-11T00:47:35.987891Z",
+          "monotonic_s": 602710.203,
+          "limitation": "30s process snapshots cannot prove absence of short-lived activity between snapshots",
+          "worker_health": {
+            "name": "process_snapshot_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": 602710.218,
+            "last_error": null,
+            "last_duration_ms": 15.000000013969839,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "collector_status": "OK",
+          "error": null,
+          "total_process_count": 282,
+          "top_cpu": [
+            {
+              "pid": 20996,
+              "name": "opencode-cli.exe",
+              "memory_bytes": 1161674752,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 19244,
+              "name": "Discord.exe",
+              "memory_bytes": 584949760,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 18560,
+              "name": "ChatGPT.exe",
+              "memory_bytes": 458477568,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            }
+          ],
+          "top_memory": [
+            {
+              "pid": 20996,
+              "name": "opencode-cli.exe",
+              "memory_bytes": 1161674752,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 19244,
+              "name": "Discord.exe",
+              "memory_bytes": 584949760,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            },
+            {
+              "pid": 18560,
+              "name": "ChatGPT.exe",
+              "memory_bytes": 458477568,
+              "memory_status": "OK",
+              "cpu_pct": null,
+              "cpu_pct_status": "UNAVAILABLE"
+            }
+          ],
+          "collection_duration_ms": 15.000000013969839,
+          "produced_monotonic_s": 602710.218,
+          "requested_monotonic_s": 602710.203
+        },
+        "process_snapshot_due": true,
+        "process_snapshot_meta": {
+          "status": "OK",
+          "due": true,
+          "stale": false,
+          "age_s": 1.9849999999860302,
+          "request": {
+            "accepted": true,
+            "reason": "scheduled",
+            "request_count": 2
+          },
+          "produced_monotonic_s": 602710.218,
+          "worker_health": {
+            "name": "process_snapshot_worker",
+            "status": "OK",
+            "restarts": 0,
+            "last_success_monotonic_s": 602710.218,
+            "last_error": null,
+            "last_duration_ms": 15.000000013969839,
+            "last_lateness_s": null,
+            "notes": []
+          },
+          "in_progress": false
+        }
+      }
+    ],
+    "cleanup_pids": {
+      "disk": 24836,
+      "gpu": 4928,
+      "process": 11964
+    },
+    "post_stop": {
+      "disk_none": true,
+      "gpu_none": true,
+      "process_none": true,
+      "cache_thread_alive": false
+    }
+  },
+  "ended_utc": "2026-12-11T00:47:38.039403Z",
+  "ended_local": "2026-12-11T06:17:38.039403+05:30"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_independent_review.finding_verification_matrix.v1",
+  "items": [
+    {
+      "finding_id": "F-C38-IR-001",
+      "original_severity": "MAJOR",
+      "author_disposition": "REMEDIATED",
+      "independent_verification": "CLOSED",
+      "evidence": [
+        "A7_SCHEDULE_ISOLATION_REVIEW.json",
+        "run002_analysis.py per-schedule a7_halfwidth_by_schedule + a7_halfwidth_gate_pass + per_metric_pass uses gate AND cv_ok",
+        "run002_stats.py estimator/bootstrap locked params",
+        "mandatory pooled-pass/schedule-B-fail independent regression"
+      ]
+    },
+    {
+      "finding_id": "F-C38-IR-002",
+      "original_severity": "MODERATE",
+      "author_disposition": "REMEDIATED",
+      "independent_verification": "CLOSED",
+      "evidence": [
+        "HOLM_REMOVAL_REVIEW.json",
+        "run002_config.py rejects holm_alpha/holm_family",
+        "run002_analysis.py/report.py no holm_alpha/holm_family metadata; no p-value/alpha decision path",
+        "independent config rejection/output inspection"
+      ]
+    },
+    {
+      "finding_id": "F-C38-IR-003",
+      "original_severity": "MINOR",
+      "author_disposition": "REMEDIATED",
+      "independent_verification": "CLOSED_WITH_MINOR_NOTE",
+      "evidence": [
+        "CV_A_AND_BOOTSTRAP_REVIEW.json",
+        "run002_analysis.py emits CV_SCHEDULE_ERROR for missing/malformed schedule median structure; legacy pooled CV descriptive only"
+      ],
+      "note": "Legacy pooled CV fields still present but clearly non-gating/descriptive; acceptable."
+    },
+    {
+      "finding_id": "F-C38-IR-004",
+      "original_severity": "MINOR",
+      "author_disposition": "REMEDIATED",
+      "independent_verification": "CLOSED",
+      "evidence": [
+        "CV_A_AND_BOOTSTRAP_REVIEW.json",
+        "run002_stats.py strict_locked default",
+        "independent bad-param rejection checks"
+      ]
+    },
+    {
+      "finding_id": "F-C38-IR-005",
+      "original_severity": "OBSERVATION",
+      "author_disposition": "NOT_APPLICABLE",
+      "independent_verification": "NOT_APPLICABLE_CONFIRMED",
+      "evidence": [
+        "SYNTHETIC_TEST_VERIFICATION.json historical copy adjustments review"
+      ]
+    },
+    {
+      "finding_id": "F-C38-IR-006",
+      "original_severity": "OBSERVATION",
+      "author_disposition": "PARTIALLY_REMEDIATED",
+      "independent_verification": "PARTIALLY_REMEDIATED_CONFIRMED",
+      "evidence": [
+        "MALFORMED_INPUT_REVIEW.json",
+        "run002_analysis.py/run002_stats.py bounded hardening",
+        "tests/test_c_r3_9.py malformed cases"
+      ],
+      "residual_risk": "Deep adversarial nested-schema fuzzing not completed; complete schema coverage not claimed."
+    }
+  ]
+}

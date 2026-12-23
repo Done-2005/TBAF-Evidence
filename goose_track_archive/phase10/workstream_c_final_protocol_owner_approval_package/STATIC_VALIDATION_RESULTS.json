@@ -1,0 +1,31 @@
+{
+  "validation_id": "WORKSTREAM_C_FINAL_APPROVAL_PACKAGE_STATIC_VALIDATION_001",
+  "static_validation_only": true,
+  "manifest_verification": {
+    "refined_decision_package_manifest_sha256": "bfc7a70a23f2f38905295b89dee24514fbb457df190eaf72b66e2e671ad1d8bd",
+    "refined_manifest_verified": true,
+    "audit_manifest_sha256": "24b3a87fa83ef77918c818ebb54dfc99efbda43d5492b8251009c03a78200827",
+    "audit_manifest_verified": true
+  },
+  "checks": {
+    "all_required_files_present": true,
+    "decision_register_has_all_decisions": true,
+    "every_decision_has_required_fields": true,
+    "no_decision_marked_approved": true,
+    "od05_all_unset_measurement_required": true,
+    "no_execution_authorization_granted": false,
+    "evaluator_reset_distinction_explicit": true,
+    "scheduling_error_vs_interval_vs_missing_distinguished": true,
+    "no_silent_code_default_inheritance": true,
+    "source_packages_unchanged": true,
+    "protocol_preservation_pass": true
+  },
+  "decision_counts": {
+    "total": 19,
+    "RECOMMENDED_FOR_APPROVAL": 12,
+    "PROTOCOL_OWNER_APPROVAL_REQUIRED": 4,
+    "MEASUREMENT_REQUIRED": 3,
+    "NOT_APPROVED": 0
+  },
+  "status": "PASS"
+}

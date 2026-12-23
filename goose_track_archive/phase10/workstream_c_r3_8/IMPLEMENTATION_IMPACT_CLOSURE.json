@@ -1,0 +1,54 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.implementation_impact_closure.v1",
+  "baseline": "C-R3.4 run_002_impl copied to C-R3.8 run_002_impl (historical preserved)",
+  "files_changed": [
+    "run_002_impl/run002_stats.py",
+    "run_002_impl/run002_analysis.py",
+    "run_002_impl/run002_config.py",
+    "run_002_impl/run002_report.py",
+    "run_002_impl/run002_runner.py",
+    "run_002_impl/tests/test_c_r3_8.py (new)",
+    "run_002_impl/tests/test_c_r3_3.py (semantic-alignment updates)",
+    "run_002_impl/tests/test_c_r3_4.py (semantic-alignment updates)"
+  ],
+  "requirements_closed": [
+    {
+      "req": "A7 correction A (exp(median(log ratios)), joint-pair bootstrap, exponentiate endpoints, half-width formula)",
+      "status": "CLOSED_IN_CODE_AND_TESTS"
+    },
+    {
+      "req": "CV-A per-side/per-schedule ddof=1 all 4 combos, fail-closed",
+      "status": "CLOSED_IN_CODE_AND_TESTS"
+    },
+    {
+      "req": "HOLM-C removal of raw/adjusted p-values, Holm decision, alpha decision threshold; transparency scope retained",
+      "status": "CLOSED_IN_CODE_AND_TESTS"
+    },
+    {
+      "req": "COND-07-04 amended formally (history preserved)",
+      "status": "CLOSED_IN_DOCS"
+    },
+    {
+      "req": "Controlling C-R3.8 plan lock referencing approved amendment",
+      "status": "CLOSED_IN_DOCS"
+    },
+    {
+      "req": "No execution/pilot/workload/training/inference/git/publish/upload",
+      "status": "CLOSED_BY_SCOPE"
+    }
+  ],
+  "residual_code_risks": [
+    {
+      "id": "C-R3.8-RISK-001",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "desc": "Nested malformed-input/schema hardening for arbitrary malformed nested objects remains limited (historical C-R3.4-IR-F-003 class). Current checks fail closed on known required paths but deep adversarial schema fuzzing not performed."
+    },
+    {
+      "id": "C-R3.8-RISK-002",
+      "severity": "LOW",
+      "status": "OPEN",
+      "desc": "C-R3.8 runner/import compatibility uses try relative/absolute import to support copied-dir execution; package-layout execution should be revalidated in final integration context."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "B08_idempotence_ascii",
+  "category": "B-08",
+  "op": "idempotence",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "da3dbd3928bfb282fab549c06a3bd8511148424b962a1c7189a22d8eba5817a6",
+  "input_len_bytes": 22,
+  "input_len_chars": 22,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "encode_decode_encode_idempotent",
+  "token_count": 20,
+  "output_sha256": "4c0ddfd67f645b1bcebf441b760fbb09162c0e44a1370d267bd0ed72da44703e",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.824,
+  "repeat_index": null,
+  "details": {
+    "ids_idempotent": true,
+    "n_ids_first": 20,
+    "n_ids_second": 20
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.270085,
+  "peak_rss_bytes": 28868608,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

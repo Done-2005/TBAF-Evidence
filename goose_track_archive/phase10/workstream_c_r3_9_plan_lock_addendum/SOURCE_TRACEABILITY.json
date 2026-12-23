@@ -1,0 +1,19 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.source_traceability.v1",
+  "base_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "version": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "schema": "phase10.workstream_c.c_r3_8.controlling_benchmark_plan_lock.v1",
+    "status_in_base": "CONTROLLING_FOR_C_R3_8_REMEDIATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "bytes": 7861,
+    "preserved_unchanged": true
+  },
+  "c_r3_9_review_manifest_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+  "source_ref_count": 33,
+  "all_hashes_verified": true,
+  "notes": [
+    "All source refs resolved and raw-byte SHA-256/byte counts recorded in _SOURCE_REFS.json.",
+    "No historical artifact modified."
+  ]
+}

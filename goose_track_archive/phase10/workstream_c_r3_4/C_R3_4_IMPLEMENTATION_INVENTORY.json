@@ -1,0 +1,17 @@
+{
+  "schema": "phase10.c_r3_4.implementation_inventory.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "files": [
+    "run_002_impl/__init__.py",
+    "run_002_impl/run002_analysis.py",
+    "run_002_impl/run002_config.py",
+    "run_002_impl/run002_drift.py",
+    "run_002_impl/run002_report.py",
+    "run_002_impl/run002_runner.py",
+    "run_002_impl/run002_stats.py",
+    "run_002_impl/tests/__init__.py",
+    "run_002_impl/tests/helpers.py",
+    "run_002_impl/tests/test_c_r3_3.py",
+    "run_002_impl/tests/test_c_r3_4.py"
+  ]
+}

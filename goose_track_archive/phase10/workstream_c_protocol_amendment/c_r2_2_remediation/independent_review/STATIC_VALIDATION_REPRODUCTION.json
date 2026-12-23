@@ -1,0 +1,46 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.static_validation_reproduction.v1",
+  "review_id": "C-R2.2-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "author_reported": {
+    "overall_status": "PASS",
+    "checks_passed": 14,
+    "checks_total": 14
+  },
+  "independent_reproduction": {
+    "manifest_entries_verified": 17,
+    "manifest_bad": [],
+    "manifest_self_excluding": true,
+    "conditions_binding_verified": true,
+    "conditions_total": 45,
+    "conditions_unique": 45,
+    "condition_missing_fields": 0,
+    "acceptance_tests_total": 16,
+    "f07_reproduced": "PASS",
+    "f14_ranges_match": true,
+    "f09_exhaustive_cases_pass": true,
+    "f04_numeric_cases_pass": true,
+    "historical_manifests_match": true,
+    "pilot_artifact_exists": false,
+    "run_002_artifact_exists": false
+  },
+  "checks_reproduced": [
+    "manifest_hashes",
+    "binding_hash",
+    "condition_count_ids_fields_statuses",
+    "acceptance_test_criteria_presence",
+    "F07_recount_and_hashes",
+    "F14_ranges",
+    "F09_case_exhaustiveness",
+    "F04_direction_examples",
+    "historical_manifest_hashes",
+    "boundary_no_pilot_no_run_002"
+  ],
+  "checks_not_independently_reproduced": [
+    "Execution of author validate_c_r2_2.py as a mutating command was avoided because it writes STATIC_VALIDATION_REPORT.json; equivalent checks reproduced manually/script-readonly."
+  ],
+  "differences_from_author": [
+    "No contradictory result. Minor packaging observation: CHANGED_FILE_REGISTER.json omits itself while manifest includes it (OBS-02)."
+  ],
+  "result": "PASS"
+}

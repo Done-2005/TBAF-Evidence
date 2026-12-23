@@ -1,0 +1,119 @@
+[
+  {
+    "name": "01_hello",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\01_hello.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\01_hello.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.033635854721069336,
+    "stdout": "hello goose\n",
+    "stderr": ""
+  },
+  {
+    "name": "02_int_arith",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\02_int_arith.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\02_int_arith.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.042669057846069336,
+    "stdout": "10,4,21,2,1\n",
+    "stderr": ""
+  },
+  {
+    "name": "03_float_arith",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\03_float_arith.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\03_float_arith.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.0621335506439209,
+    "stdout": "10.0,5.0,18.75,3.0\n",
+    "stderr": ""
+  },
+  {
+    "name": "04_funcs",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\04_funcs.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\04_funcs.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.03852701187133789,
+    "stdout": "42\n",
+    "stderr": ""
+  },
+  {
+    "name": "05_branch_loop",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\05_branch_loop.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\05_branch_loop.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.04135775566101074,
+    "stdout": "-3\n",
+    "stderr": ""
+  },
+  {
+    "name": "06_array_index",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\06_array_index.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\06_array_index.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.040758609771728516,
+    "stdout": "15,30\n",
+    "stderr": ""
+  },
+  {
+    "name": "07_vector_ops",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops.goose"
+    ],
+    "rc": 1,
+    "expect_rc": 0,
+    "seconds": 0.03307008743286133,
+    "stdout": "",
+    "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops.goose:2: error: several values exist only in `return a, b;` and in a call's results, so a block or branch cannot end in `a, b`: return from each branch instead (\u00a77.1)\n    let v = {1.0,2.0,3.0,4.0};\n                            ^\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops.goose:3: error: several values exist only in `return a, b;` and in a call's results, so a block or branch cannot end in `a, b`: return from each branch instead (\u00a77.1)\n    let w = {2.0,0.5,1.0,2.0};\n                            ^\n"
+  },
+  {
+    "name": "08_matrix_index",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose"
+    ],
+    "rc": 1,
+    "expect_rc": 0,
+    "seconds": 0.03728818893432617,
+    "stdout": "",
+    "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose:2: error: 3 element(s) do not fill i64[2]\n    var m:i64[2][3] = [[1,2,3],[4,5,6]];\n                       ^~~~~~~\n  in fn main() instantiated from C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose:1\n"
+  },
+  {
+    "name": "09_struct",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\09_struct.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\09_struct.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.03862786293029785,
+    "stdout": "7\n",
+    "stderr": ""
+  }
+]

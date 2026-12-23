@@ -1,0 +1,102 @@
+{
+  "record_utc": "2026-12-11T00:49:33.126710Z",
+  "record_local": "2026-12-11T06:19:33.126710+05:30",
+  "scope": "Bounded second live Windows backend smoke for persistent PDH disk + NVIDIA GPU handlers only. No calibration, no quiet-window capture, no periodic real monitoring, no benchmark, no pilot, no RUN_002, no training, no inference, no OD-05 measurement, no authorization grant.",
+  "package_path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_second_live_backend_smoke",
+  "integrity_verification": {
+    "implementation_manifest_expected": "ca5b27a9e398362ecfc7ccf2915bbd79a5d86991e609b756e004e652d867e944",
+    "implementation_manifest_actual": "ca5b27a9e398362ecfc7ccf2915bbd79a5d86991e609b756e004e652d867e944",
+    "implementation_manifest_entries_verified": 8,
+    "implementation_manifest_mismatches": 0,
+    "prior_manifests_verified": [
+      {
+        "name": "workstream_c_final_persistent_remediation/IMPLEMENTATION_MANIFEST.sha256",
+        "sha256": "ba847a91a372c4e0f455cca2eeb7406c3d777101b97f1146dff70e36a67607f1",
+        "entries": 11,
+        "mismatches": 0
+      },
+      {
+        "name": "workstream_c_final_persistent_remediation_independent_review/REVIEW_MANIFEST.sha256",
+        "sha256": "abb9c60693cc4b5ce8119f4adf92c1aa2f119398a1a56769def0872255a04283",
+        "entries": 9,
+        "mismatches": 0
+      },
+      {
+        "name": "workstream_c_live_backend_smoke/IMPLEMENTATION_MANIFEST.sha256",
+        "sha256": "1e9f4d7490cde931ad62661b08218b9740a92118613168b06ee569e3db959780",
+        "entries": 12,
+        "mismatches": 0
+      },
+      {
+        "name": "workstream_c_windows_collector_integration/IMPLEMENTATION_MANIFEST.sha256",
+        "sha256": "4184c779a679e16734958c18268e12ac03eb1b7a7d676a3437a813a97904b370",
+        "entries": 9,
+        "mismatches": 0
+      },
+      {
+        "name": "workstream_c_windows_collector_smoke_test/SMOKE_TEST_MANIFEST.sha256",
+        "sha256": "9272a36eb7d54268dbdb564aeebd1c23440dba5643e8cc8d3799db04e218fb5f",
+        "entries": 5,
+        "mismatches": 0
+      }
+    ],
+    "controlling_lock": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "match": true
+    },
+    "drift_file": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "match": true
+    },
+    "source_hashes": {
+      "run002_windows_collectors.py": "613ec9f1dc21a6bd6b728d4c677bfdccba533e9d6ab16b8df423fa97353e48d3",
+      "run002_windows_persistent_responder.py": "afc4bcff43d4d95c395d623424ce5541b3b4ed2e14af7bead1454e44ff632d40",
+      "run002_persistent_windows_backend.py": "843aafdfbf417009e9720a65ca5855abbe9feb6a06f1abe97e771907c93a086d",
+      "run002_persistent_collectors.py": "2d93a30472d0dabba4bfb5432a0cf332560297f1627e644e0b97eb58ea23e162",
+      "run002_collector_coordinator.py": "8aec54ce08d3f6cb00f555c7da7d88f8452a1829e502fe3d1bb8d0d58f4a23a2",
+      "run002_drift.py": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+    },
+    "stop_condition_triggered": false
+  },
+  "runtime_environment": {
+    "os": "Microsoft Windows 11 Home Single Language 10.0.26300 (64-bit)",
+    "machine": "Micro-Star International Co., Ltd. Thin 15 B13UDX",
+    "computer_name": "MSI",
+    "python": "Python 3.12.10",
+    "power_plan": "Balanced (381b4222-f694-41f0-9685-ff5bb260df2e)",
+    "nvidia_smi_query": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB, 621.14",
+    "pre_smoke_relevant_processes": [
+      "powershell PID 2100",
+      "powershell PID 3156",
+      "powershell PID 15712"
+    ],
+    "env_cuda_nvidia_python": [
+      {
+        "Name": "CUDA_PATH",
+        "Value": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.2"
+      }
+    ],
+    "notes": "Read-only preflight only. No environment/dependency/driver/CUDA/config changes performed."
+  },
+  "prohibitions_confirmed": {
+    "no_calibration": true,
+    "no_quiet_window_capture": true,
+    "no_periodic_real_monitoring": true,
+    "no_benchmark_run_002": true,
+    "no_pilot": true,
+    "no_training_inference": true,
+    "no_od05_measurement": true,
+    "no_env_dependency_driver_cuda_changes": true,
+    "no_tokenizer_package_rebuilds": true,
+    "no_downloads": true,
+    "no_git_publish_upload": true,
+    "no_workstream_d_e": true,
+    "no_authorization_grant": true,
+    "no_artificial_disk_load_stress": true,
+    "no_installs_or_config_changes": true,
+    "no_intel_igpu_coverage_claim": true,
+    "no_indefinite_retries": true
+  }
+}

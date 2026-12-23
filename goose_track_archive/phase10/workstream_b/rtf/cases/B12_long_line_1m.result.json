@@ -1,0 +1,30 @@
+{
+  "case_id": "B12_long_line_1m",
+  "category": "B-12",
+  "op": "resource_longline",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "9bc1b2a288b26af7257a36277ae3816a7d4f16e89c1e7e77d0a5c48bad62b360",
+  "input_len_bytes": 1048576,
+  "input_len_chars": 1048576,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "resource_long_line",
+  "token_count": 10,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 4.524,
+  "repeat_index": null,
+  "details": {
+    "chars": 1048576,
+    "elapsed_ms": 4.507
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.142013,
+  "peak_rss_bytes": 30973952,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

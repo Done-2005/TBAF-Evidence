@@ -1,0 +1,43 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.cv_a_requirements.v1",
+  "binding_id": "BIND-CVA-001",
+  "change_type": "PRESERVE_NO_CHANGE",
+  "normative": true,
+  "normative_rule": {
+    "rule": "per_side_per_schedule_block_level_median_cv_ddof1_all_four_required",
+    "schedules": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "sides": [
+      "RTF",
+      "NRTF"
+    ],
+    "required_combos": [
+      "A/RTF",
+      "A/NRTF",
+      "B/RTF",
+      "B/NRTF"
+    ],
+    "ddof": 1,
+    "formula": "CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians",
+    "pass_conditions": [
+      "n>=2 valid finite observations",
+      "abs(mean)>0",
+      "finite CV",
+      "CV_percent<=10.0"
+    ],
+    "forbidden": [
+      "pooling_across_schedules",
+      "cv_on_paired_ratios",
+      "max_side_aggregate_substitute_as_rule"
+    ],
+    "fail_closed_reason_codes": [
+      "CV_INVALID",
+      "CV_GT_10PCT",
+      "CV_SCHEDULE_ERROR",
+      "CV_INSUFFICIENT_OBSERVATIONS"
+    ],
+    "legacy_pooled_cv_fields": "DESCRIPTIVE_ONLY_NOT_A_GATE (see DESCRIPTIVE_ONLY_FIELD_REGISTER.json)"
+  }
+}

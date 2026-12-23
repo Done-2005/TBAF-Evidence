@@ -1,0 +1,23 @@
+{
+  "record_utc": "2026-12-11T01:09:17.021212Z",
+  "diagnostic_manifest": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_pdh_counter_diagnostic/DIAGNOSTIC_MANIFEST.sha256",
+    "expected": "e2d64da87b75744e83a82e80931ea4a89287b35ba69fc1999038a68b57f8876d",
+    "actual": "e2d64da87b75744e83a82e80931ea4a89287b35ba69fc1999038a68b57f8876d",
+    "entries": 7,
+    "mismatches": 0
+  },
+  "controlling_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "expected": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "actual": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "match": true
+  },
+  "run002_drift": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+    "expected": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+    "actual": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+    "match": true
+  },
+  "no_protected_files_modified": true
+}

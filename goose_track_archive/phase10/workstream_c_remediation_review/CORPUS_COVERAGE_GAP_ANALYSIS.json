@@ -1,0 +1,227 @@
+{
+  "schema": "phase10.workstream_c_remediation_review.corpus_coverage_gap_analysis.v1",
+  "review_id": "C-R1",
+  "approved_corpus": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+    "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "name": "stage_d_synth_research_corpus_v1",
+    "note": "Deterministic synthetic research corpus; NOT representative natural-language benchmark. Created for controlled tokenizer/model pipeline comparison.",
+    "document_count": 360,
+    "total_chars": 13191,
+    "total_utf8_bytes": 13191,
+    "splits": {
+      "train": 251,
+      "val": 54,
+      "test": 55
+    },
+    "license_or_origin": "locally generated deterministic synthetic research corpus; no external source"
+  },
+  "covered_workloads": [
+    {
+      "workload_id": "nl_train_251",
+      "class": "approved_corpus",
+      "n_docs": 251,
+      "chars": 8978,
+      "utf8_bytes": 8978
+    },
+    {
+      "workload_id": "nl_all_360",
+      "class": "approved_corpus",
+      "n_docs": 360,
+      "chars": 13191,
+      "utf8_bytes": 13191
+    },
+    {
+      "workload_id": "len_short",
+      "class": "approved_corpus",
+      "n_docs": 171,
+      "chars": 4105,
+      "utf8_bytes": 4105
+    },
+    {
+      "workload_id": "len_medium",
+      "class": "approved_corpus",
+      "n_docs": 27,
+      "chars": 1038,
+      "utf8_bytes": 1038
+    },
+    {
+      "workload_id": "len_long",
+      "class": "approved_corpus",
+      "n_docs": 162,
+      "chars": 8048,
+      "utf8_bytes": 8048
+    },
+    {
+      "workload_id": "longform_100x10k",
+      "class": "derived_from_approved_corpus",
+      "n_docs": 100,
+      "chars": 1026113,
+      "utf8_bytes": 1026113
+    },
+    {
+      "workload_id": "derived_medium_10mb",
+      "class": "derived_from_approved_corpus",
+      "n_docs": 100,
+      "chars": 10242194,
+      "utf8_bytes": 10242194
+    },
+    {
+      "workload_id": "multilingual_11docs",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 12,
+      "chars": 305,
+      "utf8_bytes": 660
+    },
+    {
+      "workload_id": "code_mixed_1mb",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 10,
+      "chars": 1000000,
+      "utf8_bytes": 1000000
+    },
+    {
+      "workload_id": "adversarial_boundary",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 9,
+      "chars": 339527,
+      "utf8_bytes": 346327
+    },
+    {
+      "workload_id": "scaling_64",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 64,
+      "utf8_bytes": 64
+    },
+    {
+      "workload_id": "scaling_256",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 256,
+      "utf8_bytes": 256
+    },
+    {
+      "workload_id": "scaling_1024",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 1024,
+      "utf8_bytes": 1024
+    },
+    {
+      "workload_id": "scaling_4096",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 4096,
+      "utf8_bytes": 4096
+    },
+    {
+      "workload_id": "scaling_16384",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 16384,
+      "utf8_bytes": 16384
+    },
+    {
+      "workload_id": "scaling_65536",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 65536,
+      "utf8_bytes": 65536
+    },
+    {
+      "workload_id": "scaling_262144",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 262144,
+      "utf8_bytes": 262144
+    },
+    {
+      "workload_id": "scaling_1048576",
+      "class": "fixed_authored_synthetic",
+      "n_docs": 1,
+      "chars": 1048576,
+      "utf8_bytes": 1048576
+    }
+  ],
+  "strict_no_substitution_rule": "No unapproved corpus was used and none may be substituted without a new hash-pinned manifest and explicit authorization.",
+  "gaps": [
+    {
+      "gap_id": "C-G01",
+      "dimension": "natural_language_NL_small",
+      "status": "NOT_AVAILABLE",
+      "why": "The approved corpus is deterministic synthetic text, explicitly not natural language.",
+      "minimum_to_close": ">=1 MB of license-reviewed natural-language text, hash-pinned",
+      "candidate_sources": [
+        "Project Gutenberg public-domain English books",
+        "Wikipedia article dumps (CC BY-SA)"
+      ],
+      "requires_download": true,
+      "requires_license_review": true,
+      "requires_protocol_amendment": true
+    },
+    {
+      "gap_id": "C-G02",
+      "dimension": "natural_language_NL_medium_10_100MB",
+      "status": "NOT_AVAILABLE",
+      "why": "Approved corpus total is ~13 KB; no external download was permitted in Workstream C.",
+      "minimum_to_close": ">=10 MB (ideally 10-100 MB) natural-language text across >=2 document-length regimes",
+      "candidate_sources": [
+        "Project Gutenberg corpus",
+        "Wikipedia excerpts",
+        "C4/OpenWebText subsets (license review required)"
+      ],
+      "requires_download": true,
+      "requires_license_review": true,
+      "requires_protocol_amendment": true
+    },
+    {
+      "gap_id": "C-G03",
+      "dimension": "independent_multilingual_sources",
+      "status": "NOT_AVAILABLE",
+      "why": "Only a 305-character fixed authored multilingual sample was available; it is not independently sourced and NRTF OOV-drops most of it.",
+      "minimum_to_close": ">=5 languages, >=1 MB total (ideally >=10 MB), parallel or comparable non-parallel text",
+      "candidate_sources": [
+        "FLORES-200 (CC BY-SA 4.0)",
+        "Tatoeba sentence pairs (CC BY 2.0)",
+        "per-language Wikipedia extracts"
+      ],
+      "requires_download": true,
+      "requires_license_review": true,
+      "requires_protocol_amendment": true
+    },
+    {
+      "gap_id": "C-G04",
+      "dimension": "natural_language_longform",
+      "status": "DERIVED_ONLY",
+      "why": "1 MB and 10 MB longform cells are concatenations of the 13 KB synthetic corpus, not natural-language source documents.",
+      "minimum_to_close": ">=10 MB contiguous natural-language longform document(s)",
+      "candidate_sources": [
+        "single public-domain books",
+        "long Wikipedia articles"
+      ],
+      "requires_download": true,
+      "requires_license_review": true,
+      "requires_protocol_amendment": true
+    },
+    {
+      "gap_id": "C-G05",
+      "dimension": "code_mixed_realistic",
+      "status": "FIXED_AUTHORED_SYNTHETIC_ONLY",
+      "why": "1 MB code-mixed corpus is an authored repetition, not a real repository sample.",
+      "minimum_to_close": "license-reviewed real source-code sample (e.g. permissively licensed repository snapshot)",
+      "candidate_sources": [
+        "permissively licensed OSS repository snapshot (e.g. MIT/Apache-2.0)"
+      ],
+      "requires_download": true,
+      "requires_license_review": true,
+      "requires_protocol_amendment": true
+    }
+  ],
+  "summary": {
+    "natural_language_claim_supported": false,
+    "independent_multilingual_claim_supported": false,
+    "coverage_status": "NOT_AVAILABLE_FOR_NATURAL_LANGUAGE_AND_INDEPENDENT_MULTILINGUAL",
+    "closure_requires": "license review + download + hash-pinned corpus manifest + protocol amendment + separate authorization"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.blocker_matrix.v1",
+  "controlling_lock": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+  "controlling_lock_review_verdict": "C_R3_9_CONSOLIDATED_PLAN_LOCK_ACCEPTED_WITH_CONDITIONS",
+  "blockers": [
+    {
+      "blocker_id": "BLK-OD05",
+      "title": "OD-05 numeric ceiling unresolved (probe_interval_n, r_max, wall_time_cap_s)",
+      "current_status": "OPEN",
+      "classification": "documentation + measurement/environment-dependent preflight (technical verification)",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/OD05_NUMERIC_FIELD_RESOLUTION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/OD05_PRIMARY_WARM_VARIANT_DECISION.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json (unresolved_prelaunch_fields)"
+      ],
+      "evidence_reusable": "YES - existing evidence correctly classifies fields as REQUIRED_AT_FINAL_PRELAUNCH_LOCK; no numeric values invented.",
+      "closure_evidence_required": "A versioned final prelaunch lock/binding artifact recording non-null numeric values for probe_interval_n, r_max, wall_time_cap_s with derivation basis from authorized preflight/environment characterization; frozen before pre_launch gate and before any measured run_002 execution; no post-result mutation.",
+      "dependencies": [
+        "Authorized preflight/environment characterization on target machine",
+        "BLK-RUNTIME-HASHES (environment identity known)",
+        "BLK-INSTRUMENTATION-CAL / measurement harness readiness context"
+      ],
+      "ordering": "After preflight characterization; before final prelaunch lock and before any pilot/RUN_002 execution.",
+      "requires_local_computer_access": true,
+      "requires_external_information": false,
+      "requires_actual_measurement": true,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED. C-R2.2/C-R3.1 require frozen non-null values; cannot be invented or left pending at execution time.",
+      "recommended_next_action": "Prepare an OD-05 binding template now (docs-only); fill numeric values only after authorized preflight on target machine; freeze in final prelaunch lock."
+    },
+    {
+      "blocker_id": "BLK-PILOT-BUDGET",
+      "title": "PILOT_VARIANCE_AND_BUDGET.json missing",
+      "current_status": "OPEN",
+      "classification": "measurement + documentation",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json"
+      ],
+      "evidence_reusable": "YES - blocker is clearly recorded; no conflicting artifact exists.",
+      "closure_evidence_required": "A `PILOT_VARIANCE_AND_BUDGET.json` (or equivalent accepted artifact) with pilot variance/budget assumptions, observed/estimated variance basis, budget limits, and linkage to prelaunch lock; must be based on authorized pilot/preflight measurements where required.",
+      "dependencies": [
+        "BLK-OD05 template/context",
+        "BLK-RUNTIME-HASHES",
+        "BLK-INSTRUMENTATION-CAL",
+        "BLK-QUIET-WINDOW",
+        "separate pilot authorization if pilot measurement is needed"
+      ],
+      "ordering": "After pilot-authorization decision and any authorized pilot measurement; before RUN_002 authorization. Template can be drafted now.",
+      "requires_local_computer_access": true,
+      "requires_external_information": false,
+      "requires_actual_measurement": true,
+      "mandatory_before_pilot_authorization": false,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED before RUN_002 authorization. Pilot authorization may consider a documented plan, but budget artifact itself remains missing.",
+      "recommended_next_action": "Draft PILOT_VARIANCE_AND_BUDGET schema/template now; do not fabricate values. Execute only if/when pilot is separately authorized."
+    },
+    {
+      "blocker_id": "BLK-RUNTIME-HASHES",
+      "title": "Runtime environment hashes unresolved",
+      "current_status": "OPEN",
+      "classification": "technical verification / measurement (local environment capture)",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json"
+      ],
+      "evidence_reusable": "YES as blocker record only; no closure evidence exists.",
+      "closure_evidence_required": "Captured runtime environment identity/hashes for the execution target (OS/image/build, Python/runtime versions, dependency lock/hash, tool versions, relevant config hashes) recorded in a versioned evidence artifact.",
+      "dependencies": [
+        "Target execution machine/environment selected",
+        "No env changes after capture (or recapture)"
+      ],
+      "ordering": "Early preflight documentation/inspection step; must be completed/frozen before pilot and before RUN_002.",
+      "requires_local_computer_access": true,
+      "requires_external_information": false,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED. Without runtime identity hashes, results are not auditable/reproducible.",
+      "recommended_next_action": "Define/capture environment-hash artifact on the intended execution machine (read-only inspection except writing evidence artifact) when user authorizes preflight evidence collection."
+    },
+    {
+      "blocker_id": "BLK-INSTRUMENTATION-CAL",
+      "title": "Instrumentation calibration evidence missing",
+      "current_status": "OPEN",
+      "classification": "measurement / technical verification",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/EXECUTION_BOUNDARY_VALIDATION.json"
+      ],
+      "evidence_reusable": "YES as blocker record; execution boundary confirms no execution occurred.",
+      "closure_evidence_required": "Instrumentation calibration evidence for timers/counters/measurement path used by benchmark harness (method, calibration results, acceptance criteria, date/context, environment linkage).",
+      "dependencies": [
+        "BLK-RUNTIME-HASHES",
+        "measurement harness available on target machine"
+      ],
+      "ordering": "Preflight; before pilot and before RUN_002.",
+      "requires_local_computer_access": true,
+      "requires_external_information": false,
+      "requires_actual_measurement": true,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED. Uncalibrated measurement invalidates benchmark claims.",
+      "recommended_next_action": "Draft calibration checklist/artifact schema now; collect calibration measurements only during authorized preflight."
+    },
+    {
+      "blocker_id": "BLK-QUIET-WINDOW",
+      "title": "Quiet-window/background-load evidence missing",
+      "current_status": "OPEN",
+      "classification": "measurement / operational verification",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/DRIFT_AND_BACKGROUND_LOAD_ASSESSMENT.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json"
+      ],
+      "evidence_reusable": "YES - prior review confirms evidence missing; no closure.",
+      "closure_evidence_required": "Quiet-window/background-load evidence for the target execution environment (CPU/GPU/background process policy, load thresholds, monitoring capture, exclusion criteria) demonstrating acceptable measurement conditions.",
+      "dependencies": [
+        "BLK-RUNTIME-HASHES",
+        "target machine access",
+        "measurement window policy"
+      ],
+      "ordering": "Preflight; before pilot and before RUN_002.",
+      "requires_local_computer_access": true,
+      "requires_external_information": false,
+      "requires_actual_measurement": true,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED. Background load confounds latency/throughput/CV gates.",
+      "recommended_next_action": "Draft quiet-window checklist and capture procedure now; perform actual capture on target machine during authorized preflight."
+    },
+    {
+      "blocker_id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "title": "Corpus/workload readiness and license/manifest freeze unresolved",
+      "current_status": "OPEN",
+      "classification": "documentation + technical verification (data governance/readiness)",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json"
+      ],
+      "evidence_reusable": "YES as blocker record only; no closure artifact found in phase10 evidence scan.",
+      "closure_evidence_required": "Corpus/workload readiness evidence, license review/compatibility record, and frozen manifest/hash list for exact workload inputs used for pilot/RUN_002; includes source provenance and immutability statement.",
+      "dependencies": [
+        "Workload/corpus selection finalized",
+        "legal/license review info (may be external)"
+      ],
+      "ordering": "Before pilot and before RUN_002; can be partially prepared as documentation now.",
+      "requires_local_computer_access": true,
+      "requires_external_information": true,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED. Unfrozen/unlicensed workload undermines reproducibility and compliance.",
+      "recommended_next_action": "Inventory candidate corpus/workload files and licenses (read-only); produce draft manifest template; freeze only after legal/readiness confirmation."
+    },
+    {
+      "blocker_id": "BLK-SCHEMA-HARDENING-R39-IR-002",
+      "title": "Nested malformed-input/schema hardening partial (R39-IR-002 / C-R3.4-IR-F-003 class)",
+      "current_status": "OPEN_PARTIAL",
+      "classification": "technical verification / code hardening risk (bounded)",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/SYNTHETIC_TEST_RESULTS.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/FINDINGS.json (reused via prior review)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum_independent_review/REVIEW_CONDITION_DISPOSITION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/REVIEW_CONDITION_DISPOSITION.json"
+      ],
+      "evidence_reusable": "YES - repeatedly carried forward as OPEN_PARTIAL; bounded hardening exists; exhaustive adversarial fuzzing not performed.",
+      "closure_evidence_required": "Either (a) bounded additional schema-hardening tests/fixes with independent review showing accepted closure for targeted nested malformed-input cases, or (b) explicit risk-acceptance record by protocol owner for remaining adversarial-fuzz gap before execution authorization. Full exhaustive fuzzing is not currently claimed required by existing evidence; closure/acceptance decision must be explicit.",
+      "dependencies": [
+        "Consolidated lock accepted (done, with conditions)",
+        "No execution authorization granted"
+      ],
+      "ordering": "Can be addressed now as documentation/risk decision or bounded test-hardening package; must be resolved/accepted before RUN_002 authorization and before pilot if pilot uses same untrusted-input surface.",
+      "requires_local_computer_access": true,
+      "requires_external_information": false,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MAY BE EXPLICITLY ACCEPTED ONLY by protocol owner as a bounded residual risk with documented scope; cannot be silently ignored. Default is unresolved.",
+      "recommended_next_action": "Prepare a narrow R39-IR-002 risk-acceptance or bounded-hardening decision memo for protocol owner; do not claim exhaustive fuzz closure."
+    },
+    {
+      "blocker_id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "title": "Final approved prelaunch bindings / complete approved controlling prelaunch lock for execution incomplete",
+      "current_status": "OPEN",
+      "classification": "documentation / governance",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/INDEPENDENT_REVIEW_REPORT.md"
+      ],
+      "evidence_reusable": "YES - consolidated protocol lock accepted with conditions, but execution prelaunch bindings remain incomplete.",
+      "closure_evidence_required": "Final approved prelaunch lock/binding set covering OD-05 numerics, pilot variance/budget, runtime hashes, calibration, quiet-window evidence, corpus/license/manifest freeze, schema-hardening disposition, and explicit pilot/RUN_002 authorization records.",
+      "dependencies": [
+        "All other prelaunch evidence blockers",
+        "BLK-PILOT-AUTH or BLK-RUN002-AUTH as applicable"
+      ],
+      "ordering": "Last documentation/governance step before requested execution-authorization review.",
+      "requires_local_computer_access": false,
+      "requires_external_information": false,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED. No execution authorization review without complete prelaunch bindings.",
+      "recommended_next_action": "Assemble a final-prelaunch-bindings checklist/package template now; populate only with verified evidence."
+    },
+    {
+      "blocker_id": "BLK-PILOT-AUTH",
+      "title": "Separate explicit pilot authorization required (PILOT_AUTHORIZATION=NOT_GRANTED)",
+      "current_status": "OPEN",
+      "classification": "authorization",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/AUTHORIZATION_BOUNDARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json"
+      ],
+      "evidence_reusable": "YES - authorization explicitly not granted.",
+      "closure_evidence_required": "Separate explicit pilot-authorization record from authorized decision-maker, scoped to pilot only, after required pilot prelaunch evidence is complete.",
+      "dependencies": [
+        "Pilot-mandatory prelaunch blockers resolved",
+        "BLK-FINAL-PRELAUNCH-BINDINGS for pilot scope"
+      ],
+      "ordering": "After pilot prelaunch evidence package is complete and reviewed.",
+      "requires_local_computer_access": false,
+      "requires_external_information": false,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": false,
+      "residual_risk_acceptance": "MUST BE RESOLVED (explicit authorization). Cannot be inferred.",
+      "recommended_next_action": "Do not request/assume. Prepare pilot-readiness package first; then seek explicit authorization if desired."
+    },
+    {
+      "blocker_id": "BLK-RUN002-AUTH",
+      "title": "Separate explicit RUN_002 authorization required (RUN_002_AUTHORIZATION=NONE)",
+      "current_status": "OPEN",
+      "classification": "authorization",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/AUTHORIZATION_BOUNDARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json"
+      ],
+      "evidence_reusable": "YES - authorization explicitly none.",
+      "closure_evidence_required": "Separate explicit RUN_002 authorization record after all RUN_002 prelaunch evidence is complete, pilot (if required) completed/reviewed, and final prelaunch lock accepted.",
+      "dependencies": [
+        "All RUN_002-mandatory blockers",
+        "BLK-PILOT-BUDGET",
+        "Pilot outcome if pilot required",
+        "BLK-FINAL-PRELAUNCH-BINDINGS",
+        "BLK-PILOT-AUTH as applicable"
+      ],
+      "ordering": "Last gate before any RUN_002 execution.",
+      "requires_local_computer_access": false,
+      "requires_external_information": false,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": false,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "MUST BE RESOLVED (explicit authorization). Cannot be inferred.",
+      "recommended_next_action": "Do not request/assume. Complete RUN_002 readiness package after pilot evidence if applicable."
+    },
+    {
+      "blocker_id": "BLK-WORKSTREAM-D-E",
+      "title": "Workstream D/E not started and remain blocked",
+      "current_status": "OPEN",
+      "classification": "dependency / scope boundary",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/AUTHORIZATION_BOUNDARY.json"
+      ],
+      "evidence_reusable": "YES.",
+      "closure_evidence_required": "Not a prelaunch closure item for Workstream C pilot/RUN_002; requires separate planning/authorization after C gates and explicit user direction.",
+      "dependencies": [
+        "Workstream C completion/authorization decisions"
+      ],
+      "ordering": "After Workstream C authorized outcomes; out of current scope.",
+      "requires_local_computer_access": false,
+      "requires_external_information": false,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": false,
+      "mandatory_before_run_002_authorization": false,
+      "residual_risk_acceptance": "N/A - out of scope; must remain not started.",
+      "recommended_next_action": "Keep blocked/not started."
+    },
+    {
+      "blocker_id": "BLK-SUCCESSOR-INDEPENDENT-REVIEW",
+      "title": "Consolidated successor lock required independent review before any execution-authorization review",
+      "current_status": "CLOSED_BY_ACCEPTED_WITH_CONDITIONS_REVIEW",
+      "classification": "documentation / review (resolved)",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/REVIEW_MANIFEST.sha256"
+      ],
+      "evidence_reusable": "YES - newly completed this session.",
+      "closure_evidence_required": "Completed. Independent review issued verdict C_R3_9_CONSOLIDATED_PLAN_LOCK_ACCEPTED_WITH_CONDITIONS (documentary acceptance only).",
+      "dependencies": [],
+      "ordering": "Completed.",
+      "requires_local_computer_access": false,
+      "requires_external_information": false,
+      "requires_actual_measurement": false,
+      "mandatory_before_pilot_authorization": true,
+      "mandatory_before_run_002_authorization": true,
+      "residual_risk_acceptance": "Residual condition carried forward: R39-IR-002 remains OPEN_PARTIAL (not closed by this review).",
+      "recommended_next_action": "No further action for this blocker; carry forward R39-IR-002."
+    }
+  ]
+}

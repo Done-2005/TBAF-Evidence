@@ -1,0 +1,88 @@
+{
+  "artifact_class": "findings_closure_matrix",
+  "review_source_manifest_sha256": "c9a7ef5688778a548aec404f8fabb4f43fe32bf60161d3cf8b85ba288adff112",
+  "findings": [
+    {
+      "id": "F-001",
+      "status": "PARTIALLY_CLOSED",
+      "implementation_evidence": [
+        "run_002_impl/run002_persistent_collectors.py (PersistentJsonlSubprocessSession)"
+      ],
+      "test_evidence": [
+        "tests/test_c_r3_9_persistent_remediation.py::test_session_framing_partial_multiple_and_ignores_unrelated_id",
+        "test_session_malformed_json_and_child_exit_fail_explicitly",
+        "test_read_timeout_and_stop_timeout_enforced"
+      ],
+      "residual_limitations": [
+        "No real Windows persistent process started/validated.",
+        "Reader is line-based JSONL; real backend must emit newline-delimited JSON.",
+        "Backoff uses sleep (bounded) not injectable clock."
+      ]
+    },
+    {
+      "id": "F-002",
+      "status": "PARTIALLY_CLOSED",
+      "implementation_evidence": [
+        "run_002_impl/run002_persistent_windows_backend.py",
+        "run_002_impl/run002_persistent_collectors.py (DiskCounterWorker raw/cooked semantics)"
+      ],
+      "test_evidence": [
+        "tests/test_c_r3_9_persistent_optimization.py disk raw/cooked/reset/missing/malformed tests",
+        "tests/test_c_r3_9_persistent_remediation.py session/backend wiring-safe behavior"
+      ],
+      "residual_limitations": [
+        "No real persistent PowerShell/PDH backend process started.",
+        "Command/protocol endpoint placeholder requires authorized live wiring.",
+        "Live overhead and counter correctness unvalidated."
+      ]
+    },
+    {
+      "id": "F-003",
+      "status": "CLOSED_FOR_SYNTHETIC_SCOPE",
+      "implementation_evidence": [
+        "run_002_impl/run002_persistent_collectors.py (AsyncLatestResultWorker, AsyncProcessSnapshotCache)",
+        "run_002_impl/run002_collector_coordinator.py (latest-cache-only non-blocking reads, freshness gates, max_collector_duration_s enforced)"
+      ],
+      "test_evidence": [
+        "tests/test_c_r3_9_persistent_remediation.py::test_blocked_optional_collector_does_not_stall_scheduler",
+        "test_no_stale_measurement_becomes_fresh_ok",
+        "test_process_snapshot_30s_cadence_and_minimization"
+      ],
+      "residual_limitations": [
+        "Background blocked callable may continue until backend enforces timeout; Python thread not forcibly killable.",
+        "Real backend process isolation not live-validated."
+      ]
+    },
+    {
+      "id": "F-004",
+      "status": "CLOSED_FOR_SYNTHETIC_SCOPE",
+      "implementation_evidence": [
+        "run_002_impl/run002_persistent_collectors.py (PersistentWorker enforced read/stop timeout, restart window/backoff/limit, terminal failure; session bounded stop/restart)",
+        "run_002_impl/run002_collector_coordinator.py (max_collector_duration_s enforced as freshness/age bound)"
+      ],
+      "test_evidence": [
+        "tests/test_c_r3_9_persistent_remediation.py::test_read_timeout_and_stop_timeout_enforced",
+        "test_restart_backoff_and_exhaustion"
+      ],
+      "residual_limitations": [
+        "Thread-level timeout cannot force-kill blocking Python callable; real subprocess/session must self-enforce.",
+        "No real orphan-process cleanup proof (synthetic only)."
+      ]
+    },
+    {
+      "id": "F-005",
+      "status": "PARTIALLY_CLOSED",
+      "implementation_evidence": [
+        "run_002_impl/run002_collector_coordinator.py (_timed_reading uses perf_now, measured durations; worker last_duration_ms surfaced; overhead source/age recorded)"
+      ],
+      "test_evidence": [
+        "tests/test_c_r3_9_persistent_remediation.py::test_cpu_memory_durations_measured_not_hardcoded",
+        "test_blocked_optional_collector_does_not_stall_scheduler"
+      ],
+      "residual_limitations": [
+        "Startup/IPC/serialization/shutdown/restart not fully itemized as measured real-process totals.",
+        "No CAL-005/CAL-007 live measurement; synthetic timings not compliance evidence."
+      ]
+    }
+  ]
+}

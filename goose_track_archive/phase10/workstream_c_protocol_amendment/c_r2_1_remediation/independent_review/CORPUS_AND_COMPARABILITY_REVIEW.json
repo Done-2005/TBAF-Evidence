@@ -1,0 +1,60 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.corpus_and_comparability.v1",
+  "review_id": "C-R2.1-IR-01",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "source_artifacts": [
+    "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+    "OPEN_DECISIONS_AND_BLOCKERS.json",
+    "C_R2_1_REMEDIATION_REPORT.md"
+  ],
+  "corpus_provenance": {
+    "verdict": "PENDING",
+    "evidence": "OD-02/OD-03 govern source selection and licensing; COND-05-04 requires a licence register with SPDX ID, licence URL, approval status and approver and prohibits download before approval; no corpus was downloaded or substituted in this review."
+  },
+  "licensing_controls": {
+    "verdict": "PASS_AS_SPEC",
+    "evidence": "Public-domain or CC-licensed sources only; no NC/ND licence without explicit approval; approval must predate acquisition. BLK-01 (NL-small/NL-medium) and BLK-02 (multilingual) remain OPEN because no licence-reviewed corpus is staged."
+  },
+  "hash_controls": {
+    "verdict": "PASS_AS_SPEC",
+    "evidence": "COND-05-05 requires CORPUS_MANIFEST v2 to list path, origin, version, licence, acquisition date, SHA-256, bytes, chars, docs, class, language and script, with the aggregate hash frozen in the plan lock and verified before and after the run. Not yet populated."
+  },
+  "cross_tokenizer_restrictions": {
+    "verdict": "PASS_WITH_DIRECTION_DEFECT",
+    "evidence": "The directly-comparable partition is preserved exactly; tokenizer-native and secondary metrics are never winner-eligible; mandatory labels (DIRECTLY_COMPARABLE / TOKENIZER_NATIVE_ONLY / SECONDARY_ATTRIBUTED) are required; no-ranking guard prohibits tokens/sec, decode and e2e rankings; identical frozen input, same environment gate, same timed-unit rule and paired ratio are required. DEFECT: the throughput direction row is inverted (see STATISTICAL_DESIGN_REVIEW.md SD-D2)."
+  },
+  "historical_comparability": {
+    "verdict": "PARTIALLY_VERIFIED",
+    "evidence": "The stated RTF 122.4-194.8 ms and NRTF 29.6-45.7 ms are the range of per-cell medians in the preserved run_001 cold table, not the full observed sample (RTF 115.09-416.19 ms; NRTF 27.89-85.99 ms). The order-of-magnitude label is present. The finding requires the ranges to contain every cited value, which they do not."
+  },
+  "longform_predicate": {
+    "verdict": "PASS",
+    "evidence": "NL_LONGFORM_V2 = >=100 docs AND each >=10 KB AND total >=10 MB AND mean 50-500 KB; 120x100 KB=12 MB PASS and 100x10 KB=1 MB FAIL. Satisfiable."
+  },
+  "no_synthetic_substitution": {
+    "verdict": "PASS",
+    "evidence": "OD-03 and COND-05-06 forbid substituting synthetic/derived data and require missing slices to be NOT_AVAILABLE and removed from claims."
+  },
+  "defects": [
+    {
+      "id": "CC-D1",
+      "severity": "MAJOR",
+      "finding": "F-04",
+      "location": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §4.2",
+      "issue": "Throughput direction row inverted.",
+      "required_fix": "Correct the throughput direction convention."
+    },
+    {
+      "id": "CC-D2",
+      "severity": "MINOR",
+      "finding": "F-14",
+      "location": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §6.1",
+      "issue": "'Exact observed ranges' are actually per-cell-median ranges and exclude full-sample extremes.",
+      "required_fix": "Relabel as 'range of per-cell medians' or use the full sample range; update AT-14."
+    }
+  ],
+  "overall": {
+    "verdict": "ACCEPTABLE_WITH_CORRECTIONS",
+    "reason": "Corpus provenance/licensing/hash controls and cross-tokenizer restrictions are well specified. The throughput direction defect must be corrected; corpus staging remains an execution blocker, not an amendment defect."
+  }
+}

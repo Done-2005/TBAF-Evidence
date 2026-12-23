@@ -1,0 +1,212 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.test_coverage_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "FAIL",
+  "required_cases": [
+    {
+      "case": "Schedule A/B integration and direction agreement",
+      "covered": true,
+      "tests": [
+        "test_schedule_a_and_b_success",
+        "test_same_favorable_direction_across_schedules_passes_direction_rule"
+      ],
+      "adequate": "PARTIAL",
+      "note": "Covers success/same direction; does not test real paired schedule structure beyond synthetic mirrored cells."
+    },
+    {
+      "case": "Missing Schedule A/B",
+      "covered": true,
+      "tests": [
+        "test_missing_schedule_a_rejected",
+        "test_missing_schedule_b_rejected"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Opposite favorable directions across schedules",
+      "covered": true,
+      "tests": [
+        "test_opposite_favorable_directions_across_schedules_fail"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Holm family completeness and adjustment",
+      "covered": true,
+      "tests": [
+        "test_complete_holm_family_and_adjusted_pvalues_recorded",
+        "test_incomplete_holm_family_blocks_candidate",
+        "test_duplicate_family_membership_rejected",
+        "test_holm_adjustment_behavior"
+      ],
+      "adequate": "PARTIAL",
+      "note": "Does not test Holm over actual protocol p-value definition; family completeness test uses invalid-cell exclusion path, not missing schedule pair for one comparison only."
+    },
+    {
+      "case": "MME and confidence-interval boundaries",
+      "covered": true,
+      "tests": [
+        "test_mme_at_1_10_passes_threshold",
+        "test_mme_immediately_below_1_10_fails"
+      ],
+      "adequate": "PARTIAL",
+      "note": "No explicit test for favorable_ratio_ci_low below 1.10 while point >=1.10; no explicit CI-lower-bound-below-1.0 case."
+    },
+    {
+      "case": "Latency and throughput direction",
+      "covered": true,
+      "tests": [
+        "test_latency_favorable_ratio_direction_in_analysis",
+        "test_throughput_favorable_ratio_direction_in_analysis",
+        "test_latency_favorable_ratio_direction",
+        "test_throughput_favorable_ratio_direction"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "CV and CI-half-width failures",
+      "covered": true,
+      "tests": [
+        "test_cv_above_10_percent_fails_per_metric_pass",
+        "test_ci_halfwidth_above_10_percent_fails_per_metric_pass"
+      ],
+      "adequate": "PARTIAL",
+      "note": "CV test constructs pair-ratio variability consistent with implementation bug (STAT-12), so it would pass even though intended C-R2.2 CV definition is not tested."
+    },
+    {
+      "case": "Mandatory gate failure",
+      "covered": true,
+      "tests": [
+        "test_failed_mandatory_gate_blocks_candidate"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Drift-triggered fallback",
+      "covered": true,
+      "tests": [
+        "test_drift_triggered_mandatory_fallback"
+      ],
+      "adequate": "PARTIAL",
+      "note": "Does not test missing fresh-process fallback causing exclusion (implemented) except indirectly by code path; no test for drift on large-cell (should not be steady-state primary)."
+    },
+    {
+      "case": "Secondary-context exclusion",
+      "covered": true,
+      "tests": [
+        "test_secondary_context_excluded"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Missing probes and probe-count boundaries",
+      "covered": true,
+      "tests": [
+        "test_missing_probe_observations_rejected_as_invalid_cell",
+        "test_probe_count_exceeds_r_max_rejected"
+      ],
+      "adequate": "PARTIAL",
+      "note": "No test for probe count below 2, probe_interval_n invalid, r_max invalid, or probe length mismatch as explicit case."
+    },
+    {
+      "case": "Wall-time cap",
+      "covered": true,
+      "tests": [
+        "test_wall_time_cap_before_floor_rejected"
+      ],
+      "adequate": "PARTIAL",
+      "note": "No test for wall_time_cap_reached True but observations meet floor (should be allowed?)."
+    },
+    {
+      "case": "Warmup discard",
+      "covered": true,
+      "tests": [
+        "test_warmup_discard_below_min_rejected"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Missing timer ticks and exact delta boundaries",
+      "covered": true,
+      "tests": [
+        "test_sustained_missing_tick_and_delta_boundary"
+      ],
+      "adequate": "PARTIAL",
+      "note": "Covers drift tick boundary function; no end-to-end analysis test for timer_ticks missing/misaligned in block metadata."
+    },
+    {
+      "case": "Every background-load classification boundary",
+      "covered": true,
+      "tests": [
+        "test_breach_classification_boundaries"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Invalid and incomplete configuration",
+      "covered": true,
+      "tests": [
+        "test_missing_required_field_rejected",
+        "test_invalid_primary_mode_mapping_rejected",
+        "test_invalid_alternate_policy_rejected",
+        "test_unresolved_prelaunch_rejected_for_execution",
+        "test_resolved_numeric_fields_accepted",
+        "test_valid_config_passes_with_pending_markers"
+      ],
+      "adequate": "PARTIAL",
+      "note": "No tests for invalid gates, invalid schedule names, wrong family/metrics list, bad drift markers, missing/invalid field values, k_values/unit_budget wrong types when resolved."
+    },
+    {
+      "case": "Run_001 contamination",
+      "covered": true,
+      "tests": [
+        "test_run_001_contamination_rejected"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Unresolved prelaunch rejection",
+      "covered": true,
+      "tests": [
+        "test_unresolved_prelaunch_rejected_for_execution",
+        "test_runner_reports_unresolved_prelaunch_fields"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Runner execution refusal",
+      "covered": true,
+      "tests": [
+        "test_runner_refusal_execute"
+      ],
+      "adequate": "YES"
+    },
+    {
+      "case": "Report completeness and provenance",
+      "covered": true,
+      "tests": [
+        "test_report_contains_required_fields"
+      ],
+      "adequate": "PARTIAL",
+      "note": "Checks key presence only, not values/semantic completeness of schedule rows, raw+adjusted p-values, exclusions/provenance bindings content."
+    }
+  ],
+  "implemented_but_not_adequately_tested": [
+    "CV definition against C-R2.2 block-level median CV (STAT-12)",
+    "Sign-test/Holm p-value protocol conformance (STAT-07)",
+    "favorable_ratio_ci_low >=1.10 failing while point passes",
+    "CI excludes 1.0 failing while MME passes",
+    "Missing fresh-process fallback after drift",
+    "Timer tick metadata absence/misalignment end-to-end",
+    "Probe interval spacing/r_max consistency with config values",
+    "Cold descriptive CV/CI edge behavior",
+    "Config rejection matrix for many invalid field values/gates/family names",
+    "Runner --input without --dry-run-validate behavior (synthetic analysis path)"
+  ],
+  "tests_that_can_pass_despite_incorrect_impl": [
+    "test_cv_above_10_percent_fails_per_metric_pass (matches wrong CV definition)",
+    "test_holm_adjustment_behavior (Holm math ok but wrong p-value source)",
+    "all analysis tests (no real workload/runtime; synthetic fixtures only)"
+  ],
+  "verdict": "FAIL"
+}

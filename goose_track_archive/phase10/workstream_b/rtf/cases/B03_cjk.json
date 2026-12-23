@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_cjk",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "你好 世界 日本語"
+  },
+  "note": ""
+}

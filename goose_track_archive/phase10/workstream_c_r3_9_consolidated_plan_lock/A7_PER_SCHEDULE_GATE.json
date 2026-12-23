@@ -1,0 +1,52 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.a7_per_schedule_gate.v1",
+  "binding_id": "BIND-A7-001",
+  "change_type": "BIND_AND_CLARIFY (carried from accepted addendum)",
+  "normative": true,
+  "normative_rule": {
+    "estimand": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+    "point_definition": "exponentiated median of matched log-ratios",
+    "forbidden_point_definition": "ratio of two independent block-level medians",
+    "bootstrap": {
+      "paired_joint_resample": true,
+      "B": 10000,
+      "seed": 20261205,
+      "ci": "percentile_95",
+      "statistic_per_resample": "median(log_ratio_p_resample)",
+      "endpoint_transform": "exp",
+      "resampling_scope": "independently within Schedule A and Schedule B (no cross-schedule pair mixing)"
+    },
+    "halfwidth": "((CI_upper-CI_lower)/2)/ratio_hat*100",
+    "pass_threshold_pct": 10.0,
+    "boundary_inclusive": true,
+    "evaluation": "per warm directly comparable cell-metric independently per Schedule A and Schedule B; both must pass (a7_halfwidth_gate_pass == SCHEDULE_A pass AND SCHEDULE_B pass)",
+    "per_metric_pass_rule": "per_metric_pass = (a7_halfwidth_gate_pass AND cv_ok)",
+    "pooled_ab_policy": "DESCRIPTIVE_ONLY_NOT_A_GATE_DO_NOT_USE_FOR_PASS_FAIL. Pooled A+B A7 CI/halfwidth (including legacy top-level mirrors) MUST NOT influence per-metric pass/fail, winner candidacy, winner selection, or execution authorization.",
+    "fail_closed": [
+      "invalid",
+      "non-positive",
+      "non-finite",
+      "missing",
+      "malformed",
+      "length_mismatch",
+      "insufficient_pairs",
+      "n_resamples_lt_1000",
+      "missing_schedule_evidence",
+      "schedule_level_failure"
+    ],
+    "implementation_binding": {
+      "authoritative_fields": [
+        "a7_halfwidth_by_schedule.SCHEDULE_A",
+        "a7_halfwidth_by_schedule.SCHEDULE_B",
+        "a7_halfwidth_gate_pass",
+        "per_schedule_ci_halfwidth_pass",
+        "a7_halfwidth_fail_reasons"
+      ],
+      "per_metric_pass_requires": [
+        "a7_halfwidth_gate_pass",
+        "cv_ok"
+      ],
+      "descriptive_only_fields_ref": "DESCRIPTIVE_ONLY_FIELD_REGISTER.json"
+    }
+  }
+}

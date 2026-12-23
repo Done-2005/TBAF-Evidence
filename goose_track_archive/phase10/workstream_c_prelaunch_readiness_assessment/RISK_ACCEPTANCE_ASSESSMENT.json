@@ -1,0 +1,57 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.risk_acceptance_assessment.v1",
+  "items": [
+    {
+      "id": "R39-IR-002",
+      "current": "OPEN_PARTIAL",
+      "can_be_reasonably_accepted": "POSSIBLY_WITH_EXPLICIT_PROTOCOL_OWNER_DECISION",
+      "must_be_resolved": "Cannot be silently ignored; requires explicit accept-or-fix decision before pilot/RUN_002 authorization. Exhaustive adversarial fuzzing not claimed.",
+      "notes": "Bounded hardening exists; no gate bypass observed in prior reviews."
+    },
+    {
+      "id": "OD-05",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES - numeric non-null frozen values required before execution."
+    },
+    {
+      "id": "PILOT_VARIANCE_AND_BUDGET",
+      "can_be_reasonably_accepted": "NO for RUN_002; pilot-scope plan may be drafted but artifact missing",
+      "must_be_resolved": "YES before RUN_002 authorization."
+    },
+    {
+      "id": "RUNTIME_HASHES",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES."
+    },
+    {
+      "id": "INSTRUMENTATION_CALIBRATION",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES."
+    },
+    {
+      "id": "QUIET_WINDOW",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES."
+    },
+    {
+      "id": "CORPUS_LICENSE_MANIFEST_FREEZE",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES."
+    },
+    {
+      "id": "FINAL_PRELAUNCH_BINDINGS",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES."
+    },
+    {
+      "id": "PILOT_AUTH",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES (explicit)."
+    },
+    {
+      "id": "RUN_002_AUTH",
+      "can_be_reasonably_accepted": "NO",
+      "must_be_resolved": "YES (explicit)."
+    }
+  ]
+}

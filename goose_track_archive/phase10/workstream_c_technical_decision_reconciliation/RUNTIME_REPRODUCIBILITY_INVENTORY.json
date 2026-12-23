@@ -1,0 +1,82 @@
+{
+  "record_utc": "2026-12-11T01:39:54.444745Z",
+  "schema": "phase10.workstream_c.technical_decision_reconciliation.runtime_reproducibility_inventory.v1",
+  "status": "CAPTURED_READ_ONLY_NOT_FROZEN_NOT_APPROVED",
+  "target": {
+    "machine": "Micro-Star International Co., Ltd. Thin 15 B13UDX",
+    "os": "Windows 11 Home Single Language 10.0.26300 Build 26300 64-bit",
+    "hostname": "MSI"
+  },
+  "python": {
+    "version": "3.12.10",
+    "executable": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "pip": "25.0.1",
+    "pytest": "9.2.0"
+  },
+  "dependency_inventory": {
+    "pip_list_json_sha256": "62b74d5ea299eaa7feba6c1e9d8157528fc34a77b78955d17c1a780ff4f67083",
+    "pip_freeze_sha256": "ee1cc081086759672366435fbfca0481e3467f373a637b5bbf79fe2f4d59cac2",
+    "package_count": 21,
+    "authoritative_lockfile": "MISSING_NOT_CREATED",
+    "note": "Read-only exports only; not approved lock."
+  },
+  "package_dist_record_hashes": {
+    "numpy-2.5.3.dist-info": "dbfda0d7ab2985241b724e0a90064d12c556ec885f8eed751a4cdc74cd9c658e",
+    "pip-25.0.1.dist-info": "6559e6cf68d05156b20e00e6194bc24ea0e66d2ca135486997592b66ae741e77",
+    "pytest-9.2.0.dist-info": "1db76b8f4aa98faa7b9063603072e062b900f47400e042bddd08148647a65be4",
+    "torch-2.13.0+cu130.dist-info": "18f0d79dcc065f2ae4b5779505282bef6a6d6757a6ba3d65c6acce9b96f6a85a"
+  },
+  "gpu_driver_cuda": {
+    "nvidia_smi_driver": "621.14",
+    "nvidia_smi_cuda_umd": "13.5",
+    "nvidia_gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "nvidia_gpu_uuid": "GPU-7309b7f7-ea42-bc5a-a8f2-050e93b7343f",
+    "nvidia_pstate_at_capture": "P0",
+    "nvidia_temp_c_at_capture": 45.28,
+    "intel_gpu": "Intel(R) UHD Graphics",
+    "intel_driver_wmi": "32.0.101.6078",
+    "nvidia_driver_wmi": "32.0.16.2114",
+    "torch": "2.13.0+cu130",
+    "torch_cuda_build": "13.0",
+    "torch_cuda_available": true,
+    "torch_cudnn": 92000,
+    "cuda_toolkit_env_vars": "NONE_FOUND",
+    "cuda_toolkit_dir_present": false
+  },
+  "power_thermal": {
+    "active_power_plan": "Balanced (381b4222-f694-41f0-9685-ff5bb260df2e)",
+    "active_overlay_ac": "00000000-0000-0000-0000-000000000000",
+    "ac_battery_wmi": {
+      "name": "BIF0_9",
+      "status": "OK",
+      "BatteryStatus": 2,
+      "EstimatedChargeRemaining": 94
+    },
+    "thermal_zone_wmi": "UNAVAILABLE_NO_DATA",
+    "vendor_performance_mode": "NOT_CAPTURED"
+  },
+  "cpu_microcode": {
+    "update_revision_hex_bytes": [
+      14,
+      65,
+      0,
+      0
+    ],
+    "previous_update_revision_hex_bytes": [
+      14,
+      65,
+      0,
+      0
+    ],
+    "identifier": "Intel64 Family 6 Model 186 Stepping 2",
+    "source": "HKLM HARDWARE DESCRIPTION System CentralProcessor 0 (read-only)"
+  },
+  "limitations": [
+    "Bare metal non-immutable environment; no image/container/VM digest.",
+    "No authoritative approved dependency lockfile.",
+    "Only dist-info RECORD hashes captured; no wheel/sdist origin hashes.",
+    "Standalone CUDA toolkit not installed/captured; driver CUDA UMD and torch CUDA build captured.",
+    "Thermal/performance-mode/vendor AC telemetry unavailable or not captured via read-only sources used.",
+    "No runtime freeze approval."
+  ]
+}

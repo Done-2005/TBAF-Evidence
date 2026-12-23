@@ -1,0 +1,7 @@
+{
+  "schema": "phase10.d_pilot_readiness_closure.model_identity.v2",
+  "all_checks_pass": false,
+  "errors": [
+    "d_model=999 is not divisible by n_heads=2"
+  ]
+}

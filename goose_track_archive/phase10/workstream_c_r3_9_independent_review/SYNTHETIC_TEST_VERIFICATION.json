@@ -1,0 +1,47 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_independent_review.synthetic_test_verification.v1",
+  "independent_execution_performed": true,
+  "command": "cd \"C:\\Users\\Done m s\\RTF-V5\"; $env:PYTHONPATH='NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl'; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py",
+  "test_files": [
+    "run_002_impl/tests/test_c_r3_9.py",
+    "run_002_impl/tests/test_c_r3_8.py",
+    "run_002_impl/tests/test_c_r3_3.py",
+    "run_002_impl/tests/test_c_r3_4.py"
+  ],
+  "summary": "80 passed in 5.93s",
+  "counts": {
+    "passed": 80,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exit_code": 0,
+  "environment": {
+    "os": "win32",
+    "python": "Python 3.12.10",
+    "pytest": "9.2.0",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5",
+    "pythonpath": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl"
+  },
+  "matches_author_report": true,
+  "historical_copy_adjustments_review": [
+    {
+      "file": "tests/test_c_r3_8.py",
+      "adjustment": "passes strict_locked=False for small-resample (2000) determinism unit check and adds holm_alpha/holm_family rejection assertions",
+      "weakens_safety_or_gate": false,
+      "rationale": "C-R3.9 enforces locked bootstrap params by default (F-C38-IR-004 fix); this unit test now explicitly opts out only for non-authoritative local determinism math check while new C-R3.9 tests enforce locked-default rejection. Also strengthens HOLM removal assertions."
+    },
+    {
+      "file": "tests/test_c_r3_4.py",
+      "adjustment": "accepts descriptive note prefix DESCRIPTIVE_ONLY_NOT_A_GATE...",
+      "weakens_safety_or_gate": false,
+      "rationale": "Note was tightened to include DO_NOT_USE_FOR_PASS_FAIL; gate behavior unchanged and still descriptive-only."
+    },
+    {
+      "file": "tests/test_c_r3_3.py",
+      "adjustment": "none observed in C-R3.9 copy relative to C-R3.8 copy",
+      "weakens_safety_or_gate": false
+    }
+  ],
+  "real_workloads_executed": false
+}

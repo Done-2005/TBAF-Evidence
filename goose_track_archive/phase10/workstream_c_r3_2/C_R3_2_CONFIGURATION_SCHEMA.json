@@ -1,0 +1,85 @@
+{
+  "schema": "phase10.c_r3_2.run002_configuration_schema.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "required_top_level": [
+    "schema",
+    "run_id",
+    "status",
+    "execution_authorized",
+    "pilot_authorized",
+    "primary_warm_variant_rule",
+    "primary_mode_by_cell_class",
+    "schedules",
+    "warm_variants",
+    "cold_mode",
+    "winner_family_warm_only",
+    "cold_metrics_descriptive_only",
+    "statistical_rules",
+    "breach_classification",
+    "gates",
+    "provenance_bindings",
+    "fields",
+    "reject_run_001_config",
+    "alternate_variant_policy"
+  ],
+  "constraints": {
+    "run_id": "run_002",
+    "execution_authorized": false,
+    "pilot_authorized": false,
+    "reject_run_001_config": true,
+    "primary_warm_variant_rule": "CELL_CLASS_AND_DRIFT_RULE_V1",
+    "primary_mode_by_cell_class": {
+      "micro": "STEADY_STATE_WARM",
+      "meso": "STEADY_STATE_WARM",
+      "large": "FRESH_PROCESS_WARM"
+    },
+    "alternate_variant_policy": "SECONDARY_CONTEXT_ONLY_NON_POOLED_NON_WINNER",
+    "schedules": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "warm_variants": [
+      "STEADY_STATE_WARM",
+      "FRESH_PROCESS_WARM"
+    ],
+    "cold_mode": "COLD_FRESH_PROCESS",
+    "winner_family_warm_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "cold_metrics_descriptive_only": [
+      "cold_import_time",
+      "cold_snapshot_load_time"
+    ],
+    "gates": [
+      "pre_launch",
+      "post_run",
+      "pre_analysis",
+      "post_analysis"
+    ],
+    "drift": {
+      "threshold_pct": 10.0,
+      "alpha": 0.05,
+      "consecutive_breach_windows_required": 2,
+      "p_value_method": "PENDING_VALIDATED_METHOD_REQUIRED",
+      "inferential_p_value_usable_for_execution": false
+    },
+    "fields_pending_markers": {
+      "probe_interval_n": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "r_max": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "wall_time_cap_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "B_micro_meso": "REQUIRED_FROM_AUTHORIZED_PILOT",
+      "B_large": "REQUIRED_FROM_AUTHORIZED_PILOT",
+      "seed_A": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "seed_B": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "washout_duration_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "k_values": "REQUIRED_FROM_PREFLIGHT_AT_FINAL_PRELAUNCH_LOCK",
+      "unit_budget": "REQUIRED_FROM_PREFLIGHT_AT_FINAL_PRELAUNCH_LOCK"
+    }
+  },
+  "notes": [
+    "No numeric OD-05 values invented. Unresolved prelaunch fields must be explicit pending markers and block execution."
+  ]
+}

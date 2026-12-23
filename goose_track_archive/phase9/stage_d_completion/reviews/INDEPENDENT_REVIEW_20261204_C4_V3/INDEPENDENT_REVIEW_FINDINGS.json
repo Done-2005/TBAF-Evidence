@@ -1,0 +1,93 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V3",
+  "generated": "2026-12-04T10:16:25.375204+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "verdict": "INDEPENDENT_REVIEW_REQUIRES_REMEDIATION",
+  "v3_integrity_pass": false,
+  "all_five_included_and_matching": false,
+  "five_artifact_status": [
+    {
+      "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.md",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "c4e453c0714c5b5608a36cb9c37b520ec7836449d04c31c02b9cb35bcfa177f2",
+      "current_hash": "c4e453c0714c5b5608a36cb9c37b520ec7836449d04c31c02b9cb35bcfa177f2",
+      "current_matches_v3": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "d0103c752daa8799f8384377bb2029aea48f43c87ea69b9533a63d1d8dd659cb",
+      "current_hash": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8",
+      "current_matches_v3": false
+    },
+    {
+      "path": "cycle4/reports/CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V1.json",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "7ee3ba72fb0c7ad4241cd4e8f890c0f33d64be4510d5bb9b439c7967d00f257f",
+      "current_hash": "7ee3ba72fb0c7ad4241cd4e8f890c0f33d64be4510d5bb9b439c7967d00f257f",
+      "current_matches_v3": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json",
+      "exists": true,
+      "in_v3": true,
+      "v3_manifest_hash": "e6900562e963fae3e0cab90e1511e8252503cb5b2af4d80fbdbc537f7bff34af",
+      "current_hash": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1",
+      "current_matches_v3": false
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md",
+      "exists": true,
+      "in_v3": false,
+      "v3_manifest_hash": null,
+      "current_hash": "655ca439d8e40ea4fe5d0dff4b496317d48d461460d1bf1e5503b2a1c1bab188",
+      "current_matches_v3": false
+    }
+  ],
+  "post_v3_omissions": [
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md",
+      "mtime_utc": "2026-12-04T04:05:41.595567+00:00",
+      "v3_mtime_utc": "2026-12-04T04:05:07.363156+00:00",
+      "classification": "Created after the V3 snapshot boundary"
+    },
+    {
+      "path": "reviews/INDEPENDENT_REVIEW_20261204_C4_V3/V3_MANIFEST_INTEGRITY_AUDIT.json",
+      "mtime_utc": "2026-12-04T04:43:55.676950+00:00",
+      "v3_mtime_utc": "2026-12-04T04:05:07.363156+00:00",
+      "classification": "Created after the V3 snapshot boundary"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "IR-C4-V3-001",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "class": "Independently recalculated evidence",
+      "evidence": [
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256",
+        "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+        "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json"
+      ],
+      "observation": "V3 manifest file hash and entry count match expected (bfeac418e6c10bb130c922ac47c021a7d808586dfb0c8f99f8c670286deac340, 168). Format/order/LF/self-exclusion pass. However 2 listed entries have hash mismatches against current files: cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json (manifest d0103c75..., actual 1a9da689...) and cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json (manifest e6900562..., actual bc5a3862...).",
+      "impact": "V3 is not currently hash-valid for all listed entries; cannot be accepted as complete/valid snapshot.",
+      "action": "Regenerate a new versioned manifest (V4) after finalizing remediation artifacts; preserve V1/V2/V3 unchanged."
+    },
+    {
+      "finding_id": "IR-C4-V3-002",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "class": "Independently recalculated evidence",
+      "evidence": [
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256",
+        "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md"
+      ],
+      "observation": "IR_C4_001_V3_REMEDIATION_REPORT.md is not included in V3. It exists in current tree and is one of the five required remediation artifacts to account for. Current-tree omissions also include reviews/INDEPENDENT_REVIEW_20261204_C4_V3/V3_MANIFEST_INTEGRITY_AUDIT.json, both created after V3 boundary.",
+      "impact": "V3 does not capture the final remediation report; snapshot closure against declared 'final snapshot' claim is incomplete.",
+      "action": "Include remediation report in V4; do not claim final closure until post-artifact manifest is independently verified."
+    }
+  ]
+}

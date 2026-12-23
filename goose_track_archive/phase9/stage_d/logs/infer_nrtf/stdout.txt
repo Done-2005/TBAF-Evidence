@@ -1,0 +1,7 @@
+ok=true
+pred=3
+gen.0=3
+gen.1=14
+gen.2=24
+gen.3=3
+GEN_DONE

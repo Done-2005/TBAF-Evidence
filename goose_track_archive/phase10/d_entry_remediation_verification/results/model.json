@@ -1,0 +1,159 @@
+{
+  "schema": "verification.model.v1",
+  "config": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\configs\\model_benchmark_config.json",
+    "sha256": "93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac",
+    "arch": {
+      "vocab": 37,
+      "seq": 48,
+      "d_model": 16,
+      "n_heads": 2,
+      "d_ff": 32
+    },
+    "config_has_top_level_vocab_size": false,
+    "config_arch_section": "training",
+    "config_steps": 300,
+    "config_lr": 0.03,
+    "config_momentum": 0.9,
+    "config_grad_clip": 1.0
+  },
+  "layout": {
+    "offsets": {
+      "tok": 0,
+      "pos": 592,
+      "ln1g": 1360,
+      "ln1b": 1376,
+      "wq": 1392,
+      "bq": 1648,
+      "wk": 1664,
+      "bk": 1920,
+      "wv": 1936,
+      "bv": 2192,
+      "wo": 2208,
+      "bo": 2464,
+      "ln2g": 2480,
+      "ln2b": 2496,
+      "w1": 2512,
+      "b1": 3024,
+      "w2": 3056,
+      "b2": 3568,
+      "lnfg": 3584,
+      "lnfb": 3600,
+      "wvocab": 3616,
+      "bvocab": 4208
+    },
+    "n_params": 4245,
+    "runs": [
+      [
+        "tok",
+        592
+      ],
+      [
+        "pos",
+        768
+      ]
+    ]
+  },
+  "checkpoints": {
+    "nrtf": {
+      "sha256": "3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513",
+      "n_declared": 4245,
+      "params_len": 4245,
+      "keys": [
+        "d_ff",
+        "d_model",
+        "format",
+        "generated",
+        "n",
+        "n_heads",
+        "params",
+        "pipeline",
+        "seq",
+        "vocab"
+      ],
+      "moved_vs_seed42_init": {
+        "tok": 544,
+        "pos": 176,
+        "ln1g": 16,
+        "ln1b": 16,
+        "wq": 256,
+        "bq": 16,
+        "wk": 256,
+        "bk": 0,
+        "wv": 256,
+        "bv": 16,
+        "wo": 256,
+        "bo": 16,
+        "ln2g": 16,
+        "ln2b": 16,
+        "w1": 512,
+        "b1": 32,
+        "w2": 512,
+        "b2": 16,
+        "lnfg": 16,
+        "lnfb": 16,
+        "wvocab": 592,
+        "bvocab": 37
+      },
+      "total_moved_vs_seed42_init": 3589,
+      "bytes_moved_vs_seed42_init": 3589
+    },
+    "rtf": {
+      "sha256": "352c24e6179214ad632f7256cef7232389fea2444cc096b89f2cdb8fc5486fa9",
+      "n_declared": 4245,
+      "params_len": 4245,
+      "keys": [
+        "d_ff",
+        "d_model",
+        "format",
+        "generated",
+        "n",
+        "n_heads",
+        "params",
+        "pipeline",
+        "seq",
+        "vocab"
+      ],
+      "moved_vs_seed42_init": {
+        "tok": 528,
+        "pos": 528,
+        "ln1g": 16,
+        "ln1b": 16,
+        "wq": 256,
+        "bq": 16,
+        "wk": 256,
+        "bk": 0,
+        "wv": 256,
+        "bv": 16,
+        "wo": 256,
+        "bo": 16,
+        "ln2g": 16,
+        "ln2b": 16,
+        "w1": 512,
+        "b1": 32,
+        "w2": 512,
+        "b2": 16,
+        "lnfg": 16,
+        "lnfb": 16,
+        "wvocab": 592,
+        "bvocab": 37
+      },
+      "total_moved_vs_seed42_init": 3925,
+      "bytes_moved_vs_seed42_init": 3925
+    }
+  },
+  "sha256_sidecars": {
+    "nrtf": "3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513",
+    "rtf": "352c24e6179214ad632f7256cef7232389fea2444cc096b89f2cdb8fc5486fa9"
+  },
+  "n_matches": true,
+  "has_optimizer_velocity": false,
+  "has_step_counter": false,
+  "training_has_post_init_rng": false,
+  "resume_requires": [
+    "optimizer velocity v",
+    "step counter",
+    "exact data order (deterministic)",
+    "no RNG needed (no stochastic ops after init)"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "phase10.c_r3.independent_review.historical_integrity.v1",
+  "review_id": "C-R3-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "c_r3_manifest": {
+    "entries": 11,
+    "all_match": true,
+    "self_excluded": true,
+    "unlisted_extra_files": [],
+    "entry_verification": [
+      {
+        "name": "ANALYSIS_SCRIPT_INVENTORY.json",
+        "expected_sha256": "944a52bf93eb09c63144ef5a12f29f6d61c3575d87060b9f558a97577b5e6675",
+        "actual_sha256": "944a52bf93eb09c63144ef5a12f29f6d61c3575d87060b9f558a97577b5e6675",
+        "match": true,
+        "size": 1987
+      },
+      {
+        "name": "BENCHMARK_IMPLEMENTATION_INVENTORY.json",
+        "expected_sha256": "eb0498069a27fe45ce6133cc8a9100a5859f03f57969b075f6cc30d9a490916c",
+        "actual_sha256": "eb0498069a27fe45ce6133cc8a9100a5859f03f57969b075f6cc30d9a490916c",
+        "match": true,
+        "size": 2386
+      },
+      {
+        "name": "BENCHMARK_TOOL_INVENTORY.json",
+        "expected_sha256": "e573464857d4240390bf92ee572fb44845a3f6cb074eb02544f075875cca9d5b",
+        "actual_sha256": "e573464857d4240390bf92ee572fb44845a3f6cb074eb02544f075875cca9d5b",
+        "match": true,
+        "size": 1940
+      },
+      {
+        "name": "BLK07_PROVENANCE_LOCK.json",
+        "expected_sha256": "bc6eb6474182e29e7c24b23b9c6e5caf2ca069381600e5f45745aa9d5cf4d54b",
+        "actual_sha256": "bc6eb6474182e29e7c24b23b9c6e5caf2ca069381600e5f45745aa9d5cf4d54b",
+        "match": true,
+        "size": 19902
+      },
+      {
+        "name": "C_R3_PLAN_LOCK.json",
+        "expected_sha256": "1860007eae2310b683272e1f39785d5d8645291f25fbd2cb396ff7a9ada3450a",
+        "actual_sha256": "1860007eae2310b683272e1f39785d5d8645291f25fbd2cb396ff7a9ada3450a",
+        "match": true,
+        "size": 12026
+      },
+      {
+        "name": "C_R3_PLAN_LOCK_CLOSURE_REPORT.md",
+        "expected_sha256": "691aa1da1686ff1279c2cb6bac4829bb697326b7c1b18a0303c230e9472a3553",
+        "actual_sha256": "691aa1da1686ff1279c2cb6bac4829bb697326b7c1b18a0303c230e9472a3553",
+        "match": true,
+        "size": 4672
+      },
+      {
+        "name": "C_R3_STATIC_VALIDATION_REPORT.json",
+        "expected_sha256": "4e5b90b3a3345b418f11ec8eb484f2844e83b8bd137139302021b1c2c45d306c",
+        "actual_sha256": "4e5b90b3a3345b418f11ec8eb484f2844e83b8bd137139302021b1c2c45d306c",
+        "match": true,
+        "size": 5006
+      },
+      {
+        "name": "C_R3_SUMMARY.json",
+        "expected_sha256": "b5844cd9d4f4133180ed7d5ad82d125d9286ce0ebccaf174926d5496de35ebee",
+        "actual_sha256": "b5844cd9d4f4133180ed7d5ad82d125d9286ce0ebccaf174926d5496de35ebee",
+        "match": true,
+        "size": 2629
+      },
+      {
+        "name": "LOCK_CONDITION_CLOSURE.json",
+        "expected_sha256": "f1f89f34a0f45725bfe1c8bec450feacfcd16bfd22a646c481398d9b1b0af01e",
+        "actual_sha256": "f1f89f34a0f45725bfe1c8bec450feacfcd16bfd22a646c481398d9b1b0af01e",
+        "match": true,
+        "size": 72888
+      },
+      {
+        "name": "OD05_PRIMARY_WARM_VARIANT_DECISION.md",
+        "expected_sha256": "d235dff4457a5a6b15ba3ec6e142ab4279ea1af88508361bfa6978e57bced2d9",
+        "actual_sha256": "d235dff4457a5a6b15ba3ec6e142ab4279ea1af88508361bfa6978e57bced2d9",
+        "match": true,
+        "size": 3922
+      },
+      {
+        "name": "OD08_PLATFORM_POLICY.md",
+        "expected_sha256": "12d833556e1021c12857a48002890e3ea0bc15fc0c2fd76a1c1e16bbe240b609",
+        "actual_sha256": "12d833556e1021c12857a48002890e3ea0bc15fc0c2fd76a1c1e16bbe240b609",
+        "match": true,
+        "size": 2551
+      }
+    ]
+  },
+  "historical_manifests": [
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_MANIFEST.sha256",
+      "entries": 17,
+      "bad": [],
+      "all_match": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "entries": 10,
+      "bad": [],
+      "all_match": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256",
+      "entries": 11,
+      "bad": [],
+      "all_match": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256",
+      "entries": 326,
+      "bad": [],
+      "all_match": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+      "entries": 6,
+      "bad": [],
+      "all_match": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "entries": 5,
+      "bad": [],
+      "all_match": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.sha256",
+      "entries": 19,
+      "bad": [],
+      "all_match": true
+    }
+  ],
+  "all_historical_match": true,
+  "amendment_binding": {
+    "actual_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "binding_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "binding_required_value": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "c_r3_lock_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "all_equal": true,
+    "size_bytes": 73072
+  },
+  "c_r2_2_review_verdict_binding": {
+    "c_r3_lock_sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9",
+    "actual_sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9",
+    "match": true
+  },
+  "c_r2_2_manifest_binding": {
+    "c_r3_lock_sha256": "c0a9d6124ac0463c3eb8b551179fdaf0d267c243d33d723a7e6a19ad92e69c5c",
+    "actual_sha256": "c0a9d6124ac0463c3eb8b551179fdaf0d267c243d33d723a7e6a19ad92e69c5c",
+    "match": true
+  },
+  "assessment": "C-R3 manifest verified (11/11, self-excluded). All checked historical manifests verified with 0 mismatches. Amendment conditions hash matches actual file, C-R2.2 binding, and C-R3 plan-lock binding. No historical evidence modification observed."
+}

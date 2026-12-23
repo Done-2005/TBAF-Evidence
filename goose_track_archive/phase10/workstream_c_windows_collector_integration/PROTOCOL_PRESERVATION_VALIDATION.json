@@ -1,0 +1,18 @@
+{
+  "validation_id": "WORKSTREAM_C_WINDOWS_COLLECTOR_INTEGRATION_PROTOCOL_PRESERVATION_001",
+  "checks": {
+    "existing_0_100s_evaluator_binding_preserved": true,
+    "calibration_p95_le_50ms_max_le_100ms_unchanged": true,
+    "zero_evaluator_resets_required_for_evaluator_eligible_quiet_window_pass": true,
+    "a7_cv_a_holm_c_four_warm_inferential_metrics_unchanged": true,
+    "per_schedule_acceptance_unchanged": true,
+    "descriptive_only_fields_remain_descriptive_only": true,
+    "od05_numeric_fields_remain_unset": true,
+    "existing_default_deny_behavior_effective": true,
+    "run002_drift_py_modified": false,
+    "controlling_c_r3_9_plan_lock_modified": false,
+    "historical_evidence_packages_modified": false
+  },
+  "controlling_plan_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "status": "PASS"
+}

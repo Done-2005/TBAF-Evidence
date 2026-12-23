@@ -1,0 +1,82 @@
+{
+  "lock_id": "PHASE10_BENCHMARK_PROTOCOL_LOCK_V1",
+  "generated": "2026-12-04T21:27:51.711015+05:30",
+  "status": "LOCKED_FOR_FUTURE_EXECUTION_AUTHORIZATION",
+  "scope": "Workstream C benchmark protocol lock (planning-only; does not authorize execution)",
+  "resolves_findings": [
+    "P10-REV-002",
+    "P10-REV-003",
+    "P10-REV-006"
+  ],
+  "cpu_sampling": {
+    "primary_method": {
+      "name": "psutil_process_sampling",
+      "tool": "python psutil (must be pre-installed in authorized environment; no install during run)",
+      "metrics": [
+        "cpu_times_user_seconds",
+        "cpu_times_system_seconds",
+        "cpu_percent",
+        "num_threads"
+      ],
+      "sampling_interval_seconds": 1.0,
+      "procedure": "Sample process cpu_times() before/after and cpu_percent(interval=1.0) during long runs; record per-sample timestamps.",
+      "availability_rule": "If psutil is unavailable, record CPU_UTILIZATION=NOT_AVAILABLE for sampled metric and use fallback."
+    },
+    "fallback_method": {
+      "name": "windows_get_counter_or_resource",
+      "tools": [
+        "Windows PowerShell Get-Counter '\\Process(python*)\\% Processor Time' -SampleInterval 1 -MaxSamples N (Windows only)",
+        "typeperf '\\Process(python*)\\% Processor Time' 1 (Windows only)",
+        "Python resource.getrusage(resource.RUSAGE_SELF) for user/system CPU time where supported (not full CPU% on Windows)"
+      ],
+      "sampling_interval_seconds": 1.0,
+      "availability_rule": "Use first available fallback. If none reliable, record NOT_AVAILABLE."
+    },
+    "tokenizer_isolated_cpu": {
+      "status": "NOT_AVAILABLE_BY_DEFAULT",
+      "rule": "Tokenizer-isolated CPU is recorded only if a dedicated per-call instrumentation method is validated. Otherwise NOT_AVAILABLE. Do not attribute process-wide CPU to tokenizer-only work without isolation evidence."
+    },
+    "no_fabrication_rule": "If reliable CPU measurement is unavailable, record NOT_AVAILABLE. Do not fabricate CPU measurements."
+  },
+  "run_window_controls": {
+    "idle_checks_pre_run": [
+      "Record system CPU utilization and top processes; proceed only if overall CPU is stable and no active build/AV scan/benchmark/update is running.",
+      "Minimum idle observation: 60 seconds; operator records observed CPU range (not a performance claim).",
+      "Confirm power mode is fixed (plugged in / performance plan as preregistered) and no sleep/hibernate during run.",
+      "Close unrelated heavy applications; record remaining process list snapshot."
+    ],
+    "network_isolation": [
+      "Primary: disable external network access for benchmark window or run in host/network-isolated environment.",
+      "Fallback: firewall rule blocking outbound network for Python/pip processes and no browser/update tasks; record rule.",
+      "No-download rule: no pip install, no package index access, no git fetch, no URL corpus download, no model download during benchmark runs.",
+      "All corpora, packages, scripts, and dependencies must be pre-staged and SHA-256 verified before run window."
+    ],
+    "dependency_download_prohibition": [
+      "pip commands during benchmark execution are prohibited except 'pip freeze/show/list' style inspection with no index access needed.",
+      "Any attempt/need to download is a BLOCKING event; stop run and record BLOCKED_DOWNLOAD_REQUIRED."
+    ],
+    "environment_interruption_handling": {
+      "on_interruption": "Mark affected run INVALID_INTERRUPTED with timestamp, cause, and last completed repetition.",
+      "data_handling": "Retain all raw artifacts/logs; do not splice partial run into valid aggregates.",
+      "rerun_policy": "Rerun only the affected cell as a new versioned run after restoring preconditions; do not overwrite prior evidence."
+    }
+  },
+  "tokens_per_sec_comparison_rule": {
+    "rule": "tokens/sec is a tokenizer-native metric only.",
+    "cross_tokenizer_restriction": "Do not compare raw tokens/sec across RTF and NRTF as a direct speed ranking unless tokenization/output-work equivalence is independently established (same token semantics, segmentation contract, and equivalent normalization). This equivalence is NOT currently established (Stage D documented semantic differences).",
+    "preferred_comparable_metrics": [
+      "bytes_per_second",
+      "chars_per_second",
+      "documents_per_second",
+      "latency_ms_per_fixed_input_document",
+      "latency_ms_per_fixed_byte_or_char_batch"
+    ],
+    "reporting_requirement": "Any table containing tokens/sec must label it 'tokenizer-native, non-comparable across differing token semantics' when RTF/NRTF differ."
+  },
+  "prohibited": [
+    "No benchmark execution",
+    "No package install/build",
+    "No network downloads during runs",
+    "No fabricated CPU/memory values"
+  ]
+}

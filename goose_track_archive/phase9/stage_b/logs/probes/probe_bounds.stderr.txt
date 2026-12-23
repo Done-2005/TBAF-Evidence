@@ -1,0 +1,4 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\probes\probe_bounds.goose:8: error: a is not fixed-size and is not copied implicitly (§4.1): pass copy(a) for a copy, or bind it by reference
+    let v, ok = get(a, 1);
+                    ^
+  in fn main() instantiated from C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\probes\probe_bounds.goose:6

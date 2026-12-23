@@ -1,0 +1,424 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.open_conditions_and_blockers.v1",
+  "remediation_id": "C-R2.2",
+  "parent_remediation": "C-R2.1",
+  "parent_amendment": "C-R2",
+  "parent_review": "C-R2.1-IR-01",
+  "parent_review_verdict": "C_R2_1_REVISION_REQUIRED",
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_status_preserved": "NOT_DECLARED",
+  "generated": "2026-12-05T22:44:44+05:30",
+  "read_only": true,
+  "benchmark_executed": false,
+  "execution_authorized": false,
+  "purpose": "Revised open-decision and blocker register for C-R2.2. OD-05 and OD-08 remain PRE_LAUNCH_LOCK blockers and now also require the conditions-file hash binding. BLK-01/02/03/05 remain execution/hard-scope blockers. BLK-06 stays open until an independent review accepts the revision. Registration is not approval and does not authorize execution.",
+  "open_decisions": [
+    {
+      "id": "OD-01",
+      "title": "Approve or reject the revised amendment set",
+      "status": "PENDING_INDEPENDENT_REVIEW",
+      "required_by": "independent reviewer and phase owner",
+      "recommended_resolution": "Review C-R2.1 and record a fresh verdict; AMD-08 and AMD-09 remain ACCEPT, the other eight are ACCEPT_WITH_CONDITIONS pending the listed conditions.",
+      "options": [
+        "APPROVE_ALL",
+        "APPROVE_WITH_CONDITIONS",
+        "REJECT_SOME",
+        "REJECT_ALL"
+      ],
+      "blocking": true,
+      "blocking_scope": "AMENDMENT_ACCEPTANCE",
+      "affects": [
+        "entire amendment package",
+        "rerun authorization"
+      ],
+      "dependencies": [
+        "BLK-06"
+      ],
+      "why": "The C-R2.2 package is complete enough for a fresh independent review; no self-acceptance is declared."
+    },
+    {
+      "id": "OD-02",
+      "title": "Select and license-review natural-language and multilingual corpus sources",
+      "status": "PENDING",
+      "required_by": "phase owner plus licence reviewer",
+      "recommended_resolution": "Use public-domain or CC-licensed sources with recorded provenance; approve each source explicitly before any download.",
+      "candidate_sources": [
+        "Project Gutenberg public-domain books",
+        "Wikipedia article dumps (CC BY-SA)",
+        "FLORES-200 (CC BY-SA 4.0)",
+        "Tatoeba sentence pairs (CC BY 2.0)",
+        "permissively licensed OSS repository snapshot (MIT/Apache-2.0)"
+      ],
+      "constraints": [
+        "no download during C-R2.1",
+        "no substitution of the approved synthetic corpus",
+        "no NC/ND licence without explicit approval"
+      ],
+      "blocking": true,
+      "blocking_scope": "CORPUS_AVAILABILITY",
+      "affects": [
+        "AMD-05",
+        "natural-language claims",
+        "multilingual claims"
+      ],
+      "dependencies": [
+        "BLK-01",
+        "BLK-02"
+      ]
+    },
+    {
+      "id": "OD-03",
+      "title": "Decide whether a missing corpus slice blocks the entire run or only removes that claim",
+      "status": "PENDING",
+      "required_by": "phase owner",
+      "recommended_resolution": "Run only the covered slices and declare the missing slices NOT_AVAILABLE; do not substitute. If the decision-grade objective requires NL-medium, a missing slice blocks that objective.",
+      "options": [
+        "BLOCK_ENTIRE_RUN",
+        "SCOPE_REDUCTION_WITH_NOT_AVAILABLE",
+        "SUBSTITUTE_PROHIBITED"
+      ],
+      "blocking": true,
+      "blocking_scope": "CORPUS_AVAILABILITY",
+      "affects": [
+        "AMD-05",
+        "readiness verdict",
+        "claim scope"
+      ],
+      "dependencies": [
+        "OD-02"
+      ]
+    },
+    {
+      "id": "OD-04",
+      "title": "Choose the measured host and quiet-window strategy",
+      "status": "PENDING",
+      "required_by": "phase owner and environment operator",
+      "recommended_resolution": "Use a dedicated quiet host of the same CPU class with a verified fixed-frequency plan. If the current host must be used, require a verified quiet window and permit DESCRIPTIVE_ONLY if the revised gate fails.",
+      "options": [
+        "CURRENT_HOST_QUIET_WINDOW",
+        "DEDICATED_HOST_SAME_CLASS",
+        "DESCRIPTIVE_ONLY"
+      ],
+      "blocking": true,
+      "blocking_scope": "ENVIRONMENT_READINESS",
+      "affects": [
+        "AMD-04",
+        "absolute throughput claims",
+        "cross-host comparability"
+      ],
+      "dependencies": [
+        "BLK-03"
+      ]
+    },
+    {
+      "id": "OD-05",
+      "title": "Select the primary warm-state variant",
+      "status": "PENDING_INDEPENDENT_REVIEW_AND_LOCK",
+      "required_by": "phase owner and independent reviewer",
+      "recommended_resolution": "Use STEADY_STATE_WARM as primary for micro/meso cells and FRESH_PROCESS_WARM as primary for large cells and any STATE_DRIFT cell, with the drift fallback in STATISTICAL_DESIGN_REVISION.md section 8.",
+      "options": [
+        "STEADY_STATE_PRIMARY",
+        "FRESH_PROCESS_PRIMARY",
+        "BOTH_CO_PRIMARY"
+      ],
+      "blocking": true,
+      "blocking_scope": "PRE_LAUNCH_LOCK",
+      "reclassified_from": "blocking=false in C-R2",
+      "finding": "F-06",
+      "affects": [
+        "AMD-03",
+        "reported warm throughput",
+        "plan-lock freeze"
+      ],
+      "required_plan_lock_fields": [
+        "warm_modes.primary_mode_micro_meso",
+        "warm_modes.primary_mode_large",
+        "warm_modes.R_max",
+        "warm_modes.probe_interval_n",
+        "warm_modes.drift_threshold_pct",
+        "warm_modes.wall_time_cap_s",
+        "amendment_conditions_file_sha256",
+        "amendment_conditions_binding_sha256"
+      ],
+      "why_lock_blocking": "A plan lock cannot be frozen while the primary warm mode, the drift threshold and the wall-time cap are null; these values determine the reported number and its precision.",
+      "dependencies": [
+        "COND-03-03",
+        "COND-03-04",
+        "BLK-06"
+      ]
+    },
+    {
+      "id": "OD-06",
+      "title": "Decide whether run_002 should pursue a winner or retain NOT_DECLARED",
+      "status": "PENDING",
+      "required_by": "phase owner and independent reviewer",
+      "recommended_resolution": "Retain NOT_DECLARED as the default. Only activate the AMD-07 winner rule if the owner explicitly requests a ranking and accepts the multiplicity and two-schedule replication requirements.",
+      "options": [
+        "RETAIN_NOT_DECLARED",
+        "ACTIVATE_PREREGISTERED_WINNER_RULE"
+      ],
+      "blocking": false,
+      "blocking_scope": "NONE",
+      "affects": [
+        "AMD-07",
+        "comparability messaging",
+        "downstream decisions"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "OD-07",
+      "title": "Set the secondary instrumentation validation thresholds",
+      "status": "PENDING_INDEPENDENT_REVIEW",
+      "required_by": "independent reviewer",
+      "recommended_resolution": "Separate-pass collection by default; if interleaving is preregistered as unavoidable, an exact-cell 30-paired-unit test must show median overhead ratio <= 1% and 95% CI upper bound <= 1%, with linearity R^2 >= 0.98 and repeatability CV <= 10%. Otherwise the metric is NOT_AVAILABLE.",
+      "blocking": false,
+      "blocking_scope": "NONE",
+      "finding": "F-11",
+      "affects": [
+        "AMD-06",
+        "secondary CPU/memory metrics"
+      ],
+      "dependencies": [
+        "COND-06-03"
+      ]
+    },
+    {
+      "id": "OD-08",
+      "title": "Set the block and repetition budget, and the wall-time cap",
+      "status": "PENDING_INDEPENDENT_REVIEW_AND_LOCK",
+      "required_by": "phase owner and independent reviewer",
+      "recommended_resolution": "Derive B per cell class from the preflight pilot variance decomposition (at least 90% of 2,000 simulated runs meet the 10% CI half-width target), with 5/8 blocks as absolute minima only; freeze min_units_per_block, min_within_block_df, the cap and the stop rule before launch; label any cell that hits the cap UNDERPOWERED rather than extending opportunistically.",
+      "blocking": true,
+      "blocking_scope": "PRE_LAUNCH_LOCK",
+      "reclassified_from": "blocking=false in C-R2",
+      "finding": "F-06",
+      "affects": [
+        "AMD-01",
+        "AMD-02",
+        "feasibility",
+        "wall time",
+        "plan-lock freeze"
+      ],
+      "required_plan_lock_fields": [
+        "block_budget.B_micro_meso",
+        "block_budget.B_large",
+        "block_budget.min_units_per_block_micro_meso",
+        "block_budget.min_units_per_block_large",
+        "block_budget.min_within_block_df",
+        "block_budget.wall_time_cap_s",
+        "block_budget.stop_rule",
+        "pilot.tau2",
+        "pilot.sigma2",
+        "pilot.simulation_seed",
+        "amendment_conditions_file_sha256",
+        "amendment_conditions_binding_sha256"
+      ],
+      "why_lock_blocking": "An unfrozen budget or stop rule permits a data-dependent sample size; the number of blocks and units determines whether the per-metric precision target is reachable at all.",
+      "dependencies": [
+        "COND-02-02",
+        "COND-02-03",
+        "COND-01-03",
+        "BLK-06"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "title": "Natural-language NL-small and NL-medium corpora are not available",
+      "severity": "EXECUTION_BLOCKER",
+      "status": "OPEN",
+      "why": "The approved corpus is 13,191 characters of synthetic LATIN text, not natural language. Downloads are prohibited in C-R2.1 and no licence-reviewed NL corpus is staged.",
+      "affects": [
+        "AMD-05",
+        "natural-language performance claims",
+        "decision-grade run"
+      ],
+      "resolution": "Complete OD-02 and OD-03; obtain explicit download authorization; stage and hash-pin the corpus; build CORPUS_MANIFEST v2.",
+      "required_evidence": [
+        "licence register",
+        "CORPUS_MANIFEST v2",
+        "per-file SHA-256",
+        "aggregate manifest hash"
+      ],
+      "owner": "phase owner plus licence reviewer"
+    },
+    {
+      "id": "BLK-02",
+      "title": "Independent multilingual corpus is not available",
+      "severity": "EXECUTION_BLOCKER",
+      "status": "OPEN",
+      "why": "Only a 305-character authored synthetic multilingual sample exists; it is not independently sourced and NRTF OOV-drops most of it.",
+      "affects": [
+        "AMD-05",
+        "multilingual claims",
+        "Unicode cost measurement"
+      ],
+      "resolution": "Select >= 5 languages and >= 6 scripts from a licensed source; stage, hash-pin and freeze before execution.",
+      "required_evidence": [
+        "language/script inventory",
+        "licence register",
+        "CORPUS_MANIFEST v2 entries"
+      ],
+      "owner": "phase owner plus licence reviewer"
+    },
+    {
+      "id": "BLK-03",
+      "title": "Quiet-window environment gate has not been demonstrated",
+      "severity": "EXECUTION_BLOCKER",
+      "status": "OPEN",
+      "why": "The run_001 idle baseline was 23.004% mean on 12 logical CPUs with a Balanced power plan; no 120 s quiet-window record under a fixed-frequency plan exists, and no ENV-05R frequency telemetry has been collected.",
+      "affects": [
+        "AMD-04",
+        "absolute throughput claims",
+        "between-process variance"
+      ],
+      "resolution": "Execute the revised ENVIRONMENT_CONTROL_REVISION preflight on the chosen host; if it fails, use a dedicated host or label the run DESCRIPTIVE_ONLY.",
+      "required_evidence": [
+        "120 s idle samples",
+        "ENVIRONMENT_ACCEPTANCE_RECORD with frequency_telemetry",
+        "power-plan GUID",
+        "process-list snapshot",
+        "BACKGROUND_ACTIVITY_AUDIT"
+      ],
+      "owner": "environment operator"
+    },
+    {
+      "id": "BLK-04",
+      "title": "Tokenizer-isolated instrumentation is not validated",
+      "severity": "NON_BLOCKING",
+      "status": "OPEN",
+      "why": "process_time, tracemalloc and RSS-delta methods are proposed but have not been validated, and run_001 has no tokenizer-isolated values. The secondary layer is optional.",
+      "affects": [
+        "AMD-06",
+        "secondary CPU/memory metrics"
+      ],
+      "resolution": "Run the validation protocol; if it fails, record NOT_AVAILABLE and proceed without the secondary metrics.",
+      "required_evidence": [
+        "validation report",
+        "separate-pass evidence",
+        "exact-cell overhead test if interleaving is requested"
+      ],
+      "owner": "instrumentation author"
+    },
+    {
+      "id": "BLK-05",
+      "title": "No execution authorization for run_002",
+      "severity": "HARD_BLOCKER_BY_SCOPE",
+      "status": "OPEN",
+      "why": "C-R2.1 is a remediation package only. No benchmark, smoke test, download, install or environment change is authorized.",
+      "affects": [
+        "any run_002 execution"
+      ],
+      "resolution": "A separate explicit execution authorization after independent review and approval.",
+      "required_evidence": [
+        "signed authorization",
+        "approved amendment package",
+        "frozen plan lock"
+      ],
+      "owner": "phase owner"
+    },
+    {
+      "id": "BLK-06",
+      "title": "Independent review has not yet accepted the revised package",
+      "severity": "APPROVAL_BLOCKER",
+      "status": "C_R2_1_REVISION_REQUIRED_C_R2_2_PENDING_REVIEW",
+      "why": "C-R2.1 was reviewed by C-R2.1-IR-01 and returned C_R2_1_REVISION_REQUIRED. C-R2.2 is the response. C-R2.2 has not itself been independently reviewed, so BLK-06 remains open. No self-declared acceptance is permitted.",
+      "prior_review_id": "C-R2-IR-01",
+      "prior_review_verdict": "C_R2_REVISION_REQUIRED",
+      "affects": [
+        "amendment approval",
+        "lock readiness",
+        "readiness to execute"
+      ],
+      "resolution": "Commission a fresh read-only independent review of C-R2.1 and the controlling evidence; BLK-06 can close only when that review accepts the revision.",
+      "required_evidence": [
+        "independent review report",
+        "review verdict",
+        "review manifest"
+      ],
+      "owner": "independent reviewer"
+    },
+    {
+      "id": "BLK-07",
+      "title": "New tool manifest and plan lock do not yet exist",
+      "severity": "PROCEDURAL",
+      "status": "EXPECTED_OPEN",
+      "why": "The amended plan lock, the conditions binding, the analysis manifest and the tool manifest do not yet exist. They are PRE_LAUNCH_LOCK deliverables, not C-R2.2 review deliverables.",
+      "affects": [
+        "AMD-09",
+        "AMD-10",
+        "pre-launch gate",
+        "pre-analysis gate"
+      ],
+      "resolution": "After approval, write and freeze the tools and analysis files, generate TOOL_MANIFEST.sha256 and ANALYSIS_MANIFEST.sha256, embed their hashes in the new plan lock, and run all gates.",
+      "required_evidence": [
+        "TOOL_MANIFEST.sha256",
+        "ANALYSIS_MANIFEST.sha256",
+        "new BENCHMARK_PLAN_LOCK.json",
+        "pre-launch, post-run and pre-analysis gate logs"
+      ],
+      "owner": "benchmark tooling author"
+    }
+  ],
+  "condition_status_summary": {
+    "total_conditions": 45,
+    "satisfied_in_revision_pending_review": 29,
+    "pending_lock_resolution": 8,
+    "pending_execution": 8,
+    "recorded_no_change": 0,
+    "false_satisfied_conditions": 0,
+    "cond_02_02_status": "PENDING_EXECUTION",
+    "note": "COND-02-02 is PENDING_EXECUTION, not satisfied. No pilot artifact exists."
+  },
+  "readiness_split": {
+    "review_readiness": {
+      "status": "READY",
+      "reason": "All 16 findings are traced, the four substantive corrections and the three closure/binding corrections are encoded, and the two non-required residuals are addressed. Static validation is recorded separately. A fresh read-only review can proceed.",
+      "blocking_ids": []
+    },
+    "lock_readiness": {
+      "status": "BLOCKED",
+      "blocking_ids": [
+        "OD-05",
+        "OD-08",
+        "BLK-07",
+        "COND-02-02",
+        "COND-02-03",
+        "COND-10-03",
+        "COND-10-05"
+      ],
+      "reason": "The amended plan lock, the conditions binding, the analysis/tool manifests and the pilot-derived block budget do not yet exist. OD-05 and OD-08 must be resolved and frozen."
+    },
+    "execution_readiness": {
+      "status": "BLOCKED",
+      "blocking_ids": [
+        "BLK-01",
+        "BLK-02",
+        "BLK-03",
+        "BLK-05",
+        "BLK-06"
+      ],
+      "reason": "Corpora, the quiet-window environment gate and explicit execution authorization are unresolved. BLK-06 remains open until independent review accepts the revision. No execution is authorized."
+    }
+  },
+  "boundary": {
+    "benchmark_executed": false,
+    "smoke_test_executed": false,
+    "run_002_executed": false,
+    "pilot_executed": false,
+    "corpus_downloaded": false,
+    "corpus_substituted": false,
+    "package_or_environment_changed": false,
+    "historical_evidence_modified": false,
+    "git_operation_performed": false,
+    "published": false,
+    "workstream_d_or_e_entered": false,
+    "goose_training_or_inference_performed": false,
+    "execution_authorized": false,
+    "winner_declared": false,
+    "self_acceptance_declared": false
+  },
+  "execution_authorization": "NONE"
+}

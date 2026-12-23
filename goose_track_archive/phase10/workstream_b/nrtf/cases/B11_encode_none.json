@@ -1,0 +1,10 @@
+{
+  "case_id": "B11_encode_none",
+  "category": "B-11",
+  "op": "error",
+  "input": {
+    "target": "encode",
+    "value_kind": "none"
+  },
+  "note": ""
+}

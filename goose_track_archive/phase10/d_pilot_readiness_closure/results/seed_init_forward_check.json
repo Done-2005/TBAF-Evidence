@@ -1,0 +1,47 @@
+{
+  "schema": "phase10.d_pilot_readiness_closure.seed_init_forward_check.v1",
+  "source_model": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_nrtf\\train.goose",
+  "source_model_sha256": "3e82f126a7af2351db82aad4343e57a5c31912f02a31e9ac5dd5e8748765dca3",
+  "init_vector_fingerprint_sha256": "4c89606177bfc06517833d80608249f125d096e80d331f001035046b64109b31",
+  "mode": "READ_ONLY scalar reimplementation; no Goose execution",
+  "pipelines": {
+    "nrtf": {
+      "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\nrtf_train.json",
+      "dataset_sha256": "bddd9812799a9877555962d0b6472f71458e3f27d0f230c71e3b407e90c7663a",
+      "computed": {
+        "init_loss": 3.6973522498968374,
+        "init_acc": 0.0034860557768924302,
+        "scored_tokens": 2008
+      },
+      "recorded": {
+        "line": "init_train_loss=3.6973522498968374 init_train_acc=0.0034860557768924302",
+        "loss": 3.6973522498968374,
+        "acc": 0.0034860557768924302
+      },
+      "delta_loss": 0.0,
+      "delta_acc": 0.0,
+      "abs_delta_loss": 0.0,
+      "exact_float_match": true
+    },
+    "rtf": {
+      "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\rtf_train.json",
+      "dataset_sha256": "aa6778cb7d63a3bfecf60ed5f8599a2482f452a9608f2ad17fc3119d960b49c9",
+      "computed": {
+        "init_loss": 3.7465631004498,
+        "init_acc": 0.017848755284170972,
+        "scored_tokens": 6387
+      },
+      "recorded": {
+        "line": "init_train_loss=3.7465631004498 init_train_acc=0.017848755284170972",
+        "loss": 3.7465631004498,
+        "acc": 0.017848755284170972
+      },
+      "delta_loss": 0.0,
+      "delta_acc": 0.0,
+      "abs_delta_loss": 0.0,
+      "exact_float_match": true
+    }
+  },
+  "worst_abs_delta_loss": 0.0,
+  "verdict": "INIT_VECTOR_VALIDATED"
+}

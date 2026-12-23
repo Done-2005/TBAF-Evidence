@@ -1,0 +1,72 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.synthetic_test_spec.v1",
+  "scope": "synthetic/unit/static only; no execution",
+  "tests": [
+    {
+      "id": "C38-T01",
+      "name": "A7 estimand uses exp(median(log ratios)) not ratio of independent medians",
+      "target": "run002_stats.ratio_hat_from_pairs",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T02",
+      "name": "bootstrap joint-pair deterministic seed/params/estimand",
+      "target": "run002_stats.paired_bootstrap_ratio_ci",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T03",
+      "name": "CI half-width formula and 10% boundary",
+      "target": "run002_stats/report contract",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T04",
+      "name": "invalid/non-positive/missing/malformed pairs fail closed",
+      "target": "run002_stats",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T05",
+      "name": "CV ddof=1 and 10% boundary",
+      "target": "run002_stats.cv_pct",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T06",
+      "name": "CV zero-mean/insufficient/non-finite fail closed",
+      "target": "run002_stats.cv_pct",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T07",
+      "name": "config rejects active Holm/p-value decision controls",
+      "target": "run002_config.validate_config",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T08",
+      "name": "report marks amendment/no-execution/no-pvalues/Holm removed",
+      "target": "run002_report.build_report",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T09",
+      "name": "stats module contract: deprecated holm helpers non-decision-only",
+      "target": "run002_stats source contract",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T10",
+      "name": "C-R3.4 regression suite (amended for approved C-R3.8 semantics where required)",
+      "target": "tests/test_c_r3_4.py",
+      "expected": "pass"
+    },
+    {
+      "id": "C38-T11",
+      "name": "C-R3.3 regression suite (amended for approved C-R3.8 semantics where required)",
+      "target": "tests/test_c_r3_3.py",
+      "expected": "pass"
+    }
+  ]
+}

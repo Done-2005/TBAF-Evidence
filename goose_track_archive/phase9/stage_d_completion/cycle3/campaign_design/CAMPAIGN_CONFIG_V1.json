@@ -1,0 +1,126 @@
+{
+  "protocol_version": "CAMPAIGN_PROTOCOL_V1",
+  "config_version": "CAMPAIGN_CONFIG_V1",
+  "generated": "2026-12-04T08:16:05.626508+05:30",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED",
+  "authorization": "NOT_AUTHORIZED - no training/benchmark/campaign execution",
+  "project": "NRTF_GOOSE_MODEL_RESEARCH_001",
+  "phase": "Phase 9 Stage D - Five-seed Goose campaign (design only)",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "independent_runs_per_tokenizer": 5,
+  "tokenizers": {
+    "nrtf_cleanroom": {
+      "pipeline_id": "nrtf_cleanroom",
+      "package": "nrtf-aww-cleanroom-prototype==0.1.0",
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "env": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/envs/nrtf_cleanroom",
+      "interchange_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/nrtf_encoded.json",
+      "interchange_sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+      "token_semantics": "normalized_text_roundtrip_contract; see TOKENIZER_COMPARABILITY_POLICY_V1.md"
+    },
+    "rtf_frozen": {
+      "pipeline_id": "rtf_frozen_canonical",
+      "package": "relational_token_framework==0.2.2rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "env": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/envs/rtf_frozen",
+      "interchange_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/rtf_encoded.json",
+      "interchange_sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "token_semantics": "token_string_decode_contract; raw-text roundtrip not equivalent to NRTF; see TOKENIZER_COMPARABILITY_POLICY_V1.md"
+    }
+  },
+  "dataset": {
+    "corpus_id": "stage_d_synth_research_corpus_v1",
+    "corpus_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus.json",
+    "corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "split_manifest_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/datasets/split_manifest.json",
+    "split_hashes": {
+      "train": "91619bc00ebaaea443130c4be3cebe415c5e4f92c95a76d25471508cbf4c29a7",
+      "val": "614bed1deabc8f04f5d9900b1a05f463ed8ff2f36551a82d46bb6e882e0a33d8",
+      "test": "81acaabbfdb99a454fb452a02e0959bf3502220562d546e172f5f09e050aaeea"
+    },
+    "split_counts": {
+      "train": 251,
+      "val": 54,
+      "test": 55
+    },
+    "synthetic_only": true,
+    "external_nl_domain_shift": "NOT_SUPPORTED_NO_APPROVED_DATA"
+  },
+  "model": {
+    "source": "existing approved Stage D model benchmark config reference",
+    "config_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json",
+    "config_sha256": "93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac",
+    "family": "Stage C-family small transformer (Goose .goose executable spec)",
+    "d_model": 16,
+    "n_heads": 2,
+    "d_ff": 32,
+    "seq": 48,
+    "block": 1,
+    "dtype": "f64",
+    "optimizer": "sgd_momentum",
+    "lr": 0.03,
+    "momentum": 0.9,
+    "grad_clip": 1.0,
+    "batch": "1 sequence/step deterministic cycling",
+    "steps": 300,
+    "initialization": "UNRESOLVED - must reference exact Goose/Stage C approved init or record as explicit approved value before execution",
+    "lr_schedule": "UNRESOLVED - existing config implies constant lr; confirm before execution",
+    "gradient_accumulation": 1,
+    "precision": "f64 (as recorded); hardware-dependent execution behavior UNRESOLVED",
+    "checkpoint_frequency": "UNRESOLVED - define in approved run config (at minimum final + required midpoints)",
+    "evaluation_procedure": "UNRESOLVED - define exact train/val/test eval cadence and split usage before execution",
+    "randomness_controls": [
+      "fixed seed",
+      "deterministic data ordering",
+      "record Goose/Python/env versions",
+      "record hardware",
+      "disable nondeterministic kernels where possible - UNRESOLVED details"
+    ]
+  },
+  "budgets": {
+    "matched_token_budget": {
+      "status": "REQUIRED_SECONDARY_OR_PRIMARY_PER_POLICY",
+      "definition": "same number of training tokens consumed per run comparison window; report actual tokens",
+      "primary_or_secondary": "SECONDARY - unless justified otherwise; token semantics differ"
+    },
+    "matched_source_budget": {
+      "status": "REQUIRED_PRIMARY",
+      "definition": "same source bytes/chars/documents/splits exposed per run; report source-byte and source-char totals",
+      "primary_or_secondary": "PRIMARY for cross-tokenizer fairness under semantic differences"
+    },
+    "notes": "Do not treat token counts as equivalent information exposure across RTF/NRTF."
+  },
+  "execution": {
+    "goose_owns_training_ops": true,
+    "python_role": "orchestration, provenance, telemetry capture, manifesting only",
+    "fresh_process_reload_required": true,
+    "max_parallel_runs": "UNRESOLVED - resource-dependent; must avoid interference and record",
+    "hardware": "UNRESOLVED - capture exact CPU/GPU/RAM/OS before execution"
+  },
+  "comparability": {
+    "raw_token_accuracy_cross_tokenizer": "NOT_COMPARABLE",
+    "normalized_bpb_bpc": "ONLY_IF_MATHEMATICALLY_VALID_OTHERWISE_UNAVAILABLE",
+    "param_count_reporting": "REQUIRED",
+    "vocab_reporting": "REQUIRED"
+  },
+  "artifacts_required_per_run": [
+    "run_record.json",
+    "config_resolved.json",
+    "provenance.json",
+    "train_stdout.log",
+    "train_stderr.log",
+    "eval_results.json",
+    "checkpoint files",
+    "checkpoint_manifest.json",
+    "fresh_process_reload_check.json",
+    "telemetry.json",
+    "resource_metrics.json",
+    "hashes.sha256"
+  ]
+}

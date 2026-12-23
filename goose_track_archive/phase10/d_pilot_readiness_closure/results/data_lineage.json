@@ -1,0 +1,123 @@
+{
+  "schema": "phase10.d_pilot_readiness_closure.data_lineage.v1",
+  "mode": "READ_ONLY",
+  "inputs": {
+    "corpus": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+      "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "docs": 360
+    },
+    "split_manifest": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\datasets\\split_manifest.json",
+      "sha256": "b459970865f2ba63c850bbf77fdca9b23033c0b88c9414488cb7a4fbe383d8cf"
+    },
+    "interchange": {
+      "nrtf": {
+        "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\nrtf_encoded.json",
+        "sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1"
+      },
+      "rtf_historical": {
+        "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\rtf_encoded.json",
+        "sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1"
+      },
+      "rtf_cycle2": {
+        "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\results\\cycle2\\rtf_revalidation\\rtf_interchange_cycle2.json",
+        "sha256": "0c166bd23550038780906a1ba2eb49914f852cd80066c864028bcc7be4252e8b"
+      }
+    }
+  },
+  "rtf_interchanges_token_identical": true,
+  "pipelines": {
+    "nrtf": {
+      "program": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_nrtf\\train.goose",
+      "program_sha256": "3e82f126a7af2351db82aad4343e57a5c31912f02a31e9ac5dd5e8748765dca3",
+      "splits": {
+        "train": {
+          "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\nrtf_train.json",
+          "dataset_sha256": "bddd9812799a9877555962d0b6472f71458e3f27d0f230c71e3b407e90c7663a",
+          "documents": 251,
+          "sequences": 251,
+          "tokens": 2259,
+          "corpus_text_hash_matches_interchange": true,
+          "dataset_seqs_equal_interchange_ids": true,
+          "embedded_equals_dataset": true,
+          "embedded_n": 251,
+          "embedded_total": 2259,
+          "all_ok": true
+        },
+        "val": {
+          "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\nrtf_val.json",
+          "dataset_sha256": "aafa90003d805fdecd85948fa3dbaec63940fbe8466ffed147a1e21f54ae43dd",
+          "documents": 54,
+          "sequences": 54,
+          "tokens": 518,
+          "corpus_text_hash_matches_interchange": true,
+          "dataset_seqs_equal_interchange_ids": true,
+          "embedded_equals_dataset": true,
+          "embedded_n": 54,
+          "embedded_total": 518,
+          "all_ok": true
+        },
+        "test": {
+          "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\nrtf_test.json",
+          "dataset_sha256": "047b97feed0574d45827475f1bccede83c50370750075094c5df196af3087cdd",
+          "documents": 55,
+          "sequences": 55,
+          "tokens": 524,
+          "corpus_text_hash_matches_interchange": true,
+          "dataset_seqs_equal_interchange_ids": true,
+          "embedded_equals_dataset": true,
+          "embedded_n": 55,
+          "embedded_total": 524,
+          "all_ok": true
+        }
+      }
+    },
+    "rtf": {
+      "program": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_rtf\\train.goose",
+      "program_sha256": "d2760c5dd71633205a7c8042987b6758b828207b709beb3bb86a0b57d4b262ce",
+      "splits": {
+        "train": {
+          "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\rtf_train.json",
+          "dataset_sha256": "aa6778cb7d63a3bfecf60ed5f8599a2482f452a9608f2ad17fc3119d960b49c9",
+          "documents": 251,
+          "sequences": 251,
+          "tokens": 6638,
+          "corpus_text_hash_matches_interchange": true,
+          "dataset_seqs_equal_interchange_ids": true,
+          "embedded_equals_dataset": true,
+          "embedded_n": 251,
+          "embedded_total": 6638,
+          "all_ok": true
+        },
+        "val": {
+          "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\rtf_val.json",
+          "dataset_sha256": "ef5337bcf160f5c1b99c47496622e6742c7c4b91e0ee81e5933301d19613f889",
+          "documents": 54,
+          "sequences": 54,
+          "tokens": 1494,
+          "corpus_text_hash_matches_interchange": true,
+          "dataset_seqs_equal_interchange_ids": true,
+          "embedded_equals_dataset": true,
+          "embedded_n": 54,
+          "embedded_total": 1494,
+          "all_ok": true
+        },
+        "test": {
+          "dataset": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\rtf_test.json",
+          "dataset_sha256": "ecd35140882649d276c37b04914738f9bf73d1a8f418316d23a5929bc2465f90",
+          "documents": 55,
+          "sequences": 55,
+          "tokens": 1514,
+          "corpus_text_hash_matches_interchange": true,
+          "dataset_seqs_equal_interchange_ids": true,
+          "embedded_equals_dataset": true,
+          "embedded_n": 55,
+          "embedded_total": 1514,
+          "all_ok": true
+        }
+      }
+    }
+  },
+  "all_checks_pass": true
+}

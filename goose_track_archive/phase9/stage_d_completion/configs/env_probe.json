@@ -1,0 +1,56 @@
+{
+  "nrtf_cleanroom": {
+    "python": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Scripts\\python.exe",
+    "exists": true,
+    "python_info": "{\"version\": \"3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]\", \"exe\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\nrtf_cleanroom\\\\Scripts\\\\python.exe\"}",
+    "rc": 0,
+    "stderr": "",
+    "import_from_stage_cwd": {
+      "rc": 0,
+      "stdout": "{\"file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\nrtf_cleanroom\\\\Lib\\\\site-packages\\\\nrtf_aww_cleanroom\\\\__init__.py\", \"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\", \"path\": [\"\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"]}",
+      "stderr": ""
+    },
+    "pip_packages": [
+      {
+        "name": "nrtf-aww-cleanroom-prototype",
+        "version": "0.1.0"
+      },
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      }
+    ],
+    "pip_check": {
+      "rc": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    }
+  },
+  "rtf_frozen": {
+    "python": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Scripts\\python.exe",
+    "exists": true,
+    "python_info": "{\"version\": \"3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]\", \"exe\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Scripts\\\\python.exe\"}",
+    "rc": 0,
+    "stderr": "",
+    "import_from_stage_cwd": {
+      "rc": 0,
+      "stdout": "{\"file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\", \"path\": [\"\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"]}",
+      "stderr": ""
+    },
+    "pip_packages": [
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      },
+      {
+        "name": "relational-token-framework",
+        "version": "0.2.2rc1"
+      }
+    ],
+    "pip_check": {
+      "rc": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    }
+  }
+}

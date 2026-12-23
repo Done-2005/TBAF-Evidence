@@ -1,0 +1,63 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.a6_a10_per_schedule_ci_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "PASS",
+  "checks": [
+    {
+      "id": "CI-1",
+      "result": "PASS",
+      "detail": "Separate SCHEDULE_A and SCHEDULE_B paired-ratio estimates/CIs computed independently (run002_analysis.py loop over SCHEDULE_A/B; paired_bootstrap_ratio_ci called per schedule)."
+    },
+    {
+      "id": "CI-2",
+      "result": "PASS",
+      "detail": "Frozen percentile bootstrap method, seed=20261205, resamples=10000, ci_level=0.95, resampling_unit matched_pair_joint preserved (config + run002_stats)."
+    },
+    {
+      "id": "CI-3",
+      "result": "PASS",
+      "detail": "Favorable ratio and CI bounds transformed by direction (throughput uses ratio/CI as-is; latency uses inverse for favorable bounds)."
+    },
+    {
+      "id": "CI-4",
+      "result": "PASS",
+      "detail": "CI exclusion of 1.0 enforced separately per schedule (sched_ci_excludes_1 = fr_low > 1.0 per schedule)."
+    },
+    {
+      "id": "CI-5",
+      "result": "PASS",
+      "detail": "MME threshold (>=1.10 point and CI lower) enforced separately per schedule (sched_mme_ok per schedule)."
+    },
+    {
+      "id": "CI-6",
+      "result": "PASS",
+      "detail": "Same-sign requirement enforced (schedule_signs same and both_schedules_favorable)."
+    },
+    {
+      "id": "CI-7",
+      "result": "PASS",
+      "detail": "Both schedules must pass before winner_candidate (per_schedule_ci_ok and per_schedule_mme_ok_all and same_dir required)."
+    },
+    {
+      "id": "CI-8",
+      "result": "PASS",
+      "detail": "Pooled CI is descriptive_only (pooled_descriptive_only.note=DESCRIPTIVE_ONLY_NOT_A_GATE) and not used in winner_candidate. Combined values retained only for reporting."
+    },
+    {
+      "id": "CI-9",
+      "result": "PASS",
+      "detail": "Missing/malformed schedule evidence hard-fails (MALFORMED_OR_INCOMPLETE_SCHEDULE_EVIDENCE). Duplicated/malformed block ids/pairs rejected by validation paths."
+    },
+    {
+      "id": "CI-10",
+      "result": "PASS",
+      "detail": "Bootstrap resampling is joint over matched pair indices (resample range(len(rtf_vals)) used for both rtf and nrtf). Deterministic RNG from seed."
+    },
+    {
+      "id": "CI-11",
+      "result": "PASS_WITH_NOTE",
+      "detail": "Exact boundary: CI excludes 1.0 uses strict > 1.0 (so lower==1.0 fails) - consistent with \"excludes 1.0\". MME uses >=1.10. Covered by tests."
+    }
+  ],
+  "residual_risk": "Pooled descriptive fields (ratio_hat/favorable_ratio top-level) still present alongside pooled_descriptive_only; they are not used in decision but could confuse readers. Low severity."
+}

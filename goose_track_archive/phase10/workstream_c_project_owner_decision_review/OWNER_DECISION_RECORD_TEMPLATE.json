@@ -1,0 +1,100 @@
+{
+  "record_type": "WORKSTREAM_C_OWNER_DECISION_RECORD_TEMPLATE",
+  "status": "TEMPLATE_NOT_FILLED_NOT_APPROVED",
+  "record_utc": "<REQUIRED>",
+  "decider_name_role": "<REQUIRED>",
+  "decisions": {
+    "CAL-001": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-002": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-003": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-004": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-005": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-006": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-007": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-008": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-EXEC-SPEC": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "RUNTIME-FREEZE": {
+      "disposition": "<COMPLETE_EVIDENCE_THEN_FREEZE|ACCEPT_ENUMERATED_GAPS|DEFER|REJECT>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CORPUS-PROVENANCE": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CORPUS-LICENSE-USE": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CORPUS-REDISTRIBUTION": {
+      "disposition": "<ALLOW|DENY|ALLOW_WITH_CONDITIONS|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CORPUS-FREEZE-OWNER": {
+      "disposition": "<ASSIGNED|DEFER>",
+      "owner": "",
+      "notes": ""
+    },
+    "CAL-BUDGET": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "FINAL-PRELAUNCH-BINDINGS": {
+      "disposition": "<APPROVE|APPROVE_WITH_CONDITIONS|REJECT|DEFER>",
+      "conditions": "",
+      "notes": ""
+    },
+    "CAL-LIVE-AUTH": {
+      "disposition": "<AUTHORIZE_BOUNDED_CALIBRATION|DENY|DEFER>",
+      "conditions": "",
+      "notes": "Only valid after prerequisites approved; not granted by template."
+    }
+  },
+  "explicit_non_authorizations": [
+    "No pilot authorization",
+    "No RUN_002 authorization",
+    "No Workstream D/E start",
+    "No QW/OD-05/benchmark/training/inference authorization"
+  ],
+  "signature_or_record_ref": "<REQUIRED human/owner record ref; assistant cannot sign>"
+}

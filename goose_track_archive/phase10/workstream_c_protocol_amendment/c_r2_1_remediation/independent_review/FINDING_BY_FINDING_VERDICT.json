@@ -1,0 +1,211 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.finding_by_finding.v1",
+  "review_id": "C-R2.1-IR-01",
+  "remediation_id": "C-R2.1",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "reviewer_role": "independent",
+  "source_package": "workstream_c_protocol_amendment/c_r2_1_remediation",
+  "parent_review_id": "C-R2-IR-01",
+  "parent_review_verdict": "C_R2_REVISION_REQUIRED",
+  "finding_count": 16,
+  "severity_counts": {
+    "MAJOR": 9,
+    "MODERATE": 4,
+    "MINOR": 2,
+    "INFO": 1
+  },
+  "required_before_acceptance": 13,
+  "required_corrections_resolved_in_substance": 9,
+  "required_corrections_not_resolved_in_substance": 4,
+  "required_corrections_not_resolved_ids": [
+    "F-03",
+    "F-04",
+    "F-07",
+    "F-09"
+  ],
+  "required_corrections_with_editorial_or_closure_residual": [
+    "F-01",
+    "F-10",
+    "F-12"
+  ],
+  "closure_test_defects": [
+    {
+      "test_id": "AT-01",
+      "defect": "Pass criterion asserts 34 unique conditions, but AMENDMENT_CONDITIONS.json contains 45."
+    },
+    {
+      "test_id": "AT-07",
+      "defect": "Pass criterion asserts 52 protocol bullets, but BENCHMARK_PROTOCOL.md has 46 dash bullets (52 = 46 bullets + 6 corpus-table rows)."
+    }
+  ],
+  "renamed_or_merged": 0,
+  "dropped": 0,
+  "findings": [
+    {
+      "finding_id": "F-01",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED_WITH_MINOR_GAP",
+      "requirement": "Add structured condition arrays with unique IDs, predicates, evidence, owner, failure consequence; keep AC separate; freeze conditions in plan lock.",
+      "verified_evidence": "45 unique COND-* IDs (3 package + 42 amendment); all required fields present; 8 conditional amendments and AMD-08/09 ACCEPT with 0 conditions.",
+      "verification_state": "STATICALLY_VERIFIED",
+      "reviewer_note": "Structure is complete and traceable. Two residual gaps: (1) no plan-lock field/hash is defined for AMENDMENT_CONDITIONS.json, so the 'freeze in plan lock' action is not demonstrated; (2) AT-01 pass criterion says '34 unique conditions' while the file contains 45. Neither defect changes the conditional dispositions."
+    },
+    {
+      "finding_id": "F-02",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED",
+      "requirement": "Withdraw AC-01e aggregate 80% gate; keep per-metric PASS only.",
+      "verified_evidence": "AC-01e appears only in WITHDRAWN tables; AC-01e-R and AC-07a-R require per-metric CI half-width <=10% AND block CV <=10%; 80% figure is descriptive-only and absent from decision script, Holm family and winner rule.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "AC-01e cannot re-enter any gating path in the revised text."
+    },
+    {
+      "finding_id": "F-03",
+      "original_severity": "MAJOR",
+      "review_disposition": "NOT_RESOLVED",
+      "requirement": "Add explicit minimum measured timed-unit count and degrees-of-freedom floor; label deficient cells UNDERPOWERED.",
+      "verified_evidence": "STATISTICAL_DESIGN_REVISION.md §2 gives min_units_per_block 10/5 and df_within_cell >=20 for 'each cell x tokenizer x metric'; §2.2 gives cold cells one unit per block and 10 blocks.",
+      "verification_state": "VERIFIED_STATICALLY_WITH_CONTRADICTION",
+      "reviewer_note": "A cold cell has n_i=1 for each of 10 blocks, so df_within_cell = sum(n_i-1) = 0 < 20. Under §2.3/§2.4 every cold cell is therefore UNDERPOWERED and excluded, yet §1 and CROSS_TOKENIZER_COMPARABILITY_REVISION.md §1.1 list cold_import_time and cold_snapshot_load_time as winner-eligible. The required correction introduces an internal contradiction that disables two of the six winner-family metrics. Must specify a cold-cell df rule (e.g. between-block df or a repeated fresh-process unit rule) before acceptance."
+    },
+    {
+      "finding_id": "F-04",
+      "original_severity": "MAJOR",
+      "review_disposition": "NOT_RESOLVED",
+      "requirement": "Specify cross-tokenizer estimand, matched AB/BA pairing, joint matched-pair bootstrap, CI and seed; unpaired only as sensitivity.",
+      "verified_evidence": "STATISTICAL_DESIGN_REVISION.md §5 defines d_p = log(median_RTF,p)-log(median_NRTF,p), ratio_hat = exp(median_p d_p), 10,000 joint pair resamples, seed 20261205, 95% percentile CI; pair_id recorded. CROSS_TOKENIZER_COMPARABILITY_REVISION.md §4.2 table row for throughput says ratio_hat > 1.0 means 'RTF is slower (lower throughput)'.",
+      "verification_state": "VERIFIED_STATICALLY_WITH_CONTRADICTION",
+      "reviewer_note": "For a throughput-valued metric, ratio_hat > 1.0 means log(median_RTF) > log(median_NRTF), i.e. RTF has HIGHER throughput and is FASTER. The direction table is inverted. §10 winner rule consumes the §5 ratio in the 'declared direction', so a reader following §4.2 could invert a throughput winner. The required estimator/pairing/bootstrap content is present, but the direction convention required by the finding is wrong. Must correct the throughput row before acceptance."
+    },
+    {
+      "finding_id": "F-05",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED",
+      "requirement": "Define replication unit explicitly within run_002.",
+      "verified_evidence": "§6 defines SCHEDULE_A (AB) and SCHEDULE_B (BA) inside run_002 with disjoint blocks/processes, distinct seeds seed_A/seed_B, preregistered washout and same-sign CI-excludes-1.0 consistency; single schedule yields PROVISIONAL_DIRECTIONAL only; no run_003 assumed.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "Replication unit is unambiguous; numeric washout duration is a pending plan-lock field, which is the correct scope."
+    },
+    {
+      "finding_id": "F-06",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED",
+      "requirement": "Reclassify OD-05 and OD-08 as pre-launch lock blockers; keep execution blockers separate.",
+      "verified_evidence": "Both have blocking=true and blocking_scope PRE_LAUNCH_LOCK with enumerated required_plan_lock_fields and reclassification notes; BLK-01/02/03/05 remain OPEN; BLK-06 is REVIEW_PERFORMED_REVISION_REQUIRED; verdict splits review/lock/execution readiness.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "No self-acceptance; execution remains independently blocked."
+    },
+    {
+      "finding_id": "F-07",
+      "original_severity": "MAJOR",
+      "review_disposition": "PARTIALLY_RESOLVED",
+      "requirement": "Add explicit preservation rows for every original requirement and correct unmapped_requirements; coverage check independently reproducible.",
+      "verified_evidence": "26 rows cover the 46 actual BENCHMARK_PROTOCOL.md dash bullets at a semantic level, but the matrix declares original_bullet_count=52 and source_bullets_covered=52, while its 47 source_bullets refs are text snippets (24 exact quotes, 23 paraphrases), not numeric indices; the six corpus-table slices are collapsed into one CORP-01 entry. 52 = 46 bullets + 6 table rows, but the matrix counts the two categories together and its coverage_check says 'against the 52 protocol bullets'.",
+      "verification_state": "PARTIALLY_VERIFIED",
+      "reviewer_note": "The protocol file has 46 '- ' bullets (85 lines), not 52; 52 equals 46 bullets + 6 corpus-table rows, but the matrix does not enumerate those six as separate refs. The claim 'union is complete and non-overlapping at the bullet level' is not reproducible. Substantive coverage is present; auditability claim is not. Must reconcile count and either quote bullets or label the mapping semantic."
+    },
+    {
+      "finding_id": "F-08",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED",
+      "requirement": "Replace High Performance assumption with measured frequency/power-state gate.",
+      "verified_evidence": "ENVIRONMENT_CONTROL_REVISION.md §2 defines ENV-05R path (A) pinned min/max 100% and boost disabled, or path (B) CV <=2% preflight and during-run, max-min <=5% of median, turbo state recorded, zero thermal/power throttle events; High Performance alone is FAIL; raw samples retained; ENV-12 added.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "Objective and recomputable."
+    },
+    {
+      "finding_id": "F-09",
+      "original_severity": "MODERATE",
+      "review_disposition": "PARTIALLY_RESOLVED",
+      "requirement": "Align during-run CPU ceiling with pre-launch ceiling.",
+      "verified_evidence": "§3.1 sets every 60 s window (excluding workers) mean <=5.0%, p95 <=8.0%, max <=10.0%, identical to pre-launch; AC-04e withdrawn, AC-04e-R adopted; 1 s series retained.",
+      "verification_state": "PARTIALLY_VERIFIED",
+      "reviewer_note": "The ceiling itself is aligned and objective. The §3.2 violation table assigns labels for 0, exactly 1, 2 consecutive and >3 total breaches, but is undefined for exactly 2 non-consecutive breaches and for exactly 3 total breaches. A gate state without a label is not fully testable; complete the table."
+    },
+    {
+      "finding_id": "F-10",
+      "original_severity": "MODERATE",
+      "review_disposition": "RESOLVED_WITH_MINOR_CLARIFICATION",
+      "requirement": "Make background-activity detection measurable with numeric thresholds and recomputable binary result.",
+      "verified_evidence": "§4 defines preregistered process inventory, 1 Hz per-process normalized CPU sampling, harness/tool-path mtime monitoring; thresholds excluded >1.0% and unlisted >2.0% for >=5 s, or any harness/tool write in a measured window; BACKGROUND_ACTIVITY_AUDIT.json schema and binary activity_detected.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "'Sustained for >=5 s' should state whether it means five consecutive 1 Hz samples; minor clarification, not a blocker."
+    },
+    {
+      "finding_id": "F-11",
+      "original_severity": "MODERATE",
+      "review_disposition": "RESOLVED",
+      "requirement": "Prevent secondary instrumentation from contaminating primary timing; tighten 5% to <=1% on exact cell.",
+      "verified_evidence": "§2 prohibits tracemalloc/process_time_ns/RSS reads, logging, I/O, GC nudge inside primary timed unit; §3 separate-pass default with flag frozen false; §4 exact-cell 30-paired-unit test with median and 95% CI upper bound <=1% otherwise NOT_AVAILABLE; AC-06b withdrawn, AC-06b-R/AC-06b-I adopted.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "Rule is unambiguous and objective."
+    },
+    {
+      "finding_id": "F-12",
+      "original_severity": "MODERATE",
+      "review_disposition": "RESOLVED_WITH_MINOR_CLARIFICATION",
+      "requirement": "Add pre-analysis hash gate and preserve exact executed analysis source.",
+      "verified_evidence": "§3 chain pre_launch -> run -> post_run -> pre_analysis -> analysis -> post_analysis; ANALYSIS_MANIFEST.sha256; analysis_executed/ byte-identical copy; analysis_manifest_sha256 in plan lock; interpreter and wheels in TOOL_MANIFEST.sha256; withdrawal on mismatch.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "Gate closes the edit-after-lock hole. Minor: §3.2 says the source hash is embedded in the summary but no field name is specified; §3.4 table lists three entries plus a fourth post_analysis entry while AT-12 says three. Clarify."
+    },
+    {
+      "finding_id": "F-13",
+      "original_severity": "MINOR",
+      "review_disposition": "RESOLVED",
+      "requirement": "Make NL_LONGFORM_V2 predicates mathematically consistent.",
+      "verified_evidence": "C_R2_1_REMEDIATION_REPORT.md addendum defines conjunction >=100 docs, each >=10 KB, total >=10 MB, mean 50-500 KB; worked PASS 120x100 KB=12 MB and FAIL 100x10 KB=1 MB; COND-05-02 encodes fixture test.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "Satisfiable; original CORPUS_REQUIREMENTS.md not edited but addendum is explicitly controlling."
+    },
+    {
+      "finding_id": "F-14",
+      "original_severity": "MINOR",
+      "review_disposition": "PARTIALLY_RESOLVED",
+      "requirement": "Use exact observed cold ranges or containing rounded ranges, labelled order-of-magnitude.",
+      "verified_evidence": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §6 gives RTF 122.4-194.8 ms and NRTF 29.6-45.7 ms as 'exact observed ranges'; preserved COLD_WARM.json shows these are the range of per-cell medians (122.3509-194.7999 / 29.6261-45.6792), while full sample min/max are 115.0929-416.1945 / 27.8905-85.9859.",
+      "verification_state": "PARTIALLY_VERIFIED",
+      "reviewer_note": "The values match the finding's requested numbers and the required label is present, but calling them 'exact observed ranges' is inaccurate and they do not contain every value in the cited cold table as the finding's verification criterion requires. MINOR and not a required correction; relabel as 'range of per-cell medians' or use the full sample range."
+    },
+    {
+      "finding_id": "F-15",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED_SPECIFICATION_PENDING_PILOT",
+      "requirement": "Derive block budget from a pilot variance decomposition; freeze B, cap and stop rule; 5/8 as minima only.",
+      "verified_evidence": "§4 defines pilot >=5 blocks per class, tau2/sigma2 estimation, 2,000-dataset Monte Carlo, >=90% meeting 10% CI half-width, smallest B, absolute minima, no data-dependent stopping, PRE_LAUNCH_LOCK blocker if no pilot.",
+      "verification_state": "VERIFIED_STATICALLY_PENDING_PILOT",
+      "reviewer_note": "Rule is explicit and non-opportunistic; numeric B cannot be frozen without authorized pilot. Correctly a lock blocker, not an amendment defect."
+    },
+    {
+      "finding_id": "F-16",
+      "original_severity": "INFO",
+      "review_disposition": "RECORDED",
+      "requirement": "Record C-R1 CV discrepancy without editing frozen evidence.",
+      "verified_evidence": "C_R2_1_REMEDIATION_REPORT.md maintenance note records 3.761% analysis value vs 5.2%/2.3% register and names the controlling source; frozen C-R1 manifest independently reverified 12/12 with unchanged hash.",
+      "verification_state": "VERIFIED_STATICALLY",
+      "reviewer_note": "No frozen evidence modified."
+    }
+  ],
+  "summary": {
+    "resolved": 6,
+    "resolved_with_minor_gap_or_clarification": 3,
+    "resolved_specification_pending_pilot": 1,
+    "partially_resolved": 3,
+    "not_resolved": 2,
+    "recorded": 1,
+    "unresolved": 0,
+    "blocking_for_amendment_acceptance": [
+      "F-03",
+      "F-04",
+      "F-07",
+      "F-09"
+    ],
+    "non_blocking_residual": [
+      "F-01",
+      "F-10",
+      "F-12",
+      "F-14"
+    ],
+    "note": "F-03 and F-04 are substantive internal contradictions in required statistical rules; F-07 and F-09 are incomplete traceability/gate specifications. All four are required corrections and must be revised before amendment acceptance. F-01, F-10 and F-12 are resolved in substance but carry editorial/closure residuals (notably AT-01's stale 34-vs-45 count) that must also be fixed; F-14 is a non-required minor label defect. No finding was renamed, merged or dropped."
+  }
+}

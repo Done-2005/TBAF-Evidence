@@ -1,0 +1,462 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.amd_disposition.v1",
+  "amendment_id": "C-R2",
+  "parent_review": "C-R1",
+  "parent_review_verdict": "C_PROTOCOL_AMENDMENT_REQUIRED",
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_status_preserved": "NOT_DECLARED",
+  "generated": "2026-12-05T06:43:02+05:30",
+  "read_only_inputs": true,
+  "benchmark_executed": false,
+  "execution_authorized": false,
+  "amendment_count": 10,
+  "disposition_summary": {
+    "ACCEPT": 6,
+    "ACCEPT_WITH_CONDITIONS": 4,
+    "REJECT": 0,
+    "PARTIAL": 0,
+    "items": {
+      "AMD-01": "ACCEPT",
+      "AMD-02": "ACCEPT",
+      "AMD-03": "ACCEPT_WITH_CONDITIONS",
+      "AMD-04": "ACCEPT_WITH_CONDITIONS",
+      "AMD-05": "ACCEPT_WITH_CONDITIONS",
+      "AMD-06": "ACCEPT_WITH_CONDITIONS",
+      "AMD-07": "ACCEPT",
+      "AMD-08": "ACCEPT",
+      "AMD-09": "ACCEPT",
+      "AMD-10": "ACCEPT"
+    }
+  },
+  "mandatory_areas": {
+    "A_measurement_granularity": {
+      "amendment_ids": ["AMD-01"],
+      "status": "RESOLVED"
+    },
+    "B_between_process_variance": {
+      "amendment_ids": ["AMD-02", "AMD-03", "AMD-08"],
+      "status": "RESOLVED_WITH_CONDITIONS"
+    },
+    "C_environment_eligibility": {
+      "amendment_ids": ["AMD-04"],
+      "status": "RESOLVED_WITH_CONDITIONS"
+    },
+    "D_corpus_coverage": {
+      "amendment_ids": ["AMD-05"],
+      "status": "RESOLVED_WITH_CONDITIONS"
+    },
+    "E_instrumentation": {
+      "amendment_ids": ["AMD-06"],
+      "status": "RESOLVED_WITH_CONDITIONS"
+    },
+    "F_statistical_acceptance": {
+      "amendment_ids": ["AMD-07"],
+      "status": "RESOLVED"
+    },
+    "G_tool_provenance": {
+      "amendment_ids": ["AMD-09", "AMD-10"],
+      "status": "RESOLVED"
+    },
+    "H_cross_tokenizer_comparability": {
+      "amendment_ids": ["AMD-07"],
+      "supporting_preservation_decision": "P-01",
+      "status": "RESOLVED"
+    }
+  },
+  "preservation_decisions": [
+    {
+      "id": "P-01",
+      "title": "Preserve and harden the cross-tokenizer comparability partition",
+      "decision": "Keep the original directly-comparable versus tokenizer-native partition exactly. Add an explicit no-ranking guard and mandatory labels. Do not relax comparability to create a winner.",
+      "source": "BENCHMARK_PROTOCOL_LOCK.json#tokens_per_sec_comparison_rule; BENCHMARK_PLAN_LOCK.json#design.comparability",
+      "status": "RESOLVED_NOT_AN_AMENDMENT"
+    },
+    {
+      "id": "P-02",
+      "title": "Preserve the original Workstream C verdict",
+      "decision": "WORKSTREAM_C_INCONCLUSIVE remains authoritative for run_001. C-R2 does not reclassify, repair or overwrite it.",
+      "source": "workstream_c/WORKSTREAM_C_SUMMARY.json; workstream_c/WORKSTREAM_C_REPORT.md",
+      "status": "RESOLVED_NOT_AN_AMENDMENT"
+    },
+    {
+      "id": "P-03",
+      "title": "Preserve the no-winner status",
+      "decision": "No performance winner is declared by C-R2. Any future winner requires the AMD-07 preregistered rule and separate authorization.",
+      "source": "workstream_c/BENCHMARK_PLAN_LOCK.json#design.winner_policy",
+      "status": "RESOLVED_NOT_AN_AMENDMENT"
+    }
+  ],
+  "amendments": [
+    {
+      "id": "AMD-01",
+      "title": "Batch sub-millisecond cells into timed units of at least 50 ms",
+      "disposition": "ACCEPT",
+      "mandatory_area": "A_measurement_granularity",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#measurement-design/repetitions",
+        "BENCHMARK_PLAN_LOCK.json#design.statistics",
+        "BENCHMARK_PLAN_LOCK.json#cells.warm[].reps"
+      ],
+      "original_requirement": "Per-repetition timing of a single encode/decode call; 30 measured repetitions for micro/meso cells and 10 for large cells after 5 discarded warmups. The protocol requires high-resolution timers and bounded variance but does not set a minimum timed-unit duration.",
+      "observed_problem": "All 108 warm cell-metrics exceeded the locked 10% CV rule. 42/108 metric medians are below 1 ms; cells under 10 KB have median CV about 63%; Spearman(CV, median latency) = -0.524. Fixed per-call dispatch, timer-resolution and scheduler overhead dominate the relative variance of sub-millisecond cells.",
+      "proposed_replacement_or_addition": "For every warm and cold cell, time a block of K consecutive identical calls as one timed unit. Choose K per cell and per tokenizer in a documented preflight calibration so that the median timed unit is >= 50 ms, subject to a memory and wall-time cap; if the cap prevents 50 ms, record the cap and mark the unit COARSE. Report (a) timed-unit totals, (b) K, and (c) the derived per-call estimate = total/K, with the per-call distribution where sub-sampling is available. Warmup is 5 timed units, not 5 single calls. K is frozen in the new BENCHMARK_PLAN_LOCK before execution. The input bytes and tokenizer work are unchanged; only the measurement unit changes.",
+      "technical_justification": "50 ms spans roughly 50 Windows scheduler quanta and is far above typical perf_counter resolution, so relative timer and dispatch error is driven down without altering the operation being measured. Batching identical calls is semantically safe for encode/decode because the tokenizer is stateless across calls for the same input and the protocol already discards warmups. A per-tokenizer K is fair because the reported quantity is normalized per call and both tokenizers receive the same input and the same 50 ms unit target.",
+      "statistical_justification": "Batching moves variance from fixed overhead into workload time, increasing the signal-to-noise ratio of the per-call estimate. The batch total is the independent-ish unit and must be analysed at the block level (AMD-02); derived per-call values within one batch are not independent. Target: block-level 95% CI half-width <= 10% of the block-level median, or block-level CV <= 10%. Using the C-R1 repetitions table, a 20% CV needs about 16 independent units, 15% about 9, and 10% about 4, so the batch count is set from the pilot, not assumed.",
+      "comparability_impact": "Encode throughput and per-input latency keep the same semantic definition (chars/bytes/docs per second, ms per fixed input). Absolute per-call latency distributions and CVs are not numerically interchangeable with run_001 because batch boundaries, timer aggregation and call count differ. Cross-tokenizer comparison remains valid because both packages use the same unit-duration rule and the same inputs; the tokenizer-native decode/e2e caveats still apply.",
+      "historical_comparability": "NOT_DIRECTLY_COMPARABLE with run_001 for latency/CV; directional and qualitative comparison only. run_001 raw evidence is preserved and is not re-scaled, re-batched or re-analysed under the new unit.",
+      "independent_review_required": true,
+      "independent_review_rationale": "Changes the definition of a repetition and therefore the sampling unit, the CV denominator and the reported latency. Reviewer must confirm K calibration is preregistered and not tuned to a desired result.",
+      "acceptance_criteria": [
+        "AC-01a: Every warm/cold cell records a timed_unit_ms median >= 50 ms, or a documented cap with COARSE label.",
+        "AC-01b: K (calls per timed unit) is calibrated in a preflight and frozen in the plan lock before any measured run.",
+        "AC-01c: Timed-unit totals, K, and derived per-call values are all reported; the derivation is reproducible from raw data.",
+        "AC-01d: No measured timed unit is below 10 ms; such a unit is invalid and triggers recalibration.",
+        "AC-01e: At least 80% of key directly comparable metrics reach block-level CV <= 10% or the 10% CI half-width target.",
+        "AC-01f: Measurement overhead from the batching loop is measured and <= 5% of the timed unit."
+      ],
+      "implementation_and_verification": [
+        "1. Add preflight calibration: 5 unmeasured calls, estimate per-call median, compute K = ceil(50 ms / median), clamp to [1, 10000] and the memory cap.",
+        "2. Freeze K, timed_unit target, warmup unit count and cap in BENCHMARK_PLAN_LOCK.json and TOOL_MANIFEST.",
+        "3. Record unit_start_ns, unit_end_ns, call_count, bytes/chars/docs per unit for every unit.",
+        "4. Add an audit script that recomputes per-call = (unit_end_ns - unit_start_ns) / call_count and rejects any unit with call_count mismatch.",
+        "5. Independent reviewer checks the calibration log and the frozen K values against the acceptance criteria."
+      ],
+      "risk": "If K is chosen after seeing results, it becomes a result-dependent knob. Mitigation: preflight calibration and immutable plan lock.",
+      "execution_blocking": false
+    },
+    {
+      "id": "AMD-02",
+      "title": "Block-level hierarchical statistics with explicit between-process variance",
+      "disposition": "ACCEPT",
+      "mandatory_area": "B_between_process_variance",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#statistical-treatment",
+        "BENCHMARK_PLAN_LOCK.json#design.statistics"
+      ],
+      "original_requirement": "Report median, mean, standard deviation, MAD and 95% bootstrap CI; apply CV > 10% as INCONCLUSIVE_FOR_PERFORMANCE_CLAIM; 10,000 bootstrap resamples at 95% confidence. run_001 pooled all repetitions across worker processes for the CV.",
+      "observed_problem": "Pooled CV is dominated by between-process differences. For 10 MB RTF encode, within-block CV is 3.76% and between-block means are 20.75 s versus 12.73 s (ratio 1.63x, eta2 = 0.970). RTF longform between-block ratio is 2.43x. NRTF 10 MB eta2 = 0.834. Adding repetitions inside one process cannot remove this component.",
+      "proposed_replacement_or_addition": "Treat worker process (block) as a random effect. Model y_ij = mu + b_i + e_ij with b_i ~ N(0, tau^2) and e_ij ~ N(0, sigma^2). Report tau^2, sigma^2, ICC = tau^2/(tau^2+sigma^2), block-level means/medians, within-block CV and between-block ratio for every cell. Primary uncertainty is a block-resampling bootstrap CI over independent blocks, not a per-repetition bootstrap. The 10% rule is applied to the block-level estimate and its CI; pooled per-repetition CV is reported only as a diagnostic. Minimum independent blocks: 8 for large cells (>= 1 MB) and 5 for micro/meso cells; the exact B is preregistered.",
+      "technical_justification": "A worker process carries its own allocator state, CPU migration history, page-cache warmth and frequency history. Repetitions inside a process are pseudoreplicates for the between-process question. The random-effect decomposition separates a process-state effect from loop noise and directly answers whether a cell is stable across independent processes.",
+      "statistical_justification": "The effective sample size for process-level inference is the number of blocks, not the number of repetitions. A block bootstrap preserves the within-process correlation. ICC quantifies how much additional within-process repetition can help: if ICC is near 1, only more blocks help. The C-R1 eta2 values (0.97 for 10 MB RTF, 0.83 for 10 MB NRTF) show that the old design understated uncertainty.",
+      "comparability_impact": "Metric definitions are unchanged; the analysis model is stricter and shared by both tokenizers. run_001 pooled CVs cannot be compared numerically to run_002 block-level CVs. Cross-tokenizer comparisons in run_002 use the same hierarchical model and are therefore internally fair.",
+      "historical_comparability": "NOT_DIRECTLY_COMPARABLE with run_001 for CV and CI. run_001 remains authoritative for its own verdict and is not re-analysed under the new model; a post-hoc hierarchical re-analysis of run_001 would be labelled exploratory and cannot change WORKSTREAM_C_INCONCLUSIVE.",
+      "independent_review_required": true,
+      "independent_review_rationale": "The statistical model, the block bootstrap and the minimum-block rule determine the acceptance decision. Reviewer must confirm pseudoreplication is removed and the model is preregistered.",
+      "acceptance_criteria": [
+        "AC-02a: The hierarchical model, bootstrap procedure and seed are preregistered before execution.",
+        "AC-02b: Each cell has >= 8 independent blocks (large) or >= 5 (micro/meso), or an explicit underpowered label.",
+        "AC-02c: tau^2, sigma^2 and ICC are reported for every cell and metric.",
+        "AC-02d: Primary CIs are block-resampling bootstrap CIs; per-repetition CIs are diagnostic only.",
+        "AC-02e: The 10% inconclusive rule is applied to the block-level estimate and CI, not the pooled per-rep CV.",
+        "AC-02f: No pooling of blocks, cells or protocol versions across run_001 and run_002."
+      ],
+      "implementation_and_verification": [
+        "1. Persist block_id = worker process id and schedule position for every repetition.",
+        "2. Implement variance-components estimation and block bootstrap in the analysis script; freeze the seed.",
+        "3. Produce a per-cell table of tau^2, sigma^2, ICC, block means and within/between CV.",
+        "4. Validate the estimator on a synthetic dataset with known tau^2/sigma^2 before use.",
+        "5. Reviewer independently recomputes one cell's ICC and block CI from raw data."
+      ],
+      "risk": "More independent processes increases wall time; the block budget must be preregistered and capped. Underpowered cells must be labelled, not silently accepted.",
+      "execution_blocking": false
+    },
+    {
+      "id": "AMD-03",
+      "title": "Define warm-process state and bounded call-count policy",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "B_between_process_variance",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#execution-modes",
+        "BENCHMARK_PLAN_LOCK.json#design.execution_modes.warm"
+      ],
+      "original_requirement": "Warm: same process after 5 discarded warmup iterations; 10-30 measured repetitions in one process. Process state is not bounded or characterised, and cold is a fresh process with page cache not cleared.",
+      "observed_problem": "10 MB RTF warm block means were 20.75 s and 12.73 s, while the cold fresh-process first encode median was 9.46 s (CV 7.6%). Longform warm means were 0.64 s and 1.56 s versus cold 0.62 s. Within-block CV is low, so the discrepancy is process-state dependent, not loop noise.",
+      "proposed_replacement_or_addition": "Preregister two explicit warm modes. (1) STEADY_STATE_WARM: 5 warmup timed units then at most R_max measured timed units in one process, with a state probe (a fixed reference call) every n units; R_max and n are frozen. Report the drift slope and flag STATE_DRIFT if the reference call changes by more than a preregistered threshold. (2) FRESH_PROCESS_WARM: one fresh process per measured timed unit, with import and snapshot load measured separately; use this for state-sensitive large cells (>= 1 MB) and for any cell that flagged STATE_DRIFT. Report both modes where feasible; never mix them in one estimate.",
+      "technical_justification": "Separating steady-state throughput from fresh-process state prevents a process-degradation artefact from being reported as tokenizer throughput. A repeated reference call detects allocator growth, cache growth or thermal/frequency drift without relying on the tokenizer under test. The fresh-process variant is the conservative estimate for long-running deployments.",
+      "statistical_justification": "The state probe provides a time-varying covariate and a formal drift test. If drift is significant, the steady-state estimate is biased; the fresh-process mode is then the valid estimand. Treating mode as a fixed factor prevents conflation. Both modes use block-level uncertainty from AMD-02.",
+      "comparability_impact": "run_001 warm figures are not comparable to either new mode. Within run_002, both tokenizers use the same mode definitions and the same state-probe schedule; decode/e2e remain tokenizer-native. Absolute throughput is comparable only within the same mode.",
+      "historical_comparability": "NOT_COMPARABLE with run_001 warm results. run_001 cold fresh-process first-call data is directionally comparable only at the semantic level, subject to AMD-08.",
+      "independent_review_required": true,
+      "independent_review_rationale": "The choice of primary mode and the drift threshold materially change the reported number. Reviewer must approve the decision rule and the wall-time cap.",
+      "acceptance_criteria": [
+        "AC-03a: STEADY_STATE_WARM and FRESH_PROCESS_WARM are defined and preregistered.",
+        "AC-03b: Warmup count, R_max, probe interval n and drift threshold are frozen.",
+        "AC-03c: Every warm cell reports the reference-call drift slope and a STATE_DRIFT flag.",
+        "AC-03d: Both modes are reported for state-sensitive large cells where the wall-time cap allows.",
+        "AC-03e: No estimate mixes steady-state and fresh-process units.",
+        "AC-03f: A STATE_DRIFT cell's steady-state estimate is marked invalid and the fresh-process estimate is used."
+      ],
+      "implementation_and_verification": [
+        "1. Add mode field and reference-call probe to the worker; log probe timestamps and values.",
+        "2. Freeze R_max, n and drift threshold in the plan lock.",
+        "3. Run a short pilot on one large cell to confirm the probe itself is stable and low-overhead.",
+        "4. Analysis script computes drift slope, applies the flag and selects the valid mode.",
+        "5. Reviewer checks the pilot and the mode-selection log."
+      ],
+      "risk": "Fresh-process runs add wall time. Condition: only state-sensitive large cells and drift-flagged cells use the expensive mode; the cap is preregistered.",
+      "execution_blocking": false
+    },
+    {
+      "id": "AMD-04",
+      "title": "Environment eligibility gate: quiet window, fixed frequency, process exclusion",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "C_environment_eligibility",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#fairness-rules",
+        "BENCHMARK_PROTOCOL.md#environment-capture",
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls",
+        "BENCHMARK_PLAN_LOCK.json#design.cpu"
+      ],
+      "original_requirement": "Same machine, same power mode, same process priority, no concurrent heavy jobs; 60 s idle observation; record system CPU and top processes; close unrelated heavy applications; proceed only if CPU is stable and no build/AV scan/benchmark/update is running. run_001 recorded a 60 s idle baseline and Balanced power plan but did not set an idle ceiling.",
+      "observed_problem": "Idle baseline mean was 23.004% (min 16.234%, max 35.609%, p95 28.829%) over 60 s on 12 logical CPUs, about 2.76 logical CPUs busy. Power plan was Balanced. Agent tooling overlapped the first 88.95 s of 800.8 s. Large-input RTF instability continued after the observed activity window, so background load is the more persistent confounder.",
+      "proposed_replacement_or_addition": "Make environment eligibility a hard pre-launch gate. Require a 120 s idle observation with mean system CPU <= 5.0%, p95 <= 8.0% and max <= 10.0% (normalized over all logical CPUs); a fixed High Performance or fixed-frequency plan, on AC power, with no sleep/hibernate; AV, sync clients, browsers and the agent harness suspended or excluded from the measured host; a process-list snapshot; and per-minute system CPU during the run. If the harness must share the host, require a quiet window and audit file mtimes and process CPU during the measured window. If any gate fails, do not launch; if discovered after launch, mark the run DESCRIPTIVE_ONLY and do not issue a performance claim.",
+      "technical_justification": "A 23% background load on 12 logical CPUs is about 2.8 logical CPUs of competing work and, with the Balanced plan, also permits frequency scaling. Both inject variance into single-threaded tokenizer timings. A 5% mean ceiling leaves headroom while still being realistic for a quiet workstation; 120 s reduces the chance of sampling a transient lull.",
+      "statistical_justification": "Environment is a blocking factor. Removing a persistent 20-30% load and frequency variation reduces between-process tau^2, which is the dominant term in AMD-02. The gate is applied before randomisation, so it cannot be tuned to results. If the gate is not met, the design is underpowered for absolute throughput and must be labelled descriptive.",
+      "comparability_impact": "Absolute throughput and cold times from a quiet, fixed-frequency host will not be numerically comparable to run_001's busy Balanced host. Cross-tokenizer comparisons within run_002 remain valid because both see the same environment. Cross-host absolute comparison is prohibited unless the host class and frequency policy match.",
+      "historical_comparability": "NOT_DIRECTLY_COMPARABLE absolute values with run_001. run_001 remains valid as a descriptive run under its recorded environment; it is not upgraded to a performance claim.",
+      "independent_review_required": true,
+      "independent_review_rationale": "The gate values determine whether any absolute claim is allowed. Reviewer must confirm the thresholds are preregistered and that failure handling is honest.",
+      "acceptance_criteria": [
+        "AC-04a: A signed ENVIRONMENT_ACCEPTANCE_RECORD with PASS/FAIL status exists before launch.",
+        "AC-04b: 120 s idle samples are retained; mean <= 5.0%, p95 <= 8.0%, max <= 10.0%.",
+        "AC-04c: Power plan GUID is High Performance or fixed-frequency; AC power confirmed.",
+        "AC-04d: Process-list snapshot and top-CPU processes are recorded.",
+        "AC-04e: Per-minute system CPU during the run stays <= 10% mean excluding the benchmark processes.",
+        "AC-04f: No agent/harness, AV, sync, browser or update activity during the measured window.",
+        "AC-04g: On gate failure, the run is not launched or is labelled DESCRIPTIVE_ONLY; no performance claim."
+      ],
+      "implementation_and_verification": [
+        "1. Write an environment preflight script that samples system CPU for 120 s and records the process list, power GUID and AC state.",
+        "2. Persist the preflight record and hash it into the plan lock.",
+        "3. Add a during-run sampler that logs system CPU every 60 s.",
+        "4. Add a post-run audit that checks the idle gate, the during-run ceiling and the activity exclusions.",
+        "5. Reviewer checks the preflight record and the post-run audit before accepting any absolute claim."
+      ],
+      "risk": "A truly quiet host may be unavailable. Condition: use a dedicated host of the same CPU class, or accept DESCRIPTIVE_ONLY. Do not relax the gate after seeing results.",
+      "execution_blocking": true
+    },
+    {
+      "id": "AMD-05",
+      "title": "Add license-reviewed natural-language and independent multilingual corpora",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "D_corpus_coverage",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#corpus-plan",
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls.dependency_download_prohibition"
+      ],
+      "original_requirement": "Corpus slices: NL-small 100-1,000 docs, NL-medium 10-100 MB, NL-longform >= 100 docs >= 10 KB each, multilingual >= 6 scripts, code/mixed >= 1 MB, adversarial-boundary synthetic. Every source file records path, origin URL/dataset/version/license, acquisition date and SHA-256; a frozen CORPUS_MANIFEST lists all files; no mutable online fetch during runs.",
+      "observed_problem": "The approved corpus is stage_d_synth_research_corpus_v1: 360 deterministic synthetic documents, 13,191 characters, LATIN only, maximum document 58 characters. NL-small, NL-medium, NL-longform and independent multilingual coverage are NOT_AVAILABLE or derived/authored; the 305-character multilingual sample is not independently sourced and NRTF OOV-drops most of it. No natural-language or independent-multilingual performance claim is supported.",
+      "proposed_replacement_or_addition": "Add hash-pinned, license-reviewed corpora for every protocol slice: NL-small (>= 1 MB, 100-1,000 docs), NL-medium (>= 10 MB, ideally 10-100 MB, across >= 2 length regimes), NL-longform (>= 10 MB contiguous natural longform), multilingual (>= 5 languages and >= 6 scripts, >= 1 MB, independently sourced), code/mixed (>= 1 MB permissively licensed source), and keep adversarial-boundary synthetic. Produce CORPUS_MANIFEST v2 with per-file provenance and an aggregate manifest hash. Keep the synthetic corpus as a separately labelled class. Do not substitute, download or derive a natural-language claim during C-R2.",
+      "technical_justification": "Synthetic LATIN text with 58-character documents does not exercise realistic character distributions, whitespace, Unicode, script boundaries or document-length effects. Tokenizer cost is content-dependent, so synthetic-only scaling cannot support natural-language claims. Independent multilingual text is required to measure Unicode handling cost without authoring bias.",
+      "statistical_justification": "Corpus is a fixed factor and a stratification variable. Real NL and multilingual slices add external validity and allow domain/length strata. A new corpus version is not poolable with run_001; each corpus version has its own estimand and manifest hash. Coverage gates prevent a narrow corpus from being presented as general performance.",
+      "comparability_impact": "New corpora break per-workload numeric comparison with run_001. Cross-tokenizer comparison within run_002 remains valid because both packages receive the identical frozen inputs. Tokenizer-native decode/e2e caveats remain. Synthetic-derived cells must be labelled and cannot support NL claims.",
+      "historical_comparability": "NOT_COMPARABLE with run_001 for any natural-language or multilingual claim. run_001's synthetic-only status and NOT_AVAILABLE declarations are preserved verbatim.",
+      "independent_review_required": true,
+      "independent_review_rationale": "License compatibility, provenance and corpus representativeness are reviewable judgements, not mechanical checks. Reviewer must approve sources, licences and the manifest before any download or execution.",
+      "acceptance_criteria": [
+        "AC-05a: Every file has path, origin/dataset/version, license, acquisition date and SHA-256.",
+        "AC-05b: Licenses are on the approved allowlist (public domain, CC0, CC BY, CC BY-SA, MIT/Apache-2.0 for code) or explicitly approved.",
+        "AC-05c: CORPUS_MANIFEST v2 verifies 100% of files and has an aggregate manifest hash.",
+        "AC-05d: NL claims are supported only by independently sourced natural-language slices, never synthetic-derived.",
+        "AC-05e: Multilingual coverage is >= 5 languages and >= 6 scripts, independently sourced.",
+        "AC-05f: No online fetch occurs during the run; all files are pre-staged and hash-verified.",
+        "AC-05g: Minimum sizes are met per slice, or the missing slice is declared NOT_AVAILABLE and excluded from claims."
+      ],
+      "implementation_and_verification": [
+        "1. Produce a corpus acquisition and licence register with candidate sources and approval status.",
+        "2. After approval and download authorization, stage files outside the benchmark run window.",
+        "3. Build CORPUS_MANIFEST v2 with per-file and aggregate hashes; freeze it in the plan lock.",
+        "4. Verify every file hash immediately before launch and again after the run.",
+        "5. Reviewer checks licences, provenance, representativeness and the manifest."
+      ],
+      "risk": "Downloads and licence review are outside C-R2 scope and may fail. Condition: missing slices are declared NOT_AVAILABLE and the corresponding claims are removed; no substitution.",
+      "execution_blocking": true
+    },
+    {
+      "id": "AMD-06",
+      "title": "Add optional validated tokenizer-isolated instrumentation as a secondary metric",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "mandatory_area": "E_instrumentation",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#metrics",
+        "BENCHMARK_PROTOCOL_LOCK.json#cpu_sampling.tokenizer_isolated_cpu",
+        "BENCHMARK_PLAN_LOCK.json#design.cpu"
+      ],
+      "original_requirement": "Process CPU user/system and sampled utilization; tokenizer-isolated CPU only if a dedicated per-call method is validated, otherwise NOT_AVAILABLE. Peak RSS is process-wide and labelled; do not present process RSS as tokenizer-isolated memory. No fabricated values.",
+      "observed_problem": "psutil was not pre-installed; the primary method was unavailable and the Windows GetProcessTimes fallback was used. Tokenizer-isolated CPU and memory are NOT_AVAILABLE. Process-wide CPU and peak RSS were recorded but cannot be attributed to the tokenizer.",
+      "proposed_replacement_or_addition": "Add a secondary, validated instrumentation layer: (a) single-threaded time.process_time_ns() deltas around tokenizer calls, labelled tokenizer_attributed_cpu_single_thread; (b) tracemalloc peak around the call, labelled python_allocation_peak_bytes; (c) process RSS delta around the call, labelled rss_delta_bytes, not tokenizer-isolated. Validate against a no-op baseline, a linearity check (2x input roughly 2x time) and a repeatability check. Keep process-wide CPU/RSS as primary. If validation fails or overhead exceeds 5%, record NOT_AVAILABLE and do not use the secondary values in acceptance.",
+      "technical_justification": "process_time counts CPU time and is less sensitive to sleep/scheduling than wall time, but it still includes interpreter and allocation work outside the tokenizer. tracemalloc sees Python allocations only, not native buffers. RSS delta is noisy and includes allocator retention. Therefore these are attributed secondary signals, not isolated ground truth, and must never replace the process-wide primary.",
+      "statistical_justification": "A secondary metric is admissible only if its measurement error is small relative to the effect. The validation report quantifies no-op overhead, linearity and repeatability; otherwise the metric is not decision-grade. Secondary values are reported with uncertainty and are excluded from the primary acceptance test.",
+      "comparability_impact": "Tokenizer-attributed CPU/memory are not cross-tokenizer comparable unless the same validated method and the same call boundaries are used. They are never a substitute for the directly comparable encode throughput metrics. Labels are mandatory in every table.",
+      "historical_comparability": "No run_001 tokenizer-isolated values exist; the new secondary layer cannot backfill history. run_001 stays NOT_AVAILABLE for these metrics.",
+      "independent_review_required": true,
+      "independent_review_rationale": "Validation thresholds and the decision to treat a metric as secondary are methodological choices. Reviewer must confirm no process-wide value is mislabelled as tokenizer-isolated.",
+      "acceptance_criteria": [
+        "AC-06a: A validation report covers no-op overhead, linearity and repeatability.",
+        "AC-06b: Instrumentation overhead is <= 5% of the timed unit.",
+        "AC-06c: Every secondary value carries the required label and the call boundary.",
+        "AC-06d: Process-wide CPU and RSS remain the primary metrics.",
+        "AC-06e: If validation fails, the metric is NOT_AVAILABLE and excluded from acceptance.",
+        "AC-06f: Process RSS is never reported as tokenizer-isolated memory."
+      ],
+      "implementation_and_verification": [
+        "1. Implement an optional instrumentation module with explicit start/stop boundaries around the tokenizer call.",
+        "2. Run a no-op baseline and a known small/medium/large workload to check overhead and linearity.",
+        "3. Repeat the same call 20 times to estimate secondary-metric CV.",
+        "4. Freeze the method and validation report; wire it to a feature flag that can be disabled.",
+        "5. Reviewer checks the validation report and the labels in the results tables."
+      ],
+      "risk": "Instrumentation overhead or native-allocation blindness can mislead. Condition: secondary only; disable if validation fails.",
+      "execution_blocking": false
+    },
+    {
+      "id": "AMD-07",
+      "title": "Preregister uncertainty target, multiplicity control and winner policy",
+      "disposition": "ACCEPT",
+      "mandatory_area": "F_statistical_acceptance_and_H_cross_tokenizer_comparability",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#statistical-treatment",
+        "BENCHMARK_PROTOCOL.md#prohibitions",
+        "BENCHMARK_PROTOCOL_LOCK.json#tokens_per_sec_comparison_rule",
+        "BENCHMARK_PLAN_LOCK.json#design.comparability",
+        "BENCHMARK_PLAN_LOCK.json#design.winner_policy"
+      ],
+      "original_requirement": "No winner claim unless a preregistered acceptance threshold is met and effect size/confidence intervals support it; CV > 10% is inconclusive; tokens/sec is tokenizer-native and must not be a cross-tokenizer ranking; decode and e2e are tokenizer-native only. run_001 had no numeric winner threshold and declared no winner.",
+      "observed_problem": "The CV rule alone cannot order the packages, and no numeric winner threshold or multiplicity policy was preregistered. All 108 warm metrics were inconclusive, so there is no basis for a comparative claim. The comparability partition exists but is not enforced by a formal preregistered decision rule.",
+      "proposed_replacement_or_addition": "Preregister: (1) primary uncertainty target: block-level 95% CI half-width <= 10% of the block-level median, with block-level CV <= 10% as a secondary target; (2) minimum meaningful effect (MME) of a 10% ratio in the directly comparable encode metrics; (3) Holm-Bonferroni family-wise control across the directly comparable cell x metric family at alpha = 0.05; (4) winner rule: declare a faster tokenizer only if the block-level ratio CI excludes 1.0, the point estimate is at least the MME, the result is consistent in >= 2 independent schedules or runs, and all environment/corpus/provenance gates pass; otherwise NOT_DECLARED; (5) comparability guard: tokens/sec, decode and e2e are tokenizer-native only and are never ranked across tokenizers. The amendment hardens and preserves the existing comparability partition; it does not relax it.",
+      "technical_justification": "An uncertainty target and an MME separate statistical detectability from practical significance. Multiplicity control prevents a lucky cell from becoming a winner. Replication guards against a schedule-specific artefact. The comparability guard prevents output-work differences from being misread as speed.",
+      "statistical_justification": "With a 10% CI half-width target and alpha = 0.05, the design is powered to detect a 10% difference only when the block-level CI is tight enough; cells that do not reach the target are labelled underpowered, not declared tied. Holm control keeps the family-wise error at 5% across the directly comparable family. The two-schedule consistency requirement reduces false positives further. Default NOT_DECLARED is the honest outcome when the target is not met.",
+      "comparability_impact": "Directly comparable metrics (encode chars/bytes/docs per s, per-doc latency, cold import/snapshot) are the only eligible winner family. Decode, e2e and tokens/sec remain tokenizer-native and are never used to rank. All tables must carry the label. Cross-tokenizer comparability is preserved exactly as in the original protocol, with an explicit decision rule added.",
+      "historical_comparability": "run_001's NOT_DECLARED winner status is preserved and cannot be retroactively changed. The new winner policy applies only to a future run_002 and only if the owner elects to pursue a ranking; the default remains no winner.",
+      "independent_review_required": true,
+      "independent_review_rationale": "The uncertainty target, MME, alpha and replication rule determine whether a winner can be declared. Reviewer must confirm they are preregistered, not chosen after results, and that multiplicity is correct.",
+      "acceptance_criteria": [
+        "AC-07a: The 95% CI half-width <= 10% target and the block-level CV <= 10% target are preregistered.",
+        "AC-07b: Holm-Bonferroni is specified for the directly comparable family at alpha = 0.05.",
+        "AC-07c: The 10% minimum meaningful effect is preregistered.",
+        "AC-07d: The winner rule requires CI exclusion of 1.0, MME, and consistency in >= 2 schedules/runs.",
+        "AC-07e: The default is NOT_DECLARED when any target or gate fails.",
+        "AC-07f: Every comparative table labels tokenizer-native metrics and never ranks them.",
+        "AC-07g: tokens/sec is never used as a cross-tokenizer speed ranking."
+      ],
+      "implementation_and_verification": [
+        "1. Write the statistical analysis plan with the target, MME, alpha, multiplicity and winner decision table.",
+        "2. Freeze it in the plan lock before execution.",
+        "3. Implement the decision table in the analysis script; unit-test all branches.",
+        "4. Produce a machine-readable winner decision with the inputs that triggered it.",
+        "5. Reviewer independently recomputes one family's Holm adjustment and the winner decision."
+      ],
+      "risk": "A weak or post-hoc threshold could manufacture a winner. Mitigation: preregistration, MME, multiplicity and replication; default NOT_DECLARED.",
+      "execution_blocking": false
+    },
+    {
+      "id": "AMD-08",
+      "title": "Clarify cold-cache semantics: fresh process is not cold disk",
+      "disposition": "ACCEPT",
+      "mandatory_area": "B_between_process_variance",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#execution-modes",
+        "BENCHMARK_PLAN_LOCK.json#design.execution_modes.cache_policy"
+      ],
+      "original_requirement": "Cold: fresh process per run (or fixed N iterations inside a fresh process) after a documented cache-clear policy; import/load overhead measured separately. run_001 used a fresh process per cold repetition with the OS page/file cache not cleared, and documented that it is not cold disk.",
+      "observed_problem": "The term cold can be misread as cold-disk. OS page/file cache was not cleared and no administrative cache-clear or reboot was performed, so cold here means fresh process with a possibly warm page cache.",
+      "proposed_replacement_or_addition": "Keep the fresh-process definition as the default and rename the label to COLD_FRESH_PROCESS. State explicitly that the OS page/file cache may be warm. If a true cold-disk estimand is required, define a separate COLD_DISK mode with a preregistered administrative cache-clear or reboot procedure, a separate label and a separate analysis; never mix COLD_FRESH_PROCESS and COLD_DISK. This is a clarification; it does not change the measurement semantics of run_001.",
+      "technical_justification": "Fresh-process cold removes interpreter and import state but not OS page cache. Conflating the two overstates the meaning of cold times. An explicit label prevents interpretation error without imposing an administrative reboot that may be impractical.",
+      "statistical_justification": "Each cold repetition is a fresh process and therefore already a block; between-process variance applies. Keeping the label separate prevents pooling cold-fresh-process and cold-disk observations in one estimate.",
+      "comparability_impact": "Semantics are preserved; only the label is clarified. COLD_FRESH_PROCESS remains comparable across tokenizers within a run. COLD_DISK, if ever used, is a different estimand and is not comparable to COLD_FRESH_PROCESS.",
+      "historical_comparability": "run_001 cold data are re-labelled in documentation only; no raw data, hash or verdict changes. run_001 remains interpretable as COLD_FRESH_PROCESS.",
+      "independent_review_required": false,
+      "independent_review_rationale": "Clarification only; C-R1 marked it as not requiring formal amendment. A reviewer may confirm the wording.",
+      "acceptance_criteria": [
+        "AC-08a: The label COLD_FRESH_PROCESS is used and the page-cache caveat is stated.",
+        "AC-08b: Documentation says cold is not cold disk unless COLD_DISK is explicitly used.",
+        "AC-08c: No cold-disk claim is made from fresh-process data.",
+        "AC-08d: If COLD_DISK is used, it has a separate preregistered procedure and analysis."
+      ],
+      "implementation_and_verification": [
+        "1. Update the protocol and plan-lock label to COLD_FRESH_PROCESS.",
+        "2. Add the page-cache caveat to the environment and limitations documents.",
+        "3. Add a validator that rejects a cold-disk claim unless the COLD_DISK flag and procedure are present.",
+        "4. Reviewer confirms the label and caveat."
+      ],
+      "risk": "Interpretation error only; low. Mitigation: explicit label and caveat.",
+      "execution_blocking": false
+    },
+    {
+      "id": "AMD-09",
+      "title": "Version and retain any rerun without overwriting run_001",
+      "disposition": "ACCEPT",
+      "mandatory_area": "G_tool_provenance",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls.environment_interruption_handling",
+        "BENCHMARK_PROTOCOL.md#required-evidence-outputs"
+      ],
+      "original_requirement": "On interruption, mark the affected run INVALID_INTERRUPTED and retain all raw artifacts; rerun only the affected cell as a new versioned run after restoring preconditions; do not overwrite prior evidence. Required evidence outputs include raw per-tokenizer JSON, aggregates and a statistical summary.",
+      "observed_problem": "The policy exists but must be made explicit for the amendment so that a future rerun cannot be spliced into or overwrite workstream_c/.",
+      "proposed_replacement_or_addition": "Execute any rerun as run_002 in a new directory (for example evidence/phase10/workstream_c_run_002/), never inside workstream_c/. Keep run_001 byte-identical. Record a lineage file linking run_002 to the amendment ID, plan-lock hash, corpus-manifest hash and tool-manifest hash. Produce a self-excluding SHA-256 manifest for the rerun package. This is procedural and does not change measurement semantics.",
+      "technical_justification": "Immutable, versioned runs are the basis of auditability and reproducibility. A new directory prevents accidental overwrite and makes the lineage explicit.",
+      "statistical_justification": "Separate directories prevent accidental pooling of run_001 and run_002 observations, which the statistical design forbids.",
+      "comparability_impact": "Preserves historical evidence and prevents a silent splice. run_002 is a new protocol version, not a repair of run_001.",
+      "historical_comparability": "run_001 remains authoritative and unchanged; run_002 is a separate versioned run with its own verdict.",
+      "independent_review_required": false,
+      "independent_review_rationale": "Procedural policy already required by the protocol lock; no measurement change.",
+      "acceptance_criteria": [
+        "AC-09a: run_002 lives in a new versioned directory, not in workstream_c/.",
+        "AC-09b: run_001 file hashes are unchanged before and after run_002.",
+        "AC-09c: A lineage record links run_002 to the amendment, plan lock, corpus manifest and tool manifest.",
+        "AC-09d: The rerun package has a verified self-excluding manifest."
+      ],
+      "implementation_and_verification": [
+        "1. Create the new versioned directory and a lineage template.",
+        "2. Run a pre/post check that workstream_c/SHA256SUMS.txt still verifies 830/830.",
+        "3. Generate the rerun manifest with the manifest file itself excluded.",
+        "4. Reviewer verifies the lineage and the unchanged run_001 manifest."
+      ],
+      "risk": "None if followed; accidental overwrite is the only risk.",
+      "execution_blocking": false
+    },
+    {
+      "id": "AMD-10",
+      "title": "Re-freeze all tool hashes after the final edit and enforce a hard pre-launch gate",
+      "disposition": "ACCEPT",
+      "mandatory_area": "G_tool_provenance",
+      "original_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#preconditions",
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls.dependency_download_prohibition",
+        "BENCHMARK_PLAN_LOCK.json#tool_hashes"
+      ],
+      "original_requirement": "Frozen inputs hash-verified before the run; tools and plan locked before execution; no package/source change during the run.",
+      "observed_problem": "C-R1-PF-01: the plan lock declared run_benchmarks.py = 3997b139...8f9ba1, but the preserved executed file is c98886fc...c29bfacd. The plan lock was frozen at 05:33:29 and the file mtime is 05:33:39, so the orchestrator was edited after the lock. The preserved executed file matches the frozen Workstream C manifest and all 256 raw artifacts carry its provenance, so run_001 remains interpretable, but the lock is not an exact hash-lock on the executed orchestrator.",
+      "proposed_replacement_or_addition": "After the final tool edit, regenerate a tool manifest covering every execution and analysis tool (path, size, mtime, SHA-256) and embed its aggregate hash in BENCHMARK_PLAN_LOCK. Verify the tool manifest immediately before launch and again immediately after the run. Any mismatch is a hard STOP before launch or an INVALID provenance finding after launch. Preserve an exact copy of every executed tool with the raw evidence. Never edit a tool after the lock is frozen. This procedure is retroactive only in documentation for run_001; it does not change run_001.",
+      "technical_justification": "A hash is exact byte identity. A lock that omits the executed file's actual hash cannot prove which code ran. A two-sided gate (before and after) closes the window in which an edit could occur. Preserving the executed copy makes the provenance recoverable even if the working tree changes.",
+      "statistical_justification": "No statistical effect; the benefit is provenance integrity and reproducibility of the analysis.",
+      "comparability_impact": "No effect on metric semantics. run_002 gains a stronger provenance chain than run_001. run_001 remains valid at the measurement level and is not reclassified.",
+      "historical_comparability": "C-R1-PF-01 is recorded as a non-blocking provenance finding. run_001's raw measurements and verdict are preserved; no retroactive invalidation.",
+      "independent_review_required": false,
+      "independent_review_rationale": "Procedural provenance gate; C-R1 marked it as not requiring formal independent review, though a provenance reviewer should confirm the gate.",
+      "acceptance_criteria": [
+        "AC-10a: A TOOL_MANIFEST with path, size, mtime and SHA-256 exists for every execution/analysis tool.",
+        "AC-10b: The pre-launch verification passes for all tools and the plan-lock aggregate hash.",
+        "AC-10c: The post-run verification passes for all tools; a mismatch is INVALID.",
+        "AC-10d: Any mismatch is a hard STOP before launch or an INVALID finding after launch.",
+        "AC-10e: An exact copy of every executed tool is preserved with the raw evidence.",
+        "AC-10f: BENCHMARK_PLAN_LOCK embeds the tool-manifest aggregate hash."
+      ],
+      "implementation_and_verification": [
+        "1. Freeze tools, then generate TOOL_MANIFEST.sha256.",
+        "2. Embed the aggregate manifest hash in BENCHMARK_PLAN_LOCK.",
+        "3. Add a pre-launch gate that recomputes and compares all hashes.",
+        "4. Add a post-run gate that recomputes and compares; a mismatch marks the run INVALID.",
+        "5. Preserve tool copies and log both gate results in COMMAND_LOG.",
+        "6. Reviewer checks the two gate logs and the preserved copies."
+      ],
+      "risk": "Procedural only; the main risk is forgetting the post-run gate. Mitigation: automate both gates.",
+      "execution_blocking": false
+    }
+  ],
+  "notes": [
+    "Every amendment cites the original protocol/lock text and the C-R1 evidence that motivates it.",
+    "AMD-08 and AMD-09 are clarifications/procedural and remain non-blocking; AMD-03, AMD-04, AMD-05 and AMD-06 are accepted with explicit conditions.",
+    "No amendment reclassifies run_001 or authorizes execution."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "phase10.d_pilot_readiness_closure.model_identity_defect_reproduction.v1",
+  "tools": {
+    "v1_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_entry_remediation_001\\tools\\model_identity_verification.py",
+    "v1_sha256": "4ce38e001ed7c7abcad1c90d430a0939b7d52803a375122c7de7d33d75c12bc4",
+    "v2_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_pilot_readiness_closure\\tools\\model_identity_verification_v2.py",
+    "v2_sha256": "43ac049c08ab00759ed31a77b941664adf2901fc0a1185c9917b367bc56b50dc"
+  },
+  "real_config": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\configs\\model_benchmark_config.json",
+  "real_config_sha256": "93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac",
+  "cases": {
+    "real_config": {
+      "v1": {
+        "cmd": [
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_entry_remediation_001\\tools\\model_identity_verification.py",
+          "--stage-d",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+          "--config",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\configs\\model_benchmark_config.json",
+          "--out",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_pilot_readiness_closure\\results\\before_v1_real_config.json"
+        ],
+        "returncode": 0,
+        "summary": {
+          "all_checks_pass": true,
+          "errors": null,
+          "config_architecture": {
+            "d_model": 16,
+            "n_heads": 2,
+            "d_ff": 32,
+            "seq": 48,
+            "vocab": 37,
+            "blocks": 1,
+            "dtype": "f64"
+          },
+          "parameter_total": 4245,
+          "checkpoint_n": {
+            "nrtf": 4245,
+            "rtf": 4245
+          }
+        }
+      },
+      "v2": {
+        "cmd": [
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_pilot_readiness_closure\\tools\\model_identity_verification_v2.py",
+          "--stage-d",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+          "--config",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\configs\\model_benchmark_config.json",
+          "--out",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_pilot_readiness_closure\\results\\after_v2_real_config.json"
+        ],
+        "returncode": 0,
+        "summary": {
+          "all_checks_pass": true,
+          "errors": [],
+          "config_architecture": {
+            "d_model": 16,
+            "n_heads": 2,
+            "d_ff": 32,
+            "seq": 48,
+            "block": 1,
+            "dtype": "f64",
+            "vocab": 37,
+            "vocab_source": "checkpoints (both pipelines agree)"
+          },
+          "parameter_total": 4245,
+          "checkpoint_n": {
+            "nrtf": 4245,
+            "rtf": 4245
+          }
+        }
+      }
+    },
+    "mutated_training_d_model_999": {
+      "mutated_config_sha256": "77daaeff1c25f0e8d5be518264c285cbd97ec696ffc3a88a367182b6c6aebaac",
+      "note": "Checkpoints are untouched; only the config copy says d_model=999.",
+      "v1": {
+        "cmd": [
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_entry_remediation_001\\tools\\model_identity_verification.py",
+          "--stage-d",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+          "--config",
+          "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\tmpni0pj4bt\\mutated_config.json",
+          "--out",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_pilot_readiness_closure\\results\\before_v1_mutated_dmodel.json"
+        ],
+        "returncode": 1,
+        "summary": {
+          "all_checks_pass": false,
+          "errors": null,
+          "config_architecture": {
+            "d_model": 16,
+            "n_heads": 2,
+            "d_ff": 32,
+            "seq": 48,
+            "vocab": 37,
+            "blocks": 1,
+            "dtype": "f64"
+          },
+          "parameter_total": 4245,
+          "checkpoint_n": {
+            "nrtf": 4245,
+            "rtf": 4245
+          }
+        }
+      },
+      "v2": {
+        "cmd": [
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_pilot_readiness_closure\\tools\\model_identity_verification_v2.py",
+          "--stage-d",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+          "--config",
+          "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\tmpni0pj4bt\\mutated_config.json",
+          "--out",
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_pilot_readiness_closure\\results\\after_v2_mutated_dmodel.json",
+          "--expected-config-sha",
+          "77daaeff1c25f0e8d5be518264c285cbd97ec696ffc3a88a367182b6c6aebaac"
+        ],
+        "returncode": 2,
+        "summary": {
+          "all_checks_pass": false,
+          "errors": [
+            "d_model=999 is not divisible by n_heads=2"
+          ],
+          "config_architecture": null,
+          "parameter_total": null,
+          "checkpoint_n": {}
+        }
+      }
+    }
+  }
+}

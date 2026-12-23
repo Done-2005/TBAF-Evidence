@@ -1,0 +1,513 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.source_artifact_inventory.v1",
+  "remediation_id": "C-R2.2",
+  "generated": "2026-12-05T22:35:34+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "Exact source-artifact inventory for C-R2.2. Every artifact used to derive the revision is listed with raw-byte SHA-256; the historical manifest hashes are re-read, never regenerated.",
+  "repo_root": "C:\\Users\\Done m s\\RTF-V5",
+  "package_directory": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation",
+  "source_count": 37,
+  "sources": [
+    {
+      "source_id": "SRC-01",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/BENCHMARK_PROTOCOL.md",
+      "sha256": "21096722da12c373149077f735c51341c566e7c8f7184075c0cd4b8b8e13e4e5",
+      "size_bytes": 4676,
+      "role": "controlling benchmark protocol",
+      "used_for": [
+        "F-07",
+        "preservation matrix"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-02",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "98553ce70e1c67292921c8ed02cbb1764fa0578947bdc1e8576b4bb42094721c",
+      "size_bytes": 16859,
+      "role": "C-R2.1 statistical revision",
+      "used_for": [
+        "F-03",
+        "F-04",
+        "F-15",
+        "conditions",
+        "acceptance tests"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-03",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+      "sha256": "6c8374fc8fef876fd0f621ab42277374f0debfba402b9af30e31c299b4bfb02f",
+      "size_bytes": 7572,
+      "role": "C-R2.1 comparability revision",
+      "used_for": [
+        "F-04",
+        "F-14"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-04",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/ENVIRONMENT_CONTROL_REVISION.md",
+      "sha256": "7d0df95a72973efdc5cb4518466d695c8b375ec71609d52ab7ead5c99f9cc282",
+      "size_bytes": 9514,
+      "role": "C-R2.1 environment revision",
+      "used_for": [
+        "F-09",
+        "F-10"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-05",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md",
+      "sha256": "e27c83dd9d04b77945cd60db786aea3f5fe3258334991a408f1ac88918b6aff6",
+      "size_bytes": 7220,
+      "role": "C-R2.1 provenance revision",
+      "used_for": [
+        "F-12"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-06",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md",
+      "sha256": "cd8125bc896d67364879c94bbadc73a9291eb71a182acb2d16cf614554afd4fd",
+      "size_bytes": 5683,
+      "role": "C-R2.1 instrumentation revision (inherited)",
+      "used_for": [
+        "F-11"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-07",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "59835e28ca0d103240422028f48b14b861a8d5bfa224fc37613ed7a4ad7bb9ec",
+      "size_bytes": 50720,
+      "role": "C-R2.1 condition inventory",
+      "used_for": [
+        "conditions",
+        "F-01",
+        "COND-02-02"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-08",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/REMEDIATION_ACCEPTANCE_TESTS.json",
+      "sha256": "2b751f9435a35a6e39e5baff62548e12730d88ae357b2325df4a66cd5ebf8ebb",
+      "size_bytes": 17148,
+      "role": "C-R2.1 acceptance tests",
+      "used_for": [
+        "AT-01..AT-16"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-09",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/AMD_01_TO_10_REVISED_DISPOSITION.json",
+      "sha256": "3d60a1c89a3747fef3a83ed0bdebb440779cc444f93a8536d3fe5ea2658c0f30",
+      "size_bytes": 33031,
+      "role": "C-R2.1 amendment disposition and preservation matrix",
+      "used_for": [
+        "F-07",
+        "preservation matrix"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-10",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "5a13971f97c01bd0ff72d5558fde28ff91fb61830673688b19495429b28a3fad",
+      "size_bytes": 39682,
+      "role": "C-R2.1 finding traceability",
+      "used_for": [
+        "F-01..F-16"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-11",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/OPEN_DECISIONS_AND_BLOCKERS.json",
+      "sha256": "7c610978bb841a04767d41a0b4fb9d55c61b33ea28e4d72683cb4eff5c8202b5",
+      "size_bytes": 15388,
+      "role": "C-R2.1 open decisions and blockers",
+      "used_for": [
+        "OD/BLK",
+        "readiness"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-12",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/C_R2_1_REMEDIATION_REPORT.md",
+      "sha256": "426a3248ca5e7075b145536706da4ac760e49958db42493f61ff96b96ea7d6fd",
+      "size_bytes": 15929,
+      "role": "C-R2.1 narrative report",
+      "used_for": [
+        "F-13",
+        "corpus addendum",
+        "context"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-13",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/C_R2_1_READINESS_VERDICT.json",
+      "sha256": "d2eb06a82c0c038c032e39febdd98206528147118fec36df3c0a2d80d378e2af",
+      "size_bytes": 5634,
+      "role": "C-R2.1 readiness verdict",
+      "used_for": [
+        "readiness split"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-14",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/SHA256SUMS.txt",
+      "sha256": "b098d0da21d49845b354ef1c2dccd28ca18169699eaf18f6e9fa1980003f7041",
+      "size_bytes": 1282,
+      "role": "C-R2.1 package manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-15",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b04b81dfd4b2221b4101a37e393ff9f3b47d0ec9ea2a5c461173725679985722",
+      "size_bytes": 13105,
+      "role": "independent review verdict C-R2.1-IR-01",
+      "used_for": [
+        "R-01..R-10",
+        "findings"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-16",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/FINDING_BY_FINDING_VERDICT.json",
+      "sha256": "6a6483e06a322a76ec363323b8543c138aad2ce4bf40100dfad841c1461dabbb",
+      "size_bytes": 15407,
+      "role": "independent finding verdicts",
+      "used_for": [
+        "F-01..F-16"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-17",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/CONDITION_BY_CONDITION_VERDICT.json",
+      "sha256": "1d58d9aac1847efe968edfe248d9f988c5256772c71cf5a363d2e17926c4afde",
+      "size_bytes": 37898,
+      "role": "independent condition verdicts",
+      "used_for": [
+        "45 conditions"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-18",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/ACCEPTANCE_TEST_VERIFICATION.json",
+      "sha256": "e5d108fdd84444ee7f744a8866b2f5c4744ec8ba9e577ce906e77672e5bad97c",
+      "size_bytes": 14865,
+      "role": "independent acceptance-test verification",
+      "used_for": [
+        "AT-01..AT-16"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-19",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/C_R2_1_INDEPENDENT_REVIEW_REPORT.md",
+      "sha256": "799d9a23965a88d73c3a3a809a84b7b35464849f773b842b65def31b2245a9a0",
+      "size_bytes": 15621,
+      "role": "independent review report",
+      "used_for": [
+        "findings",
+        "conditions"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-20",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/SHA256SUMS.txt",
+      "sha256": "8f74e0c467d5c93e158223fbb1752cb704757ca761cf2c09c27a464eac03dea1",
+      "size_bytes": 1105,
+      "role": "C-R2.1 independent review manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-21",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/STATISTICAL_DESIGN.md",
+      "sha256": "c2ddb5c7825edeea0260d45885a8b16d92d5284868eb5ffe50f5637caa341582",
+      "size_bytes": 12531,
+      "role": "C-R2 parent statistical design",
+      "used_for": [
+        "inherited sections"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-22",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/ENVIRONMENT_ACCEPTANCE_SPEC.md",
+      "sha256": "bd638c6887d85144a39d5fc2246629055ce94059c3df536f2fae18cb5babe836",
+      "size_bytes": 7435,
+      "role": "C-R2 parent environment spec",
+      "used_for": [
+        "inherited ENV-01..ENV-11"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-23",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/TOOL_PROVENANCE_LOCK_SPEC.md",
+      "sha256": "69d4d47300ea433241c7ba3e0c8c231a4d05c471c9457ad0a2612adf93335c87",
+      "size_bytes": 7233,
+      "role": "C-R2 parent provenance spec",
+      "used_for": [
+        "inherited gates"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-24",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/C_R2_AMENDMENT_PROPOSAL.md",
+      "sha256": "46ebd94390e47652554fbd74aa106a4d40d16da0e791fb7075756347d0c1c664",
+      "size_bytes": 31961,
+      "role": "C-R2 amendment proposal",
+      "used_for": [
+        "amendment context"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-25",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/CORPUS_REQUIREMENTS.md",
+      "sha256": "cd836fb5c1f45215044a2c87db0e183f640a18bad5709fa4c70e46be00dbc288",
+      "size_bytes": 7831,
+      "role": "C-R2 corpus requirements",
+      "used_for": [
+        "corpus"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-26",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/INSTRUMENTATION_VALIDATION_SPEC.md",
+      "sha256": "0298c5bdad834eef444f9d56f9688eae3481dffb16b80cf4503ee8f787ba67cc",
+      "size_bytes": 7220,
+      "role": "C-R2 instrumentation validation",
+      "used_for": [
+        "inherited instrumentation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-27",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/AMD_01_TO_10_DISPOSITION.json",
+      "sha256": "cbcd07f471966da0a484547e10e6844a495adec5598ec33155cb117a48dca7c5",
+      "size_bytes": 49171,
+      "role": "C-R2 original dispositions",
+      "used_for": [
+        "amendment disposition"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-28",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/OPEN_DECISIONS_AND_BLOCKERS.json",
+      "sha256": "5b82ea075d85a80274b5ffd31c124ec09296e5d573008096f14f8e94fbb21316",
+      "size_bytes": 10992,
+      "role": "C-R2 original open decisions",
+      "used_for": [
+        "OD/BLK"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-29",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/aggregates/run_001/COLD_WARM.json",
+      "sha256": "d8a3c3a06f662e8d962603521891cfacc6defb3702c220f0245d928ec0cb13c7",
+      "size_bytes": 70765,
+      "role": "preserved run_001 cold table",
+      "used_for": [
+        "F-14"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-30",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/SHA256SUMS.txt",
+      "sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+      "size_bytes": 1141,
+      "role": "C-R2 package manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-31",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/independent_review/SHA256SUMS.txt",
+      "sha256": "f3342996d6c4dbcfb38b2df21cfd943bcc58b67037949e7e8680a46c5c1c0679",
+      "size_bytes": 1079,
+      "role": "C-R2 independent review manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-32",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_review/SHA256SUMS.txt",
+      "sha256": "ea689ff3ce57596e76f751773b10c957dcc0cc8bd6e1df594b91cf2ed86a0187",
+      "size_bytes": 1142,
+      "role": "C-R1 review manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-33",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/SHA256SUMS.txt",
+      "sha256": "15142e5b1065f7904e50d3cfd9b2c3285665087fc0fc4b691541187be3af9e16",
+      "size_bytes": 98066,
+      "role": "Workstream C manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-34",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256",
+      "sha256": "a2eb139b34292ee9ea94b67151a4786da054e5fa0288160a2f6fed9f7d7fbb05",
+      "size_bytes": 1024,
+      "role": "Workstream A manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-35",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256",
+      "sha256": "c40aa91330c5f3176aad9d1821486dec43baaded983b7053737fa35204aa7473",
+      "size_bytes": 33325,
+      "role": "Workstream B manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-36",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+      "sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0",
+      "size_bytes": 569,
+      "role": "pre-execution locks manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    },
+    {
+      "source_id": "SRC-37",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "sha256": "e6d1ff6406525488532761899409bceb747c6ff274bd8139b4d40af2473615b4",
+      "size_bytes": 484,
+      "role": "planning review manifest",
+      "used_for": [
+        "historical preservation"
+      ],
+      "required": true
+    }
+  ],
+  "historical_manifest_preservation": {
+    "manifests_rechecked": 10,
+    "all_match": true,
+    "manifests": [
+      {
+        "name": "C_R2_1_remediation",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/SHA256SUMS.txt",
+        "expected_sha256": "b098d0da21d49845b354ef1c2dccd28ca18169699eaf18f6e9fa1980003f7041",
+        "actual_sha256": "b098d0da21d49845b354ef1c2dccd28ca18169699eaf18f6e9fa1980003f7041",
+        "match": true
+      },
+      {
+        "name": "C_R2_1_independent_review",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/SHA256SUMS.txt",
+        "expected_sha256": "8f74e0c467d5c93e158223fbb1752cb704757ca761cf2c09c27a464eac03dea1",
+        "actual_sha256": "8f74e0c467d5c93e158223fbb1752cb704757ca761cf2c09c27a464eac03dea1",
+        "match": true
+      },
+      {
+        "name": "C_R2_package",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/SHA256SUMS.txt",
+        "expected_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+        "actual_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+        "match": true
+      },
+      {
+        "name": "C_R2_independent_review",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/independent_review/SHA256SUMS.txt",
+        "expected_sha256": "f3342996d6c4dbcfb38b2df21cfd943bcc58b67037949e7e8680a46c5c1c0679",
+        "actual_sha256": "f3342996d6c4dbcfb38b2df21cfd943bcc58b67037949e7e8680a46c5c1c0679",
+        "match": true
+      },
+      {
+        "name": "C_R1_review",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_review/SHA256SUMS.txt",
+        "expected_sha256": "ea689ff3ce57596e76f751773b10c957dcc0cc8bd6e1df594b91cf2ed86a0187",
+        "actual_sha256": "ea689ff3ce57596e76f751773b10c957dcc0cc8bd6e1df594b91cf2ed86a0187",
+        "match": true
+      },
+      {
+        "name": "Workstream_C",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/SHA256SUMS.txt",
+        "expected_sha256": "15142e5b1065f7904e50d3cfd9b2c3285665087fc0fc4b691541187be3af9e16",
+        "actual_sha256": "15142e5b1065f7904e50d3cfd9b2c3285665087fc0fc4b691541187be3af9e16",
+        "match": true
+      },
+      {
+        "name": "Workstream_A",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256",
+        "expected_sha256": "a2eb139b34292ee9ea94b67151a4786da054e5fa0288160a2f6fed9f7d7fbb05",
+        "actual_sha256": "a2eb139b34292ee9ea94b67151a4786da054e5fa0288160a2f6fed9f7d7fbb05",
+        "match": true
+      },
+      {
+        "name": "Workstream_B",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256",
+        "expected_sha256": "c40aa91330c5f3176aad9d1821486dec43baaded983b7053737fa35204aa7473",
+        "actual_sha256": "c40aa91330c5f3176aad9d1821486dec43baaded983b7053737fa35204aa7473",
+        "match": true
+      },
+      {
+        "name": "Pre_execution_locks",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+        "expected_sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0",
+        "actual_sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0",
+        "match": true
+      },
+      {
+        "name": "Planning_review",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256",
+        "expected_sha256": "e6d1ff6406525488532761899409bceb747c6ff274bd8139b4d40af2473615b4",
+        "actual_sha256": "e6d1ff6406525488532761899409bceb747c6ff274bd8139b4d40af2473615b4",
+        "match": true
+      }
+    ],
+    "note": "Coverage anomalies in historical manifests are unchanged and are not hash mismatches; they are recorded in STATIC_VALIDATION_REPORT.json."
+  },
+  "execution_authorization": "NONE"
+}

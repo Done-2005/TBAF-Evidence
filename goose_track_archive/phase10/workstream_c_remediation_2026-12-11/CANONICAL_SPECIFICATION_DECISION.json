@@ -1,0 +1,31 @@
+{
+  "schema": "phase10.workstream_c.remediation.canonical_specification_decision.v1",
+  "record_utc": "2026-12-11T00:00:00Z",
+  "decision_id": "DEC-CAL-SPEC-BASELINE-2026-12-11-A",
+  "status": "SELECTED_TECHNICAL_BASELINE_PENDING_FORMAL_APPROVAL",
+  "authority": "Delegated technical decision-making authority (project owner) - technical selection only",
+  "selected_specification": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+    "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+    "bytes": 16259
+  },
+  "historical_specification_preserved": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md",
+    "sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe",
+    "bytes": 7053,
+    "status": "HISTORICAL_EVIDENCE_PRESERVED_NOT_SELECTED"
+  },
+  "material_difference_report": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/CALIBRATION_SPEC_MATERIAL_DIFFERENCE_2026-12-11/SPECIFICATION_MATERIAL_DIFFERENCE_REPORT.md",
+    "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/CALIBRATION_SPEC_MATERIAL_DIFFERENCE_2026-12-11/MANIFEST.sha256"
+  },
+  "rationale": "Spec B is selected as the technical baseline because it is the exact draft already referenced by current pending formal-approval artifacts and contains explicit run structure/threshold/schema/authorization-gate detail needed for formal review. Selection is documentary/technical baseline only; material differences vs Spec A remain documented and require owner/formal review awareness.",
+  "explicit_limits": [
+    "NOT formal protocol approval",
+    "NOT legal clearance",
+    "NOT human approval from any other required authority",
+    "NOT calibration execution authorization",
+    "NOT QW/OD-05/benchmark/RUN_002/pilot/training/inference authorization"
+  ],
+  "formal_approval_still_required_before_calibration": true
+}

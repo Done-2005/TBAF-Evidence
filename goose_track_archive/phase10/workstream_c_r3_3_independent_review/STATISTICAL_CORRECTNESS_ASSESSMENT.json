@@ -1,0 +1,47 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.statistical_correctness_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "FAIL",
+  "checks": [
+    {
+      "id": "STAT-01",
+      "result": "PASS",
+      "detail": "No p-value winner gate. winner_candidate uses A10 components only; p_value_gate_used False; config rejects p_value_winner_gate=true."
+    },
+    {
+      "id": "STAT-02",
+      "result": "FAIL",
+      "detail": "A10/A6.2 require per-schedule CI excludes 1.0 in same sign. Implementation uses combined pooled CI for ci_excludes_1 and uses all-differences-favorable sign per schedule (not per-schedule CI). Per-schedule CIs are not computed."
+    },
+    {
+      "id": "STAT-03",
+      "result": "PASS",
+      "detail": "Favorable ratio/CI lower threshold >=1.10 enforced on point and CI lower (MME)."
+    },
+    {
+      "id": "STAT-04",
+      "result": "PASS_WITH_AMBIGUITY",
+      "detail": "CV computed over block-level medians per side (not per-pair ratios). ddof=1/max-side/schedule pooling not frozen (AMB-002)."
+    },
+    {
+      "id": "STAT-05",
+      "result": "PASS",
+      "detail": "Schedule A/B both required; missing/incomplete hard-fails."
+    },
+    {
+      "id": "STAT-06",
+      "result": "PASS",
+      "detail": "Secondary context excluded; cold metrics descriptive-only."
+    },
+    {
+      "id": "STAT-07",
+      "result": "PASS",
+      "detail": "Gates required; family completeness checked; no accepted overall winner declared."
+    },
+    {
+      "id": "STAT-08",
+      "result": "PASS_WITH_BLOCK",
+      "detail": "AMB-001 Holm adjusted-p sequence unresolved but explicitly blocked, not fabricated or used as gate."
+    }
+  ]
+}

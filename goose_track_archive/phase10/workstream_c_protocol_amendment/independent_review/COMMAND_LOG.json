@@ -1,0 +1,181 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.command_log.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "COMMAND_LOG.json",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "benchmark_executed": false,
+  "smoke_test_executed": false,
+  "run_002_created": false,
+  "corpora_downloaded": false,
+  "corpora_substituted": false,
+  "packages_modified": false,
+  "source_modified": false,
+  "environment_modified": false,
+  "reviewed_package_modified": false,
+  "historical_evidence_modified": false,
+  "git_or_publication_performed": false,
+  "goose_trained_or_run": false,
+  "workstream_d_or_e_started": false,
+  "working_directory": "C:\\Users\\Done m s\\RTF-V5",
+  "evidence_root": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10",
+  "purpose": "Record the read-only verification and new-artifact operations performed for the C-R2 independent review. This is not a benchmark command log and it does not authorize execution.",
+  "commands": [
+    {
+      "seq": 1,
+      "mode": "READ_ONLY",
+      "operation": "Enumerate the reviewed package",
+      "command": "Get-ChildItem evidence/phase10/workstream_c_protocol_amendment -Recurse",
+      "result": "Package contains 12 manifest-listed files plus the new independent_review directory."
+    },
+    {
+      "seq": 2,
+      "mode": "READ_ONLY",
+      "operation": "Read the controlling original protocol",
+      "command": "Read evidence/phase10/planning/BENCHMARK_PROTOCOL.md",
+      "result": "85-line protocol read; original 30/10 repetition floor, CV rule, fairness rules and preconditions confirmed."
+    },
+    {
+      "seq": 3,
+      "mode": "READ_ONLY",
+      "operation": "Read the original protocol and plan locks",
+      "command": "Read evidence/phase10/planning/pre_execution_locks/BENCHMARK_PROTOCOL_LOCK.json and evidence/phase10/workstream_c/BENCHMARK_PLAN_LOCK.json",
+      "result": "Locked CPU, idle-window, network and tokens/sec rules confirmed; AB/BA schedule and tool hashes confirmed."
+    },
+    {
+      "seq": 4,
+      "mode": "READ_ONLY",
+      "operation": "Read the C-R2 package in full",
+      "command": "Read AMD_01_TO_10_DISPOSITION.json, C_R2_AMENDMENT_PROPOSAL.md, STATISTICAL_DESIGN.md, ENVIRONMENT_ACCEPTANCE_SPEC.md, CORPUS_REQUIREMENTS.md, INSTRUMENTATION_VALIDATION_SPEC.md, TOOL_PROVENANCE_LOCK_SPEC.md, HISTORICAL_COMPARABILITY_ASSESSMENT.md, AMENDMENT_TRACEABILITY_MATRIX.json, OPEN_DECISIONS_AND_BLOCKERS.json, C_R2_READINESS_VERDICT.json, COMMAND_LOG.json",
+      "result": "All ten amendments, acceptance criteria, open decisions, blockers and the author readiness verdict reviewed directly."
+    },
+    {
+      "seq": 5,
+      "mode": "READ_ONLY",
+      "operation": "Read the C-R1 remediation evidence",
+      "command": "Read workstream_c_remediation_review/{PROTOCOL_AMENDMENT_REGISTER,WARM_PROCESS_VARIANCE,CV_FAILURE_ANALYSIS,CONTAMINATION_ANALYSIS,REVIEW_INPUT_VERIFICATION}.json and source analyses",
+      "result": "Confirmed 108/108 warm and 52/64 cold CV failures, eta-squared up to 0.9696, 1.63x/2.43x between-block ratios, 23.004% idle baseline, 88.95 s agent overlap and the C-R1-PF-01 hash discrepancy."
+    },
+    {
+      "seq": 6,
+      "mode": "READ_ONLY_HASH_VERIFICATION",
+      "operation": "Independently verify the C-R2 package manifest",
+      "command": "Python: recompute SHA-256 for every entry of workstream_c_protocol_amendment/SHA256SUMS.txt",
+      "result": "PASS: 12 entries, 12 OK, 0 missing, 0 mismatch. Manifest SHA-256 a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1. Self-excluding."
+    },
+    {
+      "seq": 7,
+      "mode": "READ_ONLY_HASH_VERIFICATION",
+      "operation": "Independently verify the six historical manifests",
+      "command": "Python: recompute SHA-256 for every entry of workstream_c, workstream_a, workstream_b, pre_execution_locks, planning_independent_review and c_r1_review manifests",
+      "result": "PASS: Workstream C 830/830; Workstream A 11/11; Workstream B 326/326; pre-execution locks 6/6; planning independent review 5/5; C-R1 review 12/12. Zero missing and zero mismatched in every set."
+    },
+    {
+      "seq": 8,
+      "mode": "READ_ONLY",
+      "operation": "Cross-check run_001 aggregates and the cold table",
+      "command": "Python: inspect workstream_c/aggregates/run_001/AGGREGATES.json and WORKSTREAM_C_REPORT.md cold table",
+      "result": "Observed cold import ranges RTF 122.4-194.8 ms and NRTF 29.6-45.7 ms, used for finding F-14."
+    },
+    {
+      "seq": 9,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the findings register",
+      "command": "Write independent_review/FINDINGS_REGISTER.json",
+      "result": "16 findings: 9 MAJOR, 4 MODERATE, 2 MINOR, 1 INFO; 13 required before acceptance."
+    },
+    {
+      "seq": 10,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the amendment-by-amendment verdict",
+      "command": "Write independent_review/AMENDMENT_BY_AMENDMENT_VERDICT.json",
+      "result": "2 ACCEPT (AMD-08, AMD-09), 8 ACCEPT_WITH_CONDITIONS, 0 REJECT, 0 INSUFFICIENT_EVIDENCE."
+    },
+    {
+      "seq": 11,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the statistical validity assessment",
+      "command": "Write independent_review/STATISTICAL_VALIDITY_ASSESSMENT.json",
+      "result": "12 dimensions assessed; 5 require revision; between-process variance addressed conceptually with conditions."
+    },
+    {
+      "seq": 12,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the environment control assessment",
+      "command": "Write independent_review/ENVIRONMENT_CONTROL_ASSESSMENT.json",
+      "result": "ENV-01..ENV-11 assessed; gate measurable and reproducible but not fully enforceable (F-08, F-09, F-10)."
+    },
+    {
+      "seq": 13,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the corpus and instrumentation assessment",
+      "command": "Write independent_review/CORPUS_AND_INSTRUMENTATION_ASSESSMENT.json",
+      "result": "Corpus provenance/licensing/hash regime sound; longform predicate inconsistent (F-13); instrumentation separation needs tightening (F-11)."
+    },
+    {
+      "seq": 14,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the tool provenance assessment",
+      "command": "Write independent_review/TOOL_PROVENANCE_ASSESSMENT.json",
+      "result": "AMD-10 correct prospective closure of C-R1-PF-01; analysis-script window gap (F-12)."
+    },
+    {
+      "seq": 15,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the historical comparability verdict",
+      "command": "Write independent_review/HISTORICAL_COMPARABILITY_VERDICT.json",
+      "result": "Preservation decisions P-01..P-03 verified; comparability partition preserved; minor cold-range correction (F-14)."
+    },
+    {
+      "seq": 16,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the blocker disposition",
+      "command": "Write independent_review/BLOCKER_DISPOSITION.json",
+      "result": "BLK-01/02/03/05 are execution-readiness blockers; BLK-06 approval blocker now REVIEW_PERFORMED_REVISION_REQUIRED; OD-05 and OD-08 reclassified as lock-readiness blockers (F-06)."
+    },
+    {
+      "seq": 17,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the independent review verdict",
+      "command": "Write independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "result": "Verdict C_R2_REVISION_REQUIRED; execution authorization NONE."
+    },
+    {
+      "seq": 18,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write the independent review report",
+      "command": "Write independent_review/C_R2_INDEPENDENT_REVIEW_REPORT.md",
+      "result": "Full narrative report with verified facts, amendment verdicts, dimension reviews, blockers and mandatory corrections."
+    },
+    {
+      "seq": 19,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Write this command log",
+      "command": "Write independent_review/COMMAND_LOG.json",
+      "result": "Read-only and new-artifact operations recorded; no benchmark, download, modification, Git operation or publication."
+    },
+    {
+      "seq": 20,
+      "mode": "VALIDATION",
+      "operation": "Validate every review JSON artifact",
+      "command": "Python: json.load each *.json in independent_review/ and assert parse success",
+      "result": "PERFORMED during finalization; any parse failure would have blocked manifest generation."
+    },
+    {
+      "seq": 21,
+      "mode": "NEW_REVIEW_ARTIFACT",
+      "operation": "Generate the self-excluding review manifest",
+      "command": "Python: compute SHA-256 for the eleven review artifacts and write independent_review/SHA256SUMS.txt, excluding the manifest itself",
+      "result": "PERFORMED during finalization; the manifest covers 11 artifacts and does not list itself."
+    },
+    {
+      "seq": 22,
+      "mode": "READ_ONLY_HASH_VERIFICATION",
+      "operation": "Verify the review manifest",
+      "command": "Python: recompute SHA-256 for every entry of independent_review/SHA256SUMS.txt",
+      "result": "PERFORMED during finalization; expected 11 entries, 11 OK, 0 missing, 0 mismatch."
+    }
+  ],
+  "boundary_statement": "No benchmark, smoke test, corpus download or substitution, package/source/environment change, Workstream D/E start, Goose training or inference, Git operation or publication was performed. The reviewed package and all historical evidence remain byte-identical. This review does not authorize execution."
+}

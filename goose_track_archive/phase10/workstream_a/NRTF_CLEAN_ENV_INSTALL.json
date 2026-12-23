@@ -1,0 +1,84 @@
+{
+  "generated": "2026-12-04T21:43:01.285431+05:30",
+  "artifact_id": "nrtf_cleanroom_wheel",
+  "artifact_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001\\dist\\nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+  "artifact_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+  "venv": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom",
+  "python_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+  "install_command": "python -m pip install --disable-pip-version-check --no-input <local wheel>",
+  "install_exit_code": 0,
+  "pip_freeze": [
+    "nrtf-aww-cleanroom-prototype @ file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl#sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+  ],
+  "pip_show": {
+    "Name": "nrtf-aww-cleanroom-prototype",
+    "Version": "0.1.0",
+    "Location": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages"
+  },
+  "import_provenance": {
+    "cwd": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+    "sys_path_first8": [
+      "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312",
+      "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom",
+      "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages"
+    ],
+    "nrtf_aww_cleanroom.__file__": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+    "nrtf_aww_cleanroom.__version__": "0.1.0",
+    "distribution_name": "nrtf-aww-cleanroom-prototype",
+    "distribution_version": "0.1.0",
+    "direct_url_hash_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+    "tokenizer_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\tokenizer.py"
+  },
+  "contamination_checks": {
+    "module_under_venv_site_packages": true,
+    "module_not_repo_source": true,
+    "no_aww_package_installed": true,
+    "no_rtf_package_installed_in_nrtf_venv": true,
+    "direct_url_points_to_selected_wheel": true
+  },
+  "smoke_probe": {
+    "status": "PASS_MINIMAL_NONBENCHMARK",
+    "fit_corpus": [
+      "Hello world 123",
+      "hello world",
+      "tokenizer test"
+    ],
+    "encode_input": "Hello world 123",
+    "encode_output": [
+      4,
+      8,
+      3,
+      2
+    ],
+    "decode_output": "Hello world 123",
+    "vocab_size": 9,
+    "determinism_same_process": true
+  },
+  "interface_identity": {
+    "tokenizer_class": "nrtf_aww_cleanroom.tokenizer.AwwCleanroomTokenizer",
+    "config_class": "nrtf_aww_cleanroom.tokenizer.AwwTokenizerConfig",
+    "config_default": {
+      "unknown_policy": "unk",
+      "normalization": "NFC"
+    },
+    "methods_observed": [
+      "decode",
+      "encode",
+      "fit",
+      "from_dict",
+      "id_to_token",
+      "load",
+      "normalize",
+      "save",
+      "to_dict",
+      "token_to_id",
+      "vocab_size"
+    ],
+    "contract_note": "Clean-room AWW tokenizer with explicit fit/encode/decode and vocab operations; roundtrip observed on minimal fitted corpus."
+  }
+}

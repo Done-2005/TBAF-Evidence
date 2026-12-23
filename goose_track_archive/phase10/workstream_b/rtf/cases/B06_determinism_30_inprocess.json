@@ -1,0 +1,10 @@
+{
+  "case_id": "B06_determinism_30_inprocess",
+  "category": "B-06",
+  "op": "determinism_inprocess",
+  "input": {
+    "kind": "literal",
+    "text": "the robot finds a cup."
+  },
+  "note": "30 in-process repeats"
+}

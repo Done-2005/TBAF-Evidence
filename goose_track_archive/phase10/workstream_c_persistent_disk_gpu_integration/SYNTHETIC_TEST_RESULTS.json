@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "execution_scope": "deterministic synthetic/mock tests only",
+  "new_integration_tests": {
+    "passed": 7,
+    "failed": 0,
+    "errors": 0
+  },
+  "targeted_with_existing_windows_collectors": {
+    "passed": 20,
+    "failed": 0,
+    "errors": 0
+  },
+  "established_workstream_c_regression_plus_new_integration": {
+    "passed": 133,
+    "failed": 0,
+    "errors": 0
+  },
+  "tests": [
+    "persistent disk initialization then separate read/write/utilization response",
+    "persistent disk failure remains ERROR without zero",
+    "GPU OK payload conversion through responder handler",
+    "GPU UNAVAILABLE and ERROR preservation",
+    "responder ERROR payload mapping",
+    "backend disk UNAVAILABLE preservation",
+    "existing Windows collector semantics and malformed/timeout tests"
+  ],
+  "live_execution": false,
+  "nvidia_smi_executed": false,
+  "pdh_executed": false
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "phase10.workstream_c.instrumentation_quiet_window_readiness.implementation_scope.v1",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "r39_ir_002": "CLOSED_BOUNDED_WITH_DISCLOSED_RESIDUAL_LIMITATIONS (not reopened)",
+  "can_support_without_source_change": false,
+  "reason": "Existing run_002_impl provides drift evaluation only (run002_drift.py) and default-deny runner; no sampler/calibration/capture/logging implementation exists.",
+  "minimum_implementation_if_authorized": {
+    "new_files": [
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_monitoring.py (or monitoring/ package) \u2014 sample collectors + monotonic scheduler + JSONL writer",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_calibration.py \u2014 timer jitter/resolution capture routine (design per TIMING_CALIBRATION_DESIGN.md)",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring.py \u2014 synthetic/unit tests (mocked collectors; no real monitoring)"
+    ],
+    "files_to_modify_if_authorized": [
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_runner.py \u2014 add explicit monitoring/calibration subcommands that are default-deny unless separately authorized mode flags are passed; no --execute behavior change",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py \u2014 optional schema-validated config block for monitoring bindings ONLY if protocol-owner approves numeric bindings; otherwise keep pending markers"
+    ],
+    "no_change_files": [
+      "run002_drift.py (reuse as evaluator; do not alter semantics)",
+      "run002_analysis.py",
+      "run002_stats.py",
+      "run002_report.py"
+    ],
+    "api_schema_changes": [
+      "New monitoring sample JSONL schema (phase10.workstream_c.monitoring.sample.v1) \u2014 additive evidence format, not analysis input schema change.",
+      "New calibration/quiet-window record instances conforming to existing preflight schemas.",
+      "Possible runner CLI subcommands: `monitor --config ... --dry-run-validate` / `calibrate-timer --dry-run` style; must default-deny and produce no pass claim without approved criteria."
+    ],
+    "tests_required": [
+      "Unit: collector status mapping (OK/UNAVAILABLE/ERROR) does not coerce unavailable to zero.",
+      "Unit: monotonic tick delta computation and missing-sample handling.",
+      "Unit: JSONL writer/manifest hash correctness (synthetic).",
+      "Unit: mapping to run002_drift.sustained_above_threshold input shape (synthetic).",
+      "Unit: runner refuses unauthorized monitoring/calibration execution modes.",
+      "Regression: existing C-R3.9/C-R3.8/C-R3.3/C-R3.4 tests remain passing."
+    ],
+    "backward_compatibility_risks": [
+      "Runner CLI extension could confuse operators if not explicit; mitigate with default-deny and separate subcommands.",
+      "Config schema extension could break strict unknown-key validation; mitigate with explicit versioned optional block and tests.",
+      "Windows-specific collectors may be unavailable on other OS; mitigate with UNAVAILABLE status, not errors-as-zero."
+    ],
+    "protocol_preservation_controls": [
+      "No change to A7/CV-A/gate/Holm removal/descriptive-only/default-deny execution semantics.",
+      "No numeric thresholds/bindings added without protocol-owner-approved evidence.",
+      "No automatic pass/fail when criteria undefined (BLOCKED).",
+      "R39-IR-002 remains closed; no reopening."
+    ]
+  },
+  "external_dependencies": {
+    "install_required": false,
+    "preferred_existing": [
+      "python stdlib (time, json, hashlib, subprocess, platform, os, ctypes, datetime)",
+      "Windows PowerShell/Get-CimInstance/typeperf/Get-Counter",
+      "nvidia-smi if present (unverified)"
+    ],
+    "not_assumed_installed": [
+      "psutil",
+      "pynvml",
+      "GPUtil",
+      "wmi"
+    ]
+  },
+  "decision": "IMPLEMENTATION_REQUIRED_BUT_NOT_AUTHORIZED_IN_THIS_TASK"
+}

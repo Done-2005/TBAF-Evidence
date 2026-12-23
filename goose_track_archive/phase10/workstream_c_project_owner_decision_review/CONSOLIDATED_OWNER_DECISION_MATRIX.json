@@ -1,0 +1,212 @@
+{
+  "record_utc": "2026-12-11T01:31:55.095885Z",
+  "schema": "phase10.workstream_c.project_owner_decision_review.consolidated_owner_decision_matrix.v1",
+  "authority_note": "No approvals granted by assistant. Protocol approval != execution authorization.",
+  "groups": [
+    {
+      "group": "CAL_PROTOCOL_DECISIONS",
+      "items": [
+        {
+          "id": "DEC-CAL-001",
+          "name": "calibration_repetitions_and_sample_count",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        },
+        {
+          "id": "DEC-CAL-002",
+          "name": "sampling_interval_and_calibration_duration",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        },
+        {
+          "id": "DEC-CAL-003",
+          "name": "clock_resolution_and_monotonic_consistency",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        },
+        {
+          "id": "DEC-CAL-004",
+          "name": "scheduling_jitter_measurements_and_summary_statistics",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        },
+        {
+          "id": "DEC-CAL-005",
+          "name": "sampling_overhead_measurement",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        },
+        {
+          "id": "DEC-CAL-006",
+          "name": "missing_sample_and_timing_gap_handling_calibration",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        },
+        {
+          "id": "DEC-CAL-007",
+          "name": "calibration_pass_fail_criteria",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        },
+        {
+          "id": "DEC-CAL-008",
+          "name": "calibration_invalidation_conditions",
+          "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+          "required_decision_maker": "Authorized protocol owner / project owner (human)",
+          "evidence_required": "CAL decision sheet + protocol owner decision register + calibration spec + post-smoke/readiness evidence",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS (technical recommendation only; not approval)",
+          "exact_closure_condition": "Explicit owner approval record for this decision (or reject/defer)",
+          "downstream_dependency": "CAL-EXEC-SPEC approval; then CAL-LIVE-AUTH possible only after all prerequisites"
+        }
+      ]
+    },
+    {
+      "group": "CAL_EXECUTION_SPEC_APPROVAL",
+      "items": [
+        {
+          "id": "CAL-EXEC-SPEC",
+          "name": "Bounded calibration execution specification approval",
+          "current_status": "DRAFT_NOT_APPROVED",
+          "required_decision_maker": "Authorized project owner",
+          "evidence_required": "BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md + CAL decisions + stop conditions + budget proposal",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS after CAL-001..008 decided",
+          "exact_closure_condition": "Explicit approval record referencing spec hash/version",
+          "downstream_dependency": "CAL-LIVE-AUTH"
+        }
+      ]
+    },
+    {
+      "group": "RUNTIME_FREEZE_OR_ACCEPTED_RISK",
+      "items": [
+        {
+          "id": "RUNTIME-FREEZE",
+          "name": "Runtime freeze or accepted-risk decision",
+          "current_status": "CAPTURED_PENDING_REVIEW_NOT_FROZEN_NOT_APPROVED",
+          "required_decision_maker": "Authorized project owner / human reviewer (maintainer input)",
+          "evidence_required": "RUNTIME_FREEZE_EVIDENCE_GAP_REPORT.md + RUNTIME_FREEZE_RECORD.json",
+          "recommended_disposition": "DEFER until Choice A or B explicitly selected and recorded",
+          "exact_closure_condition": "Approved freeze record OR explicit accepted-risk record enumerating missing lockfile/image/pkg hashes/CUDA/thermal/microcode gaps",
+          "downstream_dependency": "CAL-LIVE-AUTH confidence / final prelaunch bindings"
+        }
+      ]
+    },
+    {
+      "group": "CORPUS_LEGAL_PROVENANCE_FREEZE",
+      "items": [
+        {
+          "id": "CORPUS-PROVENANCE",
+          "name": "Corpus provenance/authorship confirmation",
+          "current_status": "PENDING",
+          "required_decision_maker": "Project owner / legal reviewer",
+          "evidence_required": "CORPUS_PROVENANCE_AND_LEGAL_REVIEW.md + corpus/manifest hashes",
+          "recommended_disposition": "DEFER pending human/legal review",
+          "exact_closure_condition": "Written provenance/authorship confirmation",
+          "downstream_dependency": "Corpus freeze/use decisions"
+        },
+        {
+          "id": "CORPUS-LICENSE-USE",
+          "name": "License/permission-to-use determination",
+          "current_status": "PENDING",
+          "required_decision_maker": "Legal reviewer / project owner",
+          "evidence_required": "Corpus provenance/legal sheet",
+          "recommended_disposition": "DEFER pending legal review",
+          "exact_closure_condition": "Written license/permission determination",
+          "downstream_dependency": "Final prelaunch bindings / any authorized use"
+        },
+        {
+          "id": "CORPUS-REDISTRIBUTION",
+          "name": "Redistribution/publication decision",
+          "current_status": "PENDING",
+          "required_decision_maker": "Legal reviewer / project owner",
+          "evidence_required": "Corpus provenance/legal sheet",
+          "recommended_disposition": "DEFER pending legal review",
+          "exact_closure_condition": "Written allow/deny/conditions decision",
+          "downstream_dependency": "Publication/redistribution only"
+        },
+        {
+          "id": "CORPUS-FREEZE-OWNER",
+          "name": "Corpus freeze/change-control owner",
+          "current_status": "MISSING",
+          "required_decision_maker": "Project owner",
+          "evidence_required": "Corpus identity evidence + owner assignment",
+          "recommended_disposition": "DEFER pending owner assignment",
+          "exact_closure_condition": "Written freeze/change-control owner record",
+          "downstream_dependency": "Final prelaunch bindings"
+        }
+      ]
+    },
+    {
+      "group": "FINAL_PRELAUNCH_BINDINGS",
+      "items": [
+        {
+          "id": "FINAL-PRELAUNCH-BINDINGS",
+          "name": "Final prelaunch binding approval",
+          "current_status": "MISSING",
+          "required_decision_maker": "Authorized project owner",
+          "evidence_required": "FINAL_PRELAUNCH_BINDING_REGISTER.json + runtime/corpus/CAL/OD-05/budget decisions",
+          "recommended_disposition": "DEFER until dependencies resolved",
+          "exact_closure_condition": "Approved final prelaunch bindings record",
+          "downstream_dependency": "Pilot/RUN_002 authorization review"
+        }
+      ]
+    },
+    {
+      "group": "RESOURCE_EXECUTION_BUDGET",
+      "items": [
+        {
+          "id": "CAL-BUDGET",
+          "name": "Resource/execution budget approval",
+          "current_state": "PROPOSED_NOT_APPROVED",
+          "required_decision_maker": "Authorized project owner",
+          "evidence_required": "CALIBRATION_RESOURCE_BUDGET_PROPOSAL.md + machine evidence + CAL spec",
+          "recommended_disposition": "APPROVE_WITH_CONDITIONS after CAL decisions reviewed",
+          "exact_closure_condition": "Explicit budget approval record",
+          "downstream_dependency": "CAL-LIVE-AUTH"
+        }
+      ]
+    },
+    {
+      "group": "BOUNDED_LIVE_CALIBRATION_AUTHORIZATION",
+      "items": [
+        {
+          "id": "CAL-LIVE-AUTH",
+          "name": "Separate bounded live-calibration authorization",
+          "current_state": "MISSING_NOT_AUTHORIZED",
+          "required_decision_maker": "Authorized project owner",
+          "evidence_required": "Approved CAL-001..008 + approved spec + runtime decision + corpus decisions as applicable + budget approval + binding decision + authorization template completed",
+          "recommended_disposition": "DEFER/BLOCKED until prerequisites satisfied",
+          "exact_closure_condition": "Explicit written authorization for specific bounded run (machine/scope/window/operator/stop authority/evidence destination)",
+          "downstream_dependency": "Only bounded calibration execution; does NOT authorize QW/OD-05/benchmark/RUN_002/pilot/training/inference/Workstream D/E"
+        }
+      ]
+    }
+  ]
+}

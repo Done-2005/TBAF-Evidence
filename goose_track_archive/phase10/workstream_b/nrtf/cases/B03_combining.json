@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_combining",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "é ñ ä ô ü"
+  },
+  "note": ""
+}

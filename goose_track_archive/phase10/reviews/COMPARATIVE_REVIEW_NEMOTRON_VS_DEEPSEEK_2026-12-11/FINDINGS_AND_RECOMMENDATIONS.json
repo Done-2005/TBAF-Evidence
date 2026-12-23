@@ -1,0 +1,97 @@
+{
+  "schema": "phase10.independent_model_review.comparative_findings.v1",
+  "generated_utc": "2026-12-11T03:02:17.516170Z",
+  "verdict": "COMPARATIVE_REVIEW_PARTIAL",
+  "status_note": "Comparative analysis completed from recovered/original transcripts; partial because Nemotron original standalone package was missing (DB-recovered), evidence/question wording differed, and neither review is controlled validation.",
+  "strongest_evidence_supported_findings": [
+    {
+      "id": "F-001",
+      "finding": "Both reviewers agree the project has no authorized/executed calibration, QW, OD-05 measurement, benchmark, RUN_002, pilot, training, or inference, and remains unproven empirically.",
+      "support": [
+        "Nemotron Q1/Q5/Q12",
+        "DeepSeek Q1/Q5/Q12",
+        "Supplied controlling lock/register status fields cited by both"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "F-002",
+      "finding": "Both reviewers agree legal/provenance/redistribution/freeze-owner clearance and runtime freeze/reproducibility evidence are unresolved blockers for any execution claim.",
+      "support": [
+        "Nemotron Q3/Q7/Q8",
+        "DeepSeek Q3/Q5/Q7/Q8/Q9"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "F-003",
+      "finding": "Both reviewers agree governance/documentation volume currently exceeds empirical research evidence and should not be mistaken for progress.",
+      "support": [
+        "Nemotron Q6/Q11",
+        "DeepSeek Q6/Q7/Q11/Q12"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "F-004",
+      "finding": "Benchmark-method assessment diverges due to evidence exposure: Nemotron (no lock-extract method details) called method underspecified; DeepSeek (with lock extract) called it defensible on paper but unvalidated. The disagreement is not a controlled quality signal.",
+      "support": [
+        "Nemotron Q4",
+        "DeepSeek Q2/Q4",
+        "Prompt/package difference recorded in metadata"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "F-005",
+      "finding": "DeepSeek identified concrete artifact-binding risks (two calibration spec hashes; two run002_drift.py versions; register terminology inconsistency) that Nemotron did not mention. These are advisory and require project confirmation but are plausible governance risks.",
+      "support": [
+        "DeepSeek Q11",
+        "DeepSeek evidence-limitations/verification notes"
+      ],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "R-001",
+      "priority": "P0",
+      "recommendation": "Do not treat either review as approval/authorization. Keep all execution states unchanged (no calibration/QW/OD-05/benchmark/RUN_002/pilot/training/inference/Workstream D/E).",
+      "type": "governance"
+    },
+    {
+      "id": "R-002",
+      "priority": "P0",
+      "recommendation": "Resolve artifact-binding ambiguity before any future authorized bounded calibration: bind one canonical calibration spec hash/version and one canonical run002_drift.py path/hash; reconcile register terminology for legal items.",
+      "type": "governance/technical"
+    },
+    {
+      "id": "R-003",
+      "priority": "P1",
+      "recommendation": "If project continues, complete minimum scientific/legal gates first (formal approvals, legal/provenance clearance, runtime freeze/accepted-risk with hashes, OD-05, instrumentation calibration, quiet window, pilot variance/budget, explicit bounded authorization).",
+      "type": "program"
+    },
+    {
+      "id": "R-004",
+      "priority": "P1",
+      "recommendation": "Prefer one bounded calibration + one confirmatory benchmark evidence path over additional governance documents; use synthetic estimator dry-run where allowed to validate A7/CV-A plumbing before live execution.",
+      "type": "technical"
+    },
+    {
+      "id": "R-005",
+      "priority": "P2",
+      "recommendation": "If approvals/legal clearance cannot be timeboxed, descope to a methods-only publication package; do not expand to Workstream D/E.",
+      "type": "strategy"
+    }
+  ],
+  "not_authorized": [
+    "Calibration execution",
+    "QW execution",
+    "OD-05 measurement execution",
+    "RUN_002 execution",
+    "Pilot execution",
+    "Training/inference",
+    "Workstream D/E start",
+    "Project phase change/approval"
+  ]
+}

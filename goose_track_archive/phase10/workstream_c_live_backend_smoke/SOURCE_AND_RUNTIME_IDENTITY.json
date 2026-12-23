@@ -1,0 +1,43 @@
+{
+  "expected_hashes": {
+    "final_remediation_manifest": "ba847a91a372c4e0f455cca2eeb7406c3d777101b97f1146dff70e36a67607f1",
+    "independent_review_manifest": "abb9c60693cc4b5ce8119f4adf92c1aa2f119398a1a56769def0872255a04283",
+    "controlling_lock": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "drift": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+  },
+  "observed_hashes": {
+    "final_remediation_manifest": "ba847a91a372c4e0f455cca2eeb7406c3d777101b97f1146dff70e36a67607f1",
+    "independent_review_manifest": "abb9c60693cc4b5ce8119f4adf92c1aa2f119398a1a56769def0872255a04283",
+    "controlling_lock": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "run002_drift.py": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+  },
+  "all_expected_match": true,
+  "source_hashes": {
+    "run002_persistent_collectors.py": "2d93a30472d0dabba4bfb5432a0cf332560297f1627e644e0b97eb58ea23e162",
+    "run002_collector_coordinator.py": "8aec54ce08d3f6cb00f555c7da7d88f8452a1829e502fe3d1bb8d0d58f4a23a2",
+    "run002_persistent_windows_backend.py": "9d556ec25ebdb1be640191f56bae1d5ec14dd4f8a4ac48c850ad3c26dfd2c9ce",
+    "run002_windows_persistent_responder.py": "8d39bfb4a2e95e679cdfbcd08e57727a66b59595e7d53d61647abfe48ee08e0a",
+    "run002_drift.py": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+  },
+  "source_changes_required": false,
+  "historical_packages_modified": false,
+  "commands": [
+    "Get-FileHash -Algorithm SHA256 <final remediation IMPLEMENTATION_MANIFEST.sha256, independent review REVIEW_MANIFEST.sha256, controlling C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json, run002_drift.py>",
+    "python C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\run_live.py",
+    "python C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\scheduler_live2.py",
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_final_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_optimization.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py",
+    "PowerShell Get-Process checks for all tracked responder PIDs after cleanup"
+  ],
+  "runtime": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "host": "MSI",
+  "started_utc": "2026-12-11T00:09:02.890001Z",
+  "started_local": "2026-12-11T05:39:02.890001+05:30",
+  "ended_utc": "2026-12-11T00:09:08.162854Z",
+  "ended_local": "2026-12-11T05:39:08.162854+05:30",
+  "resource_note": "No package/environment/driver/CUDA changes; GPU only read-only nvidia-smi query."
+}

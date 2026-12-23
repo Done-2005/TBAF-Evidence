@@ -1,0 +1,45 @@
+{
+  "generated": "2026-12-04T07:38:14.654906+05:30",
+  "datasets": [
+    {
+      "id": "stage_d_synth_research_corpus_v1",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus.json",
+      "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "type": "synthetic_research_corpus",
+      "n_docs": 360,
+      "splits": {
+        "train": 251,
+        "val": 54,
+        "test": 55
+      },
+      "approved": true,
+      "status": "preserved_original"
+    },
+    {
+      "id": "nrtf_encoded_interchange",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/nrtf_encoded.json",
+      "sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+      "type": "tokenizer_interchange",
+      "approved": true,
+      "status": "preserved_original"
+    },
+    {
+      "id": "rtf_encoded_interchange",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/rtf_encoded.json",
+      "sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "type": "tokenizer_interchange",
+      "approved": true,
+      "status": "preserved_original"
+    }
+  ],
+  "adequacy": {
+    "suite1_correctness_robustness": "PARTIAL - corpus usable for deterministic adapter checks, but inadequate alone for broad multilingual/natural-language robustness claims; crafted local stress cases required",
+    "suite2_efficiency_representation": "PARTIAL - usable for controlled representation/throughput baselines on same source docs; scaling tiers require versioned derived inputs",
+    "suite3_model_behavior": "PARTIAL - adequate for controlled synthetic pipeline behavior only; not adequate for natural-language/domain-shift/semantic generation claims"
+  },
+  "external_data": {
+    "downloaded": false,
+    "approved_external_datasets": [],
+    "gap": "No approved natural-language/domain-shift dataset available in workspace; external download requires approval."
+  }
+}

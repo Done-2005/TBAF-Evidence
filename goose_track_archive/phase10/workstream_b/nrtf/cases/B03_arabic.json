@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_arabic",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "مرحبا بالعالم"
+  },
+  "note": ""
+}

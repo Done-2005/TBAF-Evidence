@@ -1,0 +1,138 @@
+{
+  "generated": "2026-12-04T07:42:18+0530",
+  "meta": {
+    "adapter": "rtf_frozen_canonical",
+    "package": "relational_token_framework",
+    "version": "0.2.2-rc1",
+    "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "warmup": 2,
+    "reps": 7,
+    "n_docs": 360,
+    "fit_seconds": 0.006395600000359991
+  },
+  "representation": {
+    "vocab_size": 37,
+    "total_docs": 360,
+    "total_tokens": 9646,
+    "total_words": 2941,
+    "total_chars": 13191,
+    "total_utf8_bytes": 13191,
+    "tokens_per_doc": 26.794444444444444,
+    "tokens_per_word": 3.2798367902074124,
+    "tokens_per_char": 0.7312561595026912,
+    "tokens_per_utf8_byte": 0.7312561595026912,
+    "chars_per_token": 1.3675098486419242,
+    "bytes_per_token": 1.3675098486419242,
+    "seq_len_mean": 26.794444444444444,
+    "seq_len_median": 22.0,
+    "seq_len_p50": 22.0,
+    "seq_len_p90": 34.0,
+    "seq_len_p95": 34.0,
+    "seq_len_p99": 34.0,
+    "seq_len_max": 34,
+    "seq_len_min": 20,
+    "vocab_utilization_observed_on_corpus": 0.918918918918919
+  },
+  "performance": {
+    "encode": {
+      "per_doc_seconds_mean": 5.395e-05,
+      "per_doc_p50": 3.85e-05,
+      "per_doc_p95": 0.00013012000000000006,
+      "per_doc_p99": 0.00030744699999999954,
+      "batch_seconds_mean": 0.019645871428571427,
+      "docs_per_sec": 18324.460755476797,
+      "chars_per_sec": 671438.7828485956,
+      "utf8_bytes_per_sec": 671438.7828485956,
+      "tokens_per_sec": 490993.74568702554
+    },
+    "decode": {
+      "per_doc_seconds_mean": 4.175039682539682e-06,
+      "per_doc_p50": 3.7e-06,
+      "per_doc_p95": 5.2e-06,
+      "per_doc_p99": 5.5e-06,
+      "batch_seconds_mean": 0.0015777,
+      "docs_per_sec": 228180.26240730178,
+      "chars_per_sec": 8360905.1150408825,
+      "utf8_bytes_per_sec": 8360905.1150408825,
+      "tokens_per_sec": 6113963.364391202
+    },
+    "cold_start": {
+      "samples_seconds": [
+        0.006270000000313303,
+        0.006021900000177993,
+        0.005945299999893905
+      ],
+      "mean_seconds": 0.006079066666795067,
+      "note": "Cold start measured as fresh adapter fit + encode 20 docs in same process; process-level cold start not isolated."
+    }
+  },
+  "resources": {
+    "process_memory_windows": {
+      "PeakWorkingSetSize": 25018368,
+      "WorkingSetSize": 25018368,
+      "PeakPagefileUsage": 15986688,
+      "PagefileUsage": 15986688
+    },
+    "cpu_utilization": "UNAVAILABLE - psutil not installed; no reliable per-process CPU sampling in harness",
+    "process_overhead": "UNAVAILABLE - not isolated",
+    "serialization": {
+      "saved": true,
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\results\\_snapshots\\rtf_frozen_canonical_snapshot.bin",
+      "bytes": 143213
+    }
+  },
+  "scaling": [
+    {
+      "target_chars": 64,
+      "actual_chars": 64,
+      "actual_utf8_bytes": 64,
+      "n_tokens": 38,
+      "encode_seconds_mean": 3.73e-05,
+      "encode_seconds_p95": 3.938e-05,
+      "tokens_per_char": 0.59375
+    },
+    {
+      "target_chars": 256,
+      "actual_chars": 256,
+      "actual_utf8_bytes": 256,
+      "n_tokens": 128,
+      "encode_seconds_mean": 0.00012488,
+      "encode_seconds_p95": 0.00013338,
+      "tokens_per_char": 0.5
+    },
+    {
+      "target_chars": 1024,
+      "actual_chars": 1024,
+      "actual_utf8_bytes": 1024,
+      "n_tokens": 512,
+      "encode_seconds_mean": 0.00047768,
+      "encode_seconds_p95": 0.00048384000000000003,
+      "tokens_per_char": 0.5
+    },
+    {
+      "target_chars": 4096,
+      "actual_chars": 4096,
+      "actual_utf8_bytes": 4096,
+      "n_tokens": 2054,
+      "encode_seconds_mean": 0.00152254,
+      "encode_seconds_p95": 0.00154664,
+      "tokens_per_char": 0.50146484375
+    },
+    {
+      "target_chars": 16384,
+      "actual_chars": 16384,
+      "actual_utf8_bytes": 16384,
+      "n_tokens": 8180,
+      "encode_seconds_mean": 0.0056245999999999996,
+      "encode_seconds_p95": 0.00612554,
+      "tokens_per_char": 0.499267578125
+    }
+  ],
+  "notes": [
+    "Timing includes Python adapter call overhead; not pure native tokenizer kernel timing.",
+    "Peak memory is process-level Windows counters, not allocator-isolated tokenizer-only RSS.",
+    "Scaling uses locally derived repeated corpus text; synthetic/derived, not natural language."
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "record_utc": "2026-12-11T01:21:55.809430Z",
+  "schema": "phase10.workstream_c.calibration_decision_package.blocker_register.v1",
+  "status": "COMPLETE_WITH_BLOCKERS",
+  "blockers": [
+    {
+      "id": "BLK-CAL-DECISIONS-APPROVAL",
+      "status": "OPEN",
+      "category": "decision",
+      "summary": "CAL-001..CAL-008 are proposals only; no explicit protocol-owner approval record exists.",
+      "blocks": [
+        "calibration execution authorization"
+      ]
+    },
+    {
+      "id": "BLK-CAL-SPEC-APPROVAL",
+      "status": "OPEN",
+      "category": "decision",
+      "summary": "Bounded calibration execution specification (this package) is not approved.",
+      "blocks": [
+        "calibration execution authorization"
+      ]
+    },
+    {
+      "id": "BLK-CAL-AUTH",
+      "status": "OPEN",
+      "category": "authorization",
+      "summary": "No explicit live calibration authorization issued.",
+      "blocks": [
+        "any live calibration/CAL-005/CAL-007 execution"
+      ]
+    },
+    {
+      "id": "BLK-INSTRUMENTATION-CAL",
+      "status": "OPEN",
+      "category": "technical_measurement",
+      "summary": "No live calibration evidence captured (CAL-005/CAL-007 not performed).",
+      "blocks": [
+        "quiet-window readiness",
+        "final prelaunch bindings"
+      ]
+    },
+    {
+      "id": "BLK-QUIET-WINDOW",
+      "status": "OPEN",
+      "category": "technical_measurement",
+      "summary": "No quiet-window capture; QW decisions unapproved.",
+      "blocks": [
+        "final prelaunch bindings"
+      ]
+    },
+    {
+      "id": "BLK-OD05",
+      "status": "OPEN",
+      "category": "technical_measurement",
+      "summary": "OD-05 probe_interval_n/r_max/wall_time_cap_s UNSET; no numeric values.",
+      "blocks": [
+        "final prelaunch bindings",
+        "pilot/RUN_002 review"
+      ]
+    },
+    {
+      "id": "BLK-RUNTIME-HASHES",
+      "status": "PARTIALLY_EVIDENCED_STILL_BLOCKED",
+      "category": "technical/legal-admin readiness",
+      "summary": "Runtime identity captured but freeze/reproducibility not approved/complete.",
+      "blocks": [
+        "calibration validity confidence",
+        "freeze approval"
+      ]
+    },
+    {
+      "id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "status": "TECHNICAL_IDENTITY_VERIFIED_LEGAL_CLEARANCE_PENDING",
+      "category": "legal_admin",
+      "summary": "Corpus technical identity verified; legal/use/redistribution clearance and freeze ownership pending.",
+      "blocks": [
+        "authorized use/freeze"
+      ]
+    },
+    {
+      "id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "status": "OPEN",
+      "category": "admin",
+      "summary": "Final approved prelaunch bindings incomplete.",
+      "blocks": [
+        "pilot/RUN_002 authorization review"
+      ]
+    },
+    {
+      "id": "BLK-PILOT-BUDGET",
+      "status": "OPEN",
+      "category": "admin",
+      "summary": "Pilot variance/budget not approved.",
+      "blocks": [
+        "pilot authorization review"
+      ]
+    },
+    {
+      "id": "BLK-PILOT-AUTH",
+      "status": "OPEN_NOT_GRANTED",
+      "category": "authorization",
+      "summary": "PILOT_AUTHORIZATION=NOT_GRANTED.",
+      "blocks": [
+        "pilot execution"
+      ]
+    },
+    {
+      "id": "BLK-RUN002-AUTH",
+      "status": "OPEN_NOT_GRANTED",
+      "category": "authorization",
+      "summary": "RUN_002_AUTHORIZATION=NONE.",
+      "blocks": [
+        "RUN_002 execution"
+      ]
+    }
+  ],
+  "boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  }
+}

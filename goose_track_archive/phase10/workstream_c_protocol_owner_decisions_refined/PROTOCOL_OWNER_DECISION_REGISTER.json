@@ -1,0 +1,393 @@
+{
+  "schema": "phase10.workstream_c.protocol_owner_decisions_refined.register.v1",
+  "status": "REFINED_PROPOSALS_NOT_APPROVED_NOT_EXECUTION_AUTHORIZATION",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "verified_unchanged": true
+  },
+  "source_package": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions",
+    "manifest_sha256": "76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4",
+    "manifest_verified": true
+  },
+  "evidence_refs": {
+    "readiness_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_instrumentation_quiet_window_readiness/READINESS_MANIFEST.sha256 (3e1400338f1bc06e48f10220b0885bb5bb906ce0cdae0240393cd722a00c7c40, verified)",
+    "runtime_corpus_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/EVIDENCE_CLOSURE_MANIFEST.sha256 (ce2c86dd2b3f439d6c717e1f1828826804593ddd8201494d20424adda1abe3b5, verified)",
+    "preflight_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_preflight_evidence_preparation/PREFLIGHT_PREPARATION_MANIFEST.sha256 (bafa555217b3d0c41e33a017dffa5f934bfb75c6ab36fcbe847fb996203bce6a, verified)",
+    "inventory_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/INSPECTION_MANIFEST.sha256 (5e505d7a6570128e146699df7d716c60b2c3314210c12a8e07f8b3a5544514c8, verified)"
+  },
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  },
+  "decisions": [
+    {
+      "decision_id": "DEC-CAL-001",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Calibration repetitions and sample count",
+      "existing_protocol_status": "UNDEFINED (no protocol/calibration evidence; C-R3.9 has no calibration threshold)",
+      "proposed_value_or_policy": "3 independent runs x 120 scheduled tick samples per run (360 total) at 1.0s interval. Minimum acceptable only if constrained: 2 runs x 60 samples, explicitly marked REDUCED_CONFIDENCE (not equivalent PASS evidence).",
+      "unambiguous_definition": "A 'run' is one contiguous calibration capture with its own raw JSONL, summary, and manifest. Sample count = scheduled tick indices 0..N-1 where N=120 (nominal). All 3 runs must be present for a PASS-eligible calibration; 2x60 may yield at most INCONCLUSIVE/REDUCED_CONFIDENCE and requires protocol-owner acceptance.",
+      "technical_rationale": "Multiple runs expose inter-run drift; 120 samples stabilizes p95/max jitter estimate with small prelaunch cost.",
+      "supporting_evidence": [
+        "run002_drift.sustained_above_threshold consumes scheduled_t_s/actual_t_s samples; no calibration artifact exists.",
+        "Readiness gap analysis (3e140033..., verified): no calibration routine/evidence.",
+        "Runtime closure (ce2c86dd..., verified): Windows 11 Python 3.12; no external timing reference."
+      ],
+      "known_limitations": "No empirical jitter distribution exists yet; 120 is a defensible starting point, not evidence-proven minimum.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "INSTRUMENTATION_CALIBRATION_RECORD v1; calibration raw JSONL/manifest; PRELAUNCH_BINDINGS_FREEZE_RECORD",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-CAL-002",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Sampling interval and calibration duration",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "Sampling interval = 1.0 second (monotonic schedule). Per-run duration = 120 seconds (120 scheduled ticks). Total window ~6-8 minutes including 3 runs and brief pauses.",
+      "unambiguous_definition": "scheduled_t_s[i] = t0 + i*1.0 for i in 0..119. Run duration is measured from t0 to scheduled_t_s[119]+1.0s boundary (not wall-clock convenience). Pauses between runs are excluded from run statistics.",
+      "technical_rationale": "1.0s matches Windows counter granularity and quiet-window design; enough points for jitter distribution with low overhead.",
+      "supporting_evidence": [
+        "run002_drift code default max_tick_delta_s=0.1 is NOT an approved binding.",
+        "Windows perf counters/typeperf commonly 1s granularity."
+      ],
+      "known_limitations": "Sub-second intervals may be needed for finer probes but increase overhead/noise; not justified by current evidence.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "calibration record; quiet-window alignment; monitoring implementation config",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-CAL-003",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Clock resolution recording and monotonic/perf_counter cross-check",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "Record monotonic and perf_counter resolution; proposed target <=0.001s each. Cross-check monotonic vs perf_counter over 60.0s comparison interval: abs(delta_mono - delta_perf) <= max(0.005 * delta_ref, 0.250s), where delta_ref=60.0s nominal. Proposed PASS requires both resolutions <=0.001s and cross-check within tolerance.",
+      "unambiguous_definition": "Resolution recorded as time.get_clock_info('monotonic').resolution and time.get_clock_info('perf_counter').resolution (seconds). Cross-check procedure: record mono_start/perf_start, wait until monotonic elapsed >=60.0s, record mono_end/perf_end; delta_mono=mono_end-mono_start; delta_perf=perf_end-perf_start; error_s=abs(delta_mono-delta_perf); rel_error=error_s/delta_ref. PASS if error_s <= 0.250s OR rel_error <= 0.005 (0.5%) \u2014 i.e. the tolerance is the LESS restrictive? No: use the explicit rule: error_s <= max(0.005*delta_ref, 0.250s) = max(0.3s,0.250s)=0.3s for 60s. (Operator must record both values; the 250ms floor is superseded by 0.5% at 60s; see limitation.)",
+      "technical_rationale": "1ms resolution sufficient for 1s sampling; cross-check catches clock-domain/VM timer issues.",
+      "supporting_evidence": [
+        "Design requires single monotonic domain for scheduled/actual ticks.",
+        "No external reference clock available (runtime closure)."
+      ],
+      "known_limitations": "The '0.5% or 250ms' phrasing was ambiguous; this refinement uses max(0.5%*interval,250ms)=300ms at 60s. Protocol owner must confirm this interpretation (or choose min/other). No external reference clock.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "calibration record component; collector_environment.json",
+      "status": "PROTOCOL_OWNER_DECISION_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-CAL-004",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Jitter/overhead statistics and aggregation",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "Compute per-sample tick_delta_s and overhead_s; report per-run and cross-run stats: n_scheduled, n_collected, n_missing, min, max, mean, median, p95, p99, max_abs, stddev. Primary pass/fail evaluation is PER RUN (each run must satisfy limits). Cross-run pooled stats reported for visibility only; pooled stats may not be used to pass a run that individually fails.",
+      "unambiguous_definition": "tick_delta_s = actual_t_s - scheduled_t_s (monotonic seconds; signed). abs_tick_delta_s = abs(tick_delta_s). overhead_s = actual_end_t_s - actual_start_t_s. Percentiles computed by linear interpolation over sorted non-missing values (method documented in record; N>=20 required). max_abs = max(abs(x) for non-missing). Missing samples excluded from value stats but counted in n_missing.",
+      "technical_rationale": "Per-run evaluation prevents a good run masking a bad run; pooled stats still useful for diagnosis.",
+      "supporting_evidence": [
+        "run002_drift.sustained_above_threshold uses abs(actual-scheduled) <= max_tick_delta_s.",
+        "Calibration design requires jitter distribution."
+      ],
+      "known_limitations": "Percentile method must be implemented consistently; small N makes p99 unstable (reported but not gating for N<100).",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "calibration record; OD-05/probe scheduling review",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-CAL-005",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Sampling overhead measurement and limits",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "Measure overhead_s=actual_end_t_s-actual_start_t_s per sample. Proposed limits (per run): p95 overhead <=200ms, max overhead <=500ms at 1s interval. Exceeding => FAIL (or BLOCKED if collector implementation known-bad/unavailable).",
+      "unambiguous_definition": "Overhead measured in monotonic seconds around the full collector loop (including metric collection/subprocess calls) for that sample. p95/max computed per run over non-missing samples. If overhead cannot be measured (missing timestamps), sample is missing.",
+      "technical_rationale": "Overhead must be small relative to 1s interval to avoid schedule slip/perturbation; Windows PowerShell/CIM can be slow.",
+      "supporting_evidence": [
+        "No collector exists; proposed collectors include subprocess/PowerShell/CIM calls which can have 100ms+ latency on Windows."
+      ],
+      "known_limitations": "200/500ms limits are pragmatic proposals, not protocol-justified by measurements. Tighter may reject PowerShell collectors; looser risks perturbation.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "calibration record; monitoring implementation choice",
+      "status": "PROTOCOL_OWNER_DECISION_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-CAL-006",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Missing-sample and timing-gap handling (calibration)",
+      "existing_protocol_status": "UNDEFINED (run002_drift resets run on missing/tick-delta miss; no calibration-specific policy)",
+      "proposed_value_or_policy": "Missing clock timestamp = 0 allowed (any => FAIL/INVALIDATED). Missing/ERROR metric sample count = 0 required for required clock fields. Timing gap sample = sample where abs_tick_delta_s > approved max_tick_delta_s. Proposed: <=1 timing-gap sample per run allowed only if max_abs_tick_delta_s <= 2*approved_max_tick_delta_s and cause recorded; else FAIL.",
+      "unambiguous_definition": "missing_sample: scheduled tick exists but required timestamp (scheduled_t_s or actual_t_s) unavailable OR collector loop aborted. timing_gap: timestamps present but abs(actual_t_s-scheduled_t_s) > approved max_tick_delta_s. Counts reported per run. Missing clock timestamps invalidate run.",
+      "technical_rationale": "Calibration must be clean because it justifies timing trust; tiny tolerance avoids rerun churn while preserving integrity.",
+      "supporting_evidence": [
+        "run002_drift treats missing/tick miss as run reset.",
+        "Calibration design requires fail-closed on missing raw evidence."
+      ],
+      "known_limitations": "Depends on approved max_tick_delta_s (CAL-007); until approved, timing-gap classification is PROPOSED.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "calibration record; invalidation rules",
+      "status": "PROTOCOL_OWNER_DECISION_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-CAL-007",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Calibration pass/fail/inconclusive criteria",
+      "existing_protocol_status": "UNDEFINED (no protocol thresholds)",
+      "proposed_value_or_policy": "Proposed PASS (per run, all runs): (a) monotonic+perf_counter resolution <=1ms; (b) cross-check within DEC-CAL-003; (c) missing clock timestamps=0; (d) p95 abs tick_delta_s <=0.100s and max abs tick_delta_s <=0.250s per run; (e) p95 overhead <=200ms and max <=500ms per run; (f) 3 runs completed with 120 scheduled samples each; (g) runtime freeze ref present and env unchanged. FAIL if any required threshold violated with complete evidence. INCONCLUSIVE/BLOCKED if evidence incomplete, criteria undefined/unapproved, runtime freeze missing, or collector unavailable.",
+      "unambiguous_definition": "PASS/FAIL/INCONCLUSIVE are mutually exclusive per calibration record. INCONCLUSIVE is used when measurement cannot support pass/fail (missing evidence, undefined threshold, wrong machine). FAIL is used when evidence is complete and threshold/validity rule violated. No PASS if any run fails or is inconclusive.",
+      "technical_rationale": "Separates 'bad measurement' from 'incomplete/undefined' to avoid false pass/fail claims.",
+      "supporting_evidence": [
+        "run002_drift code default max_tick_delta_s=0.1 (NOT approved).",
+        "1s sampling interval proposed.",
+        "No controlling-protocol numeric calibration threshold."
+      ],
+      "known_limitations": "Numeric limits (0.100s p95, 0.250s max, 200/500ms overhead, 1ms resolution) are proposals not justified by existing measurements; protocol owner must approve or replace. Do not inherit 0.1s code default as approved.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "calibration record overall_result; PRELAUNCH_BINDINGS_FREEZE_RECORD; gate checklist",
+      "status": "PROTOCOL_OWNER_DECISION_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-CAL-008",
+      "area": "CALIBRATION",
+      "parameter_or_rule": "Calibration invalidation conditions",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "Invalidate when: required raw artifact missing/hash mismatch; runtime freeze ref missing or env changed (package/driver/OS/Python/power-plan/hardware/collector impl change); wrong machine; clock-domain mismatch; missing timestamps; criteria fail with complete evidence; stale (>30 days or any env change, whichever first). Incomplete evidence => INCONCLUSIVE/BLOCKED (not PASS).",
+      "unambiguous_definition": "Invalidation sets calibration record status INVALIDATED or result FAIL/BLOCKED per case. Any invalidated run invalidates the calibration package for prelaunch use.",
+      "technical_rationale": "Prevents stale/non-reproducible calibration reuse after environment drift.",
+      "supporting_evidence": [
+        "Calibration design invalidation rules.",
+        "Runtime closure: no immutable env image; mutable environment."
+      ],
+      "known_limitations": "30-day freshness is arbitrary proposal; env-change trigger is stronger and preferred.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "calibration record status; PRELAUNCH_BINDINGS_FREEZE_RECORD",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-QW-001",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Pre-window baseline duration",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "10 minutes pre-window baseline immediately before quiet-window candidate, same collectors/interval and evidence rules.",
+      "unambiguous_definition": "Baseline runs for 600 scheduled 1s samples (or approved interval) ending at or before quiet-window start. Baseline uses same metric/status schema. Baseline breaches are reported; policy for baseline breach => protocol owner decision (proposed: any QW-007-equivalent breach in baseline => candidate window not started / BLOCKED).",
+      "technical_rationale": "Minimum defensible ambient-load baseline; ~600 samples at 1s without onerous setup.",
+      "supporting_evidence": [
+        "Quiet-window design requires pre-window baseline.",
+        "No protocol duration specified."
+      ],
+      "known_limitations": "Baseline pass/fail consequence not fully protocol-defined; proposed as BLOCKED on baseline breach.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "quiet_window_capture_record.json; monitoring samples JSONL",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-QW-002",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Quiet-window capture duration",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "30 minutes continuous minimum (1800 samples at 1s); 60 minutes preferred (3600 samples).",
+      "unambiguous_definition": "Duration is scheduled sample window length. A capture shorter than 30 minutes is INCOMPLETE/INVALIDATED unless protocol owner explicitly approves reduced duration before capture.",
+      "technical_rationale": "30m catches common Windows periodic tasks (AV/updaters) better than 5-10m while practical.",
+      "supporting_evidence": [
+        "No protocol duration; Windows background services spike periodically."
+      ],
+      "known_limitations": "60m preferred but not required by this proposal; operator burden tradeoff.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "quiet_window_capture_record.json; prelaunch gate",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-QW-003",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Monitoring sampling interval",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "1.0s monotonic schedule; record scheduled_t_s and actual_t_s (monotonic), plus UTC audit timestamps.",
+      "unambiguous_definition": "Same timebase/field definitions as DEC-CAL-002/004. scheduled_t_s[i]=t0+i*1.0. actual_t_s is monotonic collection time for the sample.",
+      "technical_rationale": "Consistent with calibration and run002_drift consecutive-sample model; adequate for sustained-breach detection.",
+      "supporting_evidence": [
+        "DEC-CAL-002 rationale; run002_drift consecutive-breach model."
+      ],
+      "known_limitations": "1s cannot observe sub-second bursts; acceptable given no evidence of sub-second requirement.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "monitoring config; drift evaluator inputs",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-QW-004",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Required metrics and collector status semantics",
+      "existing_protocol_status": "UNDEFINED (run002_drift consumes normalized_cpu_pct only)",
+      "proposed_value_or_policy": "Required per sample: CPU total normalized % (0-100), system memory used% and/or available MB, process memory (monitor process), disk read bytes/sec, disk write bytes/sec, disk util % if supported, GPU util%/memory if supported, timestamps, tick_delta_s, missing flag. All metrics carry status OK|UNAVAILABLE|ERROR and source. GPU/disk-util: REQUIRED_TO_CAPTURE_IF_SUPPORTED; if unsupported => status=UNAVAILABLE with detection evidence, value=null (NOT 0).",
+      "unambiguous_definition": "Metric record: {name,status,value,unit,source,details}. OK => value numeric finite. UNAVAILABLE => collector/metric not supported/detected; value null; not a breach; not zero. ERROR => collector attempted but failed; value null; counts as collector error/missing-sample per policy. CPU total is required (ERROR/UNAVAILABLE => missing required metric).",
+      "technical_rationale": "Covers contention sources; explicit status prevents silent substitution of zero for unknown.",
+      "supporting_evidence": [
+        "Runtime closure: NVIDIA RTX 3050 + Intel UHD present; nvidia-smi presence unverified.",
+        "run002_drift expects normalized_cpu_pct only.",
+        "Design requires no silent substitution."
+      ],
+      "known_limitations": "Windows disk utilization and GPU metrics may be unreliable/unavailable depending on collector; UNAVAILABLE handling must be implemented.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "monitoring sample schema; quiet_window_capture_record.json",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-QW-005",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Background-process capture and exclusion policy",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "Snapshot every 30s: total process count, top 10 by CPU, top 10 by memory; for each listed process record pid, name, cpu%, memory, command_line when available (or UNAVAILABLE with reason). Excluded workload classes: user-launched benchmark/training/inference jobs; active Windows Update/install/servicing; AV/Defender full scan; browser media playback/streaming; ML/GPU compute jobs; package install/build workloads. Baseline OS services allowed but recorded. Any observed excluded class => INVALIDATED. Short-lived activity between snapshots: cannot be proven absent; snapshots are audit evidence only and limitation must be recorded.",
+      "unambiguous_definition": "Observation method: process list snapshot at t=0,30,60,... seconds. Command-line capture may require privileges; if unavailable record command_line_status=UNAVAILABLE. Excluded-class detection is based on observed process names/command lines/known signatures plus resource-breach corroboration; detection rules must be listed in record. Normal Windows services (System, svchost, services.msc-managed idle services) are not excluded solely by presence; disruptive behavior is detected via resource thresholds and known excluded classes.",
+      "technical_rationale": "Auditable with low overhead; feasible on Windows. Conservative but does not claim impossible proof of no background activity.",
+      "supporting_evidence": [
+        "No background-process policy in code/protocol.",
+        "Runtime is user Windows laptop with mutable background load."
+      ],
+      "known_limitations": "30s snapshots miss short-lived tasks; command line may be unavailable; process-name matching is imperfect. This is an audit control, not a proof.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "process_snapshots.jsonl; quiet window invalidation report",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-QW-006",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Missing telemetry, timing gaps, and collector errors (quiet window)",
+      "existing_protocol_status": "UNDEFINED",
+      "proposed_value_or_policy": "For 30-min/1s window (1800 expected): total missing_or_error required-metric samples <=1.0% (18); consecutive missing_or_error <=3; timing-gap samples (abs tick_delta_s > approved max_tick_delta_s) <=0.5% (9); no single gap >5s. Exceeding any => INVALIDATED. For 60-min window scale limits proportionally (<=1.0% / <=0.5% / same 5s max gap / consecutive <=3).",
+      "unambiguous_definition": "missing telemetry: required metric/sample timestamp not collected. collector error: collector attempted and failed (status ERROR). timing gap: timestamps present but abs_tick_delta_s exceeds approved max_tick_delta_s. These are counted separately in evidence but all contribute to invalidation per limits. Unsupported optional metric (UNAVAILABLE) is NOT missing/error and NOT counted against these limits.",
+      "technical_rationale": "Small tolerance for transient OS jitter while preserving continuity; consecutive cap prevents blind intervals.",
+      "supporting_evidence": [
+        "run002_drift resets breach run on missing/tick miss.",
+        "No protocol limit defined."
+      ],
+      "known_limitations": "Depends on approved max_tick_delta_s. 1%/0.5% are proposals; strict environments may need 0%.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "quiet_window_capture_record.json; drift evaluation eligibility",
+      "status": "PROTOCOL_OWNER_DECISION_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-QW-007",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Resource-threshold invalidation rules",
+      "existing_protocol_status": "UNDEFINED (run002_drift has code defaults not approved bindings; config drift threshold_pct=10.0 is probe-drift concept, different)",
+      "proposed_value_or_policy": "PROPOSED provisional thresholds (require approval): CPU total >20% sustained for 30 consecutive 1s samples OR >50% for 5 consecutive => resource breach. Available memory <20% of total OR <3GB free sustained 30 consecutive samples => breach. Disk read or write >100 MB/s sustained 30 consecutive samples => breach. Disk utilization >50% sustained 30 consecutive samples only if disk util status OK => breach. GPU util >25% sustained 30 consecutive samples only if GPU metric status OK => breach. Any confirmed resource breach => INVALIDATED. Unavailable metric (status UNAVAILABLE) is NOT evaluated, NOT a breach, NOT zero.",
+      "unambiguous_definition": "Sustained window = N consecutive samples where metric status==OK and value breaches threshold. Non-OK samples break the consecutive-breach counter for that metric (and are handled under QW-006). Disk throughput and disk utilization are separate metrics with separate thresholds; throughput is not labeled saturation. Thresholds evaluated on OK samples only.",
+      "technical_rationale": "Conservative for 16GB/8C laptop; sustained rule avoids transient spikes. Separates throughput from saturation and unavailable from breach.",
+      "supporting_evidence": [
+        "Runtime closure: 16GB RAM, 8C/12T i5-13420H, RTX 3050 laptop.",
+        "run002_drift sustained_above_threshold supports consecutive-sample model but threshold is caller-provided.",
+        "No approved protocol threshold."
+      ],
+      "known_limitations": "Thresholds are provisional proposals with no measured baseline; may be too strict/loose on this machine. Disk util may be UNAVAILABLE on Windows collectors.",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "PRELAUNCH_BINDINGS_FREEZE_RECORD; quiet_window_capture_record.json; run002_drift threshold inputs if adopted",
+      "status": "PROTOCOL_OWNER_DECISION_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-QW-008",
+      "area": "QUIET_WINDOW",
+      "parameter_or_rule": "Evidence completeness and invalidation outcomes",
+      "existing_protocol_status": "UNDEFINED (schema template exists; no completed record/bound rules)",
+      "proposed_value_or_policy": "Complete only when: raw JSONL + process snapshots + collector environment + summary record + SHA-256 manifest present; runtime freeze ref populated; window UTC bounds recorded; expected/actual/missing/error counts recorded; all required metrics have explicit status; no hash mismatch. Outcomes: PASS (complete, no breaches, within limits, criteria approved), INVALIDATED (complete evidence shows breach/policy violation/hash/env issue), BLOCKED/INCONCLUSIVE (missing evidence, undefined/unapproved criteria, required collector unavailable preventing required evaluation, wrong machine, runtime freeze missing).",
+      "unambiguous_definition": "INVALIDATED requires evidence of violation. BLOCKED/INCONCLUSIVE used when pass/fail cannot be determined. Unavailable optional metric (GPU/disk util when unsupported) with detection evidence => recorded UNAVAILABLE, not INVALIDATED by itself. Required metric unavailable => BLOCKED.",
+      "technical_rationale": "Fail-closed completeness prevents partial captures being treated as valid quiet windows.",
+      "supporting_evidence": [
+        "QUIET_WINDOW_CAPTURE_RECORD.schema.json requires observations/thresholds/evidence/result.",
+        "Runtime closure: no freeze approval."
+      ],
+      "known_limitations": "Schema may need extension for BLOCKED/INCONCLUSIVE distinction when implemented (design only).",
+      "required_approval_authority": "Protocol owner",
+      "downstream_artifacts_affected": "quiet_window_capture_record.json; manifest; prelaunch checklist",
+      "status": "PROPOSED"
+    },
+    {
+      "decision_id": "DEC-OD05-001",
+      "area": "OD05",
+      "parameter_or_rule": "probe_interval_n numeric binding",
+      "existing_protocol_status": "UNRESOLVED/UNSET (BLK-OD05; config requires integer >=1 or REQUIRED_AT_FINAL_PRELAUNCH_LOCK)",
+      "proposed_value_or_policy": "NO NUMERIC VALUE. Derivation only: from authorized preflight characterization on frozen target using approved monitoring/calibration; choose smallest interval where probe overhead <=5% of measured work-unit time and timing jitter within approved calibration bound. Record derivation worksheet + raw evidence + runtime freeze ref.",
+      "unambiguous_definition": "probe_interval_n is integer >=1 measured_units (per config). Derivation requires measured work-unit duration distribution, probe overhead measurement, and approved calibration jitter bounds on same frozen target.",
+      "technical_rationale": "Depends on actual workload unit duration/probe overhead on target machine; no preflight characterization exists and no workload executed.",
+      "supporting_evidence": [
+        "OD05_NUMERIC_DERIVATION_PROCEDURE.md: UNSET/no measurements.",
+        "run002_config.py requires positive integer when resolved.",
+        "C-R3.9 lock BLK-OD05 OPEN."
+      ],
+      "known_limitations": "Cannot be set without authorized preflight measurements.",
+      "required_approval_authority": "Protocol owner (after MEASUREMENT_REQUIRED evidence)",
+      "downstream_artifacts_affected": "OD05_NUMERIC_CEILING record; run002_config.json fields.probe_interval_n; prelaunch freeze",
+      "status": "MEASUREMENT_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-OD05-002",
+      "area": "OD05",
+      "parameter_or_rule": "r_max numeric binding",
+      "existing_protocol_status": "UNRESOLVED/UNSET (BLK-OD05)",
+      "proposed_value_or_policy": "NO NUMERIC VALUE. Derivation only: from authorized preflight consecutive-pass stability observations on frozen target; minimum r_max demonstrating stable consecutive passes without unbounded run length. Integer >=1 with rationale.",
+      "unambiguous_definition": "r_max is integer >=1 consecutive_steady_state_probe_passes (per config). Derivation requires observed pass/fail variability across consecutive probes under authorized preflight.",
+      "technical_rationale": "Controls acceptance stability; without observed probe pass/fail variability under real preflight conditions any number is arbitrary.",
+      "supporting_evidence": [
+        "OD05 procedure draft UNSET.",
+        "Config requires positive integer when resolved."
+      ],
+      "known_limitations": "Cannot be set without authorized preflight measurements.",
+      "required_approval_authority": "Protocol owner (after MEASUREMENT_REQUIRED evidence)",
+      "downstream_artifacts_affected": "OD05_NUMERIC_CEILING record; run002_config.json fields.r_max; prelaunch freeze",
+      "status": "MEASUREMENT_REQUIRED"
+    },
+    {
+      "decision_id": "DEC-OD05-003",
+      "area": "OD05",
+      "parameter_or_rule": "wall_time_cap_s numeric binding",
+      "existing_protocol_status": "UNRESOLVED/UNSET (BLK-OD05)",
+      "proposed_value_or_policy": "NO NUMERIC VALUE. Derivation only: from authorized preflight runtime envelope on frozen target plus explicit safety margin; finite >0 seconds; bounded by approved pilot budget/safety constraints. Require p95/p99/max observed unit runtime evidence.",
+      "unambiguous_definition": "wall_time_cap_s is finite number >0 seconds (per config). Derivation requires observed runtime envelope on frozen target and approved budget/safety limit.",
+      "technical_rationale": "Depends on actual per-unit runtime on target hardware and approved budget; no runtime measurements exist.",
+      "supporting_evidence": [
+        "OD05 procedure draft UNSET.",
+        "Runtime closure shows hardware identity but no workload timing data."
+      ],
+      "known_limitations": "Cannot be set without authorized preflight measurements and budget decision.",
+      "required_approval_authority": "Protocol owner (after MEASUREMENT_REQUIRED evidence)",
+      "downstream_artifacts_affected": "OD05_NUMERIC_CEILING record; run002_config.json fields.wall_time_cap_s; pilot budget/safety review",
+      "status": "MEASUREMENT_REQUIRED"
+    }
+  ],
+  "summary": {
+    "total": 19,
+    "by_status": {
+      "PROPOSED": 10,
+      "PROTOCOL_OWNER_DECISION_REQUIRED": 6,
+      "MEASUREMENT_REQUIRED": 3
+    },
+    "design_choices_approvable_now": [
+      "DEC-CAL-001",
+      "DEC-CAL-002",
+      "DEC-CAL-004",
+      "DEC-CAL-008",
+      "DEC-QW-001",
+      "DEC-QW-002",
+      "DEC-QW-003",
+      "DEC-QW-004",
+      "DEC-QW-005",
+      "DEC-QW-008"
+    ],
+    "numeric_thresholds_requiring_explicit_protocol_owner_approval": [
+      "DEC-CAL-003 (cross-check interpretation/limits)",
+      "DEC-CAL-005 (overhead 200/500ms)",
+      "DEC-CAL-006 (timing-gap tolerance depends on approved max_tick_delta_s)",
+      "DEC-CAL-007 (tick jitter 0.100/0.250s, overhead, resolution/pass criteria)",
+      "DEC-QW-006 (missing/gap % limits; depends on approved max_tick_delta_s)",
+      "DEC-QW-007 (CPU/memory/disk/GPU thresholds and sustained windows)"
+    ],
+    "values_must_remain_unset_until_measurements": [
+      "DEC-OD05-001 probe_interval_n",
+      "DEC-OD05-002 r_max",
+      "DEC-OD05-003 wall_time_cap_s"
+    ],
+    "affect_later_implementation_but_do_not_authorize_execution": [
+      "DEC-QW-004 metric schema/status semantics",
+      "DEC-QW-005 process snapshot fields",
+      "DEC-CAL-004 stats/aggregation method",
+      "DEC-QW-008 outcome states"
+    ]
+  }
+}

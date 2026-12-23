@@ -1,0 +1,69 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204",
+  "generated": "2026-12-04T09:29:17.972369+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "v1": {
+    "manifest": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+    "manifest_sha256": "ac34a7f7c9091254cc903bb35f805576b464e75c4257050a9d6705e68e520243",
+    "entries": 130,
+    "ordering_ok": true,
+    "duplicate_ok": true,
+    "posix_ok": true,
+    "hash_format_ok": true,
+    "lf_only": true,
+    "final_lf": true,
+    "self_excluded": true,
+    "missing": [],
+    "mismatches": [
+      {
+        "path": "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.json",
+        "manifest": "06d3231c228db363701624b4d3c11194527f2df91dd51a4b0bca0986ff831509",
+        "actual": "590e6db612fb378c178a8e517d92ceae61a8878460f11d345db59adb0782fae2"
+      },
+      {
+        "path": "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.md",
+        "manifest": "c1e15aa983f002c95fcd2545f338c672924b4073db04c7df9865acbbf0b9057a",
+        "actual": "dade0a76502c329aa1f1c1e716bdb24114d011005c7ed6b9e97571a5d1bb2c8f"
+      }
+    ]
+  },
+  "v2": {
+    "manifest": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+    "manifest_sha256": "679ba085f8748e622110d788b7753417c6933ea88a69d4564b4f89e9481b72ea",
+    "entries": 149,
+    "ordering_ok": true,
+    "duplicate_ok": true,
+    "posix_ok": true,
+    "hash_format_ok": true,
+    "lf_only": true,
+    "final_lf": true,
+    "self_excluded": true,
+    "missing": [],
+    "mismatches": []
+  },
+  "v2_inventory": {
+    "expected_excluding_self": 152,
+    "manifest_entries": 149,
+    "missing_from_manifest": [
+      "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+      "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md",
+      "cycle4/reports/CYCLE4_STATIC_VALIDATION.json"
+    ],
+    "extra_in_manifest": [],
+    "inventory_match": false
+  },
+  "assessment": {
+    "v1_recorded_sha256_match": true,
+    "v1_recorded_entries_match": true,
+    "v1_two_file_mismatch_confirmed": true,
+    "v2_recorded_sha256_match": true,
+    "v2_recorded_entries_match": true,
+    "v2_internal_hashes_all_match": true,
+    "v2_declared_final_snapshot_scope_complete": false,
+    "v2_missing_final_c4_artifacts": [
+      "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+      "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md",
+      "cycle4/reports/CYCLE4_STATIC_VALIDATION.json"
+    ]
+  }
+}

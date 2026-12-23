@@ -1,0 +1,126 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_OPTIMIZATION_INDEPENDENT_REVIEW_001",
+  "date": "2026-12-10",
+  "verdict": "INDEPENDENT_REVIEW_ACCEPTED_WITH_CONDITIONS",
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "MATERIAL_CONDITION",
+      "area": "live_backend_readiness",
+      "title": "PersistentPowerShellJsonlSession is a stub, not a robust persistent backend",
+      "evidence": [
+        "run002_persistent_collectors.py: PersistentPowerShellJsonlSession has only start/read_json/stop with injected callbacks; no subprocess lifecycle, no JSONL framing/line buffering, no timeout, no stderr handling, no restart/backoff, no bounded shutdown, no command encoding/response correlation."
+      ],
+      "impact": "Cannot be considered a working persistent PowerShell backend; real wiring would require new implementation and live validation."
+    },
+    {
+      "id": "F-002",
+      "severity": "MATERIAL_CONDITION",
+      "area": "live_backend_readiness",
+      "title": "No concrete persistent real disk/process/GPU backend is wired; workers are interface contracts with injected read_fn",
+      "evidence": [
+        "run002_persistent_collectors.py workers accept injected start/read/stop only.",
+        "run002_windows_collectors.py still contains per-invocation PowerShell/nvidia-smi adapters (run_powershell_json uses subprocess.run per call). Coordinator has no production wiring to those adapters or to a persistent session."
+      ],
+      "impact": "Architecture supports future wiring but does not itself eliminate the smoke-measured per-sample startup overhead."
+    },
+    {
+      "id": "F-003",
+      "severity": "MATERIAL_CONDITION",
+      "area": "scheduler",
+      "title": "Coordinator collects optional workers synchronously; slow read_fn blocks the 1s sample path",
+      "evidence": [
+        "run002_collector_coordinator.py: collect_coordinated_sample() calls disk_worker.collect() / gpu_worker.collect() directly on coordinator thread; no async/thread/timeout boundary around collect.",
+        "test_slow_optional_collector_does_not_block_scheduler_and_stale_not_reused advances injected clock inside slow_gpu() (simulated blocking) but still completes schedule; it proves lateness/stale handling, not non-blocking collection."
+      ],
+      "impact": "A real slow/stuck disk/GPU worker call can delay sample start/end and violate CAL-005/CAL-007 overhead/latency targets. Claim that slow optional collectors do not block the 1s schedule is not fully supported by implementation."
+    },
+    {
+      "id": "F-004",
+      "severity": "MATERIAL_CONDITION",
+      "area": "worker_lifecycle",
+      "title": "No bounded restart limit/backoff and no read/stop timeout enforcement",
+      "evidence": [
+        "PersistentWorker.restart() increments restarts with no max; start/read/stop call injected functions directly with no timeout guard. max_collector_duration_s parameter exists in collect_coordinated_sample but is unused."
+      ],
+      "impact": "A repeatedly failing or hanging real backend can loop restarts or hang shutdown/read unless wrapped externally."
+    },
+    {
+      "id": "F-005",
+      "severity": "MATERIAL_CONDITION",
+      "area": "overhead_accounting",
+      "title": "CPU/memory collector durations are hardcoded to 0.0ms and worker startup/IPC/serialization/restart costs are not measured",
+      "evidence": [
+        "run002_collector_coordinator.py sets per_coll cpu/memory duration_ms 0.0 and status from metric only.",
+        "No measurement around cpu/memory collector callable execution; no startup cost capture; worker restart/stop costs not recorded."
+      ],
+      "impact": "Overhead accounting is incomplete for live CAL-005/CAL-007 evidence; synthetic tests cannot support threshold pass claims."
+    },
+    {
+      "id": "F-006",
+      "severity": "NON_BLOCKING_OBSERVATION",
+      "area": "coordinator_semantics",
+      "title": "Disk/GPU worker health 'status' can be OK while emitted measurement is marked STALE/UNAVAILABLE due to age",
+      "evidence": [
+        "collect_coordinated_sample marks per-sample metric UNAVAILABLE when stale but disk_meta/gpu_meta.status is set to 'OK' and worker_health reflects worker health object."
+      ],
+      "impact": "Minor observability ambiguity; sample-level metric status is explicit and safe (no stale OK reuse)."
+    },
+    {
+      "id": "F-007",
+      "severity": "NON_BLOCKING_OBSERVATION",
+      "area": "tests",
+      "title": "Test name/claim overstates non-blocking behavior",
+      "evidence": [
+        "test_slow_optional_collector_does_not_block_scheduler_and_stale_not_reused simulates slowness by mutating clock inside read_fn and asserts schedule completion/stale-not-reused; does not prove async/non-blocking isolation."
+      ],
+      "impact": "Could mislead future readers; behavior tested is stale-not-reused + schedule completes under injected clock model."
+    },
+    {
+      "id": "F-008",
+      "severity": "NON_BLOCKING_OBSERVATION",
+      "area": "disk_logic",
+      "title": "Raw cumulative mode handles reset/non-positive dt but does not cap absurd positive deltas / clock jumps",
+      "evidence": [
+        "_collect_raw computes dv/dt for any positive dt; no max plausible delta/rate sanity bound."
+      ],
+      "impact": "Low risk in synthetic scope; real backend should consider sanity bounds or explicit anomaly flag."
+    }
+  ],
+  "confirmed_defects": [],
+  "material_conditions_or_limitations": [
+    "F-001",
+    "F-002",
+    "F-003",
+    "F-004",
+    "F-005"
+  ],
+  "non_blocking_observations": [
+    "F-006",
+    "F-007",
+    "F-008"
+  ],
+  "claims_supported_by_evidence": [
+    "Optimization package manifest hashes verified (9 entries, bad_count=0) and package SHA-256 matches target.",
+    "Referenced prior manifests and controlling lock SHA-256 values match expected values.",
+    "Implementation/test files exist at stated paths.",
+    "Synthetic/mock tests pass as reported (8 new, 113 combined selected).",
+    "Coordinator preserves 1s scheduled sample records and 30-sample process snapshot cadence in synthetic model.",
+    "Stale disk/GPU OK readings are not reused as fresh OK measurements (marked UNAVAILABLE with stale reason).",
+    "Disk raw cumulative mode initializes baseline (no fake zero), computes deltas, and marks negative delta/non-positive dt as ERROR.",
+    "Disk read/write metrics remain separate; disk util handled separately and can carry derived_not_saturation note.",
+    "GPU unavailable/timeout produce explicit UNAVAILABLE/ERROR; no fabricated OK GPU reading in tested paths.",
+    "Process snapshot sanitizes to minimal fields (no command line emitted) and carries 30s limitation.",
+    "run002_drift.sustained_above_threshold remains compatible with coordinator outputs in synthetic test; run002_drift.py unchanged.",
+    "No live calibration/QW/pilot/RUN_002/training/inference performed by this review."
+  ],
+  "claims_not_yet_supported_by_evidence": [
+    "A robust real persistent PowerShell JSONL session backend exists.",
+    "Real disk collection no longer incurs per-sample PowerShell startup overhead.",
+    "Slow optional collectors are truly non-blocking in real runtime.",
+    "CPU/memory/worker IPC/startup/shutdown/restart overheads are fully accounted for.",
+    "CAL-005/CAL-007 overhead/latency thresholds are met on real hardware.",
+    "Live calibration or quiet-window capture readiness/execution.",
+    "Any authorization for live capture, pilot, RUN_002, training, or inference."
+  ]
+}

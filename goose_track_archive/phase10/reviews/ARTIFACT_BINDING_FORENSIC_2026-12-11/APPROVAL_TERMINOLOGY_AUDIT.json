@@ -1,0 +1,46 @@
+{
+  "schema": "phase10.artifact_binding_forensic.approval_terminology_audit.v1",
+  "generated_utc": "2026-12-11T03:09:51.161234Z",
+  "scope": "Read-only inspection of named Phase 10 approval/decision registers for TECHNICALLY_ACCEPTED / legal / authorization terminology ambiguity.",
+  "files_inspected": [
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/CONSOLIDATED_DECISION_REGISTER.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_STATUS_REGISTER.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/SPEC_RUNTIME_BUDGET_BINDING_DECISIONS.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/CAL001_CAL008_FORMAL_DECISION_RECORDS.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/REMAINING_APPROVALS_AND_BLOCKERS.md"
+  ],
+  "findings": [
+    {
+      "id": "TERM-001",
+      "severity": "MEDIUM",
+      "type": "terminology_ambiguity_with_cross_register_inconsistency",
+      "location": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_STATUS_REGISTER.json (items CORPUS-AUTHORSHIP-PROVENANCE, CORPUS-LICENSE, CORPUS-RESEARCH-USE, CORPUS-REDISTRIBUTION-PUBLICATION, CORPUS-FREEZE-CHANGE-CONTROL-OWNER)",
+      "observation": "Formal approval status register sets technical_status='TECHNICALLY_ACCEPTED' for all corpus items while formal_status is PENDING_LEGAL_REVIEW (or PENDING_HUMAN_APPROVAL for freeze/change-control owner). The register rules state 'Technical acceptance is not formal approval' but do not explicitly state 'technical acceptance is not legal clearance'.",
+      "cross_reference": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/CONSOLIDATED_DECISION_REGISTER.json uses status='LEGAL_CLEARANCE_REQUIRED' for CORPUS-PROVENANCE-LEGAL and formal_governance_approval='HUMAN_REVIEW_REQUIRED', execution_authorization='NOT_AUTHORIZED'.",
+      "risk": "A reader could misinterpret 'TECHNICALLY_ACCEPTED' on corpus legal items as legal/provenance clearance or as more than a technical identity check. Actual legal status is elsewhere marked PENDING_LEGAL_REVIEW / LEGAL_CLEARANCE_REQUIRED.",
+      "actual_state_inconsistency": "Semantic inconsistency across registers (TECHNICALLY_ACCEPTED vs LEGAL_CLEARANCE_REQUIRED for corpus legal status). No evidence of granted legal clearance/approval/execution authorization; formal_status remains pending and authorization remains NOT_AUTHORIZED."
+    },
+    {
+      "id": "TERM-002",
+      "severity": "LOW",
+      "type": "cross_register_status_label_inconsistency",
+      "location": "FORMAL_APPROVAL_STATUS_REGISTER.json vs CONSOLIDATED_DECISION_REGISTER.json for RUNTIME-FREEZE-CHOICE-A and FINAL-PRELAUNCH-BINDINGS",
+      "observation": "Formal register uses technical_status='TECHNICALLY_ACCEPTED' for RUNTIME-FREEZE-CHOICE-A and FINAL-PRELAUNCH-BINDINGS. Consolidated register uses status='RECOMMENDED_PENDING_FORMAL_APPROVAL' for the same subjects.",
+      "risk": "Inconsistent labels may cause confusion about whether these were technically accepted or only recommended.",
+      "actual_state_inconsistency": "Label inconsistency only; both registers still mark formal/human approval pending and execution NOT_AUTHORIZED."
+    },
+    {
+      "id": "TERM-003",
+      "severity": "LOW",
+      "type": "ambiguous_but_guarded_terminology",
+      "location": "FORMAL_APPROVAL_STATUS_REGISTER.json legend/rules and multiple records using TECHNICALLY_ACCEPTED",
+      "observation": "The term TECHNICALLY_ACCEPTED is used broadly. Guardrails exist: rules say 'Technical acceptance is not formal approval. No approvals fabricated.'; BOUNDED-CALIBRATION-AUTHORIZATION is explicitly NOT_AUTHORIZED/NOT_AUTHORIZED; all other formal_status values are PENDING_*.",
+      "risk": "Residual ambiguity remains because 'not formal approval' is stated but 'not legal clearance' and 'not execution authorization' are not repeated in the formal register itself (they are stated in consolidated register/review docs).",
+      "actual_state_inconsistency": "No granted approval/clearance/authorization found. Ambiguity is wording-level with mitigations."
+    }
+  ],
+  "no_silent_normalization": true,
+  "conclusion": "TERMINOLOGY_AMBIGUITY_CONFIRMED"
+}

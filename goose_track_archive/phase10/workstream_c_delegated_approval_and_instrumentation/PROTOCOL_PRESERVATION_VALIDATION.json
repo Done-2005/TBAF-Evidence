@@ -1,0 +1,27 @@
+{
+  "validation_id": "WORKSTREAM_C_DELEGATED_APPROVAL_IMPLEMENTATION_PROTOCOL_PRESERVATION_001",
+  "controlling_plan_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "changed": false
+  },
+  "source_packages_preserved": {
+    "workstream_c_final_protocol_owner_approval_package_manifest_sha256": "3f2966fea29d1bbd0bafc27a38321cb4208d5093c05e25ab39d86db7618a6edc",
+    "workstream_c_final_threshold_consistency_audit_manifest_sha256": "24b3a87fa83ef77918c818ebb54dfc99efbda43d5492b8251009c03a78200827",
+    "modified": false
+  },
+  "checks": {
+    "run002_drift_py_modified": false,
+    "run002_config_modified": false,
+    "a7_bootstrap_estimand_or_ci_method_changed": false,
+    "cv_a_changed": false,
+    "holm_c_removal_changed": false,
+    "four_eligible_warm_inferential_metrics_changed": false,
+    "per_schedule_acceptance_changed": false,
+    "descriptive_only_fields_changed": false,
+    "default_deny_behavior_changed": false,
+    "controlling_plan_lock_modified": false,
+    "od05_numeric_values_set": false
+  },
+  "status": "PASS"
+}

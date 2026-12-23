@@ -1,0 +1,46 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_independent_review.malformed_input_review.v1",
+  "result": "PASS_WITH_LIMITED_SCOPE",
+  "checks": [
+    {
+      "area": "missing schedule",
+      "result": "FAIL_CLOSED",
+      "evidence": "analyze_run raises when schedules missing/incomplete; independent check passed."
+    },
+    {
+      "area": "missing/insufficient matched pairs",
+      "result": "FAIL_CLOSED",
+      "evidence": "_collect_pairs requires >=2 and exact pair set match; paired_log_ratios rejects length mismatch/<2."
+    },
+    {
+      "area": "NaN/inf/nonpositive/zero-negative medians",
+      "result": "FAIL_CLOSED",
+      "evidence": "_finite rejects non-finite; ratio/log rejects <=0."
+    },
+    {
+      "area": "wrong container types / missing keys",
+      "result": "FAIL_CLOSED_FOR_VALIDATED_PATHS",
+      "evidence": "_validate_warm_cell_meta checks dict/list/types; _validate_block checks observations list; config rejects unknown top-level keys."
+    },
+    {
+      "area": "empty observations / duplicate pair ids",
+      "result": "FAIL_CLOSED",
+      "evidence": "_validate_block rejects empty obs; _collect_pairs rejects duplicate pair_id."
+    },
+    {
+      "area": "invalid bootstrap params",
+      "result": "FAIL_CLOSED",
+      "evidence": "strict_locked rejects bad B/seed/alpha/types; config rejects mismatches."
+    },
+    {
+      "area": "authorization/config contradictory flags",
+      "result": "FAIL_CLOSED",
+      "evidence": "config requires execution_authorized False and pilot_authorized False and rejects run_001 contamination/unknown keys."
+    }
+  ],
+  "limitations": [
+    "No exhaustive adversarial nested-schema fuzzing performed.",
+    "Some nested structures outside validated required paths may still lack full schema rejection (C-R3.4-IR-F-003 class remains partially open)."
+  ],
+  "complete_adversarial_schema_coverage_claimed": false
+}

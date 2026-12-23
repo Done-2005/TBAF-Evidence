@@ -1,0 +1,531 @@
+{
+  "generated": "2026-12-17T14:38:44",
+  "cached_arms": [
+    {
+      "dataset": "gsm8k_main",
+      "arm": "BYTE_260",
+      "vocab_size_effective": 260,
+      "train_info": {
+        "total_tokens": 3657481,
+        "unique_tokens_observed": 122,
+        "vocab_size": 260,
+        "vocab_utilization_pct": 46.92307692307692,
+        "singleton_types_pct_of_observed": 4.918032786885246,
+        "shannon_entropy_nats": 3.446582392712916,
+        "shannon_efficiency": 0.6198129332722613,
+        "renyi_entropy_2_5_nats": 2.69817230600444,
+        "renyi_efficiency_2_5": 0.4852233026532185
+      },
+      "test_info": {
+        "total_tokens": 732193,
+        "unique_tokens_observed": 108,
+        "vocab_size": 260,
+        "vocab_utilization_pct": 41.53846153846154,
+        "singleton_types_pct_of_observed": 6.481481481481481,
+        "shannon_entropy_nats": 3.4427170591003544,
+        "shannon_efficiency": 0.6191178146035351,
+        "renyi_entropy_2_5_nats": 2.6927506136711505,
+        "renyi_efficiency_2_5": 0.48424829766407307
+      }
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "BPE_2K",
+      "vocab_size_effective": 2048,
+      "train_info": {
+        "total_tokens": 1255518,
+        "unique_tokens_observed": 1892,
+        "vocab_size": 2048,
+        "vocab_utilization_pct": 92.3828125,
+        "singleton_types_pct_of_observed": 0.6342494714587738,
+        "shannon_entropy_nats": 6.209798525960875,
+        "shannon_efficiency": 0.8144405034839408,
+        "renyi_entropy_2_5_nats": 4.69887670372636,
+        "renyi_efficiency_2_5": 0.6162769198376998
+      },
+      "test_info": {
+        "total_tokens": 252685,
+        "unique_tokens_observed": 1850,
+        "vocab_size": 2048,
+        "vocab_utilization_pct": 90.33203125,
+        "singleton_types_pct_of_observed": 1.4594594594594594,
+        "shannon_entropy_nats": 6.190015417965657,
+        "shannon_efficiency": 0.8118458678659343,
+        "renyi_entropy_2_5_nats": 4.702374413511188,
+        "renyi_efficiency_2_5": 0.6167356587977944
+      }
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "RTF_FLAT",
+      "vocab_size_effective": 15108,
+      "train_info": {
+        "total_tokens": 2061646,
+        "unique_tokens_observed": 15105,
+        "vocab_size": 15108,
+        "vocab_utilization_pct": 99.9801429706116,
+        "singleton_types_pct_of_observed": 22.43627937768951,
+        "shannon_entropy_nats": 4.399140165010593,
+        "shannon_efficiency": 0.4571494806750581,
+        "renyi_entropy_2_5_nats": 2.173385216717347,
+        "renyi_efficiency_2_5": 0.22585366363901507
+      },
+      "test_info": {
+        "total_tokens": 413786,
+        "unique_tokens_observed": 5206,
+        "vocab_size": 15108,
+        "vocab_utilization_pct": 34.4585649986762,
+        "singleton_types_pct_of_observed": 20.553207837111025,
+        "shannon_entropy_nats": 4.300445346844799,
+        "shannon_efficiency": 0.4468933207943912,
+        "renyi_entropy_2_5_nats": 2.1732430598118757,
+        "renyi_efficiency_2_5": 0.22583889098957158
+      }
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "RTF_FACTORED",
+      "vocab_size_effective": 15085,
+      "train_info": {
+        "total_tokens": 2061646,
+        "unique_tokens_observed": 15082,
+        "vocab_size": 15085,
+        "vocab_utilization_pct": 99.98011269472985,
+        "singleton_types_pct_of_observed": 22.46386420899085,
+        "shannon_entropy_nats": 3.703746104102661,
+        "shannon_efficiency": 0.3849465242835804,
+        "renyi_entropy_2_5_nats": 1.1539976445381215,
+        "renyi_efficiency_2_5": 0.11994002013375467
+      },
+      "test_info": {
+        "total_tokens": 413786,
+        "unique_tokens_observed": 5185,
+        "vocab_size": 15085,
+        "vocab_utilization_pct": 34.37189260855154,
+        "singleton_types_pct_of_observed": 20.617164898746385,
+        "shannon_entropy_nats": 3.603129245683974,
+        "shannon_efficiency": 0.3744889743209351,
+        "renyi_entropy_2_5_nats": 1.1539706203949505,
+        "renyi_efficiency_2_5": 0.11993721139641333
+      }
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "NRTF_CLEANROOM",
+      "vocab_size_effective": 47112,
+      "train_info": {
+        "total_tokens": 670939,
+        "unique_tokens_observed": 47110,
+        "vocab_size": 47112,
+        "vocab_utilization_pct": 99.9957547970793,
+        "singleton_types_pct_of_observed": 57.29781362767989,
+        "shannon_entropy_nats": 7.242501504454749,
+        "shannon_efficiency": 0.673077231136079,
+        "renyi_entropy_2_5_nats": 4.743104555119895,
+        "renyi_efficiency_2_5": 0.4407973790527183
+      },
+      "test_info": {
+        "total_tokens": 134584,
+        "unique_tokens_observed": 9546,
+        "vocab_size": 47112,
+        "vocab_utilization_pct": 20.262353540499237,
+        "singleton_types_pct_of_observed": 40.907186256023465,
+        "shannon_entropy_nats": 6.540369957564087,
+        "shannon_efficiency": 0.6078250862544,
+        "renyi_entropy_2_5_nats": 4.254750475701003,
+        "renyi_efficiency_2_5": 0.39541250596886757
+      }
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "BYTE_260",
+      "vocab_size_effective": 260,
+      "train_info": {
+        "total_tokens": 8668789,
+        "unique_tokens_observed": 172,
+        "vocab_size": 260,
+        "vocab_utilization_pct": 66.15384615384615,
+        "singleton_types_pct_of_observed": 11.627906976744185,
+        "shannon_entropy_nats": 3.2948148703797178,
+        "shannon_efficiency": 0.5925199623014558,
+        "renyi_entropy_2_5_nats": 2.0638315043968296,
+        "renyi_efficiency_2_5": 0.3711472156372886
+      },
+      "test_info": {
+        "total_tokens": 1301394,
+        "unique_tokens_observed": 108,
+        "vocab_size": 260,
+        "vocab_utilization_pct": 41.53846153846154,
+        "singleton_types_pct_of_observed": 3.7037037037037033,
+        "shannon_entropy_nats": 3.2765097394788065,
+        "shannon_efficiency": 0.5892280761415267,
+        "renyi_entropy_2_5_nats": 2.0532132693078142,
+        "renyi_efficiency_2_5": 0.3692376952234978
+      }
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "BPE_2K",
+      "vocab_size_effective": 2048,
+      "train_info": {
+        "total_tokens": 2857514,
+        "unique_tokens_observed": 1948,
+        "vocab_size": 2048,
+        "vocab_utilization_pct": 95.1171875,
+        "singleton_types_pct_of_observed": 1.4373716632443532,
+        "shannon_entropy_nats": 6.348312058760764,
+        "shannon_efficiency": 0.8326071204717964,
+        "renyi_entropy_2_5_nats": 4.946699938136925,
+        "renyi_efficiency_2_5": 0.6487799517741712
+      },
+      "test_info": {
+        "total_tokens": 429390,
+        "unique_tokens_observed": 1833,
+        "vocab_size": 2048,
+        "vocab_utilization_pct": 89.501953125,
+        "singleton_types_pct_of_observed": 1.3638843426077467,
+        "shannon_entropy_nats": 6.260138520866328,
+        "shannon_efficiency": 0.8210427999392566,
+        "renyi_entropy_2_5_nats": 4.911906888410319,
+        "renyi_efficiency_2_5": 0.6442167008379914
+      }
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "RTF_FLAT",
+      "vocab_size_effective": 62760,
+      "train_info": {
+        "total_tokens": 2471390,
+        "unique_tokens_observed": 62757,
+        "vocab_size": 62760,
+        "vocab_utilization_pct": 99.99521988527724,
+        "singleton_types_pct_of_observed": 53.44264384849499,
+        "shannon_entropy_nats": 4.752267340816816,
+        "shannon_efficiency": 0.43018338448878607,
+        "renyi_entropy_2_5_nats": 2.3450767994028663,
+        "renyi_efficiency_2_5": 0.21228037105333827
+      },
+      "test_info": {
+        "total_tokens": 338014,
+        "unique_tokens_observed": 7615,
+        "vocab_size": 62760,
+        "vocab_utilization_pct": 12.133524537922243,
+        "singleton_types_pct_of_observed": 31.29349967170059,
+        "shannon_entropy_nats": 4.2468556667151995,
+        "shannon_efficiency": 0.3844326535360516,
+        "renyi_entropy_2_5_nats": 2.2638887762127657,
+        "renyi_efficiency_2_5": 0.20493109204794704
+      }
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "RTF_FACTORED",
+      "vocab_size_effective": 62728,
+      "train_info": {
+        "total_tokens": 2471390,
+        "unique_tokens_observed": 62725,
+        "vocab_size": 62728,
+        "vocab_utilization_pct": 99.99521744675424,
+        "singleton_types_pct_of_observed": 53.46671980868872,
+        "shannon_entropy_nats": 3.8926712303130184,
+        "shannon_efficiency": 0.3523875399589658,
+        "renyi_entropy_2_5_nats": 1.152835910516458,
+        "renyi_efficiency_2_5": 0.10436150048319957
+      },
+      "test_info": {
+        "total_tokens": 338014,
+        "unique_tokens_observed": 7587,
+        "vocab_size": 62728,
+        "vocab_utilization_pct": 12.095077158525697,
+        "singleton_types_pct_of_observed": 31.40898906023461,
+        "shannon_entropy_nats": 3.431895135404439,
+        "shannon_efficiency": 0.3106753724138848,
+        "renyi_entropy_2_5_nats": 1.1516694188164147,
+        "renyi_efficiency_2_5": 0.10425590278017245
+      }
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "NRTF_CLEANROOM",
+      "vocab_size_effective": 142042,
+      "train_info": {
+        "total_tokens": 942113,
+        "unique_tokens_observed": 142040,
+        "vocab_size": 142042,
+        "vocab_utilization_pct": 99.99859196575662,
+        "singleton_types_pct_of_observed": 66.78330047873838,
+        "shannon_entropy_nats": 8.358695457175923,
+        "shannon_efficiency": 0.7045500138841441,
+        "renyi_entropy_2_5_nats": 4.678021968137974,
+        "renyi_efficiency_2_5": 0.39430799452950727
+      },
+      "test_info": {
+        "total_tokens": 142100,
+        "unique_tokens_observed": 12319,
+        "vocab_size": 142042,
+        "vocab_utilization_pct": 8.672786922177947,
+        "singleton_types_pct_of_observed": 40.49841707930838,
+        "shannon_entropy_nats": 6.2148875627088636,
+        "shannon_efficiency": 0.5238495816755496,
+        "renyi_entropy_2_5_nats": 2.9358836602908065,
+        "renyi_efficiency_2_5": 0.24746407907998808
+      }
+    }
+  ],
+  "edge_probes": [
+    {
+      "probe": "indentation",
+      "arm": "BYTE_260",
+      "n_tokens": 62,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "indentation",
+      "arm": "BPE_2K",
+      "n_tokens": 24,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "indentation",
+      "arm": "RTF_FLAT",
+      "n_tokens": 36,
+      "contains_unk": false,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "NOT SUPPORTED",
+      "structured_roundtrip_contract": "EXACT"
+    },
+    {
+      "probe": "indentation",
+      "arm": "NRTF_CLEANROOM",
+      "n_tokens": 13,
+      "contains_unk": true,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "LOSSY",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "numbers_and_ops",
+      "arm": "BYTE_260",
+      "n_tokens": 59,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "numbers_and_ops",
+      "arm": "BPE_2K",
+      "n_tokens": 31,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "numbers_and_ops",
+      "arm": "RTF_FLAT",
+      "n_tokens": 28,
+      "contains_unk": true,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "NOT SUPPORTED",
+      "structured_roundtrip_contract": "EXACT"
+    },
+    {
+      "probe": "numbers_and_ops",
+      "arm": "NRTF_CLEANROOM",
+      "n_tokens": 11,
+      "contains_unk": true,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "LOSSY",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "unicode_math",
+      "arm": "BYTE_260",
+      "n_tokens": 56,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "unicode_math",
+      "arm": "BPE_2K",
+      "n_tokens": 48,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "unicode_math",
+      "arm": "RTF_FLAT",
+      "n_tokens": 46,
+      "contains_unk": true,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "NOT SUPPORTED",
+      "structured_roundtrip_contract": "EXACT"
+    },
+    {
+      "probe": "unicode_math",
+      "arm": "NRTF_CLEANROOM",
+      "n_tokens": 16,
+      "contains_unk": true,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "LOSSY",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "camelcase_snakecase",
+      "arm": "BYTE_260",
+      "n_tokens": 57,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "camelcase_snakecase",
+      "arm": "BPE_2K",
+      "n_tokens": 28,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "camelcase_snakecase",
+      "arm": "RTF_FLAT",
+      "n_tokens": 8,
+      "contains_unk": true,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "NOT SUPPORTED",
+      "structured_roundtrip_contract": "EXACT"
+    },
+    {
+      "probe": "camelcase_snakecase",
+      "arm": "NRTF_CLEANROOM",
+      "n_tokens": 4,
+      "contains_unk": true,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "LOSSY",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "whitespace_only",
+      "arm": "BYTE_260",
+      "n_tokens": 11,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "whitespace_only",
+      "arm": "BPE_2K",
+      "n_tokens": 7,
+      "contains_unk": false,
+      "exact_raw_roundtrip": true,
+      "source_roundtrip_contract": "EXACT",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    },
+    {
+      "probe": "whitespace_only",
+      "arm": "RTF_FLAT",
+      "n_tokens": 2,
+      "contains_unk": false,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "NOT SUPPORTED",
+      "structured_roundtrip_contract": "EXACT"
+    },
+    {
+      "probe": "whitespace_only",
+      "arm": "NRTF_CLEANROOM",
+      "n_tokens": 1,
+      "contains_unk": false,
+      "exact_raw_roundtrip": false,
+      "source_roundtrip_contract": "CONTRACT_EXACT_WS_NFC",
+      "structured_roundtrip_contract": "NOT APPLICABLE"
+    }
+  ],
+  "bpe_vocab_sweep": [
+    {
+      "dataset": "gsm8k_main",
+      "arm": "BPE_512",
+      "actual_vocab": 512,
+      "tokens_per_utf8_byte": 0.5055087998245518,
+      "renyi_efficiency_2_5": 0.7654575725996211,
+      "shannon_efficiency": 0.8542811143677692,
+      "vocab_utilization_pct": 69.921875
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "BPE_2048",
+      "actual_vocab": 2048,
+      "tokens_per_utf8_byte": 0.3463580788420418,
+      "renyi_efficiency_2_5": 0.616737612651027,
+      "shannon_efficiency": 0.8118439303758304,
+      "vocab_utilization_pct": 90.33203125
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "BPE_8192",
+      "actual_vocab": 8192,
+      "tokens_per_utf8_byte": 0.3022081802730413,
+      "renyi_efficiency_2_5": 0.4992623229155013,
+      "shannon_efficiency": 0.7007353167512351,
+      "vocab_utilization_pct": 67.49267578125
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "BPE_16384",
+      "actual_vocab": 16384,
+      "tokens_per_utf8_byte": 0.29460633806678,
+      "renyi_efficiency_2_5": 0.4594161279533134,
+      "shannon_efficiency": 0.6487297758566507,
+      "vocab_utilization_pct": 41.6015625
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "BPE_512",
+      "actual_vocab": 512,
+      "tokens_per_utf8_byte": 0.48539550727957215,
+      "renyi_efficiency_2_5": 0.7505967663863825,
+      "shannon_efficiency": 0.8506049025162268,
+      "vocab_utilization_pct": 69.7265625
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "BPE_2048",
+      "actual_vocab": 2048,
+      "tokens_per_utf8_byte": 0.33003724718263416,
+      "renyi_efficiency_2_5": 0.6442172030731288,
+      "shannon_efficiency": 0.8210432658595087,
+      "vocab_utilization_pct": 89.501953125
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "BPE_8192",
+      "actual_vocab": 8192,
+      "tokens_per_utf8_byte": 0.27038334007154285,
+      "renyi_efficiency_2_5": 0.519073863348232,
+      "shannon_efficiency": 0.7253828603597906,
+      "vocab_utilization_pct": 77.9541015625
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "BPE_16384",
+      "actual_vocab": 16384,
+      "tokens_per_utf8_byte": 0.25749670647590617,
+      "renyi_efficiency_2_5": 0.47459769364120746,
+      "shannon_efficiency": 0.6750802393755743,
+      "vocab_utilization_pct": 55.633544921875
+    }
+  ]
+}

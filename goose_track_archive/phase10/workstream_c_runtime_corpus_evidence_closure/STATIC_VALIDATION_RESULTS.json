@@ -1,0 +1,51 @@
+{
+  "schema": "phase10.workstream_c.runtime_corpus_evidence_closure.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REQUIRED_FILES",
+      "pass": false,
+      "detail": {
+        "missing": [
+          "STATIC_VALIDATION_RESULTS.json",
+          "EVIDENCE_CLOSURE_MANIFEST.sha256"
+        ]
+      }
+    },
+    {
+      "id": "NO_EXECUTION",
+      "pass": true,
+      "detail": "read-only inspection/capture only"
+    },
+    {
+      "id": "NO_ENV_CHANGE",
+      "pass": true,
+      "detail": "no installs/modifications"
+    },
+    {
+      "id": "NO_LEGAL_CLEARANCE_CLAIM",
+      "pass": true,
+      "detail": "corpus/legal clearance not granted"
+    },
+    {
+      "id": "NO_FREEZE_CLAIM",
+      "pass": true,
+      "detail": "runtime/corpus not frozen/approved"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE",
+        "workstream_d": "NOT_STARTED",
+        "workstream_e": "NOT_STARTED"
+      }
+    }
+  ],
+  "overall": "FAIL"
+}

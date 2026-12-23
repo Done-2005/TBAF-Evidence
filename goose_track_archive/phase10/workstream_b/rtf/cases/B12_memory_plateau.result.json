@@ -1,0 +1,32 @@
+{
+  "case_id": "B12_memory_plateau",
+  "category": "B-12",
+  "op": "resource_memory",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "32288cfe950fa8384c0929bff40191b87fb3165393520adf8bd5d7e942b96505",
+  "input_len_bytes": 828,
+  "input_len_chars": 20,
+  "encode_ok": true,
+  "decode_ok": null,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "resource_memory_plateau",
+  "token_count": 34,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 61.325,
+  "repeat_index": null,
+  "details": {
+    "cycles": 100,
+    "docs_per_cycle": 20,
+    "total_calls": 2000,
+    "elapsed_ms": 61.305
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.210916,
+  "peak_rss_bytes": 29200384,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

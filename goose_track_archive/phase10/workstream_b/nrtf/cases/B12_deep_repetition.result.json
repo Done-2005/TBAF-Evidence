@@ -1,0 +1,30 @@
+{
+  "case_id": "B12_deep_repetition",
+  "category": "B-12",
+  "op": "resource_repeat_text",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "748f4308d9b5dfa281c93667044ed459f75e020750a9248a29f27ad4f81b8a7c",
+  "input_len_bytes": 900000,
+  "input_len_chars": 900000,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "resource_deep_repetition",
+  "token_count": 300001,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 53.787,
+  "repeat_index": null,
+  "details": {
+    "chars": 900000,
+    "elapsed_ms": 53.386
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.070814,
+  "peak_rss_bytes": 48263168,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

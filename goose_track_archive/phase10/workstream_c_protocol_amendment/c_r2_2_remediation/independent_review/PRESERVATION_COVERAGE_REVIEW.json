@@ -1,0 +1,32 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.preservation_coverage_review.v1",
+  "review_id": "C-R2.2-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "source_protocol": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/BENCHMARK_PROTOCOL.md",
+  "source_protocol_sha256": "21096722da12c373149077f735c51341c566e7c8f7184075c0cd4b8b8e13e4e5",
+  "reproduction": {
+    "dash_bullets_found": 46,
+    "table_rows_found": 6,
+    "total_source_units": 52,
+    "matrix_rows": 52,
+    "set_equal": true,
+    "same_order_ids": true,
+    "duplicate_ids": 0,
+    "missing_units": [],
+    "phantom_units": [],
+    "multi_mapped_units": [],
+    "unresolved_destinations": [],
+    "empty_destination_or_disposition": [],
+    "quote_or_hash_mismatches": [],
+    "bp_b_range": [
+      "BP-B01",
+      "BP-B46"
+    ],
+    "bp_t_range": [
+      "BP-T01",
+      "BP-T06"
+    ],
+    "result": "PASS"
+  },
+  "result": "PASS"
+}

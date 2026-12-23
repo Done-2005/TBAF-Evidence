@@ -1,0 +1,31 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.findings.v1",
+  "verdict": "C_R3_9_PLAN_LOCK_ADDENDUM_ACCEPTED_WITH_CONDITIONS",
+  "findings": [
+    {
+      "id": "F-ADDREV-001",
+      "severity": "LOW",
+      "status": "OPEN_OBSERVATION",
+      "title": "Legacy top-level pooled CI mirror fields not individually enumerated in DESCRIPTIVE_ONLY_FIELDS.json",
+      "evidence": [
+        "run002_analysis.py lines 486-494 retain top-level ratio_hat/ratio_ci_low/ratio_ci_high/favorable_ratio*/ci_halfwidth_pct/ci_halfwidth_pct_descriptive_pooled_only as descriptive-only mirror",
+        "DESCRIPTIVE_ONLY_FIELDS.json enumerates pooled_descriptive_only.* but not those legacy top-level mirror names"
+      ],
+      "impact": "Documentary ambiguity only; no gate/winner/authorization bypass observed because decision path uses a7_halfwidth_gate_pass/cv_ok and A7 binding prohibits any pooled A+B CI/halfwidth field.",
+      "required_action": "Carry forward as documentary clarification in any successor controlling lock; no code/protocol semantic change required."
+    },
+    {
+      "id": "F-ADDREV-002",
+      "severity": "MEDIUM",
+      "status": "OPEN_CONDITION",
+      "title": "Separate derived consolidated controlling successor lock still required before execution-authorization review",
+      "evidence": [
+        "C-R3.8 used consolidated C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json as controlling lock superseding C-R3.4",
+        "C-R3.9 package is versioned addendum requiring application together with unchanged C-R3.8 base lock",
+        "Execution authorization remains ungranted and prelaunch blockers remain open"
+      ],
+      "impact": "Without a consolidated successor controlling lock (or explicit accepted convention), downstream authorization/execution review would need to interpret base+addendum combination manually.",
+      "required_action": "Before any execution-authorization review, produce/accept a consolidated controlling successor lock artifact or an explicitly reviewed convention record that makes base+addendum controlling lineage unambiguous; independent review required."
+    }
+  ]
+}

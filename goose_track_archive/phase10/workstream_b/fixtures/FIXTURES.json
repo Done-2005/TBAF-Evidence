@@ -1,0 +1,828 @@
+{
+  "schema": "phase10.workstream_b.fixtures.v1",
+  "generated": "2026-12-05T00:00:00+05:30",
+  "frozen_before_execution": true,
+  "corpus": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+    "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "train_doc_count": 251
+  },
+  "covered_doc_ids": [
+    "doc_0346",
+    "doc_0129",
+    "doc_0212",
+    "doc_0089",
+    "doc_0151"
+  ],
+  "ordering_doc_ids": [
+    "doc_0346",
+    "doc_0129",
+    "doc_0212",
+    "doc_0089",
+    "doc_0151",
+    "doc_0095",
+    "doc_0302",
+    "doc_0080",
+    "doc_0083",
+    "doc_0125",
+    "doc_0142",
+    "doc_0034",
+    "doc_0002",
+    "doc_0246",
+    "doc_0225",
+    "doc_0237",
+    "doc_0014",
+    "doc_0118",
+    "doc_0323",
+    "doc_0004",
+    "doc_0258",
+    "doc_0247",
+    "doc_0058",
+    "doc_0056",
+    "doc_0159"
+  ],
+  "case_count": 70,
+  "categories": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-05",
+    "B-06",
+    "B-07",
+    "B-08",
+    "B-09",
+    "B-11",
+    "B-12"
+  ],
+  "cases": [
+    {
+      "case_id": "B01_ascii_min",
+      "category": "B-01",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "Hello world 123"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B01_single_word",
+      "category": "B-01",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "tokenizer"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B01_single_char",
+      "category": "B-01",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "a"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B01_punctuation",
+      "category": "B-01",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "Hello, world! (test): a-b; c/d?"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B01_numbers",
+      "category": "B-01",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "value 12345 and 3.14159 -7"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B02_empty",
+      "category": "B-02",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": ""
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B02_space",
+      "category": "B-02",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": " "
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B02_whitespace_mixed",
+      "category": "B-02",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": " \t\n\r\n "
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B02_single_char",
+      "category": "B-02",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "x"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B02_boundary_64k",
+      "category": "B-02",
+      "op": "encode_decode",
+      "input": {
+        "kind": "repeat_to_chars",
+        "base": "the robot finds a cup because the dog sees a cup. ",
+        "chars": 65536
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B02_boundary_262k",
+      "category": "B-02",
+      "op": "encode_decode",
+      "input": {
+        "kind": "repeat_to_chars",
+        "base": "the cat holds a map because a bird likes the key. ",
+        "chars": 262144
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_latin_diacritics",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "café naïve résumé São Paulo Ångström façade"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_combining",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "é ñ ä ô ü"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_nfd",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "café naïve résumé"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_cyrillic",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "Привет мир как дела"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_greek",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "Γειά σου κόσμε"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_arabic",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "مرحبا بالعالم"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_hebrew",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "שלום עולם"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_devanagari",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "नमस्ते दुनिया"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_cjk",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "你好 世界 日本語"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_emoji",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "robot 🤖 map 🗺️ cat 🐈"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_zwj_family",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "family 👨‍👩‍👧‍👦 end"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_rtl_mark",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "abc ‏ مرحبا"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_bidi_override",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "abc ‮ cba"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_zero_width",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "zero​width ﻿BOM ⁠wj"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_mixed_scripts",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "hello Привет 你好 café 42"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B03_supplementary",
+      "category": "B-03",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "𐍈 𠀀 𝕳𝖊𝖑𝖑𝖔"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_null_byte",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "hello\u0000world"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_control_chars",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "control_chars",
+        "start": 0,
+        "end": 32
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_surrogate_escape_literal",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "\\ud800 \\udfff surrogate-like escape"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_long_token_50k",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "repeat_char",
+        "char": "x",
+        "count": 50000
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_repeated_punct_50k",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "repeat_char",
+        "char": "!",
+        "count": 50000
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_huge_repeat_100k",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "repeat_char",
+        "char": "a",
+        "count": 100000
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_format_controls",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "test‌‍⁠﻿"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_path_like",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "C:\\Users\\test\\..\\etc\\passwd; rm -rf /"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B04_invalid_utf8_bytes",
+      "category": "B-04",
+      "op": "bytes_contract",
+      "input": {
+        "kind": "bytes_literal",
+        "hex": "fffe80c328"
+      },
+      "note": "APIs accept str; invalid UTF-8 bytes case is CONTRACT_NOT_APPLICABLE / rejection expected"
+    },
+    {
+      "case_id": "B04_mixed_adversarial",
+      "category": "B-04",
+      "op": "encode_decode",
+      "input": {
+        "kind": "literal",
+        "text": "a\u0000b ‮ text\u0007 💩 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B05_long_10k",
+      "category": "B-05",
+      "op": "encode_decode",
+      "input": {
+        "kind": "repeat_to_chars",
+        "base": "the cat sees the map because the dog finds the key. ",
+        "chars": 12000
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B05_long_100k",
+      "category": "B-05",
+      "op": "encode_decode",
+      "input": {
+        "kind": "repeat_to_chars",
+        "base": "the robot holds a cup because a child likes the book. ",
+        "chars": 105000
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B06_determinism_30_inprocess",
+      "category": "B-06",
+      "op": "determinism_inprocess",
+      "input": {
+        "kind": "literal",
+        "text": "the robot finds a cup."
+      },
+      "note": "30 in-process repeats"
+    },
+    {
+      "case_id": "B06_determinism_5_fresh",
+      "category": "B-06",
+      "op": "determinism_fresh",
+      "input": {
+        "kind": "literal",
+        "text": "the robot finds a cup."
+      },
+      "note": "5 fresh processes load the saved snapshot"
+    },
+    {
+      "case_id": "B07_contract_doc_1",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "corpus_doc",
+        "doc_id": "doc_0346"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B07_contract_doc_2",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "corpus_doc",
+        "doc_id": "doc_0129"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B07_contract_doc_3",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "corpus_doc",
+        "doc_id": "doc_0212"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B07_contract_whitespace",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "literal",
+        "text": "  the   robot   finds a cup.  "
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B07_contract_punctuation",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "literal",
+        "text": "Hello, world! (test): a-b; c/d?"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B07_contract_oov",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "literal",
+        "text": "zzzqqq unmistakableword unrepresentedterm"
+      },
+      "note": "OOV behavior must be documented, not silent"
+    },
+    {
+      "case_id": "B07_contract_unicode_covered",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "literal",
+        "text": "café résumé"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B07_contract_ascii_covered",
+      "category": "B-07",
+      "op": "roundtrip",
+      "input": {
+        "kind": "literal",
+        "text": "the dog sees the key."
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B08_idempotence_doc",
+      "category": "B-08",
+      "op": "idempotence",
+      "input": {
+        "kind": "corpus_doc",
+        "doc_id": "doc_0346"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B08_idempotence_ascii",
+      "category": "B-08",
+      "op": "idempotence",
+      "input": {
+        "kind": "literal",
+        "text": "a bird likes the book."
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B08_idempotence_unicode",
+      "category": "B-08",
+      "op": "idempotence",
+      "input": {
+        "kind": "literal",
+        "text": "café naïve résumé"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B08_double_decode_stable",
+      "category": "B-08",
+      "op": "double_decode",
+      "input": {
+        "kind": "literal",
+        "text": "when the cat holds a cup, the cat likes a ball."
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B08_snapshot_reload_encode_equal",
+      "category": "B-08",
+      "op": "snapshot",
+      "input": {
+        "kind": "literal",
+        "text": "the robot finds a cup."
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B09_order_25_docs",
+      "category": "B-09",
+      "op": "ordering",
+      "input": {
+        "kind": "corpus_docs",
+        "doc_ids": [
+          "doc_0346",
+          "doc_0129",
+          "doc_0212",
+          "doc_0089",
+          "doc_0151",
+          "doc_0095",
+          "doc_0302",
+          "doc_0080",
+          "doc_0083",
+          "doc_0125",
+          "doc_0142",
+          "doc_0034",
+          "doc_0002",
+          "doc_0246",
+          "doc_0225",
+          "doc_0237",
+          "doc_0014",
+          "doc_0118",
+          "doc_0323",
+          "doc_0004",
+          "doc_0258",
+          "doc_0247",
+          "doc_0058",
+          "doc_0056",
+          "doc_0159"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B09_order_repeat_interleaved",
+      "category": "B-09",
+      "op": "ordering_repeat",
+      "input": {
+        "kind": "corpus_docs",
+        "doc_ids": [
+          "doc_0346",
+          "doc_0129",
+          "doc_0212",
+          "doc_0089",
+          "doc_0151",
+          "doc_0095",
+          "doc_0302",
+          "doc_0080",
+          "doc_0083",
+          "doc_0125"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_encode_none",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "encode",
+        "value_kind": "none"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_encode_int",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "encode",
+        "value_kind": "int"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_encode_list",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "encode",
+        "value_kind": "list"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_encode_bytes",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "encode",
+        "value_kind": "bytes"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_decode_none",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "decode",
+        "value_kind": "none"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_decode_str",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "decode",
+        "value_kind": "str"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_decode_mixed",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "decode",
+        "value_kind": "mixed_ids"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_decode_empty",
+      "category": "B-11",
+      "op": "error",
+      "input": {
+        "target": "decode",
+        "value_kind": "empty_ids"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_invalid_config",
+      "category": "B-11",
+      "op": "invalid_config",
+      "input": {
+        "kind": "literal",
+        "text": ""
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B11_unknown_policy_error",
+      "category": "B-11",
+      "op": "unknown_policy_error",
+      "input": {
+        "kind": "literal",
+        "text": "zzzqqq unrepresentedword"
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B12_repeated_calls_10000",
+      "category": "B-12",
+      "op": "resource_repeat",
+      "input": {
+        "kind": "literal",
+        "text": "the robot finds a cup."
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B12_long_line_1m",
+      "category": "B-12",
+      "op": "resource_longline",
+      "input": {
+        "kind": "repeat_char",
+        "char": "a",
+        "count": 1048576
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B12_deep_repetition",
+      "category": "B-12",
+      "op": "resource_repeat_text",
+      "input": {
+        "kind": "repeat_text",
+        "text": "ab ",
+        "times": 300000
+      },
+      "note": ""
+    },
+    {
+      "case_id": "B12_memory_plateau",
+      "category": "B-12",
+      "op": "resource_memory",
+      "input": {
+        "kind": "corpus_docs",
+        "doc_ids": [
+          "doc_0346",
+          "doc_0129",
+          "doc_0212",
+          "doc_0089",
+          "doc_0151",
+          "doc_0095",
+          "doc_0302",
+          "doc_0080",
+          "doc_0083",
+          "doc_0125",
+          "doc_0142",
+          "doc_0034",
+          "doc_0002",
+          "doc_0246",
+          "doc_0225",
+          "doc_0237",
+          "doc_0014",
+          "doc_0118",
+          "doc_0323",
+          "doc_0004"
+        ]
+      },
+      "note": ""
+    }
+  ]
+}

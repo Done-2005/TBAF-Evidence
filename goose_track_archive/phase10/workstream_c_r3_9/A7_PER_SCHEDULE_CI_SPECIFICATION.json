@@ -1,0 +1,54 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.a7_per_schedule_ci_specification.v1",
+  "amendment_id": "C-R3.7-AMEND-01",
+  "protocol_owner_approval_status": "APPROVED_BY_PROTOCOL_OWNER",
+  "status": "IMPLEMENTED_IN_C_R3_9_REMEDIATION",
+  "estimand": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+  "bootstrap": {
+    "joint_matched_pair_resampling": true,
+    "B": 10000,
+    "seed": 20261205,
+    "ci_level": 0.95,
+    "ci_method": "percentile",
+    "statistic_per_resample": "median(log(m_rtf_p/m_nrtf_p))",
+    "endpoints_exponentiated": true
+  },
+  "halfwidth_formula": "((CI_upper-CI_lower)/2)/ratio_hat*100",
+  "pass_threshold_pct_max": 10.0,
+  "boundary_inclusive": true,
+  "per_schedule_independent_evaluation": true,
+  "required_schedules": [
+    "SCHEDULE_A",
+    "SCHEDULE_B"
+  ],
+  "acceptance_rule": "CI_HALF_WIDTH_PASS_A AND CI_HALF_WIDTH_PASS_B AND CV_A_PASS_ALL_FOUR (and other frozen A5/A6.2/A10 gates)",
+  "pooled_ab_bootstrap": "DESCRIPTIVE_ONLY_NOT_A_GATE",
+  "fail_closed_conditions": [
+    "missing schedule",
+    "insufficient matched pairs",
+    "non-positive median",
+    "non-finite",
+    "NaN/inf",
+    "malformed input",
+    "missing pair alignment/length mismatch",
+    "bootstrap param mismatch in strict mode"
+  ],
+  "implementation": {
+    "function": "run002_stats.paired_bootstrap_ratio_ci",
+    "analysis_gate": "run002_analysis.analyze_run computes a7_halfwidth_by_schedule per schedule and requires a7_halfwidth_gate_pass",
+    "report_schema_fields": [
+      "a7_halfwidth_by_schedule.SCHEDULE_A.ratio_hat",
+      "a7_halfwidth_by_schedule.SCHEDULE_A.ci_lower",
+      "a7_halfwidth_by_schedule.SCHEDULE_A.ci_upper",
+      "a7_halfwidth_by_schedule.SCHEDULE_A.ci_halfwidth_pct",
+      "a7_halfwidth_by_schedule.SCHEDULE_A.ci_halfwidth_pass",
+      "a7_halfwidth_by_schedule.SCHEDULE_B.ratio_hat",
+      "a7_halfwidth_by_schedule.SCHEDULE_B.ci_lower",
+      "a7_halfwidth_by_schedule.SCHEDULE_B.ci_upper",
+      "a7_halfwidth_by_schedule.SCHEDULE_B.ci_halfwidth_pct",
+      "a7_halfwidth_by_schedule.SCHEDULE_B.ci_halfwidth_pass",
+      "a7_halfwidth_gate_pass",
+      "per_metric_pass"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\probes\probe_struct_return_ref.goose:3: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+fn make(n:i64)->T { var t=T{data:[]}; for i in 0..n { t.data.push(i as f64);} return t; }
+                                                                  ^~~~~~~~

@@ -1,0 +1,25 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_independent_review.findings.v1",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9",
+  "verdict": "C_R3_9_ACCEPTED_WITH_CONDITIONS",
+  "findings": [
+    {
+      "id": "R39-IR-001",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "title": "Per-schedule A7 gate is implemented but pooled legacy top-level CI fields remain as descriptive mirrors",
+      "evidence": "run002_analysis.py retains top-level ratio_hat/ci_halfwidth_pct etc as descriptive mirror while a7_halfwidth_by_schedule and pooled_descriptive_only carry explicit semantics. No decision path uses pooled fields.",
+      "impact": "Minor reviewer confusion risk; no gate bypass observed.",
+      "recommendation": "Consider namespacing all pooled top-level CI fields under descriptive-only keys in a future schema cleanup (not required for acceptance)."
+    },
+    {
+      "id": "R39-IR-002",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "title": "Nested malformed-input/schema hardening remains bounded, not exhaustively proven",
+      "evidence": "Bounded checks added; no exhaustive adversarial nested-schema fuzzing performed.",
+      "impact": "Residual prelaunch hardening risk.",
+      "recommendation": "Address under prelaunch hardening/blocker closure before execution authorization review."
+    }
+  ]
+}

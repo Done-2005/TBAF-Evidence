@@ -1,0 +1,107 @@
+{
+  "amendment_version": "CAMPAIGN_CONFIG_AMENDMENT_V1",
+  "generated": "2026-12-04T08:29:42.644089+05:30",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED",
+  "authorization": "NOT_AUTHORIZED - no training/benchmark/campaign execution",
+  "base_config": "cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json",
+  "seeds_preserved": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "run_slots_preserved": 10,
+  "fields": [
+    {
+      "field": "goose_executable_identity_version_sha256",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "decision": "UNRESOLVED - no Goose executable path/version/SHA-256 found in workspace evidence. Must be recorded before any run.",
+      "evidence": "workspace search found no goose exe/manifest; configs do not pin executable."
+    },
+    {
+      "field": "model_initialization",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "decision": "UNRESOLVED - Stage C-family config records architecture/optimizer but not explicit init scheme/seed derivation. Must reference authoritative Goose/Stage C init.",
+      "evidence": "configs/model_benchmark_config.json has no initialization field; C3 config marked UNRESOLVED."
+    },
+    {
+      "field": "initialization_seed_policy",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: use fixed run seed [42-46] as sole RNG seed passed to Goose; derive no secondary seeds unless explicitly recorded. Requires approval and Goose init confirmation.",
+      "evidence": "SEED_REGISTRY_V1.json; no conflicting authoritative policy found."
+    },
+    {
+      "field": "learning_rate_schedule",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: constant lr=0.03 as in existing model_benchmark_config.json (no schedule field). Treat as constant schedule pending explicit approval.",
+      "evidence": "configs/model_benchmark_config.json training.lr=0.03, no schedule key."
+    },
+    {
+      "field": "checkpoint_frequency",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: checkpoint at final step 300 and every 100 steps (100,200,300) plus best-val if val eval exists; exact cadence requires approval with eval cadence.",
+      "evidence": "No authoritative checkpoint cadence found; smoke saved ckpt."
+    },
+    {
+      "field": "evaluation_cadence_procedure",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "decision": "UNRESOLVED - eval split usage/cadence/metric computation not fully specified in authoritative config. Must define train/val/test eval points and primary metric extraction.",
+      "evidence": "model_benchmark_config.json lacks eval cadence; smoke report shows init/train/val/test fields but not campaign cadence."
+    },
+    {
+      "field": "primary_endpoint_estimand",
+      "status": "UNRESOLVED_BLOCKING",
+      "decision": "UNRESOLVED - primary endpoint must be fixed before execution. Candidate: final test loss on frozen test split per run (descriptive small-n comparison), but not approved.",
+      "evidence": "STATISTICAL_ANALYSIS_PLAN_V1 marked primary UNRESOLVED."
+    },
+    {
+      "field": "hardware_runtime_environment",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "decision": "UNRESOLVED - exact approved CPU/GPU/RAM/OS/driver/Goose runtime environment not recorded as campaign target.",
+      "evidence": "env_probe.json exists for prior probes but not approved campaign hardware lock."
+    },
+    {
+      "field": "max_parallel_runs",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: max 1 concurrent run to avoid resource interference/non-determinism; requires approval.",
+      "evidence": "No authoritative parallelism policy found."
+    },
+    {
+      "field": "determinism_settings",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "decision": "UNRESOLVED - f64/Goose determinism controls, kernel/thread/env settings must be explicitly recorded and verified; known nondeterminism must be documented.",
+      "evidence": "C3 config listed randomness controls but details UNRESOLVED."
+    },
+    {
+      "field": "rtf_interchange_authority",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: use Cycle 2 provenance-verified RTF revalidation/interchange artifacts for RTF authority; preserve historical stage_d RTF interchange as quarantined unverified. Semantic equivalence to historical NOT_VERIFIED.",
+      "evidence": "cycle2 rtf_revalidation_manifest.json provenance OK; historical D1/D2 quarantined in RTF_HISTORICAL_EVIDENCE_REVALIDATION.md."
+    },
+    {
+      "field": "near_duplicate_data_policy",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: for frozen synthetic corpus, enforce exact doc-id/hash overlap = 0 across splits (already recorded) and run static near-duplicate text/hash check before campaign; any nonzero requires review. No new data.",
+      "evidence": "dataset_provenance.json shows leakage 0/0/0; near-duplicate policy unresolved in C3."
+    },
+    {
+      "field": "max_reruns",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: max 1 rerun per failed run cell for infra failure only; rerun not independent seed; original retained; requires approval.",
+      "evidence": "C3 failure policy proposed 1 rerun, unapproved."
+    },
+    {
+      "field": "invalid_run_threshold_handling",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "decision": "PROPOSED: any run with provenance mismatch, wrong split/config/hash, missing required telemetry/checkpoint, or nonzero critical exit is invalid; >20% invalid in any tokenizer cell => campaign BLOCKED; threshold requires approval.",
+      "evidence": "C3 failure policy proposed >20% threshold, unapproved."
+    }
+  ],
+  "summary": {
+    "verified": 0,
+    "proposed_requires_approval": 8,
+    "requires_additional_evidence": 5,
+    "unresolved_blocking": 1
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "phase10.workstream_c.preflight.preparation.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REFS_EXIST",
+      "pass": true,
+      "detail": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/RUNTIME_IDENTITY_INVENTORY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/HARNESS_CAPTURE_POINT_INVENTORY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/BLOCKER_EVIDENCE_MATRIX.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/OD05_NUMERIC_CEILING_TEMPLATE.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/R39_IR_002_RISK_DISPOSITION_TEMPLATE.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/FINAL_PRELAUNCH_BINDINGS_CHECKLIST.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "R39_PENDING",
+      "pass": true,
+      "detail": "pending"
+    },
+    {
+      "id": "OD05_UNSET",
+      "pass": true,
+      "detail": "unset in template"
+    },
+    {
+      "id": "NO_LEGAL_APPROVAL",
+      "pass": true,
+      "detail": "not established"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE",
+        "WORKSTREAM_D": "NOT_STARTED",
+        "WORKSTREAM_E": "NOT_STARTED"
+      }
+    }
+  ],
+  "overall": "PASS"
+}

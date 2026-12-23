@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_supplementary",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "𐍈 𠀀 𝕳𝖊𝖑𝖑𝖔"
+  },
+  "note": ""
+}

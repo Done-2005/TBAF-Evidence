@@ -1,0 +1,40 @@
+{
+  "schema": "phase10.c_r3_3.report_schema.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "required_fields": [
+    "schema",
+    "status",
+    "execution_performed",
+    "pilot_authorization",
+    "run_002_authorization",
+    "comparison_rows",
+    "gates",
+    "overall_decision",
+    "provenance"
+  ],
+  "comparison_row_required": [
+    "comparison_id",
+    "cell_id",
+    "metric",
+    "favorable_ratio",
+    "favorable_ratio_ci_low",
+    "favorable_ratio_ci_high",
+    "ci_halfwidth_pct",
+    "cv_pct",
+    "cv_rtf_pct",
+    "cv_nrtf_pct",
+    "cv_method",
+    "cv_rtf_block_medians",
+    "cv_nrtf_block_medians",
+    "p_value_gate_used",
+    "per_metric_pass",
+    "mme_ok",
+    "ci_excludes_1",
+    "same_favorable_direction_both_schedules",
+    "gates_pass",
+    "winner_candidate",
+    "decision",
+    "decision_reasons",
+    "holm_adjusted_p_values_status"
+  ]
+}

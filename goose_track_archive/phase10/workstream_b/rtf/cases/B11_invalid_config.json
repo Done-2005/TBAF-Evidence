@@ -1,0 +1,10 @@
+{
+  "case_id": "B11_invalid_config",
+  "category": "B-11",
+  "op": "invalid_config",
+  "input": {
+    "kind": "literal",
+    "text": ""
+  },
+  "note": ""
+}

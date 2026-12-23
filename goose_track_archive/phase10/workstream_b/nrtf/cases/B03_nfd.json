@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_nfd",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "café naïve résumé"
+  },
+  "note": ""
+}

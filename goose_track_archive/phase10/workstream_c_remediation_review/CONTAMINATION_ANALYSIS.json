@@ -1,0 +1,128 @@
+{
+  "schema": "phase10.workstream_c_remediation_review.contamination_analysis.v1",
+  "review_id": "C-R1",
+  "run_id": "run_001",
+  "run_window": {
+    "start": "2026-12-05T05:50:47",
+    "end": "2026-12-05T06:04:19",
+    "span_seconds": 812.028
+  },
+  "total_command_elapsed_seconds": 800.799,
+  "agent_activity_evidence": [
+    {
+      "start": 1796430052.0,
+      "artifact": "workstream_c/tools/make_manifest.py",
+      "type": "agent-authored evidence tool (file write)",
+      "estimated_cost": "negligible (single text write; not executed until after run)",
+      "time": "2026-12-05T05:50:52"
+    },
+    {
+      "start": 1796430079.0,
+      "artifact": "%TEMP%/verify_protected.py",
+      "type": "agent-authored protected-evidence re-hash script (file write; likely executed)",
+      "estimated_cost": "negligible: re-hashes 2.1 MB Workstream B plus small manifests",
+      "time": "2026-12-05T05:51:19"
+    },
+    {
+      "start": 1796430140.0,
+      "artifact": "%TEMP%/.bun-*.dll and *.tmp",
+      "type": "OpenCode/Bun harness runtime artifacts",
+      "estimated_cost": "unknown; no sustained CPU evidence captured",
+      "time": "2026-12-05T05:52:20"
+    }
+  ],
+  "observed_activity_window": {
+    "start": "2026-12-05T05:50:52",
+    "end": "2026-12-05T05:52:25",
+    "span_seconds": 93.0
+  },
+  "overlap": {
+    "commands_overlapping": 73,
+    "commands_total": 256,
+    "overlap_seconds": 88.95,
+    "fraction_of_total_command_elapsed": 0.1111,
+    "per_workload_overlap_seconds": {
+      "warm/rtf/nl_train_251": 1.19,
+      "warm/nrtf/nl_train_251": 0.502,
+      "warm/rtf/nl_all_360": 3.67,
+      "warm/nrtf/nl_all_360": 1.92,
+      "warm/rtf/len_short": 3.254,
+      "warm/nrtf/len_short": 2.855,
+      "warm/rtf/len_medium": 2.795,
+      "warm/nrtf/len_medium": 1.659,
+      "warm/rtf/len_long": 3.399,
+      "warm/nrtf/len_long": 2.401,
+      "warm/rtf/multilingual_11docs": 2.307,
+      "warm/nrtf/multilingual_11docs": 1.947,
+      "warm/rtf/scaling_64": 2.586,
+      "warm/nrtf/scaling_64": 1.655,
+      "warm/rtf/scaling_256": 3.032,
+      "warm/nrtf/scaling_256": 2.06,
+      "warm/rtf/scaling_1024": 3.261,
+      "warm/nrtf/scaling_1024": 2.104,
+      "warm/rtf/scaling_4096": 3.28,
+      "warm/nrtf/scaling_4096": 1.969,
+      "warm/rtf/scaling_16384": 2.93,
+      "warm/nrtf/scaling_16384": 1.698,
+      "warm/rtf/scaling_65536": 5.523,
+      "warm/nrtf/scaling_65536": 2.524,
+      "warm/rtf/longform_100x10k": 22.653,
+      "warm/nrtf/longform_100x10k": 3.247,
+      "warm/rtf/derived_medium_10mb": 2.525
+    }
+  },
+  "large_input_rtf_cells_started_outside_observed_window": 4,
+  "idle_baseline": {
+    "method": "windows_GetSystemTimes_1s_sampling",
+    "duration_seconds": 60,
+    "sample_count": 60,
+    "mean_cpu_pct": 23.004,
+    "median_cpu_pct": 22.623,
+    "stdev_cpu_pct": 3.605,
+    "min_cpu_pct": 16.234,
+    "max_cpu_pct": 35.609,
+    "p95_cpu_pct": 28.829,
+    "logical_cpus": 12,
+    "background_logical_cpu_equivalent_at_mean": 2.76,
+    "interpretation": "A sustained ~23% system-wide load on 12 logical CPUs corresponds to ~2.8 logical CPUs busy. Single-threaded workers still reached ~97% of one core, but frequency scaling (Balanced plan) and scheduler migration can inject the observed latency noise."
+  },
+  "assessment": {
+    "plausible_contamination_level": "LOW",
+    "temporal_overlap": "REAL_BUT_BOUNDED",
+    "rationale": [
+      "Agent-side artifacts were written during the first ~93 s of an 810 s run (11.1% of command elapsed time).",
+      "The only substantive agent computation identified was a 2.1 MB manifest re-hash; the rest were text writes and harness runtime files.",
+      "No build, compile, test suite, download, or second benchmark ran during the window.",
+      "The worst large-input instability occurred after 05:53:30, outside the observed activity window, so agent activity cannot explain it.",
+      "Contamination cannot explain 108/108 CV failures; the dominant drivers are measurement granularity on sub-millisecond cells, between-process state variance, and the sustained ~23% background load."
+    ],
+    "residual_unknown": "Continuous OpenCode/Bun harness activity is not fully observable from file mtimes; a quiet-window rerun would remove this uncertainty."
+  },
+  "confound_ranking": [
+    {
+      "rank": 1,
+      "confound": "sub-millisecond per-rep timing granularity / fixed per-call overhead on small workloads",
+      "evidence": "42/108 metrics have median < 1 ms; <10KB cells median CV ~63%; Spearman(CV, latency) strongly negative"
+    },
+    {
+      "rank": 2,
+      "confound": "between-process/block state variance on large inputs",
+      "evidence": "10 MB RTF within-block CV 5.2%/2.3% but between-block ratio 1.63x; longform 2.43x"
+    },
+    {
+      "rank": 3,
+      "confound": "sustained ~23% background load + Balanced power plan",
+      "evidence": "60 s idle baseline mean 23.0%, range 16.2-35.6%; power scheme Balanced"
+    },
+    {
+      "rank": 4,
+      "confound": "agent-side tooling overlap in first ~93 s",
+      "evidence": "88.9 s/800.8 s overlap; 2.1 MB hashing + text writes"
+    },
+    {
+      "rank": 5,
+      "confound": "RTF warm-process degradation on repeated large encodes",
+      "evidence": "10 MB RTF warm 20.7/12.7 s vs cold 9.3 s; longform 0.64/1.56 s vs cold 0.62 s"
+    }
+  ]
+}

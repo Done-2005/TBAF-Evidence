@@ -1,0 +1,31 @@
+{
+  "case_id": "B08_snapshot_reload_encode_equal",
+  "category": "B-08",
+  "op": "snapshot",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "056187627cd6b13423fc0b551427d5ba368e08c5f62a03385812dfebdfadc542",
+  "input_len_bytes": 22,
+  "input_len_chars": 22,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "snapshot_save_load_encode_equal",
+  "token_count": 20,
+  "output_sha256": "15cc7c20c40ea7ac527cd351b0dea7638391a42d669502dc7cb3b5e8d0ac3c5d",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 31.508,
+  "repeat_index": null,
+  "details": {
+    "reload_encode_equal": true,
+    "vocab_hash_equal": true,
+    "snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.162189,
+  "peak_rss_bytes": 30048256,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

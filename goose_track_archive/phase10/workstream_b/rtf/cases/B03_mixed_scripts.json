@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_mixed_scripts",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "hello Привет 你好 café 42"
+  },
+  "note": ""
+}

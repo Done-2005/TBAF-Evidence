@@ -1,0 +1,10 @@
+{
+  "case_id": "B01_numbers",
+  "category": "B-01",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "value 12345 and 3.14159 -7"
+  },
+  "note": ""
+}

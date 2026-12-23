@@ -1,0 +1,9 @@
+{
+  "corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+  "n_docs": 360,
+  "splits": {
+    "train": 251,
+    "val": 54,
+    "test": 55
+  }
+}

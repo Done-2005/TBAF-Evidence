@@ -1,0 +1,972 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.condition_by_condition.v1",
+  "review_id": "C-R2.1-IR-01",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "source_artifact": "AMENDMENT_CONDITIONS.json",
+  "condition_count": 45,
+  "unique_count": 45,
+  "duplicate_ids": [],
+  "required_fields_absent": 0,
+  "status_distribution": {
+    "SATISFIED_IN_REVISION_PENDING_REVIEW": 30,
+    "PENDING_LOCK_RESOLUTION": 8,
+    "PENDING_EXECUTION": 7
+  },
+  "blocking_scope_distribution": {
+    "AMENDMENT_ACCEPTANCE": 30,
+    "PRE_LAUNCH_LOCK": 9,
+    "EXECUTION_READINESS": 4,
+    "ENVIRONMENT_READINESS": 1,
+    "CORPUS_AVAILABILITY": 2
+  },
+  "cross_checks": {
+    "all_disposition_condition_refs_resolve": true,
+    "no_circular_or_self_dependency_detected": true,
+    "all_execution_dependent_conditions_marked_pending_execution": false,
+    "structural_fields_complete_for_all_45": true,
+    "note": "The 'may be'/'sufficient' string hits occur only in failure_consequence prose, not in acceptance predicates.",
+    "execution_dependency_exception": "COND-02-02 is marked SATISFIED_IN_REVISION although its closure test requires the preflight pilot; all other execution-dependent conditions are PENDING_EXECUTION or PENDING_LOCK_RESOLUTION."
+  },
+  "conditions": [
+    {
+      "condition_id": "COND-PKG-01",
+      "amendment": "PACKAGE",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate and closure test pass. The missing explicit plan-lock binding for AMENDMENT_CONDITIONS.json is an F-01 residual tracked as R-05; it is not a defect in this predicate.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-PKG-02",
+      "amendment": "PACKAGE",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "NOT_OBJECTIVE_AS_WRITTEN",
+      "reviewer_verdict": "NOT_TESTABLE_AS_WRITTEN",
+      "reviewer_note": "Matrix declares 52 bullets but BENCHMARK_PROTOCOL.md has 46 dash bullets; its 47 source_bullets refs are text snippets (24 exact quotes, 23 paraphrases), not indices. The 'line by line' closure test is not mechanically reproducible. (F-07)",
+      "flag_severity": "BLOCKING",
+      "blocks_amendment_acceptance": true
+    },
+    {
+      "condition_id": "COND-PKG-03",
+      "amendment": "PACKAGE",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-01-01",
+      "amendment": "AMD-01",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-01-02",
+      "amendment": "AMD-01",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "CONDITIONAL",
+      "reviewer_verdict": "NEEDS_CLARIFICATION",
+      "reviewer_note": "Universal df_within_cell>=20 contradicts cold cells with one unit per block (df=0), so cold_import_time and cold_snapshot_load_time are permanently UNDERPOWERED although they are in the winner family. (F-03)",
+      "flag_severity": "BLOCKING",
+      "blocks_amendment_acceptance": true
+    },
+    {
+      "condition_id": "COND-01-03",
+      "amendment": "AMD-01",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Execution authorization for the preflight",
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-02-01",
+      "amendment": "AMD-02",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "CONDITIONAL",
+      "reviewer_verdict": "NEEDS_CLARIFICATION",
+      "reviewer_note": "Estimator, pairing and bootstrap are specified, but the CROSS_TOKENIZER_COMPARABILITY_REVISION.md §4.2 throughput direction row is inverted. The closure test also needs the not-yet-preserved analysis script (BLK-07). (F-04)",
+      "flag_severity": "BLOCKING",
+      "blocks_amendment_acceptance": true
+    },
+    {
+      "condition_id": "COND-02-02",
+      "amendment": "AMD-02",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "CONDITIONAL",
+      "reviewer_verdict": "UNAUTHORIZED_EXECUTION_DEPENDENCY",
+      "reviewer_note": "Marked SATISFIED_IN_REVISION, but its predicate and closure test require an unauthorized preflight pilot and PILOT_VARIANCE_AND_BUDGET.json. Reclassify as PENDING_LOCK_RESOLUTION/PENDING_EXECUTION or split the rule (satisfied) from the pilot evidence (pending). Condition-level finding.",
+      "flag_severity": "MODERATE",
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-02-03",
+      "amendment": "AMD-02",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Authorized pilot execution",
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-02-04",
+      "amendment": "AMD-02",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-02-05",
+      "amendment": "AMD-02",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-02-06",
+      "amendment": "AMD-02",
+      "author_status": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Authorized run"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_EXECUTION",
+      "reviewer_note": "Closure evidence can only come from an authorized pilot/run; no execution performed or authorized in this review.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-03-01",
+      "amendment": "AMD-03",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-03-02",
+      "amendment": "AMD-03",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-03-03",
+      "amendment": "AMD-03",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "OD-05 resolution",
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-03-04",
+      "amendment": "AMD-03",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-03-05",
+      "amendment": "AMD-03",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-04-01",
+      "amendment": "AMD-04",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-04-02",
+      "amendment": "AMD-04",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "CONDITIONAL",
+      "reviewer_verdict": "NEEDS_CLARIFICATION",
+      "reviewer_note": "ENVIRONMENT_CONTROL_REVISION.md §3.2 defines responses for 0, exactly 1, 2 consecutive and >3 total breaching windows, but not exactly 2 non-consecutive or exactly 3 total. 'Any breach and its stated response' is therefore not met. (F-09)",
+      "flag_severity": "BLOCKING",
+      "blocks_amendment_acceptance": true
+    },
+    {
+      "condition_id": "COND-04-03",
+      "amendment": "AMD-04",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "CONDITIONAL",
+      "reviewer_verdict": "NEEDS_CLARIFICATION_MINOR",
+      "reviewer_note": "'Sustained for >=5 s' is not operationally defined (e.g., five consecutive 1 Hz samples). (F-10)",
+      "flag_severity": "MINOR",
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-04-04",
+      "amendment": "AMD-04",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-04-05",
+      "amendment": "AMD-04",
+      "author_status": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "ENVIRONMENT_READINESS"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "BLK-03",
+        "Execution authorization"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_EXECUTION",
+      "reviewer_note": "Closure evidence can only come from an authorized pilot/run; no execution performed or authorized in this review.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-05-01",
+      "amendment": "AMD-05",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-05-02",
+      "amendment": "AMD-05",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-05-03",
+      "amendment": "AMD-05",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-05-04",
+      "amendment": "AMD-05",
+      "author_status": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "CORPUS_AVAILABILITY"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "OD-02",
+        "BLK-01",
+        "BLK-02"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_EXECUTION",
+      "reviewer_note": "Closure evidence can only come from an authorized pilot/run; no execution performed or authorized in this review.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-05-05",
+      "amendment": "AMD-05",
+      "author_status": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "CORPUS_AVAILABILITY",
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "OD-02",
+        "OD-03",
+        "BLK-01",
+        "BLK-02"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_EXECUTION",
+      "reviewer_note": "Closure evidence can only come from an authorized pilot/run; no execution performed or authorized in this review.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-05-06",
+      "amendment": "AMD-05",
+      "author_status": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Authorized run"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_EXECUTION",
+      "reviewer_note": "Closure evidence can only come from an authorized pilot/run; no execution performed or authorized in this review.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-06-01",
+      "amendment": "AMD-06",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-06-02",
+      "amendment": "AMD-06",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-06-03",
+      "amendment": "AMD-06",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-06-04",
+      "amendment": "AMD-06",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-06-05",
+      "amendment": "AMD-06",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-07-01",
+      "amendment": "AMD-07",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-07-02",
+      "amendment": "AMD-07",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-07-03",
+      "amendment": "AMD-07",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-07-04",
+      "amendment": "AMD-07",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-07-05",
+      "amendment": "AMD-07",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-07-06",
+      "amendment": "AMD-07",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-10-01",
+      "amendment": "AMD-10",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-10-02",
+      "amendment": "AMD-10",
+      "author_status": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Authorized run"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_EXECUTION",
+      "reviewer_note": "Objective pending execution. The predicate (byte-identical analysis_executed/ copy plus post-analysis hash check) is clear; F-12's unnamed summary hash field is tracked as R-08.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-10-03",
+      "amendment": "AMD-10",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "BLK-07",
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-10-04",
+      "amendment": "AMD-10",
+      "author_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "unique_id": true,
+      "objective_testability": "OBJECTIVE",
+      "reviewer_verdict": "STATICALLY_VERIFIED_PENDING_REVIEW",
+      "reviewer_note": "Predicate, closure test, evidence artifact, scope, consequence and owner are present; independent review of encoding confirmed.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-10-05",
+      "amendment": "AMD-10",
+      "author_status": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "BLK-07",
+        "Plan-lock freeze"
+      ],
+      "unique_id": true,
+      "objective_testability": "NEEDS_INPUT",
+      "reviewer_verdict": "OBJECTIVE_PENDING_LOCK",
+      "reviewer_note": "Rule is objectively testable once the amended plan lock supplies the frozen numeric values; not verifiable statically in C-R2.1.",
+      "flag_severity": null,
+      "blocks_amendment_acceptance": false
+    },
+    {
+      "condition_id": "COND-10-06",
+      "amendment": "AMD-10",
+      "author_status": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "exact_predicate_present": true,
+      "closure_test_present": true,
+      "evidence_artifact_present": true,
+      "remaining_dependencies": [
+        "Authorized run"
+      ],
+      "unique_id": true,
+      "objective_testability": "CONDITIONAL",
+      "reviewer_verdict": "NEEDS_CLARIFICATION_MINOR",
+      "reviewer_note": "Predicate says 'three gate entries', but TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md §3.4 and AC-10j describe four (pre_launch, post_run, pre_analysis, post_analysis). (F-12)",
+      "flag_severity": "MINOR",
+      "blocks_amendment_acceptance": false
+    }
+  ],
+  "summary": {
+    "statically_verified_pending_review": 24,
+    "objective_pending_lock": 8,
+    "objective_pending_execution": 6,
+    "flagged": 7,
+    "flagged_ids": [
+      "COND-PKG-02",
+      "COND-01-02",
+      "COND-02-01",
+      "COND-02-02",
+      "COND-04-02",
+      "COND-04-03",
+      "COND-10-06"
+    ],
+    "blocking_flag_ids": [
+      "COND-PKG-02",
+      "COND-01-02",
+      "COND-02-01",
+      "COND-04-02"
+    ],
+    "required_edit_nonblocking_flag_ids": [
+      "COND-02-02",
+      "COND-04-03",
+      "COND-10-06"
+    ],
+    "note": "All 45 conditions are unique and structurally complete. 24 are statically verified, 8 are objectively pending lock resolution, 6 are objectively pending execution, and 7 carry a review flag. Four flags map to the four normative blockers (F-03, F-04, F-07, F-09). Three are required non-blocking edits: COND-02-02 is an unauthorized-pilot dependency mislabeled as satisfied; COND-04-03 leaves 'sustained >=5 s' undefined; COND-10-06 says three gate entries where AC-10j describes four. COND-10-02 is objectively pending execution; its F-12 field-naming note is tracked as R-08.",
+    "arithmetic_check": 45
+  }
+}

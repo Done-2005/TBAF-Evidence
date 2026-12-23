@@ -1,0 +1,82 @@
+{
+  "schema": "phase10.c_r3_1.independent_review.findings.v1",
+  "review_id": "C-R3.1-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "author_verdict_reviewed": "C_R3_1_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R3_1_REVISION_REQUIRED",
+  "findings": [
+    {
+      "finding_id": "C-R3.1-IR-F-001",
+      "severity": "MAJOR",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/C_R3_1_PLAN_LOCK.json; RUN002_* inventories/specs/schemas/readiness/review request/remediation/closure/od05",
+      "location": "bound_artifacts (25 entries) omits most package control artifacts and omits run_001 reference scripts",
+      "evidence": "Plan lock binds OD05/OD08/BLK07/LOCK_CONDITION_CLOSURE, C-R2.2/C-R3 evidence, corpus manifests, and the 7 run_002_impl Python modules + __init__ only. It does NOT bind: C_R3_1_REMEDIATION_REPORT.md, C_R3_1_FINDING_CLOSURE.json, OD05_NUMERIC_FIELD_RESOLUTION.json, RUN002_IMPLEMENTATION_SPEC.md, RUN002_CONFIGURATION_SCHEMA.json, RUN002_REPORT_SCHEMA.json, RUN002_IMPLEMENTATION_INVENTORY.json, RUN002_TOOL_INVENTORY.json, RUN002_ANALYSIS_INVENTORY.json, RUN002_STATIC_TEST_SPEC.md, RUN002_STATIC_VALIDATION_REPORT.json, C_R3_1_READINESS_ASSESSMENT.json, C_R3_1_REVIEW_REQUEST.md, tests, or the 4 run_001 reference scripts/analyze/build_report listed as NONCOMPLIANT in inventories. F-004 closure states lock binds new C-R3.1 implementation/config/schema/test/report files, which is only partially true.",
+      "impact": "A later prelaunch reviewer can verify bound module bytes but cannot rely on the lock to detect mutation of the schemas/spec/inventories/test plan/readiness/closure documents that define compliance meaning. Run_001 reference scripts are marked NONCOMPLIANT in inventories but not hash-bound in lock.",
+      "required_remediation": "Extend C_R3_1_PLAN_LOCK (new version) to bind raw-byte SHA-256 for all required C-R3.1 control artifacts (schemas/spec/inventories/tests/report/closure/OD05/readiness/review request/remediation) and explicitly bind run_001 reference scripts as NONCOMPLIANT_FOR_RUN_002 reference-only artifacts, or narrow F-004 closure wording to exactly what is bound.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-002",
+      "severity": "MAJOR",
+      "artifact": "run_002_impl/run002_analysis.py; run002_report.py; run002_runner.py",
+      "location": "analyze_paired_metric/build_report/main",
+      "evidence": "Holm adjustment is implemented in run002_stats.py but never applied in analysis/report; there is no comparison-family assembly, no adjusted p-value output, and no winner decision logic beyond per-row CANDIDATE/NOT_DECLARED. build_report hardcodes overall winner NOT_DECLARED and never evaluates gates/Holm/family completeness. analyze_paired_metric takes schedule_signs as caller-provided [+1/-1] but there is no code that computes per-schedule favorable direction from SCHEDULE_A/SCHEDULE_B data, enforces both-schedule presence, or rejects missing schedule. Runner validates config/refuses --execute but does not enforce final-prelaunch numeric resolution, gate artifacts, manifest/provenance binding presence, or schedule/block/cell assignment structure.",
+      "impact": "The package does not actually implement the accepted C-R2.2 decision procedure end-to-end. A future execution attempt could produce structurally plausible but protocol-noncompliant winner/family outputs (e.g., no Holm, no schedule proof, no gate evaluation).",
+      "required_remediation": "Add explicit analysis orchestration: load SCHEDULE_A/B paired results, compute per-schedule favorable direction per metric/cell, require both schedules present and favorable, compute/record Holm-adjusted p-values over the preregistered family, enforce gate inputs, and produce deterministic overall decision. Add runner/prelaunch validator checks for unresolved REQUIRED_* numeric fields before any authorized execution path.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-003",
+      "severity": "MAJOR",
+      "artifact": "run_002_impl/run002_config.py; run002_drift.py; run002_analysis.py",
+      "location": "validate_config; detect_state_drift; classify_warm_primary; validate_warm_cell",
+      "evidence": "Config validation enforces top-level names/values but does not validate cell-class primary mapping (micro/meso=STEADY_STATE_WARM, large=FRESH_PROCESS_WARM), does not validate schedule structure/order bindings, does not enforce required field names for seeds/washout/k/unit_budget semantics beyond presence, and allows arbitrary extra fields. Drift detection uses a normal-approx slope p-value (explicitly noted as approximation) with no minimum probe-count rule tied to r_max/probe_interval_n; missing probes/timer ticks are not represented. classify_warm_primary handles only steady-state->fresh fallback and never represents SECONDARY_CONTEXT_ONLY as non-pooled/non-winner nor validates that alternate is recorded. validate_warm_cell does not enforce warmup_units_min discard evidence or probe_interval_n/r_max/wall_time_cap_s binding.",
+      "impact": "Core C-R2.2 rules are partially encoded but not enforceable from config/data alone; invalid or incomplete future run_002 inputs could pass validation or be analyzed inconsistently with the accepted protocol.",
+      "required_remediation": "Tighten schemas/validators for cell-class mapping, schedule identities, probe/warmup/wall-cap/r_max fields, alternate-variant handling, and missing-probe/tick representation. Replace/qualify slope p-value approximation with a frozen, reviewable method or mark inferential drift p-value as pending validated implementation; ensure deterministic behavior is specified.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-004",
+      "severity": "MODERATE",
+      "artifact": "run_002_impl/tests/*; RUN002_STATIC_VALIDATION_REPORT.json",
+      "location": "test suite / reported 18 passed",
+      "evidence": "Tests are synthetic and pass (independently rerun in isolated temp copy: 18 passed, 0.32s). But coverage misses critical behaviors: no test for SCHEDULE_A/B presence or same-direction-both-schedules failure; no Holm-family integration test; no MME/CI-lower-bound boundary tests; no gate_fail effect except indirect; no latency warm candidate path; no CV-failure / CI-halfwidth-failure cases; no missing/invalid config fields beyond 3 cases; no runner refusal/REQUIRED_* unresolved reporting test; no classify_warm_primary drift-fallback test; no SECONDARY_CONTEXT_ONLY handling; no r_max/probe_interval_n/wall_time_cap enforcement; no run_001-config rejection by content beyond run_id. Static validation report claims overall_pass true but does not mention binding incompleteness.",
+      "impact": "The passing test count overstates confidence. The suite confirms a small happy path and a few unit behaviors, not end-to-end C-R2.2 compliance.",
+      "required_remediation": "Add synthetic tests for schedule handling, Holm family application, favorable direction boundaries (1.0999/1.10/CI lower <1.0), latency candidate pass/fail, both-schedules-must-be-favorable, drift fallback, missing probes/ticks, config rejection matrix, runner --execute refusal and unresolved-field reporting, and report/manifest/provenance field presence.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-005",
+      "severity": "MINOR",
+      "artifact": "C_R3_1_REMEDIATION_REPORT.md; C_R3_1_MANIFEST.sha256 (package contents)",
+      "location": "F-004 text / manifest entries include __pycache__ and _pytest_stdout.txt",
+      "evidence": "Remediation report states lock binds accepted C-R2.2 conditions/binding/manifest/review/readiness etc. but does not mention the actual bound list omits schemas/spec/tests/readiness/request; it also does not include the amendment hash string (hash is present in lock/spec). Manifest includes __pycache__/*.pyc and _pytest_stdout.txt (20 impl files total, 9 are pycache). These are listed/hashed (not unlisted) but are environment-generated artifacts.",
+      "impact": "Minor provenance/documentation ambiguity; pycache files can create avoidable churn/noise and may not be cross-environment stable evidence.",
+      "required_remediation": "Either exclude pycache/stdout artifacts from the package and regenerate manifest/lock, or explicitly classify them as non-authoritative environment-generated review byproducts. Make remediation text precisely match bound artifact set.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": false
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-006",
+      "severity": "OBSERVATION",
+      "artifact": "C_R3_1_READINESS_ASSESSMENT.json; C_R3_1_REMEDIATION_REPORT.md; run_002_impl/run002_runner.py",
+      "location": "authorization/status fields",
+      "evidence": "Exact line `RUN_002_AUTHORIZATION = NONE` appears in C_R3_1_REMEDIATION_REPORT.md and RUN002_IMPLEMENTATION_SPEC.md. Readiness assessment records run_002_authorization NONE and pilot_authorization NOT_GRANTED. Runner prints execution_authorized/pilot_authorized false and refuses --execute. No pilot artifact exists in package.",
+      "impact": "Authorization boundary is explicit.",
+      "required_remediation": "None.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": false
+    }
+  ],
+  "counts": {
+    "CRITICAL": 0,
+    "MAJOR": 3,
+    "MODERATE": 1,
+    "MINOR": 1,
+    "OBSERVATION": 1
+  }
+}

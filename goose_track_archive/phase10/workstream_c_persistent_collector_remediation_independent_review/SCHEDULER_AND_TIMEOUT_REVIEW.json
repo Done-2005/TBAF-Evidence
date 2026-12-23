@@ -1,0 +1,20 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "F-003/F-004",
+  "classification": "PARTIALLY_CLOSED",
+  "verified": [
+    "Coordinator reads disk/gpu via latest() cache only (no collect()/read() I/O call on scheduler path); stale/missing cache yields UNAVAILABLE with stale age reason.",
+    "max_collector_duration_s is used as freshness/age bound (enforced) in addition to per-source max age.",
+    "Blocking-event test proves scheduler emits 3 samples <2.0s while background worker read is blocked; disk reported UNAVAILABLE/ERROR.",
+    "Process snapshots remain on 30-sample cadence in coordinator ((index+1)%30==0).",
+    "AsyncLatestResultWorker runs collect() in daemon background thread; stop sets event and joins with timeout; worker.stop() called.",
+    "PersistentWorker enforces read/stop timeout wrappers and restart limit/window/backoff/terminal failure."
+  ],
+  "gaps_or_risks": [
+    "Coordinator still performs process snapshot synchronously when due (process_worker.collect_snapshot() calls read() on scheduler path). AsyncProcessSnapshotCache exists but is not wired into coordinator.",
+    "AsyncLatestResultWorker has no restart/backoff after repeated collect failures; it keeps looping and overwriting latest with ERROR payload.",
+    "A blocked read_fn leaves a daemon thread alive after timeout (Python limitation) — control path unblocked but resource leak/abandoned work possible; real backend must enforce timeout.",
+    "No unbounded thread creation in reviewed code, but blocked threads can accumulate if restart creates new workers without terminating stuck ones (depends on integration).",
+    "Coordinator does not use max_collector_duration_s for process snapshots or CPU/memory collector calls (CPU/memory measured but not bounded by timeout)."
+  ]
+}

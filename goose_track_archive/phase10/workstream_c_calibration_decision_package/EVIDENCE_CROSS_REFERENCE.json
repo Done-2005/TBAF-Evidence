@@ -1,0 +1,63 @@
+{
+  "record_utc": "2026-12-11T01:21:55.809430Z",
+  "record_local": "2026-12-11T06:51:55.809430+05:30",
+  "purpose": "Read-only cross-reference for calibration decision/authorization package. No tests rerun, no live collection, no calibration performed.",
+  "baseline_package": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_post_smoke_readiness/",
+    "manifest": "IMPLEMENTATION_MANIFEST.sha256",
+    "manifest_sha256": "be8549e3adb702510069230ae4fe32994a00d4025141c201a246c2f60b5d6d3e",
+    "manifest_entries": 7,
+    "manifest_mismatches_verified": 0
+  },
+  "verified_references": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_pdh_path_correction/IMPLEMENTATION_MANIFEST.sha256",
+      "sha256": "d147d9a2b924dc5c215f057e10ede3ebe50ee8663eeb09cb1795377d915ba503",
+      "verified": true,
+      "note": "PDH path correction + bounded live smoke PASS"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_second_live_backend_smoke/IMPLEMENTATION_MANIFEST.sha256",
+      "sha256": "a29372b198ca8b99833322f6eb09d0b946784a47ad02c48a5123c904c2e94375",
+      "verified": true,
+      "note": "Second live backend smoke PASS_WITH_LIMITATIONS"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_persistent_disk_gpu_integration/IMPLEMENTATION_MANIFEST.sha256",
+      "sha256": "ca5b27a9e398362ecfc7ccf2915bbd79a5d86991e609b756e004e652d867e944",
+      "verified": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "verified": true,
+      "note": "Controlling lock; not execution authorization"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "verified": true,
+      "note": "unchanged"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/DECISION_PACKAGE_MANIFEST.sha256",
+      "sha256": "76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4",
+      "verified": true,
+      "manifest_entries": 6,
+      "manifest_mismatches_verified": 0
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+      "sha256": "e83b1fa794630e5457f0029866404d11017b33094fa73d3496935cf8076da03e",
+      "verified": true,
+      "note": "source of CAL-001..CAL-008 proposals"
+    }
+  ],
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED",
+    "execution_performed": false
+  }
+}

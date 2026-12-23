@@ -1,0 +1,43 @@
+{
+  "schema": "phase10.c_r3.summary.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "verdict": "C_R3_PLAN_LOCK_READY_FOR_INDEPENDENT_REVIEW",
+  "execution_authorized": false,
+  "run_002_authorized": false,
+  "accepted_amendment_identity": {
+    "c_r2_2_author_verdict": "C_R2_2_READY_FOR_INDEPENDENT_REVIEW",
+    "c_r2_2_independent_review_verdict": "C_R2_2_ACCEPTED_WITH_CONDITIONS",
+    "c_r2_2_review_verdict_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+    "c_r2_2_review_verdict_sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9",
+    "amendment_conditions_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+    "amendment_conditions_file_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "amendment_conditions_binding_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS_BINDING.json",
+    "amendment_conditions_binding_sha256": "c711b829c8d73af4cef7a8bfad1effb5623b8db7b993de8c1826421a79747846",
+    "c_r2_2_manifest_sha256_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_MANIFEST.sha256",
+    "c_r2_2_manifest_sha256": "c0a9d6124ac0463c3eb8b551179fdaf0d267c243d33d723a7e6a19ad92e69c5c"
+  },
+  "od05": {
+    "status": "RESOLVED_BY_C_R3_POLICY_DECISION_PENDING_INDEPENDENT_REVIEW",
+    "decision": "CELL_CLASS_AND_DRIFT_RULE_V1 (micro/meso STEADY_STATE_WARM, large FRESH_PROCESS_WARM, drift fallback FRESH_PROCESS_WARM)"
+  },
+  "od08": {
+    "status": "RESOLVED_BY_C_R3_POLICY_DECISION_PENDING_INDEPENDENT_REVIEW",
+    "decision": "Windows x64 only for comparative claims; Linux/macOS not supported this run; cross-platform direct comparison prohibited"
+  },
+  "blk07": {
+    "status": "FROZEN_PENDING_INDEPENDENT_REVIEW",
+    "artifact": "BLK07_PROVENANCE_LOCK.json"
+  },
+  "condition_counts": {
+    "total": 45,
+    "lock_resolution_closed_by_plan_lock_structure_or_policy_pending_review": 8,
+    "execution_pending_preserved": 8,
+    "revision_satisfied_preserved_pending_review": 29
+  },
+  "cond_02_02": "PENDING_EXECUTION",
+  "at_15": "UNPASSED_PENDING_AUTHORIZED_PILOT",
+  "pilot_artifact_created": false,
+  "historical_manifests_unchanged": true,
+  "static_validation_pass": true,
+  "next_action": "Fresh independent review of C-R3 plan-lock package. Do not execute run_002."
+}

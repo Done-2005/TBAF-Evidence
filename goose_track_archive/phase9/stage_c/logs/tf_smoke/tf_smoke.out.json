@@ -1,0 +1,6 @@
+{
+  "rc": 1,
+  "seconds": 0.09233450889587402,
+  "stdout": "",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\tf_smoke\\tf_smoke.goose:647: error: resizable field tok_emb of struct TFParams must be the final field; use root struct for independently stored fields\nstruct TFParams {\n^\n"
+}

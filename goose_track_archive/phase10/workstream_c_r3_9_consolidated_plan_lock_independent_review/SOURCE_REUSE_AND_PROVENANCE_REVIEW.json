@@ -1,0 +1,61 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock_independent_review.source_reuse_and_provenance_review.v1",
+  "policy": "Reused prior independently verified evidence after hash/manifest re-verification; inspected new successor package and only targeted source lines needed for new/changed claims.",
+  "reused_prior_independent_evidence": {
+    "base_lock": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+      "bytes": 7861,
+      "status": "REUSED_PRIOR_INDEPENDENT_EVIDENCE_HASH_REVERIFIED_UNCHANGED"
+    },
+    "c_r3_4_historical_lock": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "status": "REUSED_PRIOR_INDEPENDENT_EVIDENCE (hash recorded in base lock/prior reviews; not re-audited)"
+    },
+    "addendum_manifest": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum/PLAN_LOCK_ADDENDUM_MANIFEST.sha256",
+      "sha256": "2be89a98d5207e07b99578d0fccb93c24b629f1d41828ad1fe390df0955b5aa6",
+      "bytes": 1560,
+      "status": "REUSED_PRIOR_INDEPENDENT_EVIDENCE_HASH_REVERIFIED_UNCHANGED"
+    },
+    "c39_review_manifest": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+      "bytes": 1064,
+      "status": "REUSED_PRIOR_INDEPENDENT_EVIDENCE_HASH_REVERIFIED_UNCHANGED"
+    },
+    "addendum_review_manifest": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "809319ae7c420a2d3087c888a02e4ddda0d599d69f7974d0cff45ab0428c97a2",
+      "bytes": 1172,
+      "status": "REUSED_PRIOR_INDEPENDENT_EVIDENCE_HASH_REVERIFIED_UNCHANGED"
+    },
+    "c39_implementation_manifest": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/C_R3_9_MANIFEST.sha256",
+      "sha256": "1c760a457d90f145164e1690959981ff184af344d3ce967eb659915146954976",
+      "status": "REUSED_PRIOR_INDEPENDENT_EVIDENCE (hash recorded in successor/addendum review; manifest file hash-consistent via successor source refs)"
+    }
+  },
+  "newly_verified_evidence": {
+    "successor_manifest": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256",
+      "sha256": "e762a569e0731a1ba917b0a0c12b36f9b57718b98f7f01d737dfc1f7f986edb8",
+      "entries": 17,
+      "self_excluding": true,
+      "all_hashes_match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "successor_source_refs": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/_SOURCE_REFS.json",
+      "entry_count": 49,
+      "all_match": true,
+      "mismatches": []
+    },
+    "successor_lock_json_inspected": true,
+    "descriptive_register_cross_checked_against_run002_analysis_lines_477_497": true,
+    "a7_holm_cv_binding_text_cross_checked_against_prior_accepted_semantics": true
+  },
+  "not_reopened": "Did not re-audit full underlying C-R3.8/C-R3.9/addendum/review package contents beyond hash/manifest consistency and targeted field/binding checks because prior manifests/hashes were unchanged."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "phase10.c_r3_1.run002_tool_inventory.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "status": "PREPARATION_ONLY",
+  "tools": [
+    {
+      "name": "python_interpreter",
+      "status": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "REQUIRED_AT_PRELAUNCH",
+      "path": "TBD_AT_PRELAUNCH",
+      "required_for_execution": true,
+      "required_for_independent_reproduction": true
+    },
+    {
+      "name": "psutil_or_windows_counters",
+      "status": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "REQUIRED_AT_PRELAUNCH",
+      "path": "TBD_AT_PRELAUNCH",
+      "required_for_execution": true,
+      "required_for_independent_reproduction": true
+    }
+  ],
+  "run_001_tools": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/make_manifest.py",
+      "sha256": "38cf0d41f7cda15c0f34e5857fc123ae15ff4660d27ce4db088f6a1c25840984",
+      "run_002_compliance_status": "NONCOMPLIANT_FOR_RUN_002",
+      "required_for_execution": false
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/make_plan_lock.py",
+      "sha256": "2283f477d2eb1b976f884debf58da4bdd783c274bd96185f9d8f771613929f14",
+      "run_002_compliance_status": "NONCOMPLIANT_FOR_RUN_002",
+      "required_for_execution": false
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/tools/verify_manifest.py",
+      "sha256": "b35c02b52deb270522ada4e9796d622e7bd00f33ed27fc7071a63e546b95a258",
+      "run_002_compliance_status": "NONCOMPLIANT_FOR_RUN_002",
+      "required_for_execution": false
+    }
+  ]
+}

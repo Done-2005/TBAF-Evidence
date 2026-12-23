@@ -1,0 +1,75 @@
+{
+  "schema": "phase10.c_r3_5.independent_review.authorization_readiness_review.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "overall": "PASS_WITH_OBSERVATIONS",
+  "blocker_register_verified": true,
+  "items": [
+    {
+      "blocker": "AMB-001",
+      "author_status": "BLOCKED",
+      "review_status": "CONFIRMED_BLOCKED",
+      "notes": "Correct."
+    },
+    {
+      "blocker": "AMB-002",
+      "author_status": "BLOCKED",
+      "review_status": "CONFIRMED_BLOCKED",
+      "notes": "Correct; also CI-halfwidth ambiguity remains unaddressed (F-001)."
+    },
+    {
+      "blocker": "OD-05 numeric prelaunch values",
+      "author_status": "NOT_VERIFIED",
+      "review_status": "CONFIRMED_NOT_VERIFIED",
+      "notes": "No evidence of resolution."
+    },
+    {
+      "blocker": "PILOT_VARIANCE_AND_BUDGET.json",
+      "author_status": "NOT_VERIFIED",
+      "review_status": "CONFIRMED_NOT_VERIFIED",
+      "notes": "No artifact verified."
+    },
+    {
+      "blocker": "Runtime environment hashes",
+      "author_status": "NOT_VERIFIED",
+      "review_status": "CONFIRMED_NOT_VERIFIED",
+      "notes": "Pending."
+    },
+    {
+      "blocker": "Instrumentation calibration",
+      "author_status": "NOT_VERIFIED",
+      "review_status": "CONFIRMED_NOT_VERIFIED",
+      "notes": "Pending."
+    },
+    {
+      "blocker": "Quiet-window/background-load evidence",
+      "author_status": "NOT_VERIFIED",
+      "review_status": "CONFIRMED_NOT_VERIFIED",
+      "notes": "Pending."
+    },
+    {
+      "blocker": "Corpus/workload readiness",
+      "author_status": "NOT_VERIFIED",
+      "review_status": "CONFIRMED_NOT_VERIFIED",
+      "notes": "Pending."
+    },
+    {
+      "blocker": "Nested schema/malformed-input hardening",
+      "author_status": "NOT_VERIFIED",
+      "review_status": "CONFIRMED_NOT_VERIFIED",
+      "notes": "C-R3.4-IR-F-003 remains."
+    },
+    {
+      "blocker": "Explicit pilot authorization",
+      "author_status": "PENDING_APPROVAL",
+      "review_status": "CONFIRMED_PENDING_APPROVAL",
+      "notes": "NOT_GRANTED."
+    },
+    {
+      "blocker": "Separate RUN_002 authorization",
+      "author_status": "PENDING_APPROVAL",
+      "review_status": "CONFIRMED_PENDING_APPROVAL",
+      "notes": "NONE."
+    }
+  ],
+  "boundary": "PILOT_AUTHORIZATION=NOT_GRANTED and RUN_002_AUTHORIZATION=NONE preserved; no execution inferred."
+}

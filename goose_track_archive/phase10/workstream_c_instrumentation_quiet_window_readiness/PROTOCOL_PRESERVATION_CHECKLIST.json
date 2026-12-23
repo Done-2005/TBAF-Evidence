@@ -1,0 +1,72 @@
+{
+  "schema": "phase10.workstream_c.instrumentation_quiet_window_readiness.protocol_preservation_checklist.v1",
+  "controlling_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "items": [
+    {
+      "id": "P1",
+      "check": "No measurements or live monitoring performed",
+      "pass": true
+    },
+    {
+      "id": "P2",
+      "check": "No benchmark/pilot/RUN_002/training/inference executed",
+      "pass": true
+    },
+    {
+      "id": "P3",
+      "check": "No package installs or environment modifications",
+      "pass": true
+    },
+    {
+      "id": "P4",
+      "check": "No source/config changes to harness or repo code",
+      "pass": true
+    },
+    {
+      "id": "P5",
+      "check": "No Git/publication actions",
+      "pass": true
+    },
+    {
+      "id": "P6",
+      "check": "No authorization changes",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE"
+      }
+    },
+    {
+      "id": "P7",
+      "check": "R39-IR-002 not reopened",
+      "pass": true
+    },
+    {
+      "id": "P8",
+      "check": "No numeric acceptance thresholds invented",
+      "pass": true
+    },
+    {
+      "id": "P9",
+      "check": "Code defaults not treated as approved prelaunch bindings",
+      "pass": true
+    },
+    {
+      "id": "P10",
+      "check": "Unavailable metrics distinguished from zero (design requirement)",
+      "pass": true
+    },
+    {
+      "id": "P11",
+      "check": "Controlling lock hash preserved/referenced",
+      "pass": true,
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+    },
+    {
+      "id": "P12",
+      "check": "Workstream D/E remain NOT_STARTED",
+      "pass": true
+    }
+  ],
+  "overall": "PASS"
+}

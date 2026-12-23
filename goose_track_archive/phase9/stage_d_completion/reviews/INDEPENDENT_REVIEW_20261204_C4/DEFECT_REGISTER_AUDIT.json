@@ -1,0 +1,112 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204",
+  "generated": "2026-12-04T09:29:55.991842+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "required_ids_present": true,
+  "items": [
+    {
+      "id": "IR-C3-001",
+      "present": true,
+      "current_status": "REMEDIATED_FOR_DECLARED_C4_SNAPSHOTS",
+      "blocks_campaign_authorization": false,
+      "evidence": [
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+        "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.md",
+        "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.json"
+      ]
+    },
+    {
+      "id": "IR-C3-004",
+      "present": true,
+      "current_status": "PARTIALLY_REMEDIATED",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.md",
+        "cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json"
+      ]
+    },
+    {
+      "id": "IR-C3-005",
+      "present": true,
+      "current_status": "PARTIALLY_REMEDIATED",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.md",
+        "cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json"
+      ]
+    },
+    {
+      "id": "IR-C3-008",
+      "present": true,
+      "current_status": "BLOCKING",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md"
+      ]
+    },
+    {
+      "id": "IR-C3-009",
+      "present": true,
+      "current_status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.md",
+        "cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.json"
+      ]
+    },
+    {
+      "id": "IR-C2-011",
+      "present": true,
+      "current_status": "NOT_VERIFIED",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.md"
+      ]
+    },
+    {
+      "id": "IR-C2-013",
+      "present": true,
+      "current_status": "BLOCKING",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "results/goose_smoke.json"
+      ]
+    },
+    {
+      "id": "IR-C2-014",
+      "present": true,
+      "current_status": "BLOCKING",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "cycle3/reports/SUITE2_MEASUREMENT_REMEDIATION_PLAN_V1.md"
+      ]
+    },
+    {
+      "id": "IR-C2-015",
+      "present": true,
+      "current_status": "PARTIALLY_REMEDIATED",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "cycle3/campaign_design/",
+        "cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.md",
+        "cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.md"
+      ]
+    },
+    {
+      "id": "BDC-006",
+      "present": true,
+      "current_status": "BLOCKING",
+      "blocks_campaign_authorization": true,
+      "evidence": [
+        "machine/defect_register.json",
+        "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md"
+      ]
+    }
+  ],
+  "observations": [
+    "IR-C3-001 is marked remediated for declared C4 snapshots; this is acceptable only with V1/V2 boundary caveat. V2 currently omits three final C4 artifacts (defect register, completion report, static validation), so 'final evidence closure' claim would be overstated.",
+    "Blocking campaign defects remain appropriately blocking (IR-C3-004/005/008/009, IR-C2-011/013/014/015, BDC-006).",
+    "No defect should be closed solely due to report existence; statuses appear evidence-linked but C4 completion/reporting scope caveat must be explicit."
+  ]
+}

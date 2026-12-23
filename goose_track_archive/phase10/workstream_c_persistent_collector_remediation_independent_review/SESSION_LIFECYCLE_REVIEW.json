@@ -1,0 +1,22 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "F-001/F-004",
+  "classification": "PARTIALLY_CLOSED",
+  "verified": [
+    "PersistentJsonlSubprocessSession implements newline-delimited JSON request/response with UUID request IDs and response-id matching; unrelated IDs are ignored.",
+    "Buffered queue reader thread parses JSON lines; malformed JSON and EOF produce explicit errors; stderr captured separately (bounded list).",
+    "Request timeout enforced via monotonic deadline; TimeoutError raised with explicit read_timeout message.",
+    "Stop is bounded by max_stop_s: closes stdin, polls, then kill/terminate fallback, joins reader/stderr threads with bounded timeout, closes streams.",
+    "Restart enforces max_restart_attempts within restart_window_s and exponential backoff (capped); exhaustion raises SessionProtocolError.",
+    "Session restart/stop/start are injectable (popen_factory) and synthetic tests pass."
+  ],
+  "gaps_or_risks": [
+    "No real Windows child process was started/validated; only injected fake processes.",
+    "Reader thread is daemon and stdout readline loop has no explicit per-iteration timeout other than process/pipe behavior; a real hung pipe/read call could leave thread blocked (process kill/stop closes streams but behavior depends on OS/backend).",
+    "After request timeout the pending request is abandoned but no response-drain/cancellation protocol exists; late response for timed-out request would be ignored by ID only if future request used different ID (it does) but queue can retain stale messages.",
+    "Restart backoff uses time.sleep (not injectable); in fake mode reduced to min(backoff,0.01) which makes backoff weaker than configured for tests.",
+    "PersistentWorker._run_with_timeout cannot forcibly kill a blocking Python callable/thread; it prevents control-path hang but leaked background thread remains possible for a truly stuck read_fn.",
+    "max_collector_duration_s is enforced as freshness/age gate in coordinator, not as an actual worker-call timeout; meaning is narrower than name suggests (documented in code comment but potentially confusing).",
+    "No explicit cleanup proof for orphaned real subprocess children."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.synthetic_test_specification.v1",
+  "scope": "synthetic/unit/static only; no real workloads; no execution",
+  "suites": [
+    {
+      "suite": "test_c_r3_9.py",
+      "purpose": "C-R3.9 remediation regressions for F-C38-IR-001/002/003/004/006"
+    },
+    {
+      "suite": "test_c_r3_8.py",
+      "purpose": "C-R3.8 regression suite (with documented strict_locked compatibility adjustment)"
+    },
+    {
+      "suite": "test_c_r3_3.py",
+      "purpose": "historical regression suite preserved in copy"
+    },
+    {
+      "suite": "test_c_r3_4.py",
+      "purpose": "historical regression suite preserved in copy (with documented descriptive-note compatibility adjustment)"
+    }
+  ],
+  "required_cases": {
+    "a7_schedule_isolation": [
+      "A pass B pass",
+      "A pass B fail",
+      "A fail B pass",
+      "both fail",
+      "pooled A+B pass while one schedule fails (mandatory)",
+      "different schedule variances produce different halfwidths",
+      "missing schedule fails closed",
+      "insufficient matched pairs fails closed",
+      "Schedule A resampling never consumes Schedule B observations",
+      "Schedule B resampling never consumes Schedule A observations",
+      "deterministic repeat",
+      "exactly 10% passes; above 10% fails"
+    ],
+    "holm_removal": [
+      "config works without holm_alpha",
+      "config works without holm_family",
+      "legacy holm fields cannot reactivate Holm behavior",
+      "no p-value/adjusted-p emitted",
+      "no alpha significance gate",
+      "four-metric transparency scope intact",
+      "A10 winner decisions unchanged for clear case"
+    ],
+    "cva_integration": [
+      "all four side/schedule CV gates independently enforced",
+      "one CV combo fails => gate fails",
+      "combined acceptance requires A halfwidth pass, B halfwidth pass, A/RTF CV, A/NRTF CV, B/RTF CV, B/NRTF CV and other frozen gates",
+      "malformed nested input fails closed",
+      "missing/empty observations fail closed",
+      "NaN/inf fail closed",
+      "duplicate pair id fails closed"
+    ],
+    "api_hardening": [
+      "bootstrap rejects unlocked params by default (B/seed/alpha)",
+      "config rejects unknown keys"
+    ]
+  }
+}

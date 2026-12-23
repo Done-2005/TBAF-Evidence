@@ -1,0 +1,47 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_comparison.v1",
+  "status": "NEUTRAL_COMPARISON_NO_ROUTE_SELECTED",
+  "routes_compared": [
+    "A_BOUNDED_TECHNICAL_HARDENING",
+    "B_EXPLICIT_PROTOCOL_OWNER_RISK_ACCEPTANCE"
+  ],
+  "comparison": {
+    "evidence_burden": {
+      "A": "Higher: code diff + targeted tests + passing synthetic suite + manifest/hash + independent review.",
+      "B": "Lower technical burden but formal owner record required (rationale/scope/controls/expiry/limits)."
+    },
+    "technical_effort": {
+      "A": "MEDIUM (localized validators/tests; no stat/gate semantic change).",
+      "B": "LOW technical change (none) but governance/documentation precision required."
+    },
+    "residual_risk": {
+      "A": "Reduced for enumerated nested-shape cases; exhaustive adversarial risk remains.",
+      "B": "Residual malformed-input risk remains as-is; only procedurally accepted."
+    },
+    "independent_review_requirements": {
+      "A": "Required after implementation/tests; must verify no semantic drift and bounded scope.",
+      "B": "Record review recommended/needed for governance; does not provide technical closure."
+    },
+    "effect_on_pilot_readiness": {
+      "A": "Supports closure of this specific carried-forward condition if independently reviewed; other pilot blockers remain.",
+      "B": "Can allow controlled progression only if owner explicitly accepts risk and other blockers resolved; condition not technically closed."
+    },
+    "effect_on_run_002_readiness": {
+      "A": "Same as pilot: improves technical posture; does not satisfy other RUN_002 blockers/authorizations.",
+      "B": "Same: acceptance does not remove technical risk; RUN_002 still blocked by other conditions/authorizations."
+    },
+    "limitations_and_non_claims": {
+      "A": [
+        "No exhaustive proof",
+        "No execution authorization",
+        "No unrelated hardening"
+      ],
+      "B": [
+        "No technical closure",
+        "No safety claim for untrusted inputs",
+        "No authorization"
+      ]
+    }
+  },
+  "evidence_basis": "Source inspection identified concrete localizable gaps (nested wrong-type/unknown-key handling, gate/input allowlists, negative timer/probe values, report/result shape assumptions). Existing tests cover selected malformed cases but not these. This supports technical feasibility of bounded Route A; it does not prove Route A eliminates all risk."
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.command_log.v1",
+  "review_id": "C-R2.1-IR-01",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "reviewer_role": "independent",
+  "read_only": true,
+  "execution_authorized": "NONE",
+  "working_directory": "C:\\Users\\Done m s\\RTF-V5",
+  "purpose": "Record the commands and checks used to produce the C-R2.1 independent review, including independent manifest verification. No benchmark, smoke test, pilot, download, install, environment change, Git operation or publication was performed.",
+  "entries": [
+    {
+      "order": 1,
+      "action": "Enumerate C-R2.1 package",
+      "command": "Get-ChildItem .../c_r2_1_remediation",
+      "result": "13 authored artifacts + SHA256SUMS.txt + review directory"
+    },
+    {
+      "order": 2,
+      "action": "Independently verify C-R2.1 manifest",
+      "command": "python ir_verify_manifests.py (completeness-aware)",
+      "result": "entries=13 ok=13 missing=0 mismatch=0 uncovered=0 phantom=0 pass=True manifest_sha256=b098d0da21d49845b354ef1c2dccd28ca18169699eaf18f6e9fa1980003f7041"
+    },
+    {
+      "order": 3,
+      "action": "Verify historical manifests",
+      "command": "python ir_verify_manifests.py",
+      "result": "c_r2 12/12; c_r2_review 11/11; c_r1 12/12; workstream_c 830/830; workstream_a 11/11; workstream_b 326/326; pre_execution_locks 6/6; planning_review 5/5 (declared hashes all match)"
+    },
+    {
+      "order": 4,
+      "action": "Parse 45 conditions and check uniqueness/fields",
+      "command": "python check_conds.py",
+      "result": "45 total / 45 unique; no duplicate IDs; no missing required fields; no missing COND dependency references. Exception found: COND-02-02 is execution-dependent but marked SATISFIED_IN_REVISION; flagged in the condition review."
+    },
+    {
+      "order": 5,
+      "action": "Cross-check disposition condition references",
+      "command": "python peek12.py",
+      "result": "missing condition refs = []; 45 conditions across 10 amendments"
+    },
+    {
+      "order": 6,
+      "action": "Count protocol bullets and compare with preservation matrix",
+      "command": "python count_bullets.py; python dump_matrix.py",
+      "result": "BENCHMARK_PROTOCOL.md has 85 lines and 46 dash bullets; matrix declares 52 and has 47 source refs; 6 corpus-table slices collapsed into row 12"
+    },
+    {
+      "order": 7,
+      "action": "Recompute run_001 cold medians vs full sample range",
+      "command": "python peek20.py; python peek21.py",
+      "result": "RTF per-cell medians 122.3509-194.7999 ms, full sample 115.0929-416.1945 ms; NRTF medians 29.6261-45.6792 ms, full sample 27.8905-85.9859 ms"
+    },
+    {
+      "order": 8,
+      "action": "Verify AC-01e appears only in withdrawn/non-gating contexts",
+      "command": "grep '80%|AC-01e'",
+      "result": "9 matches, all WITHDRAWN/change-log/no-ranking/narrative; none in a gating path"
+    },
+    {
+      "order": 9,
+      "action": "Inspect statistical, environment, instrumentation, provenance and comparability revisions",
+      "command": "read + grep",
+      "result": "Controls identified; defects SD-D1..SD-D4, EC-D1..EC-D2, IP-D1..IP-D2, CC-D1..CC-D2 recorded"
+    },
+    {
+      "order": 10,
+      "action": "Adjudicate acceptance tests",
+      "command": "static inspection against AT-01..AT-16",
+      "result": "5 independently verified, 10 partially verified, AT-15 requires authorized pilot (not passed), 0 not verified"
+    },
+    {
+      "order": 11,
+      "action": "Write review artifacts",
+      "command": "python ir_gen2a.py; python ir_gen2b.py; python ir_gen2c.py",
+      "result": "11 required review artifacts written"
+    },
+    {
+      "order": 12,
+      "action": "Generate self-excluding review manifest and verify",
+      "command": "python - (manifest generator); python ir_verify_manifests.py",
+      "result": "Self-excluding SHA-256 manifest generated and independently verified 11/11 (no missing, mismatch, malformed, uncovered or phantom entries). Final manifest hash is recorded in the post-generation verification output, not embedded here, because this log is covered by the manifest."
+    },
+    {
+      "order": 13,
+      "action": "Post-generation consistency validation",
+      "command": "python ir_validate.py; python ir_gen_review_manifest.py",
+      "result": "All 11 declared review artifacts parse (10 JSON + 1 Markdown); 16 findings; 45 conditions (24 statically verified, 8 pending lock, 6 pending execution, 7 flagged); 16 acceptance tests (5 reviewer-verified, 10 partially verified, AT-15 requires authorized pilot, 0 author-passed); cross-file blocking IDs F-03/F-04/F-07/F-09 consistent; review manifest 11/11 verified after final regeneration."
+    }
+  ],
+  "commands_not_performed": [
+    "no benchmark run_002",
+    "no smoke test",
+    "no pilot test",
+    "no corpus download or substitution",
+    "no package/environment change",
+    "no Workstream D/E",
+    "no Goose training or inference",
+    "no Git operations",
+    "no publication"
+  ],
+  "execution_authorization": "NONE"
+}

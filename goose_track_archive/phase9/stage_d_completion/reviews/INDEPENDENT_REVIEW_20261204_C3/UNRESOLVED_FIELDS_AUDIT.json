@@ -1,0 +1,85 @@
+{
+  "generated": "2026-12-04T08:33:03.680468+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Recovered from supplied findings; field statuses rechecked against C4 amendment where noted.",
+  "fields": [
+    {
+      "field": "goose_executable_identity_version_sha256",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": true,
+      "class": "Findings carried forward / Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "model_initialization",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": true,
+      "class": "Findings carried forward / Directly inspected evidence"
+    },
+    {
+      "field": "lr_schedule",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "checkpoint_frequency",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "evaluation_cadence_procedure",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "primary_endpoint_estimand",
+      "status": "UNRESOLVED_BLOCKING",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 V2 plan)"
+    },
+    {
+      "field": "hardware_runtime_environment",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "max_parallel_runs",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "determinism_settings",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "rtf_interchange_authority",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": true,
+      "class": "Directly inspected evidence (C4 authority decision)"
+    },
+    {
+      "field": "near_duplicate_policy",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": false,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "max_reruns",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": false,
+      "class": "Directly inspected evidence (C4 amendment)"
+    },
+    {
+      "field": "invalid_run_threshold_handling",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": false,
+      "class": "Directly inspected evidence (C4 amendment)"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "record_utc": "2026-12-11T01:52:19.584456Z",
+  "schema": "phase10.workstream_c.formal_approval.corpus_legal_review_decision_record.v1",
+  "status": "PENDING_LEGAL_REVIEW_NOT_CLEARED",
+  "technical_identity_verified": true,
+  "legal_clearance_granted": false,
+  "evidence_references": [
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_project_owner_decision_review/CORPUS_PROVENANCE_LEGAL_DECISION_SHEET.md",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/CORPUS_PROVENANCE_LICENSE_REVIEW_RECORD.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json"
+  ],
+  "verified_technical_facts": {
+    "corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "corpus_manifest_sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+    "workload_hashes_verified": "18/18",
+    "builder_sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+    "declared_origin": "locally generated deterministic synthetic research corpus; no external source (declaration only, not legal clearance)"
+  },
+  "decisions": [
+    {
+      "decision_id": "CORPUS-AUTHORSHIP-PROVENANCE",
+      "name": "Authorship/provenance confirmation",
+      "formal_decision": "PENDING_LEGAL_REVIEW",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Legal reviewer / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "signature_or_explicit_approval_reference": null,
+      "scope_and_conditions": "Confirm authorship and that no third-party material is included, or document issues.",
+      "risks_and_limitations": "Technical hash identity is not legal clearance."
+    },
+    {
+      "decision_id": "CORPUS-LICENSE",
+      "name": "License determination",
+      "formal_decision": "PENDING_LEGAL_REVIEW",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Legal reviewer / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "signature_or_explicit_approval_reference": null,
+      "scope_and_conditions": "Record license or internal-use-only determination.",
+      "risks_and_limitations": "No license/permission record currently present."
+    },
+    {
+      "decision_id": "CORPUS-RESEARCH-USE",
+      "name": "Permission to use for research/benchmark purpose",
+      "formal_decision": "PENDING_LEGAL_REVIEW",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Project owner / legal reviewer (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "signature_or_explicit_approval_reference": null,
+      "scope_and_conditions": "Approve intended use scope only.",
+      "risks_and_limitations": "No use permission granted by this record."
+    },
+    {
+      "decision_id": "CORPUS-REDISTRIBUTION-PUBLICATION",
+      "name": "Permission to redistribute or publish",
+      "formal_decision": "PENDING_LEGAL_REVIEW",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Legal reviewer / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "signature_or_explicit_approval_reference": null,
+      "scope_and_conditions": "Allow/deny/conditions for redistribution/publication.",
+      "risks_and_limitations": "No redistribution/publication permission granted."
+    },
+    {
+      "decision_id": "CORPUS-FREEZE-CHANGE-CONTROL-OWNER",
+      "name": "Corpus freeze/change-control owner assignment",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "signature_or_explicit_approval_reference": null,
+      "scope_and_conditions": "Assign named owner and freeze/change-control rule.",
+      "risks_and_limitations": "No owner assigned by this record."
+    }
+  ]
+}

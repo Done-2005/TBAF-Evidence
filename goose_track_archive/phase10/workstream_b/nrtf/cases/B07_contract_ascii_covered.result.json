@@ -1,0 +1,43 @@
+{
+  "case_id": "B07_contract_ascii_covered",
+  "category": "B-07",
+  "op": "roundtrip",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "32a8caf5dc0d01d44c87cea151e1539d984f35c5ef5701f1e86ddcf11f1875db",
+  "input_len_bytes": 21,
+  "input_len_chars": 21,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 6,
+  "output_sha256": "d565b27467f130bb5b1c8374fc747d961653a6e660adbb0a4af850934571d941",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.084,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": true,
+      "coverage_complete": true,
+      "oov_terms_preview": [],
+      "oov_term_count": 0,
+      "expected_decode_preview": "the dog sees the key.",
+      "decoded_preview": "the dog sees the key."
+    },
+    "oov": {
+      "oov_term_count": 0,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.015949,
+  "peak_rss_bytes": 26083328,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "targeted_command_result": {
+    "passed": 20,
+    "failed": 0,
+    "errors": 0
+  },
+  "full_command_result": {
+    "passed": 133,
+    "failed": 0,
+    "errors": 0
+  },
+  "duration_full_seconds": 16.07,
+  "included_new_test_file": true,
+  "process_lifecycle_scheduler_and_prior_windows_tests_preserved": true
+}

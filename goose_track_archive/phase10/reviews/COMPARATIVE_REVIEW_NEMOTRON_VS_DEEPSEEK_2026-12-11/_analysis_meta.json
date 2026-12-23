@@ -1,0 +1,116 @@
+{
+  "generated_utc": "2026-12-11T02:57:43.809201Z",
+  "verdict": "COMPARATIVE_REVIEW_PARTIAL",
+  "reason_for_verdict": "Both review transcripts/prompts/metadata were located and both manifests verified; comparison completed. Verdict is PARTIAL (not COMPLETE) because Nemotron original standalone evidence package/manifest was not present in workspace (recovered from local OpenCode DB), exact original Nemotron question wording/package cannot be independently confirmed beyond the recovered session record, and evidence packages differed materially; DeepSeek also disclosed missing original Nemotron package/question file. No controlled model benchmark.",
+  "source_integrity": {
+    "deepseek_manifest_verification": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\reviews\\INDEPENDENT_MODEL_REVIEW_DEEPSEEK_V4_1_FLASH_FREE_2026-12-11\\MANIFEST.sha256",
+      "all_match": true,
+      "entries": [
+        {
+          "file": "PROMPT_SENT_TO_DEEPSEEK.txt",
+          "expected": "f11e09f2b4ba9b71dafa981bacf428e60dff0a695c167e4c73a2475ddeb9e57f",
+          "actual": "f11e09f2b4ba9b71dafa981bacf428e60dff0a695c167e4c73a2475ddeb9e57f",
+          "match": true
+        },
+        {
+          "file": "METADATA.json",
+          "expected": "d78bdf615c72f960f3c5b685a27e939836c65e90228afb1817e75fc655aebed0",
+          "actual": "d78bdf615c72f960f3c5b685a27e939836c65e90228afb1817e75fc655aebed0",
+          "match": true
+        },
+        {
+          "file": "DEEPSEEK_INTERVIEW_TRANSCRIPT.md",
+          "expected": "968f1774443bbe41c380048504788781839c96dbee8cc899d151c8cfc81f2a22",
+          "actual": "968f1774443bbe41c380048504788781839c96dbee8cc899d151c8cfc81f2a22",
+          "match": true
+        }
+      ]
+    },
+    "nemotron_manifest_verification": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\reviews\\INDEPENDENT_MODEL_REVIEW_NEMOTRON_3_5_LIGHTNING_FREE_2026-12-11\\MANIFEST.sha256",
+      "all_match": true,
+      "entries": [
+        {
+          "file": "PROMPT_SENT_TO_NEMOTRON.txt",
+          "expected": "95aa3b5360fd89df86cc5fad2eac46723c6ab8d82a0187ef737af8f639c8012b",
+          "actual": "95aa3b5360fd89df86cc5fad2eac46723c6ab8d82a0187ef737af8f639c8012b",
+          "match": true
+        },
+        {
+          "file": "METADATA.json",
+          "expected": "efb00b0ea023faa18b00762efed510cba02120bd7f3ae0dafc25f9c5cf60ad37",
+          "actual": "efb00b0ea023faa18b00762efed510cba02120bd7f3ae0dafc25f9c5cf60ad37",
+          "match": true
+        },
+        {
+          "file": "NEMOTRON_INTERVIEW_TRANSCRIPT.md",
+          "expected": "099198686cfc57f5fcdeb2678d1ffeb51a5923246fe59fedf87e4318f9a831e4",
+          "actual": "099198686cfc57f5fcdeb2678d1ffeb51a5923246fe59fedf87e4318f9a831e4",
+          "match": true
+        }
+      ]
+    }
+  },
+  "model_identities": {
+    "nemotron": {
+      "model_id": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "provider": "openrouter",
+      "self_reported_identity": "Model ID: nvidia/nemotron-3.5-lightning:free | Provider: openrouter | Independent review: YES (self-reported)",
+      "session_id": "ses_d9d2b3103ffe6G80qlt1MEbyxF",
+      "invocation_status": "COMPLETED",
+      "questions_answered": 12,
+      "evidence_source": "Recovered from local OpenCode DB session record; prompt preserved; no pre-existing workspace package found."
+    },
+    "deepseek": {
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "provider": "opencode (OpenCode API)",
+      "self_reported_identity": "Not included as a self-ID line in response; identity recorded in metadata/subagent invocation.",
+      "session_id": "ses_d9d0d9bd7ffer44y9kWMHwSUsj",
+      "invocation_status": "COMPLETED",
+      "questions_answered": 12,
+      "evidence_source": "Workspace evidence package directory with prompt/metadata/transcript/manifest."
+    }
+  },
+  "question_wording_differences": {
+    "same_count": true,
+    "nemotron_count": 12,
+    "deepseek_count": 12,
+    "material_differences": [
+      "Nemotron Q2 asks \"Is the Copy-3 architecture technically coherent? What are its strengths and weaknesses? (State what evidence you would need if internals are not supplied.)\" DeepSeek Q2 asks \"Technical coherence of the canonical Copy-3 architecture.\" (less explicit about needed evidence).",
+      "Nemotron Q4 references \"C-R3.9/run002_drift concepts as described\"; DeepSeek Q4 asks generally about \"Defensibility of the benchmarking methodology.\"",
+      "Nemotron Q9 asks for \"next three project milestones (realistic, evidence-gated)\"; DeepSeek Q9 asks for \"What evidence would most improve confidence in the project.\" (different focus).",
+      "Nemotron Q10 asks for evidence of meaningful technical contribution; DeepSeek Q10 asks which parts have genuine research contribution potential.",
+      "Nemotron includes explicit identity/labeling rules ([SUPPLIED FACT]/[ASSUMPTION]/[OPINION/INFERENCE]) and required end sections (criticisms/recommendations/top 3 risks/opportunities/milestones/confidence). DeepSeek prompt required labels [VE]/[DS]/[ME]/[AS]/[REC] and an Evidence limitations section but not the same end structure.",
+      "Nemotron received inline context packet in prompt; DeepSeek received a larger workspace-verified artifact package including decision registers/lock extract/review/blocker docs and hashes."
+    ],
+    "nemotron_questions": [
+      "1. What is your overall assessment of the RTF/NRTF research project based on the supplied context?",
+      "2. Is the Copy-3 architecture technically coherent? What are its strengths and weaknesses? (State what evidence you would need if internals are not supplied.)",
+      "3. What are the biggest tokenizer correctness and package/provenance risks?",
+      "4. Are the benchmarking/statistical methods (including C-R3.9/run002_drift concepts as described) defensible? What is missing?",
+      "5. Is Workstream C’s calibration design sufficient? What might have been overlooked?",
+      "6. Are we over-investing in documentation/process versus actual research progress? Where is the balance wrong/right?",
+      "7. Which unresolved blockers are genuinely critical vs. administrative?",
+      "8. What would you change in the engineering/research approach?",
+      "9. What should the next three project milestones be (realistic, evidence-gated)?",
+      "10. What evidence would convince you that RTF offers a meaningful technical contribution (not just complexity)?",
+      "11. What are the strongest arguments against continuing the current research direction?",
+      "12. If you were the independent technical reviewer, would you recommend continuing? Why or why not?"
+    ],
+    "deepseek_questions": [
+      "1. Overall assessment of the RTF/NRTF research project.",
+      "2. Technical coherence of the canonical Copy-3 architecture.",
+      "3. Principal technical, methodological, and research risks.",
+      "4. Defensibility of the benchmarking methodology.",
+      "5. Workstream C calibration readiness and unresolved requirements.",
+      "6. Whether the project is overly process/documentation-heavy relative to actual research evidence.",
+      "7. Whether the remaining blockers are justified.",
+      "8. Recommended technical and research direction.",
+      "9. What evidence would most improve confidence in the project.",
+      "10. Which parts of the project have genuine research contribution potential.",
+      "11. Strongest criticisms and potential failure modes.",
+      "12. Whether the project should continue, pause, or change direction, with reasons."
+    ]
+  }
+}

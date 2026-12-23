@@ -1,0 +1,1347 @@
+{
+  "generated": "2026-12-05T05:21:01+0530",
+  "experiment_id": "S1-P10B-RTF-001",
+  "meta": {
+    "adapter": "rtf_frozen_canonical",
+    "package": "relational-token-framework",
+    "version": "0.2.2-rc1",
+    "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+    "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+    "experiment_id": "S1-P10B-RTF-001",
+    "provenance": {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+      "executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+      "sys_path_first6": [
+        "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools\\cycle2",
+        "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+        "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+        "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+        "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312",
+        "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1"
+      ],
+      "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "module_version_attr": "0.2.2-rc1",
+      "dist_version": "0.2.2rc1",
+      "dist_name": "relational-token-framework",
+      "dist_version_meta": "0.2.2rc1",
+      "direct_url": {
+        "archive_info": {
+          "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "hashes": {
+            "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+          }
+        },
+        "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+      },
+      "site_packages": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages",
+      "in_site_packages": true,
+      "forbidden_hits": [],
+      "wheel_path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "wheel_sha256_ok": true,
+      "ok": true
+    }
+  },
+  "summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "by_group": {
+    "functional": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unicode": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "reliability": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "robustness": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "test_id": "func_doc_0346",
+      "group": "functional",
+      "description": "Encode/decode doc_0346",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: robot V: finds V: a V: cup V: because V: the V: dog V: sees V: a V: cup V: . ASK ENGLISH <eos"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 8.4e-05
+    },
+    {
+      "test_id": "func_doc_0129",
+      "group": "functional",
+      "description": "Encode/decode doc_0129",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: cat V: finds V: the V: book V: because V: the V: robot V: holds V: a V: map V: . ASK ENGLISH "
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 6.1e-05
+    },
+    {
+      "test_id": "func_doc_0212",
+      "group": "functional",
+      "description": "Encode/decode doc_0212",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: bird V: likes V: the V: key V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.6e-05
+    },
+    {
+      "test_id": "func_doc_0089",
+      "group": "functional",
+      "description": "Encode/decode doc_0089",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 22,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: bird V: finds V: the V: key V: carefully V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.7e-05
+    },
+    {
+      "test_id": "func_doc_0151",
+      "group": "functional",
+      "description": "Encode/decode doc_0151",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: child V: sees V: the V: book V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3e-05
+    },
+    {
+      "test_id": "func_doc_0095",
+      "group": "functional",
+      "description": "Encode/decode doc_0095",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: cat V: moves V: the V: key V: because V: a V: child V: finds V: the V: book V: . ASK ENGLISH "
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.7e-05
+    },
+    {
+      "test_id": "func_doc_0302",
+      "group": "functional",
+      "description": "Encode/decode doc_0302",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: when V: a V: child V: sees V: the V: key V: , V: the V: dog V: moves V: the V: key V: . ASK ENGLISH "
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 6.8e-05
+    },
+    {
+      "test_id": "func_doc_0080",
+      "group": "functional",
+      "description": "Encode/decode doc_0080",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: child V: sees V: a V: ball V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 2.9e-05
+    },
+    {
+      "test_id": "func_doc_0083",
+      "group": "functional",
+      "description": "Encode/decode doc_0083",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: when V: the V: robot V: sees V: a V: cup V: , V: a V: child V: likes V: a V: map V: . ASK ENGLISH <e"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 6.9e-05
+    },
+    {
+      "test_id": "func_doc_0125",
+      "group": "functional",
+      "description": "Encode/decode doc_0125",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: child V: likes V: a V: ball V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.2e-05
+    },
+    {
+      "test_id": "func_doc_0142",
+      "group": "functional",
+      "description": "Encode/decode doc_0142",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: bird V: likes V: a V: ball V: because V: a V: bird V: holds V: a V: cup V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.5e-05
+    },
+    {
+      "test_id": "func_doc_0034",
+      "group": "functional",
+      "description": "Encode/decode doc_0034",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: dog V: sees V: the V: key V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.1e-05
+    },
+    {
+      "test_id": "func_doc_0002",
+      "group": "functional",
+      "description": "Encode/decode doc_0002",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: dog V: holds V: a V: map V: because V: the V: robot V: holds V: the V: book V: . ASK ENGLISH "
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 5.7e-05
+    },
+    {
+      "test_id": "func_doc_0246",
+      "group": "functional",
+      "description": "Encode/decode doc_0246",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 22,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: robot V: finds V: the V: key V: slowly V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.4e-05
+    },
+    {
+      "test_id": "func_doc_0225",
+      "group": "functional",
+      "description": "Encode/decode doc_0225",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: bird V: finds V: the V: key V: because V: the V: cat V: holds V: a V: cup V: . ASK ENGLISH <eos"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.6e-05
+    },
+    {
+      "test_id": "func_doc_0237",
+      "group": "functional",
+      "description": "Encode/decode doc_0237",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: robot V: holds V: a V: cup V: because V: the V: dog V: moves V: a V: ball V: . ASK ENGLISH <e"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.7e-05
+    },
+    {
+      "test_id": "func_doc_0014",
+      "group": "functional",
+      "description": "Encode/decode doc_0014",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: when V: the V: cat V: holds V: a V: cup V: , V: the V: cat V: likes V: a V: ball V: . ASK ENGLISH <e"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 5e-05
+    },
+    {
+      "test_id": "func_doc_0118",
+      "group": "functional",
+      "description": "Encode/decode doc_0118",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: when V: the V: cat V: holds V: a V: cup V: , V: a V: bird V: finds V: the V: book V: . ASK ENGLISH <"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.8e-05
+    },
+    {
+      "test_id": "func_doc_0323",
+      "group": "functional",
+      "description": "Encode/decode doc_0323",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: cat V: holds V: a V: cup V: because V: the V: robot V: sees V: the V: key V: . ASK ENGLISH <e"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.4e-05
+    },
+    {
+      "test_id": "func_doc_0004",
+      "group": "functional",
+      "description": "Encode/decode doc_0004",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: when V: the V: dog V: finds V: a V: map V: , V: a V: bird V: finds V: a V: map V: . ASK ENGLISH <eos"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.6e-05
+    },
+    {
+      "test_id": "func_doc_0258",
+      "group": "functional",
+      "description": "Encode/decode doc_0258",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 22,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: a V: bird V: sees V: a V: cup V: quickly V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3e-05
+    },
+    {
+      "test_id": "func_doc_0247",
+      "group": "functional",
+      "description": "Encode/decode doc_0247",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: cat V: holds V: a V: map V: because V: the V: robot V: finds V: the V: key V: . ASK ENGLISH <"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.7e-05
+    },
+    {
+      "test_id": "func_doc_0058",
+      "group": "functional",
+      "description": "Encode/decode doc_0058",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: robot V: moves V: a V: cup V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3e-05
+    },
+    {
+      "test_id": "func_doc_0056",
+      "group": "functional",
+      "description": "Encode/decode doc_0056",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 22,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: dog V: likes V: a V: ball V: carefully V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.4e-05
+    },
+    {
+      "test_id": "func_doc_0159",
+      "group": "functional",
+      "description": "Encode/decode doc_0159",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false,
+        "decoded": "Q : T: ENGLISH E V: the V: cat V: likes V: the V: key V: . ASK ENGLISH <eos>"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 2.9e-05
+    },
+    {
+      "test_id": "func_empty",
+      "group": "functional",
+      "description": "empty",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 8,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 1.8e-05
+    },
+    {
+      "test_id": "func_space",
+      "group": "functional",
+      "description": "space",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 8,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 1.5e-05
+    },
+    {
+      "test_id": "func_tabs",
+      "group": "functional",
+      "description": "tabs",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 8,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 1.3e-05
+    },
+    {
+      "test_id": "func_newlines",
+      "group": "functional",
+      "description": "newlines",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 8,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 1.1e-05
+    },
+    {
+      "test_id": "func_mixed_ws",
+      "group": "functional",
+      "description": "mixed_ws",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 8,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 1.2e-05
+    },
+    {
+      "test_id": "func_punct",
+      "group": "functional",
+      "description": "punct",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 40,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 7.1e-05
+    },
+    {
+      "test_id": "func_numbers",
+      "group": "functional",
+      "description": "numbers",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 20,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.9e-05
+    },
+    {
+      "test_id": "func_mixed_alnum",
+      "group": "functional",
+      "description": "mixed_alnum",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "no crash; deterministic types",
+      "actual": {
+        "n_ids": 14,
+        "decoded_type": "str",
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 2.9e-05
+    },
+    {
+      "test_id": "func_long_input",
+      "group": "functional",
+      "description": "Long input 1500 repeats",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "functional",
+      "expected": "handles long input",
+      "actual": {
+        "chars": 32999,
+        "n_ids": 18008
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.02503
+    },
+    {
+      "test_id": "uni_nfc",
+      "group": "unicode",
+      "description": "nfc",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.000141
+    },
+    {
+      "test_id": "uni_nfd",
+      "group": "unicode",
+      "description": "nfd",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.000137
+    },
+    {
+      "test_id": "uni_combining",
+      "group": "unicode",
+      "description": "combining",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 28,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 7.5e-05
+    },
+    {
+      "test_id": "uni_accented",
+      "group": "unicode",
+      "description": "accented",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 28,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 6.2e-05
+    },
+    {
+      "test_id": "uni_cyrillic",
+      "group": "unicode",
+      "description": "cyrillic",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 8.1e-05
+    },
+    {
+      "test_id": "uni_greek",
+      "group": "unicode",
+      "description": "greek",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.000272
+    },
+    {
+      "test_id": "uni_arabic",
+      "group": "unicode",
+      "description": "arabic",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.000192
+    },
+    {
+      "test_id": "uni_hebrew",
+      "group": "unicode",
+      "description": "hebrew",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 24,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.000133
+    },
+    {
+      "test_id": "uni_devanagari",
+      "group": "unicode",
+      "description": "devanagari",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 32,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 9e-05
+    },
+    {
+      "test_id": "uni_cjk",
+      "group": "unicode",
+      "description": "cjk",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.9e-05
+    },
+    {
+      "test_id": "uni_emoji",
+      "group": "unicode",
+      "description": "emoji",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 28,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 8.5e-05
+    },
+    {
+      "test_id": "uni_mixed_lang",
+      "group": "unicode",
+      "description": "mixed_lang",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 28,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.000152
+    },
+    {
+      "test_id": "uni_zwj",
+      "group": "unicode",
+      "description": "zwj",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 34,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 7.8e-05
+    },
+    {
+      "test_id": "uni_rtl_mark",
+      "group": "unicode",
+      "description": "rtl_mark",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 20,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 3.8e-05
+    },
+    {
+      "test_id": "uni_unusual",
+      "group": "unicode",
+      "description": "unusual",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "no crash; return ids/str",
+      "actual": {
+        "n_ids": 22,
+        "roundtrip_contract_equal": false
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 4.5e-05
+    },
+    {
+      "test_id": "uni_nfc_nfd_observation",
+      "group": "unicode",
+      "description": "NFC/NFD observation",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "unicode",
+      "expected": "observe behavior; equality not assumed",
+      "actual": {
+        "nfc_ids": [
+          10,
+          6,
+          11,
+          1,
+          8,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          7,
+          1,
+          3
+        ],
+        "nfd_ids": [
+          10,
+          6,
+          11,
+          1,
+          8,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          12,
+          1,
+          7,
+          1,
+          3
+        ],
+        "ids_equal": true
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 8.5e-05
+    },
+    {
+      "test_id": "rel_determinism_30x",
+      "group": "reliability",
+      "description": "In-process determinism",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "reliability",
+      "expected": "identical across 30 repeats",
+      "actual": {
+        "encode_equal": true,
+        "decode_equal": true
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.000805
+    },
+    {
+      "test_id": "rel_determinism_fresh_process",
+      "group": "reliability",
+      "description": "Determinism across fresh processes",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "reliability",
+      "expected": "identical across fresh processes (same train subset)",
+      "actual": {
+        "fresh_process_equal": true,
+        "ids": [
+          10,
+          6,
+          11,
+          9,
+          8,
+          12,
+          33,
+          12,
+          30,
+          12,
+          23,
+          12,
+          13,
+          12,
+          21,
+          12,
+          5,
+          7,
+          9,
+          3
+        ],
+        "n_processes": 3
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 1.204731
+    },
+    {
+      "test_id": "rel_snapshot_roundtrip",
+      "group": "reliability",
+      "description": "Snapshot save/load",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "reliability",
+      "expected": "reload encode equal",
+      "actual": {
+        "reload_equal": true
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.041252
+    },
+    {
+      "test_id": "rel_corrupt_snapshot",
+      "group": "reliability",
+      "description": "Corrupted snapshot",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "reliability",
+      "expected": "explicit exception",
+      "actual": {
+        "exception": "JSONDecodeError"
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.00811
+    },
+    {
+      "test_id": "rel_invalid_ids",
+      "group": "reliability",
+      "description": "Invalid token IDs",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "reliability",
+      "expected": "explicit behavior per case",
+      "actual": [
+        {
+          "in": "[-1]",
+          "out": "no_exception",
+          "decoded": "<unk>"
+        },
+        {
+          "in": "[1000000000]",
+          "out": "no_exception",
+          "decoded": "<unk>"
+        },
+        {
+          "in": "[0, 1, 999999]",
+          "out": "no_exception",
+          "decoded": "<pad> <unk> <unk>"
+        },
+        {
+          "in": "['a']",
+          "out": "exception",
+          "exc": "TypeError"
+        },
+        {
+          "in": "[None]",
+          "out": "exception",
+          "exc": "TypeError"
+        }
+      ],
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 8.9e-05
+    },
+    {
+      "test_id": "rob_property_ascii_150",
+      "group": "robustness",
+      "description": "Random ASCII property",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "robustness",
+      "expected": "no crash/type violations",
+      "actual": {
+        "trials": 150,
+        "n_failures": 0,
+        "failures": []
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.117892
+    },
+    {
+      "test_id": "rob_property_unicode_120",
+      "group": "robustness",
+      "description": "Random unicode property",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "robustness",
+      "expected": "no crash/type violations",
+      "actual": {
+        "trials": 120,
+        "n_failures": 0,
+        "failures": []
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.02253
+    },
+    {
+      "test_id": "rob_adversarial",
+      "group": "robustness",
+      "description": "Adversarial/stress inputs",
+      "tokenizer": "rtf_frozen_canonical",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2-rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "input_category": "robustness",
+      "expected": "explicit pass/fail per adversarial case",
+      "actual": {
+        "n_failures": 0,
+        "cases": {
+          "null": {
+            "status": "PASS",
+            "n_ids": 14
+          },
+          "rtl": {
+            "status": "PASS",
+            "n_ids": 14
+          },
+          "zalgo": {
+            "status": "PASS",
+            "n_ids": 26
+          },
+          "huge_repeat": {
+            "status": "PASS",
+            "n_ids": 10
+          },
+          "format": {
+            "status": "PASS",
+            "n_ids": 18
+          },
+          "controls": {
+            "status": "PASS",
+            "n_ids": 54
+          },
+          "high_unicode": {
+            "status": "PASS",
+            "n_ids": 14
+          },
+          "long_token": {
+            "status": "PASS",
+            "n_ids": 10
+          }
+        }
+      },
+      "status": "PASS",
+      "failure_details": null,
+      "seconds": 0.002094
+    }
+  ]
+}

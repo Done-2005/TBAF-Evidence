@@ -1,0 +1,50 @@
+{
+  "artifact_class": "collector_timing_diagnostics",
+  "note": "One-shot per-collector invocation durations only; NOT a calibration. No p95/p99 claimed.",
+  "timings": [
+    {
+      "collector": "cpu_total_first_init",
+      "duration_ms": 12.135,
+      "status": "OK"
+    },
+    {
+      "collector": "cpu_total_second_read",
+      "duration_ms": 0.19,
+      "status": "OK"
+    },
+    {
+      "collector": "memory_system",
+      "duration_ms": 0.086,
+      "status": "OK"
+    },
+    {
+      "collector": "process_memory_self",
+      "duration_ms": 0.276,
+      "status": "OK"
+    },
+    {
+      "collector": "disk_counters",
+      "duration_ms": 2303.929,
+      "status": "OK"
+    },
+    {
+      "collector": "gpu_nvidia_smi",
+      "duration_ms": 93.39,
+      "status": "OK"
+    },
+    {
+      "collector": "process_snapshot",
+      "duration_ms": 1172.901,
+      "status": "OK"
+    }
+  ],
+  "observations": [
+    "cpu_total_first_init=12.135ms (<=200ms; single-shot diagnostic only)",
+    "cpu_total_second_read=0.19ms (<=200ms; single-shot diagnostic only)",
+    "memory_system=0.086ms (<=200ms; single-shot diagnostic only)",
+    "process_memory_self=0.276ms (<=200ms; single-shot diagnostic only)",
+    "disk_counters=2303.929ms (>200ms target; single-shot diagnostic only)",
+    "gpu_nvidia_smi=93.39ms (<=200ms; single-shot diagnostic only)",
+    "process_snapshot=1172.901ms (>200ms target; single-shot diagnostic only)"
+  ]
+}

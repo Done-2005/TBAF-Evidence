@@ -1,0 +1,36 @@
+{
+  "generated": "2026-12-04T21:45:24.230377+05:30",
+  "verdict": "WORKSTREAM_A_VERIFIED",
+  "scope": "Workstream A only",
+  "artifacts_verified": {
+    "rtf_022rc1_wheel": {
+      "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "name": "relational-token-framework",
+      "version": "0.2.2rc1",
+      "provenance": "VERIFIED_CLEAN_VENV"
+    },
+    "rtf_022rc1_sdist": {
+      "sha256": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+      "name": "relational-token-framework",
+      "version": "0.2.2rc1",
+      "provenance": "VERIFIED_METADATA_ONLY_NO_BUILD"
+    },
+    "nrtf_cleanroom_wheel": {
+      "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "name": "nrtf-aww-cleanroom-prototype",
+      "version": "0.1.0",
+      "provenance": "VERIFIED_CLEAN_VENV"
+    }
+  },
+  "contamination_detected": false,
+  "exceptions": [
+    "RTF minimal fit/encode smoke limited (fit signature mismatch on minimal probe) - not debugged; identity/provenance verified; deferred to Workstream B",
+    "RTF sdist not build-installed; metadata-only verification per lock"
+  ],
+  "manifest": {
+    "name": "WORKSTREAM_A_MANIFEST.sha256",
+    "entries": 10,
+    "self_excluded": true,
+    "verification_bad": []
+  }
+}

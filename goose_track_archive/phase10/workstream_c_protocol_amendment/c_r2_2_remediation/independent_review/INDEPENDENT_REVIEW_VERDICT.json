@@ -1,0 +1,62 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.verdict.v1",
+  "review_id": "C-R2.2-IR-01",
+  "target_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation",
+  "author_reported_verdict": "C_R2_2_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R2_2_ACCEPTED_WITH_CONDITIONS",
+  "verdict_options": [
+    "C_R2_2_INDEPENDENTLY_ACCEPTED",
+    "C_R2_2_ACCEPTED_WITH_CONDITIONS",
+    "C_R2_2_REVISION_REQUIRED",
+    "C_R2_2_REJECTED",
+    "C_R2_2_REVIEW_BLOCKED"
+  ],
+  "review_date": "2026-12-06",
+  "review_mode": "READ_ONLY_DOCUMENTARY_STATIC",
+  "execution_authorized": false,
+  "plan_lock_frozen": false,
+  "winner_declared": false,
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "integrity": {
+    "package_file_count": 18,
+    "manifest_entries": 17,
+    "manifest_self_excluding": true,
+    "manifest_all_match": true,
+    "manifest_bad": [],
+    "conditions_binding_verified": true,
+    "conditions_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "historical_manifests_rechecked": 10,
+    "historical_manifests_all_match": true
+  },
+  "substantive_findings": {
+    "F-03": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+    "F-04": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+    "F-07": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+    "F-09": "RESOLVED_IN_C_R2_2_PENDING_REVIEW"
+  },
+  "blocking_conditions_remaining": [
+    "COND-01-03",
+    "COND-02-02",
+    "COND-02-03",
+    "COND-02-06",
+    "COND-03-03",
+    "COND-04-05",
+    "COND-05-04",
+    "COND-05-05",
+    "COND-05-06",
+    "COND-06-04",
+    "COND-07-04",
+    "COND-07-06",
+    "COND-10-02",
+    "COND-10-03",
+    "COND-10-05",
+    "COND-10-06"
+  ],
+  "acceptance_conditions": [
+    "COND-02-02 remains PENDING_EXECUTION: pilot must be separately authorized and completed; no PILOT_VARIANCE_AND_BUDGET.json exists.",
+    "All PENDING_LOCK_RESOLUTION conditions must be resolved/frozen in amended plan lock (including OD-05, OD-08, analysis/tool manifests, amendment conditions binding).",
+    "All PENDING_EXECUTION conditions require separately authorized execution/pilot/run evidence; none are satisfied by this review.",
+    "BLK-01/02/03/05/06/07 remain open for lock/execution as recorded."
+  ],
+  "next_step": "Freeze amended plan lock after resolving OD-05/OD-08/BLK-07 and lock-pending conditions; separately authorize pilot for COND-02-02/AT-15; do not execute run_002 without satisfying execution blockers and explicit authorization."
+}

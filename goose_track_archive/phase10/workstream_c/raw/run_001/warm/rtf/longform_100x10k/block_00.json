@@ -1,0 +1,148 @@
+{
+  "mode": "warm",
+  "adapter": "rtf_canonical",
+  "kind": "canonical_typed_atom",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "provenance": {
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c",
+    "dist_name": "relational-token-framework",
+    "dist_version": "0.2.2rc1",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "hashes": {
+          "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+    }
+  },
+  "network_guard": "PROCESS_SOCKET_BLOCK",
+  "workload_id": "longform_100x10k",
+  "workload_sha256": "9bd2d73c881c12254ea30e82814b8ce6068267af4e182c464c2cb4c0fb727a0d",
+  "snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+  "n_docs": 100,
+  "total_chars": 1026113,
+  "total_utf8_bytes": 1026113,
+  "import_ns": 545116700,
+  "load_ns": 5661900,
+  "warmup_reps": 5,
+  "measured_reps": 5,
+  "cell_cpu": {
+    "cpu_user_s": 3.546875,
+    "cpu_system_s": 0.15625,
+    "wall_ns": 3805238700,
+    "cpu_resolution_note": "Windows GetProcessTimes resolves to ~15.6 ms; cell-level CPU is the reliable aggregate"
+  },
+  "reps": [
+    {
+      "rep": 0,
+      "encode_ns": 862584600,
+      "decode_ns": 52689700,
+      "e2e_ns": 915274300,
+      "token_count": 513170,
+      "decoded_chars": 1318560,
+      "cpu_user_s": 0.84375,
+      "cpu_system_s": 0.03125,
+      "working_set_start_bytes": 26730496,
+      "working_set_end_bytes": 35151872,
+      "peak_rss_bytes": 35151872,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 1,
+      "encode_ns": 607844400,
+      "decode_ns": 148472100,
+      "e2e_ns": 756316500,
+      "token_count": 513170,
+      "decoded_chars": 1318560,
+      "cpu_user_s": 0.71875,
+      "cpu_system_s": 0.03125,
+      "working_set_start_bytes": 27271168,
+      "working_set_end_bytes": 35196928,
+      "peak_rss_bytes": 35196928,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 2,
+      "encode_ns": 458748200,
+      "decode_ns": 58965600,
+      "e2e_ns": 517713800,
+      "token_count": 513170,
+      "decoded_chars": 1318560,
+      "cpu_user_s": 0.5,
+      "cpu_system_s": 0.015625,
+      "working_set_start_bytes": 27361280,
+      "working_set_end_bytes": 35233792,
+      "peak_rss_bytes": 35233792,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 3,
+      "encode_ns": 760555900,
+      "decode_ns": 51735700,
+      "e2e_ns": 812291600,
+      "token_count": 513170,
+      "decoded_chars": 1318560,
+      "cpu_user_s": 0.78125,
+      "cpu_system_s": 0.03125,
+      "working_set_start_bytes": 27357184,
+      "working_set_end_bytes": 35205120,
+      "peak_rss_bytes": 35233792,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 4,
+      "encode_ns": 519185700,
+      "decode_ns": 36844300,
+      "e2e_ns": 556030000,
+      "token_count": 513170,
+      "decoded_chars": 1318560,
+      "cpu_user_s": 0.46875,
+      "cpu_system_s": 0.03125,
+      "working_set_start_bytes": 27361280,
+      "working_set_end_bytes": 35217408,
+      "peak_rss_bytes": 35233792,
+      "gc_enabled_during_rep": true
+    }
+  ],
+  "memory": {
+    "sampling_interval_seconds": 1.0,
+    "samples": [
+      {
+        "t_rel_s": 1.048,
+        "cpu_user_s": 4.484375,
+        "cpu_system_s": 0.359375,
+        "working_set_bytes": 27979776
+      },
+      {
+        "t_rel_s": 2.059,
+        "cpu_user_s": 5.421875,
+        "cpu_system_s": 0.421875,
+        "working_set_bytes": 29007872
+      },
+      {
+        "t_rel_s": 3.066,
+        "cpu_user_s": 6.390625,
+        "cpu_system_s": 0.453125,
+        "working_set_bytes": 30613504
+      }
+    ],
+    "final_working_set_bytes": 26894336,
+    "peak_rss_bytes": 35233792,
+    "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+    "cpu_source": "windows_GetProcessTimes_user_and_kernel",
+    "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+    "tokenizer_isolated_memory": "NOT_AVAILABLE"
+  },
+  "timer": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "worker_process_wall_ns": 8071792900
+}

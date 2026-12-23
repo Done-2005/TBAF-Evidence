@@ -1,0 +1,43 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.cv_a_binding.v1",
+  "binding_id": "BIND-CVA-001",
+  "base_lock_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "base_lock_sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+  "normative_rule": {
+    "metric_source": "block-level medians",
+    "ddof": 1,
+    "formula": "CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians for that side/schedule",
+    "calculation_scope": "separate per side and per schedule (A/RTF, A/NRTF, B/RTF, B/NRTF)",
+    "all_four_required": true,
+    "pass_conditions": [
+      "n>=2 valid finite observations",
+      "abs(mean)>0",
+      "finite CV",
+      "CV_percent<=10.0"
+    ],
+    "forbidden_as_gate": [
+      "pooling across schedules",
+      "CV on paired ratios",
+      "max-side aggregate substitute",
+      "single-schedule substitute"
+    ],
+    "fail_closed": true,
+    "reason_codes": [
+      "CV_INVALID",
+      "CV_GT_10PCT",
+      "CV_SCHEDULE_ERROR"
+    ],
+    "legacy_pooled_cv_fields": "DESCRIPTIVE_ONLY_NOT_A_GATE"
+  },
+  "implementation_binding": {
+    "code_paths": [
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py"
+    ],
+    "c_r3_9_hardening": [
+      "CV_SCHEDULE_ERROR emitted for missing/malformed schedule median structure",
+      "legacy pooled CV fields retained as descriptive/non-gating only"
+    ],
+    "no_threshold_or_semantic_change": true
+  }
+}

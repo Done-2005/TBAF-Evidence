@@ -1,0 +1,7 @@
+{
+  "name": "06_softmax",
+  "rc": 1,
+  "seconds": 0.09069705009460449,
+  "stdout": "",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\numerical\\06_softmax.goose:9: error: unknown function: math::exp\n    for i in 0..4 { e[i] = math::exp(x[i]-m); sum += e[i]; }\n                           ^~~~~~~~~~~~~~~~~\n  in fn main() instantiated from C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\numerical\\06_softmax.goose:3"
+}

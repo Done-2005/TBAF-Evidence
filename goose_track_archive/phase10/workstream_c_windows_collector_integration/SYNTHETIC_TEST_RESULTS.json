@@ -1,0 +1,41 @@
+{
+  "artifact_class": "synthetic_mock_test_results",
+  "execution_performed": "SYNTHETIC_MOCK_TESTS_ONLY",
+  "live_sampling_performed": false,
+  "commands": [
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py",
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py"
+  ],
+  "new_collector_capture_tests": {
+    "passed": 13,
+    "failed": 0,
+    "errors": 0
+  },
+  "new_plus_monitoring_calibration": {
+    "passed": 25,
+    "failed": 0,
+    "errors": 0
+  },
+  "combined_regression_selected": {
+    "passed": 105,
+    "failed": 0,
+    "errors": 0
+  },
+  "cases_covered": [
+    "Windows collector success (mocked CPU/memory/disk/GPU/process)",
+    "missing Windows counters",
+    "permission-denied/inaccessible process metadata",
+    "missing NVIDIA utility",
+    "malformed collector output",
+    "collector timeouts",
+    "CPU initialization and normalization",
+    "memory unit correctness",
+    "disk read/write separation",
+    "unavailable/derived disk utilization (not saturation)",
+    "scheduling delays / scheduling error",
+    "consecutive evaluator resets / missing handling via existing evaluator semantics",
+    "evidence hashing/manifest",
+    "partial capture rejection (metadata status guard)",
+    "default-deny authorization checks"
+  ]
+}

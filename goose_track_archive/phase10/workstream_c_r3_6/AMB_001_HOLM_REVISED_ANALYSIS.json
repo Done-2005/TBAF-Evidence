@@ -1,0 +1,360 @@
+{
+  "schema_version": "c_r3_6.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6",
+  "scope": "DOCUMENTARY_STATIC_ONLY",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "source_refs": {
+    "C_R3_5_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/C_R3_5_MANIFEST.sha256",
+      "sha256": "fc444d9c1ffaabc01105afbcd21bd4490588ec448d5fc32e9bfa355ef9a3fba9",
+      "bytes": 804
+    },
+    "C_R3_5_SOURCE_REFS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/_SOURCE_REFS.json",
+      "sha256": "87c573c18a8c6d17ad7c393a20d0256b0b2c6d9298d63e41a8ebbd19a79349f2",
+      "bytes": 5725
+    },
+    "C_R3_5_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/C_R3_5_PROTOCOL_CLARIFICATION_REPORT.md",
+      "sha256": "fbb328a8cd8fb83e61528bbaeadc0cc2caf113c2f16692816eee68e4238f3940",
+      "bytes": 10010
+    },
+    "C_R3_5_AMB001": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/AMB_001_HOLM_CLARIFICATION_OPTIONS.json",
+      "sha256": "f8e74ba263c8a580c0f84b92f00c5c7e952b2b1b80be289f18c0f57209351467",
+      "bytes": 18620
+    },
+    "C_R3_5_AMB002": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/AMB_002_CV_CLARIFICATION_OPTIONS.json",
+      "sha256": "6f4db3bac724bd0193940dc9f0e6c2c5e58019d37eb7c9cb90fe79ac1384c1b2",
+      "bytes": 15177
+    },
+    "C_R3_5_IMPACT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/PROTOCOL_CHANGE_IMPACT_MATRIX.json",
+      "sha256": "3b9fb364aa1acf219595a7632edbb6134dbb4ee0f45dbd3c46f3591a49caa3d3",
+      "bytes": 13960
+    },
+    "C_R3_5_AUTH": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/AUTHORIZATION_READINESS_ASSESSMENT.json",
+      "sha256": "157f063e2c8b1e35664b7b086fca89c271ee2bab74b53d5968704aaf66409bf2",
+      "bytes": 12666
+    },
+    "C_R3_5_BLOCKERS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/OUTSTANDING_BLOCKER_REGISTER.json",
+      "sha256": "55da5141527ea63972c5954ca917d38d0607f66e68d2462eee61c7650de094d7",
+      "bytes": 10514
+    },
+    "C_R3_5_IR_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+      "sha256": "a518d481a497acfbb2e255b7e1119e3cf34f912b3064531283bc7f92af671fda",
+      "bytes": 5152
+    },
+    "C_R3_5_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/FINDINGS.json",
+      "sha256": "54c38ca111dabea21f6a1889f25213cd4e0ec17a2892632b3d2fa37c5a922d0b",
+      "bytes": 6349
+    },
+    "C_R3_5_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/REVIEW_VERDICT.json",
+      "sha256": "470e6adf3100dc64b37213f633440afde5f63a4156ce5ed916704d301f2d3edf",
+      "bytes": 915
+    },
+    "C_R3_5_IR_MANIFEST_VERIFICATION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/MANIFEST_VERIFICATION.json",
+      "sha256": "223a1c81c923081eefd4016bc4b059947d914bf78d3a9536a689f87aed8c6b44",
+      "bytes": 3150
+    },
+    "C_R3_5_IR_SOURCE_TRACE": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/SOURCE_TRACEABILITY_ASSESSMENT.json",
+      "sha256": "6f09af80a2c55dbd17c1ea5fc31b86dedfc37fa3d09c29d7a93c652716b3ea1d",
+      "bytes": 10932
+    },
+    "C_R3_5_IR_AMB001": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/AMB_001_HOLM_REVIEW.json",
+      "sha256": "74accadf5a093c7b9db09876016a09bd47832d427851cb672e33f1eb4ad0a59c",
+      "bytes": 5092
+    },
+    "C_R3_5_IR_AMB002": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/AMB_002_CV_REVIEW.json",
+      "sha256": "63972be8059201def3cc327314c3c2f57253c868ce6ac75811f7b8e0ef92b703",
+      "bytes": 3782
+    },
+    "C_R3_5_IR_IMPACT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/PROTOCOL_IMPACT_REVIEW.json",
+      "sha256": "e9db1e3354a4a86b1764eaf73c7d247e121eb45b098f1d9333b5886be1137d18",
+      "bytes": 1641
+    },
+    "C_R3_5_IR_AUTH": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/AUTHORIZATION_READINESS_REVIEW.json",
+      "sha256": "4f9da7356bf46b9bfd1c2e2d5855bec5959669f86521cf7a3ddd855c45b7a381",
+      "bytes": 2427
+    },
+    "C_R3_5_IR_REVIEW_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "52747db4215d5f4410907f4f009f78c5ca81fe78a9e9262355fbd5bd9d0530fd",
+      "bytes": 937
+    },
+    "STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "bytes": 22494
+    },
+    "AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "bytes": 73072
+    },
+    "TRACEABILITY": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3",
+      "bytes": 22971
+    },
+    "C_R3_4_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "bytes": 12044
+    },
+    "C_R3_4_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+      "sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+      "bytes": 2749
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "bytes": 12622
+    },
+    "C_R3_4_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/FINDINGS.json",
+      "sha256": "55e06c6465da72e3c7da3e2ee8657d11ab548ac8443f63edefbb0d6daa7891d6",
+      "bytes": 5544
+    },
+    "C_R3_4_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b61ed6d01ee8b9d3167e753183e2bbe8f8472aca34103b10b4bd9faa705c8365",
+      "bytes": 1160
+    },
+    "RUN002_ANALYSIS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "bytes": 28819
+    },
+    "RUN002_STATS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    "RUN002_CONFIG": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "bytes": 8314
+    },
+    "RUN002_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "bytes": 830
+    },
+    "BENCHMARK_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/BENCHMARK_PLAN_LOCK.json",
+      "sha256": "11f380ec777a258f00bc624dbbbb09b16a5a7ecca076bb85942cdc0012927d17",
+      "bytes": 17623
+    }
+  },
+  "schema": "phase10.c_r3_6.amb_001_holm_revised_analysis.v1",
+  "finding": [
+    "C-R3.5-IR-F-002",
+    "C-R3.5-IR-F-003",
+    "C-R3.5-IR-F-004"
+  ],
+  "status": "UNRESOLVED_PENDING_FORMAL_PROTOCOL_OWNER_DECISION",
+  "frozen_sources": {
+    "COND_07_04": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "exact_predicate": "The Holm family is the enumerated set of directly comparable cell-metric comparisons in the combined analysis; the exact list, alpha 0.05 and the adjusted-p sequence are frozen in the plan lock; tokenizer-native metrics are excluded.",
+      "status_in_source": "PENDING_LOCK_RESOLUTION",
+      "family_role_stated": "required_lock_field = holm_family_cell_metric_list"
+    },
+    "A10": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "winner_rule_summary": "RTF wins only on a warm, directly comparable, winner-eligible metric when favorable_ratio>=1.10 point and CI lower bound, CI excludes 1.0 in favorable direction in both schedules with same sign, and all A7/corpus/provenance/uncertainty/quality gates pass. No p-value/Holm gate stated.",
+      "p_value_gate_present": false
+    },
+    "A5_A6_2": {
+      "estimand": "Paired block-median ratio (A5: ratio_hat = exp(median(log(m_rtf/m_nrtf)))) with percentile paired bootstrap CI, 10000 resamples, seed 20261205, 95% CI; matched pairs resampled jointly.",
+      "replication": "A6.2 requires same sign and CI excludes 1.0 in both schedules."
+    }
+  },
+  "frozen_vs_unspecified": {
+    "frozen": [
+      "Family = enumerated directly comparable cell-metric comparisons in combined analysis (COND-07-04).",
+      "Alpha = 0.05.",
+      "Adjusted-p sequence must be frozen in plan lock (COND-07-04).",
+      "Tokenizer-native metrics excluded.",
+      "Warm winner-eligible directly comparable family is the 4 warm encode metrics per A1/A10: encode_chars_per_s, encode_bytes_per_s, encode_docs_per_s, encode_latency_ms_per_input.",
+      "A10 has no Holm/p-value winner gate."
+    ],
+    "unspecified": [
+      "P-value statistic/source producing raw p-values for Holm.",
+      "Null/alternative hypotheses and estimand for that p-value.",
+      "Role: reporting-only vs decision gate vs both.",
+      "Interaction between COND-07-04 adjusted-p lock requirement and A10 no-p-value gate.",
+      "Missing/invalid/non-comparable family-member handling.",
+      "Observation unit / combined-analysis construction / tie-zero handling / sidedness / minimum-n behavior."
+    ]
+  },
+  "candidate_p_value_sources_evaluated": [
+    {
+      "candidate_id": "PVAL-CAND-1",
+      "name": "Previous C-R3.5 proposal: two-sided exact sign test on paired favorable-direction differences",
+      "status": "REJECTED_AS_WRITTEN (PROPOSED_NOT_APPROVED; not carried forward)",
+      "null_hypothesis": "Median of paired differences (or sign probability) is 0.5 for favorable vs unfavorable direction (sign symmetry).",
+      "alternative": "Two-sided (as written) vs one-sided favorable-direction (implied by text) - internally inconsistent.",
+      "estimand": "Location/sign of paired differences; NOT the A10/A5 paired ratio >=1.10 / ratio CI estimand.",
+      "observation_unit": "Unspecified; proposal says \"paired block-level favorable-direction differences\" but does not define whether difference is ratio-derived, median difference, or other.",
+      "matched_pair_structure": "Can use matched pairs if defined, but unit undefined.",
+      "dependence_assumptions": "Assumes independent paired observations; ignores within-block dependence details not specified.",
+      "sidedness": "Contradictory (two-sided stated; favorable-direction implied).",
+      "zero_tie_handling": "Unspecified; existing run002_stats.sign_test_p_value_two_sided drops zeros (abs(d)>0.0) and returns 1.0 when n==0 - this changes effective n and can be non-informative.",
+      "sample_size_limitations": "Discrete. n=5 => minimum two-sided p=0.0625 (cannot reject at alpha=0.05). n=8 => minimum 0.0078125 with sparse achievable p-values. Combined-analysis block count not frozen here.",
+      "discreteness_achievable_alpha": "Small-n discreteness makes some alpha levels unachievable; Holm step-down may be dominated by discreteness.",
+      "holm_family_suitability": "Computable only if observation unit/p-value source specified; unsuitable as written due to mismatch/ambiguity.",
+      "compatibility_A5_A6_2_A10_COND_07_04": "Not compatible with A5/A10 estimand as written; may satisfy \"adjusted-p sequence exists\" formality only superficially, but would be statistically misleading if used as gate or reported as equivalent evidence.",
+      "reason": "Rejected as written for estimand mismatch, sidedness contradiction, undefined observation unit, tie/zero handling, and small-n discreteness. Must not be carried forward automatically."
+    },
+    {
+      "candidate_id": "PVAL-CAND-2",
+      "name": "Bootstrap-derived p-value for paired ratio estimand (e.g., proportion of bootstrap ratios <= 1.0 or <= MME threshold)",
+      "status": "CANDIDATE_NOT_SELECTED (PROPOSED_NOT_APPROVED; requires owner decision)",
+      "null_hypothesis": "Would need explicit definition (e.g., H0: favorable_ratio <= 1.0 or <=1.10 depending on gate).",
+      "alternative": "One-sided favorable-direction would align with A10; must be specified.",
+      "estimand": "Closer to A5/A10 paired ratio estimand if defined on ratio_hat/bootstrap distribution.",
+      "observation_unit": "Matched pair resampled jointly (aligned with A5).",
+      "matched_pair_structure": "Aligned with A5.",
+      "dependence_assumptions": "Bootstrap resampling assumes resampled pairs approximate sampling distribution; small n limits accuracy.",
+      "sidedness": "Must be explicitly set (likely one-sided favorable-direction) - not frozen.",
+      "zero_tie_handling": "Ratio <=0 invalid/fail-closed; log undefined for non-positive medians.",
+      "sample_size_limitations": "Percentile bootstrap with 10000 resamples but small block counts yields coarse/discrete bootstrap distribution.",
+      "discreteness_achievable_alpha": "Bootstrap p-values can be coarse with small n; minimum p > 0 possible.",
+      "holm_family_suitability": "Possible if owner defines exact H0/one-sided rule and accepts bootstrap p-value; but adds decision-rule complexity.",
+      "compatibility_A5_A6_2_A10_COND_07_04": "More estimand-aligned than sign test; still not specified by frozen text and could change decision semantics if used as gate.",
+      "reason": "Not selected/fabricated. Owner must decide whether bootstrap p-value is acceptable and how it maps to H0/A10."
+    },
+    {
+      "candidate_id": "PVAL-CAND-3",
+      "name": "Permutation/randomization test on matched-pair labels (favorable direction)",
+      "status": "CANDIDATE_NOT_SELECTED (PROPOSED_NOT_APPROVED; requires owner decision)",
+      "null_hypothesis": "Exchangeability of tokenizer labels within matched pair under null; needs exact construction.",
+      "alternative": "One- or two-sided - must be specified.",
+      "estimand": "Depends on chosen test statistic (ratio, log-ratio, difference); can be aligned if statistic matches A5.",
+      "observation_unit": "Matched pair.",
+      "matched_pair_structure": "Uses pair structure naturally.",
+      "dependence_assumptions": "Exchangeability within pair under null; valid for randomized AB/BA pairing but must be justified.",
+      "sidedness": "Must be specified.",
+      "zero_tie_handling": "Depends on statistic; zero/invalid ratios fail-closed.",
+      "sample_size_limitations": "Exact permutation distribution discrete; small n limits achievable p-values.",
+      "discreteness_achievable_alpha": "Discrete; may be unable to achieve 0.05 for very small n.",
+      "holm_family_suitability": "Potentially suitable if statistic/hypothesis/sidedness are frozen; not currently specified.",
+      "compatibility_A5_A6_2_A10_COND_07_04": "Potentially compatible with pairing; not present in frozen text.",
+      "reason": "Not selected/fabricated. Requires owner specification."
+    },
+    {
+      "candidate_id": "PVAL-CAND-4",
+      "name": "No p-value source selected; retain COND-07-04 as unresolved/blocking or amend it",
+      "status": "DEFAULT_GIVEN_CURRENT_FROZEN_TEXT (no fabrication)",
+      "null_hypothesis": "N/A",
+      "alternative": "N/A",
+      "estimand": "N/A",
+      "observation_unit": "N/A",
+      "matched_pair_structure": "N/A",
+      "dependence_assumptions": "N/A",
+      "sidedness": "N/A",
+      "zero_tie_handling": "N/A",
+      "sample_size_limitations": "N/A",
+      "discreteness_achievable_alpha": "N/A",
+      "holm_family_suitability": "N/A - cannot compute valid adjusted-p sequence without defined p-value source.",
+      "compatibility_A5_A6_2_A10_COND_07_04": "Compatible with evidence-first rule: do not invent missing statistical definition. Leaves COND-07-04 unresolved pending owner decision.",
+      "reason": "Safest given frozen text; preserves A10 unchanged."
+    }
+  ],
+  "role_options_neutral": [
+    {
+      "option_id": "AMB-001-ROLE-A",
+      "label": "PROPOSED_NOT_APPROVED",
+      "summary": "Holm adjusted-p used for reporting only (no winner gate).",
+      "advantages": [
+        "Preserves A10 decision semantics.",
+        "Can satisfy transparency/multiplicity reporting if p-value source is defined."
+      ],
+      "disadvantages": [
+        "May be viewed as weaker than decision-gate multiplicity control."
+      ],
+      "statistical_consequences": [
+        "Multiplicity reported but not enforced as decision criterion."
+      ],
+      "implementation_consequences": [
+        "Reporting/schema additions; no winner-logic change."
+      ],
+      "protocol_change_implications": "Requires explicit role clarification in protocol/plan-lock.",
+      "required_approval": "Formal protocol-owner decision.",
+      "unresolved_risks": [
+        "Still needs valid p-value source; reporting-only may not satisfy owner intent for COND-07-04."
+      ]
+    },
+    {
+      "option_id": "AMB-001-ROLE-B",
+      "label": "PROPOSED_NOT_APPROVED",
+      "summary": "Holm adjusted-p used as decision gate (with or without existing A10 gates as co-gates).",
+      "advantages": [
+        "Stronger multiplicity control if valid p-values defined."
+      ],
+      "disadvantages": [
+        "Changes/extends A10; can conflict with ratio/CI/MME gate; small-n discreteness risk."
+      ],
+      "statistical_consequences": [
+        "Could block CI/MME-pass cases or pass cases misaligned with estimand."
+      ],
+      "implementation_consequences": [
+        "Winner logic/schema/report/tests revision required."
+      ],
+      "protocol_change_implications": "Material protocol amendment/decision.",
+      "required_approval": "Formal protocol-owner decision/amendment.",
+      "unresolved_risks": [
+        "Estimand mismatch unless carefully designed."
+      ]
+    },
+    {
+      "option_id": "AMB-001-ROLE-C",
+      "label": "PROPOSED_NOT_APPROVED",
+      "summary": "Formal amendment to remove or replace COND-07-04 adjusted-p requirement.",
+      "advantages": [
+        "Removes impossible/undefined requirement if no acceptable p-value source exists."
+      ],
+      "disadvantages": [
+        "Removes existing condition; requires justification."
+      ],
+      "statistical_consequences": [
+        "No adjusted-p multiplicity artifact; rely on A10/A6.2/A7 controls."
+      ],
+      "implementation_consequences": [
+        "Doc/schema/plan-lock cleanup after amendment."
+      ],
+      "protocol_change_implications": "Formal amendment required.",
+      "required_approval": "Formal protocol-owner amendment.",
+      "unresolved_risks": [
+        "Perceived weakening of multiplicity control."
+      ]
+    }
+  ],
+  "recommendation": "NONE",
+  "required_owner_decisions": [
+    "Decide whether any p-value source is acceptable for the frozen family.",
+    "If yes: specify statistic, H0/H1, estimand, sidedness, observation unit, tie/zero handling, min-n/discreteness rule, and role (reporting-only vs gate).",
+    "If no: formally amend/remove/replace COND-07-04 adjusted-p requirement.",
+    "Freeze exact family list in the controlling plan-lock artifact."
+  ],
+  "no_fabrication_statement": "No p-value source is selected as frozen/approved. No Holm winner gate is added. No option is approved."
+}

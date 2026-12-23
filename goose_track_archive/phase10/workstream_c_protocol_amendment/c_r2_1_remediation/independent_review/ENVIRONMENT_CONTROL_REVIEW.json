@@ -1,0 +1,52 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.environment_control.v1",
+  "review_id": "C-R2.1-IR-01",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "source_artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+  "measurable_cpu_limits": {
+    "verdict": "PASS_WITH_GAP",
+    "evidence": "Pre-launch and during-run windows both use mean<=5.0%, p95<=8.0%, max<=10.0%, normalized over all logical CPUs and excluding benchmark workers; 1 s series retained for recomputation. GAP: the §3.2 violation table has no label for exactly 2 non-consecutive breaches or exactly 3 total breaches."
+  },
+  "frequency_power_assumptions": {
+    "verdict": "PASS",
+    "evidence": "ENV-05R path A requires pinned min/max 100% and boost disabled; path B requires preflight and during-run effective-clock CV<=2%, max-min<=5% of median, recorded turbo state and zero thermal/power throttle events. High Performance alone is FAIL. Raw samples and binary gate retained."
+  },
+  "background_detection": {
+    "verdict": "PASS_WITH_MINOR_CLARIFICATION",
+    "evidence": "Preregistered process inventory, 1 Hz per-process normalized CPU sampling and harness/tool-path mtime monitoring; thresholds excluded >1.0% and unlisted >2.0% sustained >=5 s, or any harness/tool write. Binary activity_detected is recomputable. CLARIFY: define 'sustained' as five consecutive 1 Hz samples."
+  },
+  "violation_rules": {
+    "verdict": "PASS_WITH_GAP",
+    "evidence": "0 breaches -> no action; 1 -> DESCRIPTIVE_ONLY; 2 consecutive -> INVALID_BACKGROUND_LOAD; >3 total -> INVALID_BACKGROUND_LOAD. Missing states: exactly 2 non-consecutive, exactly 3 total."
+  },
+  "labels": {
+    "verdict": "PASS",
+    "evidence": "DESCRIPTIVE_ONLY, INVALID_BACKGROUND_LOAD and INELIGIBLE outcomes are defined; preflight FAIL blocks launch; post-launch failure disables absolute-throughput claims."
+  },
+  "run_001_context": {
+    "verdict": "INFO",
+    "evidence": "run_001 idle baseline 23.004% mean on 12 logical CPUs with Balanced power plan; no 120 s quiet-window record under a fixed-frequency plan and no ENV-05R telemetry exists. BLK-03 remains OPEN."
+  },
+  "defects": [
+    {
+      "id": "EC-D1",
+      "severity": "MODERATE",
+      "finding": "F-09",
+      "location": "ENVIRONMENT_CONTROL_REVISION.md §3.2",
+      "issue": "Undefined labels for exactly 2 non-consecutive and exactly 3 total breaching windows.",
+      "required_fix": "Complete the violation table so every breach count maps to exactly one label."
+    },
+    {
+      "id": "EC-D2",
+      "severity": "MINOR",
+      "finding": "F-10",
+      "location": "ENVIRONMENT_CONTROL_REVISION.md §4.2",
+      "issue": "'Sustained for >=5 s' is not operationally defined.",
+      "required_fix": "State the sampling rule (e.g. five consecutive 1 Hz samples)."
+    }
+  ],
+  "overall": {
+    "verdict": "ACCEPTABLE_WITH_MINOR_CORRECTIONS",
+    "reason": "The frequency/power-state gate, aligned CPU ceiling and background-activity audit are measurable and recomputable. Only the violation-table completeness and the 'sustained' definition need correction; neither changes the gate's intent."
+  }
+}

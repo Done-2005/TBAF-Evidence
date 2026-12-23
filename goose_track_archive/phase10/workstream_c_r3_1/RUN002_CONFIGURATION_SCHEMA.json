@@ -1,0 +1,58 @@
+{
+  "schema": "phase10.c_r3_1.run002_configuration_schema.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "required": {
+    "run_id": "run_002",
+    "execution_authorized": false,
+    "pilot_authorized": false,
+    "primary_warm_variant_rule": "CELL_CLASS_AND_DRIFT_RULE_V1",
+    "schedules": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "warm_variants": [
+      "STEADY_STATE_WARM",
+      "FRESH_PROCESS_WARM"
+    ],
+    "cold_mode": "COLD_FRESH_PROCESS",
+    "winner_family_warm_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "cold_metrics_descriptive_only": [
+      "cold_import_time",
+      "cold_snapshot_load_time"
+    ],
+    "statistical_rules": {
+      "mme_favorable_ratio_min": 1.1,
+      "ci_level": 0.95,
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261205,
+      "ci_method": "percentile",
+      "resampling_unit": "matched_pair_joint",
+      "same_sign_both_schedules_required": true,
+      "holm_family": "all_directly_comparable_warm_cell_metric_comparisons",
+      "holm_alpha": 0.05,
+      "per_metric_pass_ci_halfwidth_pct_max": 10.0,
+      "per_metric_pass_cv_pct_max": 10.0,
+      "warm_df_floor": 20,
+      "warmup_units_min": 5,
+      "min_wall_time_per_unit_ms": 10,
+      "target_wall_time_per_unit_ms": 50,
+      "drift": {
+        "threshold_pct": 10.0,
+        "alpha": 0.05,
+        "consecutive_breach_windows_required": 2
+      }
+    },
+    "breach_classification": {
+      "eligible": "N==0",
+      "affected_cells_descriptive_only": "N==1",
+      "rerun_required": "N==2 and C==1",
+      "invalid_background_load": "N>=3 or (N==2 and C==2)"
+    },
+    "fields_status_rules": "No nulls. Unknown numeric prelaunch fields use explicit REQUIRED_AT_FINAL_PRELAUNCH_LOCK or REQUIRED_FROM_AUTHORIZED_PILOT or REQUIRED_FROM_PREFLIGHT_AT_FINAL_PRELAUNCH_LOCK. No hidden defaults."
+  }
+}

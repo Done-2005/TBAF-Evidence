@@ -1,0 +1,2558 @@
+{
+  "generated": "2026-12-04T08:03:26.616285+05:30",
+  "cycle": "remediation_cycle2",
+  "suites": {
+    "S1-C2-NRTF-002": {
+      "tokenizer": "nrtf_cleanroom",
+      "summary": {
+        "total": 58,
+        "passed": 58,
+        "failed": 0,
+        "skipped": 0
+      },
+      "by_group": {
+        "functional": {
+          "total": 34,
+          "passed": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        "unicode": {
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "reliability": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "robustness": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "cases": [
+        {
+          "test_id": "func_doc_0346",
+          "group": "functional",
+          "description": "Encode/decode doc_0346",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "the robot finds a cup because the dog sees a cup."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 7.4e-05
+        },
+        {
+          "test_id": "func_doc_0129",
+          "group": "functional",
+          "description": "Encode/decode doc_0129",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "the cat finds the book because the robot holds a map."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.1e-05
+        },
+        {
+          "test_id": "func_doc_0212",
+          "group": "functional",
+          "description": "Encode/decode doc_0212",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": true,
+            "decoded": "a bird likes the key."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.6e-05
+        },
+        {
+          "test_id": "func_doc_0089",
+          "group": "functional",
+          "description": "Encode/decode doc_0089",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 7,
+            "roundtrip_contract_equal": true,
+            "decoded": "a bird finds the key carefully."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.2e-05
+        },
+        {
+          "test_id": "func_doc_0151",
+          "group": "functional",
+          "description": "Encode/decode doc_0151",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": true,
+            "decoded": "a child sees the book."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.1e-05
+        },
+        {
+          "test_id": "func_doc_0095",
+          "group": "functional",
+          "description": "Encode/decode doc_0095",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "the cat moves the key because a child finds the book."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9.6e-05
+        },
+        {
+          "test_id": "func_doc_0302",
+          "group": "functional",
+          "description": "Encode/decode doc_0302",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "when a child sees the key, the dog moves the key."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8e-05
+        },
+        {
+          "test_id": "func_doc_0080",
+          "group": "functional",
+          "description": "Encode/decode doc_0080",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": true,
+            "decoded": "a child sees a ball."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.3e-05
+        },
+        {
+          "test_id": "func_doc_0083",
+          "group": "functional",
+          "description": "Encode/decode doc_0083",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "when the robot sees a cup, a child likes a map."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.0001
+        },
+        {
+          "test_id": "func_doc_0125",
+          "group": "functional",
+          "description": "Encode/decode doc_0125",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": true,
+            "decoded": "a child likes a ball."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.7e-05
+        },
+        {
+          "test_id": "func_doc_0142",
+          "group": "functional",
+          "description": "Encode/decode doc_0142",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "a bird likes a ball because a bird holds a cup."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2.1e-05
+        },
+        {
+          "test_id": "func_doc_0034",
+          "group": "functional",
+          "description": "Encode/decode doc_0034",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": true,
+            "decoded": "the dog sees the key."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.4e-05
+        },
+        {
+          "test_id": "func_doc_0002",
+          "group": "functional",
+          "description": "Encode/decode doc_0002",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "the dog holds a map because the robot holds the book."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.6e-05
+        },
+        {
+          "test_id": "func_doc_0246",
+          "group": "functional",
+          "description": "Encode/decode doc_0246",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 7,
+            "roundtrip_contract_equal": true,
+            "decoded": "the robot finds the key slowly."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.1e-05
+        },
+        {
+          "test_id": "func_doc_0225",
+          "group": "functional",
+          "description": "Encode/decode doc_0225",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "a bird finds the key because the cat holds a cup."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.4e-05
+        },
+        {
+          "test_id": "func_doc_0237",
+          "group": "functional",
+          "description": "Encode/decode doc_0237",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "the robot holds a cup because the dog moves a ball."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.3e-05
+        },
+        {
+          "test_id": "func_doc_0014",
+          "group": "functional",
+          "description": "Encode/decode doc_0014",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "when the cat holds a cup, the cat likes a ball."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.4e-05
+        },
+        {
+          "test_id": "func_doc_0118",
+          "group": "functional",
+          "description": "Encode/decode doc_0118",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "when the cat holds a cup, a bird finds the book."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.3e-05
+        },
+        {
+          "test_id": "func_doc_0323",
+          "group": "functional",
+          "description": "Encode/decode doc_0323",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "the cat holds a cup because the robot sees the key."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.6e-05
+        },
+        {
+          "test_id": "func_doc_0004",
+          "group": "functional",
+          "description": "Encode/decode doc_0004",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "when the dog finds a map, a bird finds a map."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 7.4e-05
+        },
+        {
+          "test_id": "func_doc_0258",
+          "group": "functional",
+          "description": "Encode/decode doc_0258",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 7,
+            "roundtrip_contract_equal": true,
+            "decoded": "a bird sees a cup quickly."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1e-05
+        },
+        {
+          "test_id": "func_doc_0247",
+          "group": "functional",
+          "description": "Encode/decode doc_0247",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 12,
+            "roundtrip_contract_equal": true,
+            "decoded": "the cat holds a map because the robot finds the key."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.3e-05
+        },
+        {
+          "test_id": "func_doc_0058",
+          "group": "functional",
+          "description": "Encode/decode doc_0058",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": true,
+            "decoded": "the robot moves a cup."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9e-06
+        },
+        {
+          "test_id": "func_doc_0056",
+          "group": "functional",
+          "description": "Encode/decode doc_0056",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 7,
+            "roundtrip_contract_equal": true,
+            "decoded": "the dog likes a ball carefully."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1e-05
+        },
+        {
+          "test_id": "func_doc_0159",
+          "group": "functional",
+          "description": "Encode/decode doc_0159",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": true,
+            "decoded": "the cat likes the key."
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9e-06
+        },
+        {
+          "test_id": "func_empty",
+          "group": "functional",
+          "description": "empty",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 1,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.2e-05
+        },
+        {
+          "test_id": "func_space",
+          "group": "functional",
+          "description": "space",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 1,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9e-06
+        },
+        {
+          "test_id": "func_tabs",
+          "group": "functional",
+          "description": "tabs",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 1,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6e-06
+        },
+        {
+          "test_id": "func_newlines",
+          "group": "functional",
+          "description": "newlines",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 1,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4e-06
+        },
+        {
+          "test_id": "func_mixed_ws",
+          "group": "functional",
+          "description": "mixed_ws",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 1,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5e-06
+        },
+        {
+          "test_id": "func_punct",
+          "group": "functional",
+          "description": "punct",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 6,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.4e-05
+        },
+        {
+          "test_id": "func_numbers",
+          "group": "functional",
+          "description": "numbers",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 6,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9e-06
+        },
+        {
+          "test_id": "func_mixed_alnum",
+          "group": "functional",
+          "description": "mixed_alnum",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 4,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8e-06
+        },
+        {
+          "test_id": "func_long_input",
+          "group": "functional",
+          "description": "Long input 1500 repeats",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "functional",
+          "expected": "handles long input",
+          "actual": {
+            "chars": 32999,
+            "n_ids": 7501
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.008028
+        },
+        {
+          "test_id": "uni_nfc",
+          "group": "unicode",
+          "description": "nfc",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6.2e-05
+        },
+        {
+          "test_id": "uni_nfd",
+          "group": "unicode",
+          "description": "nfd",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 7.2e-05
+        },
+        {
+          "test_id": "uni_combining",
+          "group": "unicode",
+          "description": "combining",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 7.6e-05
+        },
+        {
+          "test_id": "uni_accented",
+          "group": "unicode",
+          "description": "accented",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 4,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.3e-05
+        },
+        {
+          "test_id": "uni_cyrillic",
+          "group": "unicode",
+          "description": "cyrillic",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 4,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9e-06
+        },
+        {
+          "test_id": "uni_greek",
+          "group": "unicode",
+          "description": "greek",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 4,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 7e-06
+        },
+        {
+          "test_id": "uni_arabic",
+          "group": "unicode",
+          "description": "arabic",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 3,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6e-06
+        },
+        {
+          "test_id": "uni_hebrew",
+          "group": "unicode",
+          "description": "hebrew",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 3,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6e-06
+        },
+        {
+          "test_id": "uni_devanagari",
+          "group": "unicode",
+          "description": "devanagari",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 3,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5e-06
+        },
+        {
+          "test_id": "uni_cjk",
+          "group": "unicode",
+          "description": "cjk",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 4,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6e-06
+        },
+        {
+          "test_id": "uni_emoji",
+          "group": "unicode",
+          "description": "emoji",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 7,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.3e-05
+        },
+        {
+          "test_id": "uni_mixed_lang",
+          "group": "unicode",
+          "description": "mixed_lang",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 6,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9e-06
+        },
+        {
+          "test_id": "uni_zwj",
+          "group": "unicode",
+          "description": "zwj",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 4,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.5e-05
+        },
+        {
+          "test_id": "uni_rtl_mark",
+          "group": "unicode",
+          "description": "rtl_mark",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 4,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8e-06
+        },
+        {
+          "test_id": "uni_unusual",
+          "group": "unicode",
+          "description": "unusual",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 4,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.3e-05
+        },
+        {
+          "test_id": "uni_nfc_nfd_observation",
+          "group": "unicode",
+          "description": "NFC/NFD observation",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "unicode",
+          "expected": "observe behavior; equality not assumed",
+          "actual": {
+            "nfc_ids": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "nfd_ids": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "ids_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.5e-05
+        },
+        {
+          "test_id": "rel_determinism_30x",
+          "group": "reliability",
+          "description": "In-process determinism",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "reliability",
+          "expected": "identical across 30 repeats",
+          "actual": {
+            "encode_equal": true,
+            "decode_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.000189
+        },
+        {
+          "test_id": "rel_determinism_fresh_process",
+          "group": "reliability",
+          "description": "Determinism across fresh processes",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "reliability",
+          "expected": "identical across fresh processes (same train subset)",
+          "actual": {
+            "fresh_process_equal": true,
+            "ids": [
+              31,
+              28,
+              17,
+              3,
+              15,
+              2
+            ],
+            "n_processes": 3
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.792345
+        },
+        {
+          "test_id": "rel_snapshot_roundtrip",
+          "group": "reliability",
+          "description": "Snapshot save/load",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "reliability",
+          "expected": "reload encode equal",
+          "actual": {
+            "reload_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.003944
+        },
+        {
+          "test_id": "rel_corrupt_snapshot",
+          "group": "reliability",
+          "description": "Corrupted snapshot",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "reliability",
+          "expected": "explicit exception",
+          "actual": {
+            "exception": "TokenizerError"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.004006
+        },
+        {
+          "test_id": "rel_invalid_ids",
+          "group": "reliability",
+          "description": "Invalid token IDs",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "reliability",
+          "expected": "explicit behavior per case",
+          "actual": [
+            {
+              "in": "[-1]",
+              "out": "exception",
+              "exc": "TokenizerError"
+            },
+            {
+              "in": "[1000000000]",
+              "out": "exception",
+              "exc": "TokenizerError"
+            },
+            {
+              "in": "[0, 1, 999999]",
+              "out": "exception",
+              "exc": "TokenizerError"
+            },
+            {
+              "in": "['a']",
+              "out": "exception",
+              "exc": "TokenizerError"
+            },
+            {
+              "in": "[None]",
+              "out": "exception",
+              "exc": "TokenizerError"
+            }
+          ],
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.3e-05
+        },
+        {
+          "test_id": "rob_property_ascii_150",
+          "group": "robustness",
+          "description": "Random ASCII property",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "robustness",
+          "expected": "no crash/type violations",
+          "actual": {
+            "trials": 150,
+            "n_failures": 0,
+            "failures": []
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.011992
+        },
+        {
+          "test_id": "rob_property_unicode_120",
+          "group": "robustness",
+          "description": "Random unicode property",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "robustness",
+          "expected": "no crash/type violations",
+          "actual": {
+            "trials": 120,
+            "n_failures": 0,
+            "failures": []
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.003545
+        },
+        {
+          "test_id": "rob_adversarial",
+          "group": "robustness",
+          "description": "Adversarial/stress inputs",
+          "tokenizer": "nrtf_cleanroom",
+          "package": "nrtf-aww-cleanroom-prototype",
+          "package_version": "0.1.0",
+          "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+          "input_category": "robustness",
+          "expected": "explicit pass/fail per adversarial case",
+          "actual": {
+            "n_failures": 0,
+            "cases": {
+              "null": {
+                "status": "PASS",
+                "n_ids": 2
+              },
+              "rtl": {
+                "status": "PASS",
+                "n_ids": 4
+              },
+              "zalgo": {
+                "status": "PASS",
+                "n_ids": 2
+              },
+              "huge_repeat": {
+                "status": "PASS",
+                "n_ids": 2
+              },
+              "format": {
+                "status": "PASS",
+                "n_ids": 2
+              },
+              "controls": {
+                "status": "PASS",
+                "n_ids": 3
+              },
+              "high_unicode": {
+                "status": "PASS",
+                "n_ids": 2
+              },
+              "long_token": {
+                "status": "PASS",
+                "n_ids": 2
+              }
+            }
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.00021
+        }
+      ]
+    },
+    "S1-C2-RTF-002": {
+      "tokenizer": "rtf_frozen_canonical",
+      "summary": {
+        "total": 58,
+        "passed": 58,
+        "failed": 0,
+        "skipped": 0
+      },
+      "by_group": {
+        "functional": {
+          "total": 34,
+          "passed": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        "unicode": {
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "reliability": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "robustness": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "cases": [
+        {
+          "test_id": "func_doc_0346",
+          "group": "functional",
+          "description": "Encode/decode doc_0346",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: robot V: finds V: a V: cup V: because V: the V: dog V: sees V: a V: cup V: . ASK ENGLISH <eos"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.000153
+        },
+        {
+          "test_id": "func_doc_0129",
+          "group": "functional",
+          "description": "Encode/decode doc_0129",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: cat V: finds V: the V: book V: because V: the V: robot V: holds V: a V: map V: . ASK ENGLISH "
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.000115
+        },
+        {
+          "test_id": "func_doc_0212",
+          "group": "functional",
+          "description": "Encode/decode doc_0212",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: bird V: likes V: the V: key V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6.7e-05
+        },
+        {
+          "test_id": "func_doc_0089",
+          "group": "functional",
+          "description": "Encode/decode doc_0089",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 22,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: bird V: finds V: the V: key V: carefully V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6.7e-05
+        },
+        {
+          "test_id": "func_doc_0151",
+          "group": "functional",
+          "description": "Encode/decode doc_0151",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: child V: sees V: the V: book V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5.9e-05
+        },
+        {
+          "test_id": "func_doc_0095",
+          "group": "functional",
+          "description": "Encode/decode doc_0095",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: cat V: moves V: the V: key V: because V: a V: child V: finds V: the V: book V: . ASK ENGLISH "
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8.7e-05
+        },
+        {
+          "test_id": "func_doc_0302",
+          "group": "functional",
+          "description": "Encode/decode doc_0302",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: when V: a V: child V: sees V: the V: key V: , V: the V: dog V: moves V: the V: key V: . ASK ENGLISH "
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8.9e-05
+        },
+        {
+          "test_id": "func_doc_0080",
+          "group": "functional",
+          "description": "Encode/decode doc_0080",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: child V: sees V: a V: ball V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5.4e-05
+        },
+        {
+          "test_id": "func_doc_0083",
+          "group": "functional",
+          "description": "Encode/decode doc_0083",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: when V: the V: robot V: sees V: a V: cup V: , V: a V: child V: likes V: a V: map V: . ASK ENGLISH <e"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8.6e-05
+        },
+        {
+          "test_id": "func_doc_0125",
+          "group": "functional",
+          "description": "Encode/decode doc_0125",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: child V: likes V: a V: ball V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5e-05
+        },
+        {
+          "test_id": "func_doc_0142",
+          "group": "functional",
+          "description": "Encode/decode doc_0142",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: bird V: likes V: a V: ball V: because V: a V: bird V: holds V: a V: cup V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8e-05
+        },
+        {
+          "test_id": "func_doc_0034",
+          "group": "functional",
+          "description": "Encode/decode doc_0034",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: dog V: sees V: the V: key V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5.2e-05
+        },
+        {
+          "test_id": "func_doc_0002",
+          "group": "functional",
+          "description": "Encode/decode doc_0002",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: dog V: holds V: a V: map V: because V: the V: robot V: holds V: the V: book V: . ASK ENGLISH "
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8.2e-05
+        },
+        {
+          "test_id": "func_doc_0246",
+          "group": "functional",
+          "description": "Encode/decode doc_0246",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 22,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: robot V: finds V: the V: key V: slowly V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5.7e-05
+        },
+        {
+          "test_id": "func_doc_0225",
+          "group": "functional",
+          "description": "Encode/decode doc_0225",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: bird V: finds V: the V: key V: because V: the V: cat V: holds V: a V: cup V: . ASK ENGLISH <eos"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 8e-05
+        },
+        {
+          "test_id": "func_doc_0237",
+          "group": "functional",
+          "description": "Encode/decode doc_0237",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: robot V: holds V: a V: cup V: because V: the V: dog V: moves V: a V: ball V: . ASK ENGLISH <e"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9.2e-05
+        },
+        {
+          "test_id": "func_doc_0014",
+          "group": "functional",
+          "description": "Encode/decode doc_0014",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: when V: the V: cat V: holds V: a V: cup V: , V: the V: cat V: likes V: a V: ball V: . ASK ENGLISH <e"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 7.6e-05
+        },
+        {
+          "test_id": "func_doc_0118",
+          "group": "functional",
+          "description": "Encode/decode doc_0118",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: when V: the V: cat V: holds V: a V: cup V: , V: a V: bird V: finds V: the V: book V: . ASK ENGLISH <"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6.4e-05
+        },
+        {
+          "test_id": "func_doc_0323",
+          "group": "functional",
+          "description": "Encode/decode doc_0323",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: cat V: holds V: a V: cup V: because V: the V: robot V: sees V: the V: key V: . ASK ENGLISH <e"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6.1e-05
+        },
+        {
+          "test_id": "func_doc_0004",
+          "group": "functional",
+          "description": "Encode/decode doc_0004",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: when V: the V: dog V: finds V: a V: map V: , V: a V: bird V: finds V: a V: map V: . ASK ENGLISH <eos"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6.1e-05
+        },
+        {
+          "test_id": "func_doc_0258",
+          "group": "functional",
+          "description": "Encode/decode doc_0258",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 22,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: a V: bird V: sees V: a V: cup V: quickly V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4.4e-05
+        },
+        {
+          "test_id": "func_doc_0247",
+          "group": "functional",
+          "description": "Encode/decode doc_0247",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: cat V: holds V: a V: map V: because V: the V: robot V: finds V: the V: key V: . ASK ENGLISH <"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6e-05
+        },
+        {
+          "test_id": "func_doc_0058",
+          "group": "functional",
+          "description": "Encode/decode doc_0058",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: robot V: moves V: a V: cup V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.9e-05
+        },
+        {
+          "test_id": "func_doc_0056",
+          "group": "functional",
+          "description": "Encode/decode doc_0056",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 22,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: dog V: likes V: a V: ball V: carefully V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4.8e-05
+        },
+        {
+          "test_id": "func_doc_0159",
+          "group": "functional",
+          "description": "Encode/decode doc_0159",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "encode->decode executes; roundtrip compared per tokenizer contract",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false,
+            "decoded": "Q : T: ENGLISH E V: the V: cat V: likes V: the V: key V: . ASK ENGLISH <eos>"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4e-05
+        },
+        {
+          "test_id": "func_empty",
+          "group": "functional",
+          "description": "empty",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 8,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2.8e-05
+        },
+        {
+          "test_id": "func_space",
+          "group": "functional",
+          "description": "space",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 8,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2.5e-05
+        },
+        {
+          "test_id": "func_tabs",
+          "group": "functional",
+          "description": "tabs",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 8,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2.1e-05
+        },
+        {
+          "test_id": "func_newlines",
+          "group": "functional",
+          "description": "newlines",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 8,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.7e-05
+        },
+        {
+          "test_id": "func_mixed_ws",
+          "group": "functional",
+          "description": "mixed_ws",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 8,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2e-05
+        },
+        {
+          "test_id": "func_punct",
+          "group": "functional",
+          "description": "punct",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 40,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9.7e-05
+        },
+        {
+          "test_id": "func_numbers",
+          "group": "functional",
+          "description": "numbers",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 20,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5.6e-05
+        },
+        {
+          "test_id": "func_mixed_alnum",
+          "group": "functional",
+          "description": "mixed_alnum",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "no crash; deterministic types",
+          "actual": {
+            "n_ids": 14,
+            "decoded_type": "str",
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4.1e-05
+        },
+        {
+          "test_id": "func_long_input",
+          "group": "functional",
+          "description": "Long input 1500 repeats",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "functional",
+          "expected": "handles long input",
+          "actual": {
+            "chars": 32999,
+            "n_ids": 18008
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.020274
+        },
+        {
+          "test_id": "uni_nfc",
+          "group": "unicode",
+          "description": "nfc",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 9.9e-05
+        },
+        {
+          "test_id": "uni_nfd",
+          "group": "unicode",
+          "description": "nfd",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 5.5e-05
+        },
+        {
+          "test_id": "uni_combining",
+          "group": "unicode",
+          "description": "combining",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 28,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6e-05
+        },
+        {
+          "test_id": "uni_accented",
+          "group": "unicode",
+          "description": "accented",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 28,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4.3e-05
+        },
+        {
+          "test_id": "uni_cyrillic",
+          "group": "unicode",
+          "description": "cyrillic",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.9e-05
+        },
+        {
+          "test_id": "uni_greek",
+          "group": "unicode",
+          "description": "greek",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4.2e-05
+        },
+        {
+          "test_id": "uni_arabic",
+          "group": "unicode",
+          "description": "arabic",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.5e-05
+        },
+        {
+          "test_id": "uni_hebrew",
+          "group": "unicode",
+          "description": "hebrew",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 24,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2.7e-05
+        },
+        {
+          "test_id": "uni_devanagari",
+          "group": "unicode",
+          "description": "devanagari",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 32,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.3e-05
+        },
+        {
+          "test_id": "uni_cjk",
+          "group": "unicode",
+          "description": "cjk",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2.2e-05
+        },
+        {
+          "test_id": "uni_emoji",
+          "group": "unicode",
+          "description": "emoji",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 28,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.7e-05
+        },
+        {
+          "test_id": "uni_mixed_lang",
+          "group": "unicode",
+          "description": "mixed_lang",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 28,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.7e-05
+        },
+        {
+          "test_id": "uni_zwj",
+          "group": "unicode",
+          "description": "zwj",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 34,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 4.6e-05
+        },
+        {
+          "test_id": "uni_rtl_mark",
+          "group": "unicode",
+          "description": "rtl_mark",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 20,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 2.5e-05
+        },
+        {
+          "test_id": "uni_unusual",
+          "group": "unicode",
+          "description": "unusual",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "no crash; return ids/str",
+          "actual": {
+            "n_ids": 22,
+            "roundtrip_contract_equal": false
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 3.4e-05
+        },
+        {
+          "test_id": "uni_nfc_nfd_observation",
+          "group": "unicode",
+          "description": "NFC/NFD observation",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "unicode",
+          "expected": "observe behavior; equality not assumed",
+          "actual": {
+            "nfc_ids": [
+              10,
+              6,
+              11,
+              1,
+              8,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              7,
+              1,
+              3
+            ],
+            "nfd_ids": [
+              10,
+              6,
+              11,
+              1,
+              8,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              12,
+              1,
+              7,
+              1,
+              3
+            ],
+            "ids_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 6e-05
+        },
+        {
+          "test_id": "rel_determinism_30x",
+          "group": "reliability",
+          "description": "In-process determinism",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "reliability",
+          "expected": "identical across 30 repeats",
+          "actual": {
+            "encode_equal": true,
+            "decode_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.000653
+        },
+        {
+          "test_id": "rel_determinism_fresh_process",
+          "group": "reliability",
+          "description": "Determinism across fresh processes",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "reliability",
+          "expected": "identical across fresh processes (same train subset)",
+          "actual": {
+            "fresh_process_equal": true,
+            "ids": [
+              10,
+              6,
+              11,
+              9,
+              8,
+              12,
+              33,
+              12,
+              30,
+              12,
+              23,
+              12,
+              13,
+              12,
+              21,
+              12,
+              5,
+              7,
+              9,
+              3
+            ],
+            "n_processes": 3
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 1.323139
+        },
+        {
+          "test_id": "rel_snapshot_roundtrip",
+          "group": "reliability",
+          "description": "Snapshot save/load",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "reliability",
+          "expected": "reload encode equal",
+          "actual": {
+            "reload_equal": true
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.064096
+        },
+        {
+          "test_id": "rel_corrupt_snapshot",
+          "group": "reliability",
+          "description": "Corrupted snapshot",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "reliability",
+          "expected": "explicit exception",
+          "actual": {
+            "exception": "JSONDecodeError"
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.018728
+        },
+        {
+          "test_id": "rel_invalid_ids",
+          "group": "reliability",
+          "description": "Invalid token IDs",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "reliability",
+          "expected": "explicit behavior per case",
+          "actual": [
+            {
+              "in": "[-1]",
+              "out": "no_exception",
+              "decoded": "<unk>"
+            },
+            {
+              "in": "[1000000000]",
+              "out": "no_exception",
+              "decoded": "<unk>"
+            },
+            {
+              "in": "[0, 1, 999999]",
+              "out": "no_exception",
+              "decoded": "<pad> <unk> <unk>"
+            },
+            {
+              "in": "['a']",
+              "out": "exception",
+              "exc": "TypeError"
+            },
+            {
+              "in": "[None]",
+              "out": "exception",
+              "exc": "TypeError"
+            }
+          ],
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.000118
+        },
+        {
+          "test_id": "rob_property_ascii_150",
+          "group": "robustness",
+          "description": "Random ASCII property",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "robustness",
+          "expected": "no crash/type violations",
+          "actual": {
+            "trials": 150,
+            "n_failures": 0,
+            "failures": []
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.089258
+        },
+        {
+          "test_id": "rob_property_unicode_120",
+          "group": "robustness",
+          "description": "Random unicode property",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "robustness",
+          "expected": "no crash/type violations",
+          "actual": {
+            "trials": 120,
+            "n_failures": 0,
+            "failures": []
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.019859
+        },
+        {
+          "test_id": "rob_adversarial",
+          "group": "robustness",
+          "description": "Adversarial/stress inputs",
+          "tokenizer": "rtf_frozen_canonical",
+          "package": "relational-token-framework",
+          "package_version": "0.2.2-rc1",
+          "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "module_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+          "input_category": "robustness",
+          "expected": "explicit pass/fail per adversarial case",
+          "actual": {
+            "n_failures": 0,
+            "cases": {
+              "null": {
+                "status": "PASS",
+                "n_ids": 14
+              },
+              "rtl": {
+                "status": "PASS",
+                "n_ids": 14
+              },
+              "zalgo": {
+                "status": "PASS",
+                "n_ids": 26
+              },
+              "huge_repeat": {
+                "status": "PASS",
+                "n_ids": 10
+              },
+              "format": {
+                "status": "PASS",
+                "n_ids": 18
+              },
+              "controls": {
+                "status": "PASS",
+                "n_ids": 54
+              },
+              "high_unicode": {
+                "status": "PASS",
+                "n_ids": 14
+              },
+              "long_token": {
+                "status": "PASS",
+                "n_ids": 10
+              }
+            }
+          },
+          "status": "PASS",
+          "failure_details": null,
+          "seconds": 0.001275
+        }
+      ]
+    }
+  }
+}

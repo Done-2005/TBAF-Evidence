@@ -1,0 +1,29 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "manifest_sha256": "ba847a91a372c4e0f455cca2eeb7406c3d777101b97f1146dff70e36a67607f1",
+  "manifest_entries": 11,
+  "manifest_bad_count": 0,
+  "previous_review_manifest_sha256": "7ce1ec9e2515afae61b1e121c7fb15ab92d4e19cbaae3afd54c19bab72b5dd09",
+  "controlling_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "drift_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+  "reproduced_command": "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_final_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_optimization.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py",
+  "reproduced_result": {
+    "passed": 126,
+    "failed": 0,
+    "errors": 0,
+    "duration_s": 33.97
+  },
+  "reported_results_match": true,
+  "protocol_preservation": {
+    "run002_drift_unchanged": true,
+    "max_tick_delta_s": "0.100",
+    "cal_p95_ms": 50.0,
+    "cal_max_ms": 100.0,
+    "one_second_schedule": true,
+    "thirty_second_snapshot_cadence": true,
+    "od05_unset": true,
+    "default_deny": true,
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE"
+  }
+}

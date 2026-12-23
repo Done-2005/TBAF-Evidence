@@ -1,0 +1,110 @@
+{
+  "schema": "phase10.artifact_binding_forensic.calibration_spec_hash_audit.v1",
+  "generated_utc": "2026-12-11T03:08:30.516110Z",
+  "known_hash_from_user": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+  "known_hash_matches_expected_file": true,
+  "distinct_spec_files_found": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md",
+      "sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe",
+      "bytes": 7053,
+      "context": "workstream_c_calibration_decision_package (earlier decision package)"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+      "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+      "bytes": 16259,
+      "context": "workstream_c_technical_decision_reconciliation (reconciliation/spec draft package)"
+    }
+  ],
+  "same_content": false,
+  "references": [
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/IMPLEMENTATION_MANIFEST.sha256",
+      "label": "calibration_decision_package manifest",
+      "mentions_4561a3ed": false,
+      "mentions_7834c1bd": true,
+      "mentions_spec_draft_name": false,
+      "mentions_specification_name": true,
+      "mentions_generic_calibration_spec": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/IMPLEMENTATION_MANIFEST.sha256",
+      "label": "technical_decision_reconciliation manifest",
+      "mentions_4561a3ed": true,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": true,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/CAL001_CAL008_FORMAL_DECISION_RECORDS.json",
+      "label": "formal CAL decision records",
+      "mentions_4561a3ed": false,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": true,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/SPEC_RUNTIME_BUDGET_BINDING_DECISIONS.json",
+      "label": "formal spec/runtime/budget/binding decisions",
+      "mentions_4561a3ed": true,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": true,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json",
+      "label": "bounded calibration authorization template",
+      "mentions_4561a3ed": true,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": true,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md",
+      "label": "final technical decision review",
+      "mentions_4561a3ed": false,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": true,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/REMAINING_APPROVALS_AND_BLOCKERS.md",
+      "label": "remaining approvals/blockers",
+      "mentions_4561a3ed": false,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": false,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "label": "C-R3.9 controlling benchmark plan lock",
+      "mentions_4561a3ed": false,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": false,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json",
+      "label": "C-R3.9 source traceability",
+      "mentions_4561a3ed": false,
+      "mentions_7834c1bd": false,
+      "mentions_spec_draft_name": false,
+      "mentions_specification_name": false,
+      "mentions_generic_calibration_spec": false
+    }
+  ],
+  "controlling_designation": {
+    "explicit_controlling_calibration_spec_hash_in_c_r3_9_lock": false,
+    "explicit_controlling_calibration_spec_hash_in_formal_approval_records": true,
+    "formal_approval_recorded": false,
+    "notes": "C-R3.9 controlling benchmark plan lock contains no calibration spec hash/name reference. Formal approval/template records explicitly reference the draft spec path+hash 4561a3ed..., but all are PENDING/NOT_AUTHORIZED (no formal approval recorded). Earlier calibration_decision_package contains a different specification file (7834c1bd...) labeled draft in package text; not referenced by current formal-approval package."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "generated": "2026-12-04T08:19:24.300337+05:30",
+  "defects": [
+    {
+      "id": "STD-001",
+      "source": "stage_d",
+      "status": "carried_forward",
+      "summary": "RTF structured encode_text unsupported for free text; CanonicalTokenizer adapter used."
+    },
+    {
+      "id": "STD-002",
+      "source": "stage_d",
+      "status": "carried_forward",
+      "summary": "Goose file I/O limitation requires harness-mediated interchange/checkpoint persistence."
+    },
+    {
+      "id": "STD-003",
+      "source": "stage_d",
+      "status": "carried_forward",
+      "summary": "RTF dist metadata 0.2.2rc1 while rtf.__version__ reports 0.1.7."
+    },
+    {
+      "id": "BDC-001",
+      "source": "stage_d_completion",
+      "status": "fixed",
+      "summary": "Suite 1 snapshot case crashed on adapter.snapshot returning None; harness fixed to treat None as saved_no_return and NRTF suite rerun.",
+      "evidence": "logs/tokenizer/suite1_nrtf.log, results/tokenizer_correctness_nrtf.json"
+    },
+    {
+      "id": "BDC-002",
+      "source": "stage_d_completion_audit",
+      "status": "mitigated_in_cycle2",
+      "classification": "confirmed_defect",
+      "summary": "RTF D1 API/diagnostics/interchange regenerated with fail-closed provenance verification against frozen wheel. Historical contaminated outputs preserved but quarantined as unverified.",
+      "evidence": [
+        "stage_d/logs/d1_rtf_probe.json",
+        "stage_d/logs/rtf_api.json",
+        "stage_d/logs/rtf_import_probe.json"
+      ]
+    },
+    {
+      "id": "BDC-003",
+      "source": "stage_d_completion_audit",
+      "status": "mitigated_in_cycle2",
+      "classification": "confirmed_defect",
+      "summary": "Suite 1 expanded to 58-case provenance-checked ledger per tokenizer covering functional/unicode/reliability/robustness including fresh-process determinism, corrupted snapshot, invalid IDs, seeded property and adversarial stress. Still not exhaustive of all possible Unicode/contracts; remains evidence-bounded.",
+      "evidence": [
+        "stage_d_completion/results/tokenizer_correctness_nrtf.json",
+        "stage_d_completion/results/tokenizer_correctness_rtf.json"
+      ]
+    },
+    {
+      "id": "BDC-004",
+      "source": "stage_d_completion_audit",
+      "status": "mitigated_in_cycle2",
+      "classification": "confirmed_defect",
+      "summary": "Suite 2 rerun with separated fit/encode/decode/serialize/deserialize timings, warmup=2 reps=9, p50/p90/p95/p99, cold-process subprocess runs, Windows process-wide memory counters, and explicit NOT_AVAILABLE for CPU/tokenizer-isolated RSS. Statistical power still limited; no invented CPU/RSS.",
+      "evidence": [
+        "stage_d_completion/results/tokenizer_efficiency_nrtf.json",
+        "stage_d_completion/results/tokenizer_efficiency_rtf.json"
+      ]
+    },
+    {
+      "id": "BDC-005",
+      "source": "stage_d_completion_audit",
+      "status": "fixed_in_smoke_runner",
+      "classification": "confirmed_defect",
+      "summary": "Initial suite3_goose_multiseed.py draft had syntax/generation bug and used undefined grad_global_max in generated Goose; smoke runner rewritten as suite3_goose_smoke.py with grad_l2+clip_grad_flat telemetry and validated by py_compile + one controlled smoke run per tokenizer.",
+      "evidence": [
+        "stage_d_completion/tools/suite3_goose_smoke.py",
+        "stage_d_completion/results/goose_smoke.json"
+      ]
+    },
+    {
+      "id": "BDC-006",
+      "source": "stage_d_completion_audit",
+      "status": "open_blocked",
+      "classification": "unresolved_blocker",
+      "summary": "Full 5-seed independent Goose campaign per tokenizer not executed. Readiness gate has not authorized it.",
+      "evidence": [
+        "stage_d_completion/results/goose_smoke.json"
+      ]
+    },
+    {
+      "id": "IR-C2-001",
+      "status": "remediated_in_cycle3_pending_review",
+      "summary": "Manifest integrity defect: stale sibling hash and missing self-exclusion policy. Cycle 3 created deterministic CYCLE3_MANIFEST_POLICY_V1 and corrected manifest STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE3_V1.sha256 (107 files, verified). Historical manifests preserved unchanged.",
+      "evidence": "cycle3/reports/IR_C2_001_INTEGRITY_REMEDIATION_REPORT.md",
+      "verification": "All hashes recalculated; corrected manifest self-excluded and verified.",
+      "residual": "Independent review must accept corrected manifest/policy."
+    },
+    {
+      "id": "IR-C2-005",
+      "status": "open_bounded",
+      "summary": "Suite 1 contract-aware/no-crash assertions remain bounded; 58/58 not exhaustive correctness.",
+      "evidence": "reviews/INDEPENDENT_REVIEW_20261204_C2/SUITE1_INDEPENDENT_AUDIT.json",
+      "verification": "Not re-executed; read-only review confirmed.",
+      "residual": "Expand assertions/case matrix before stronger correctness claims."
+    },
+    {
+      "id": "IR-C2-006",
+      "status": "open_bounded",
+      "summary": "Suite 1 Unicode/adversarial coverage bounded sample-based; fresh-process determinism limited.",
+      "evidence": "results/cycle2/suite1_nrtf_cycle2.json",
+      "verification": "Not re-executed.",
+      "residual": "Broader Unicode/script matrix and more cross-process repetitions needed for stronger claims."
+    },
+    {
+      "id": "IR-C2-008",
+      "status": "open_bounded",
+      "summary": "Suite 2 precision limited (9 reps, cold-process high variance).",
+      "evidence": "cycle3/reports/SUITE2_MEASUREMENT_REMEDIATION_PLAN_V1.md",
+      "verification": "No rerun; plan only.",
+      "residual": "Rerun with >=30 reps/>=20 cold processes and statistical justification if performance claims required."
+    },
+    {
+      "id": "IR-C2-011",
+      "status": "not_verified",
+      "summary": "Regenerated RTF interchange semantic equivalence to historical unprovenanced interchange not fully audited.",
+      "evidence": "results/cycle2/rtf_revalidation/rtf_interchange_cycle2.json",
+      "verification": "Read-only provenance/manifests verified; semantic diff not performed.",
+      "residual": "Read-only semantic comparison report needed if equivalence matters."
+    },
+    {
+      "id": "IR-C2-013",
+      "status": "open_blocked",
+      "summary": "Full 5-seed independent Goose campaign not executed; smoke-only evidence.",
+      "evidence": "results/goose_smoke.json",
+      "verification": "None - execution prohibited.",
+      "residual": "Authorized campaign required after design review."
+    },
+    {
+      "id": "IR-C2-014",
+      "status": "open_blocked_for_definitive_perf_claims",
+      "summary": "CPU/utilization and tokenizer-isolated RSS unavailable; Suite 2 insufficient for definitive speed winner claims.",
+      "evidence": "cycle3/reports/SUITE2_MEASUREMENT_REMEDIATION_PLAN_V1.md",
+      "verification": "No rerun; plan only.",
+      "residual": "Approved tooling and hardened rerun needed for definitive performance claims."
+    },
+    {
+      "id": "IR-C2-015",
+      "status": "remediated_in_cycle3_pending_review",
+      "summary": "Five-seed campaign design package created (protocol/config/seed registry/template/stats/leakage/comparability/telemetry/failure-stop/go-no-go/manifest).",
+      "evidence": "cycle3/campaign_design/",
+      "verification": "Static validation passed; no execution.",
+      "residual": "Independent review and unresolved config fields (Goose exe identity, init, LR schedule, checkpoint freq, eval cadence, hardware, parallelism, RTF interchange authority) must be resolved before authorization."
+    }
+  ],
+  "cycle": "remediation_cycle3"
+}

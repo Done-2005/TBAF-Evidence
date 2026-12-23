@@ -1,0 +1,75 @@
+{
+  "plan_version": "STATISTICAL_ANALYSIS_PLAN_V2",
+  "generated": "2026-12-04T08:30:16.429024+05:30",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED",
+  "authorization": "NOT_AUTHORIZED",
+  "primary_endpoint": {
+    "status": "UNRESOLVED_BLOCKING",
+    "candidate": "final test loss on frozen test split per run",
+    "estimand": "mean difference (NRTF-RTF) in final test loss across 5 independent seeds, conditional on identical approved config/splits/budgets",
+    "note": "Must be fixed before any campaign execution; no post-hoc endpoint selection."
+  },
+  "secondary_endpoints": [
+    {
+      "name": "train_val_test_loss_curves",
+      "status": "PROPOSED_REQUIRES_APPROVAL"
+    },
+    {
+      "name": "convergence_step_or_auc",
+      "status": "PROPOSED_REQUIRES_APPROVAL"
+    },
+    {
+      "name": "throughput_tokens_per_sec",
+      "status": "PROPOSED_REQUIRES_APPROVAL"
+    },
+    {
+      "name": "source_bytes_chars_processed",
+      "status": "PROPOSED_REQUIRES_APPROVAL"
+    },
+    {
+      "name": "grad_clip_fail_counts",
+      "status": "PROPOSED_REQUIRES_APPROVAL"
+    },
+    {
+      "name": "checkpoint_reload_success",
+      "status": "PROPOSED_REQUIRES_APPROVAL"
+    },
+    {
+      "name": "runtime_wall_clock",
+      "status": "PROPOSED_REQUIRES_APPROVAL"
+    }
+  ],
+  "per_seed_aggregation": "Report per-seed raw values first. Aggregate per tokenizer: n, mean, sample std, median, min, max. No aggregate without per-seed table.",
+  "confidence_interval": {
+    "method": "PROPOSED_REQUIRES_APPROVAL: bootstrap percentile 95% CI over seeds (B>=10000) for mean/median difference; report also simple t-interval as sensitivity only if normality plausible. With n=5 CI is wide and descriptive.",
+    "limitation": "n=5 provides low power and unstable tail estimates; intervals are descriptive, not proof."
+  },
+  "paired_vs_unpaired": "PROPOSED_REQUIRES_APPROVAL: paired by seed (same seed index) as primary sensitivity if configs identical except tokenizer; also report unpaired descriptive summary because seed pairing across different tokenizations may not remove major variance sources.",
+  "missing_invalid_runs": {
+    "missing": "No silent drop; report n_missing. Complete-case analysis primary; include all-run status table.",
+    "invalid": "Invalid run excluded from primary effect estimate only with predeclared reason; counted in invalid-rate; rerun not independent unless pre-registered replacement policy approved."
+  },
+  "outliers": "No automatic outlier exclusion. Report robust summaries (median/min/max) and investigate cause. Any exclusion requires evidence and approval.",
+  "multiplicity": "Primary endpoint is single predeclared endpoint. Secondary endpoints exploratory; report unadjusted p-values/CIs only if computed and label exploratory; if multiple confirmatory claims added, require Holm/BH adjustment predeclared.",
+  "practical_significance": {
+    "status": "PROPOSED_REQUIRES_APPROVAL",
+    "note": "Define minimum practically meaningful effect (e.g., loss delta threshold) before execution; do not equate statistical significance with practical importance."
+  },
+  "max_reruns": "PROPOSED_REQUIRES_APPROVAL: max 1 infra-failure rerun per cell; no rerun for unfavorable outcome.",
+  "early_stopping": "PROPOSED_REQUIRES_APPROVAL: no outcome-based early stopping; only safety/integrity stop (provenance/hash mismatch, unauthorized change, critical failure threshold).",
+  "invalid_run_definition": [
+    "provenance preflight failure",
+    "config/hash/split mismatch",
+    "missing required telemetry/checkpoint",
+    "nonzero critical exit",
+    "unauthorized data/package change",
+    "fresh-process reload failure when required"
+  ],
+  "invalid_run_threshold": "PROPOSED_REQUIRES_APPROVAL: >20% invalid in any tokenizer cell => campaign BLOCKED",
+  "n5_limitations": [
+    "Cannot support definitive small-effect superiority claims",
+    "Cannot support NL/domain-shift/generalization claims",
+    "Cannot support high-confidence tail/percentile claims",
+    "Can support descriptive comparison, variance/stability signal, and go/no-go for larger campaign"
+  ]
+}

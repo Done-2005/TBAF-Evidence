@@ -1,0 +1,17 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "F-004/F-005",
+  "classification": "PARTIALLY_CLOSED",
+  "verified": [
+    "max_cached_result_age_s is canonical coordinator freshness/age bound measured at sample time (sample monotonic minus produced monotonic).",
+    "max_collector_duration_s accepted only as deprecated alias mapped to max_cached_result_age_s when provided; does not silently override except explicit alias mapping; documented as alias.",
+    "Operation timeouts remain separate worker/session settings.",
+    "CPU/memory durations measured via injected perf_now (_timed_reading), measured=True; no hardcoded 0 for measured callable durations.",
+    "Cache lookup path is labeled async/latest_cache_nonblocking and distinguished from background worker last_duration_ms metadata."
+  ],
+  "gaps": [
+    "Alias retained in coordinator API (compat) though active tests migrated; could confuse callers.",
+    "Startup/IPC/serialization/shutdown/restart real overhead not measured; CAL-005/CAL-007 unproven.",
+    "Cache lookup duration recorded as 0.0ms but labeled as cache/nonblocking source (not a measured stopwatch duration)."
+  ]
+}

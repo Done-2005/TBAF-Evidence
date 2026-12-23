@@ -1,0 +1,28 @@
+{
+  "generated": "2026-12-04T08:33:26.875425+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Recovered from supplied findings; C4 V2 inspected read-only.",
+  "primary_endpoint": {
+    "class": "Directly inspected evidence",
+    "status": "UNRESOLVED_BLOCKING",
+    "note": "V2 retains unresolved primary endpoint/estimand; no post-hoc selection."
+  },
+  "n5_limitations": {
+    "class": "Directly inspected evidence",
+    "adequate": true
+  },
+  "ci_method": {
+    "class": "Directly inspected evidence",
+    "status": "PROPOSED_REQUIRES_APPROVAL",
+    "note": "bootstrap proposed; t sensitivity only with assumptions"
+  },
+  "paired_unpaired": {
+    "class": "Directly inspected evidence",
+    "status": "PROPOSED_REQUIRES_APPROVAL"
+  },
+  "multiplicity": {
+    "class": "Directly inspected evidence",
+    "status": "PARTIAL/PROPOSED"
+  },
+  "overall": "PARTIALLY_ADEQUATE_BLOCKED_BY_UNRESOLVED_PRIMARY_ENDPOINT"
+}

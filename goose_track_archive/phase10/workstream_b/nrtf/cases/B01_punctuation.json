@@ -1,0 +1,10 @@
+{
+  "case_id": "B01_punctuation",
+  "category": "B-01",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "Hello, world! (test): a-b; c/d?"
+  },
+  "note": ""
+}

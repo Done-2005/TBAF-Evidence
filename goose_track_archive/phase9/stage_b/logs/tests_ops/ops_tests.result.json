@@ -1,0 +1,7 @@
+{
+  "name": "ops_tests",
+  "rc": 0,
+  "seconds": 0.14167141914367676,
+  "stdout": "PASS=7 FAIL=0\nALL_PASS\n",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_b\\logs\\tests_ops\\ops_tests.goose:199: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n    return op_sum(a) / (a.n as f64);\n                        ^~~~~~~~~~\n"
+}

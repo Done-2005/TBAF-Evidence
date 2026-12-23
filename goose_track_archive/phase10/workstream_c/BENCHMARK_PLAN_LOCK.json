@@ -1,0 +1,495 @@
+{
+  "lock_id": "PHASE10_WORKSTREAM_C_BENCHMARK_PLAN_LOCK_V1",
+  "generated": "2026-12-05T05:33:29+0530",
+  "scope": "Workstream C reproducible performance benchmark execution (user-authorized)",
+  "authorization": {
+    "workstream": "C",
+    "not_authorized": [
+      "D",
+      "E",
+      "Goose five-seed campaign"
+    ],
+    "package_rebuild_or_replacement": false,
+    "source_changes": false,
+    "git_or_publication": false
+  },
+  "packages": {
+    "rtf": {
+      "name": "relational-token-framework",
+      "version": "0.2.2rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "venv_python": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe"
+    },
+    "nrtf": {
+      "name": "nrtf-aww-cleanroom-prototype",
+      "version": "0.1.0",
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "venv_python": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe"
+    }
+  },
+  "models": {
+    "rtf_snapshot_source": "evidence/phase10/workstream_b/rtf/snapshot_rtf.json",
+    "rtf_snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+    "nrtf_snapshot_source": "evidence/phase10/workstream_b/nrtf/snapshot_nrtf.json",
+    "nrtf_snapshot_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+    "note": "Fitted snapshots from Workstream B are copied into workstream_c/models/ and hash-verified; they are not refitted."
+  },
+  "corpus": {
+    "approved_corpus_path": "evidence/phase9/stage_d/datasets/corpus.json",
+    "approved_corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "corpus_manifest": "workstream_c/CORPUS_MANIFEST.json",
+    "corpus_manifest_sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+    "corpus_manifest_entries_sha256": "d27004674d902351bfe504528a44526560ac43d2d9f720d31a9a6caabb8d8120",
+    "workloads": [
+      {
+        "workload_id": "nl_train_251",
+        "class": "approved_corpus",
+        "file_sha256": "4b7a91abfe7e548efe93a43eaf6a543eb5d14d43fb5ef7d53caab8d7fd1ebe9c",
+        "content_sha256": "2b1b4398600922a33a6ad12509ca9a9d2acb1b7bf50b452d6479df4791114fab",
+        "n_docs": 251,
+        "chars": 8978,
+        "utf8_bytes": 8978
+      },
+      {
+        "workload_id": "nl_all_360",
+        "class": "approved_corpus",
+        "file_sha256": "483eaccc5c54eb1041d9941424bb675bf4b621c2755224fdd7744e3dcb553963",
+        "content_sha256": "eb3ed36e9c8362c762401006b703c7cfcde61690bf6955b980ea6ba739e0d65a",
+        "n_docs": 360,
+        "chars": 13191,
+        "utf8_bytes": 13191
+      },
+      {
+        "workload_id": "len_short",
+        "class": "approved_corpus",
+        "file_sha256": "b9304dc9d32b0a683c91c600395ff18ce69f483fbea53f11ed4ed6b4a9ecb754",
+        "content_sha256": "aea737e80ba2f624b232a696a2919d08c595aed66ac51a3f09fd663c846fc7fd",
+        "n_docs": 171,
+        "chars": 4105,
+        "utf8_bytes": 4105
+      },
+      {
+        "workload_id": "len_medium",
+        "class": "approved_corpus",
+        "file_sha256": "50b16dd23ff796120d5508de96aa1c3d72c50cc4f2044ca44931bd31333d2903",
+        "content_sha256": "c4afaa1515d8163de36295d97265384d9740774e06ed838f1e8023a0fbe135aa",
+        "n_docs": 27,
+        "chars": 1038,
+        "utf8_bytes": 1038
+      },
+      {
+        "workload_id": "len_long",
+        "class": "approved_corpus",
+        "file_sha256": "b35a06e749f85a251dc79d82a2d45fb9a1d6fe42a2b753c46df37f835beba845",
+        "content_sha256": "e0f4760c82df39a244a7be8cdc6d122f7136ff5c8f885e714121b93e9dcf1799",
+        "n_docs": 162,
+        "chars": 8048,
+        "utf8_bytes": 8048
+      },
+      {
+        "workload_id": "longform_100x10k",
+        "class": "derived_from_approved_corpus",
+        "file_sha256": "9bd2d73c881c12254ea30e82814b8ce6068267af4e182c464c2cb4c0fb727a0d",
+        "content_sha256": "f61a86e8c6d09f105492ca4ff9cee287b338cdf03e21510729b6550cac6ef5ef",
+        "n_docs": 100,
+        "chars": 1026113,
+        "utf8_bytes": 1026113
+      },
+      {
+        "workload_id": "derived_medium_10mb",
+        "class": "derived_from_approved_corpus",
+        "file_sha256": "c1141c826a4866807f1fcc6dddcbbd55a28841fed498f70d611c401a225edb61",
+        "content_sha256": "425e44c58af6b62000c451c1f252ff4df673bad04996b8fddb1baa24d1db6997",
+        "n_docs": 100,
+        "chars": 10242194,
+        "utf8_bytes": 10242194
+      },
+      {
+        "workload_id": "multilingual_11docs",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "a8e99fb2a3c714d3d43e6ef7e87eda559f427cd082695d5b909d9e1950cd741b",
+        "content_sha256": "e9d913b78cf9acbe1e6fe6cd73b85b8c14beca6fcf4efebfcafac5e7c84095f7",
+        "n_docs": 12,
+        "chars": 305,
+        "utf8_bytes": 660
+      },
+      {
+        "workload_id": "code_mixed_1mb",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "2d49cd25656b2cc86dedafd07713e208c2ec100b28b707f8ee92517d8c55eb4d",
+        "content_sha256": "3240010eabcc51f9e094ed0fc46d5ca80adba422fd89d23be43f8538c13dae68",
+        "n_docs": 10,
+        "chars": 1000000,
+        "utf8_bytes": 1000000
+      },
+      {
+        "workload_id": "adversarial_boundary",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "829ffdf732b82bc17d53cee8e85bfca9e3a52728e840bc272f5ffb27ad911553",
+        "content_sha256": "73ca5f8c44def2f03328a0b9850bed43ea423fe511f350c827f5bf77d84b08a4",
+        "n_docs": 9,
+        "chars": 339527,
+        "utf8_bytes": 346327
+      },
+      {
+        "workload_id": "scaling_64",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "37ffbabdaccdfb5853418a2f48a955180f712669752566eecae46032cbc76cc3",
+        "content_sha256": "951e7b7a7b8dda060ce51491c60778641f07e40a4ca0cbd334593eb2a4276b93",
+        "n_docs": 1,
+        "chars": 64,
+        "utf8_bytes": 64
+      },
+      {
+        "workload_id": "scaling_256",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "4473c7079feb22fa436cfb3d22bd280c8a504e08f1c576790b1731844752d632",
+        "content_sha256": "dd654c23a8558268457431a9266da13a6eb381753560c57f4de6ffca5eaad1a0",
+        "n_docs": 1,
+        "chars": 256,
+        "utf8_bytes": 256
+      },
+      {
+        "workload_id": "scaling_1024",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "8d347f0035161ab53d674798a9714453b885e0a06c65d157fd3abf3ad679eab8",
+        "content_sha256": "907481ec65374cd98e71787e30511d3ddd18e42b229c0be5964dcd1853567fad",
+        "n_docs": 1,
+        "chars": 1024,
+        "utf8_bytes": 1024
+      },
+      {
+        "workload_id": "scaling_4096",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "e1f818defc1933b99153b3c1114e56bc0d372a70f5cadd59009b915d927a854e",
+        "content_sha256": "24c3cbd0bdd28adfa764c1da31111599c6cf64a154e42b9b914c44138502f515",
+        "n_docs": 1,
+        "chars": 4096,
+        "utf8_bytes": 4096
+      },
+      {
+        "workload_id": "scaling_16384",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "a38fab7c2c42fd299668bfb242d7e05a546040e63a27e972e09956e4da860bff",
+        "content_sha256": "0b5369187e283d493738eb270b2cc71ac10f1fc2909a109cca712cca0913f087",
+        "n_docs": 1,
+        "chars": 16384,
+        "utf8_bytes": 16384
+      },
+      {
+        "workload_id": "scaling_65536",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "1d75f84ddbec0e69a968eb87eb21937ec696f0abce4a25bef1d03d5c17dd1915",
+        "content_sha256": "70ee2441e9bc6ebc54935f377c99b9aab4049f60ee408943b3d71173931355eb",
+        "n_docs": 1,
+        "chars": 65536,
+        "utf8_bytes": 65536
+      },
+      {
+        "workload_id": "scaling_262144",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "ce420e35bee80245005672106f4d82ad3e5edd9d616536c4a5dff276144a57a5",
+        "content_sha256": "a960f83fd5e53838eb466a58de1a1c79e6c308ccab13263ac9f14423c6e788ae",
+        "n_docs": 1,
+        "chars": 262144,
+        "utf8_bytes": 262144
+      },
+      {
+        "workload_id": "scaling_1048576",
+        "class": "fixed_authored_synthetic",
+        "file_sha256": "7a9b9fcf333f58f59d28d17e08dd94d5e44b6c0bd48859bcd84e913a316ffe29",
+        "content_sha256": "1d6dbaa6c41e0845de331336f031885aafcbf729acea45a4ffe31cd6f245558f",
+        "n_docs": 1,
+        "chars": 1048576,
+        "utf8_bytes": 1048576
+      }
+    ],
+    "natural_language_availability": {
+      "natural_language_NL_small": "NOT_AVAILABLE: approved corpus is synthetic, not natural language",
+      "natural_language_NL_medium_10_100MB": "NOT_AVAILABLE: approved corpus total is ~13 KB; no external download permitted",
+      "natural_language_NL_longform": "DERIVED_FROM_APPROVED_CORPUS only (concatenation), not natural-language source documents",
+      "independent_multilingual_sources": "NOT_AVAILABLE: fixed authored sample used instead; no external source",
+      "code_mixed": "FIXED_AUTHORED_SYNTHETIC, repeated to ~1 MB",
+      "adversarial_boundary": "FIXED_AUTHORED_SYNTHETIC",
+      "scaling": "FIXED_AUTHORED_SYNTHETIC repeated sentence; no natural-language extrapolation"
+    }
+  },
+  "cells": {
+    "warm": [
+      {
+        "workload_id": "nl_train_251",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "approved_corpus"
+      },
+      {
+        "workload_id": "nl_all_360",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "approved_corpus"
+      },
+      {
+        "workload_id": "len_short",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "approved_corpus"
+      },
+      {
+        "workload_id": "len_medium",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "approved_corpus"
+      },
+      {
+        "workload_id": "len_long",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "approved_corpus"
+      },
+      {
+        "workload_id": "multilingual_11docs",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_64",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_256",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_1024",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_4096",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_16384",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_65536",
+        "reps": 30,
+        "blocks": 3,
+        "warmup": 5,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "longform_100x10k",
+        "reps": 10,
+        "blocks": 2,
+        "warmup": 5,
+        "timeout_seconds": 900,
+        "class": "derived_from_approved_corpus"
+      },
+      {
+        "workload_id": "derived_medium_10mb",
+        "reps": 10,
+        "blocks": 2,
+        "warmup": 5,
+        "timeout_seconds": 900,
+        "class": "derived_from_approved_corpus"
+      },
+      {
+        "workload_id": "code_mixed_1mb",
+        "reps": 10,
+        "blocks": 2,
+        "warmup": 5,
+        "timeout_seconds": 900,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "adversarial_boundary",
+        "reps": 10,
+        "blocks": 2,
+        "warmup": 5,
+        "timeout_seconds": 900,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_262144",
+        "reps": 10,
+        "blocks": 2,
+        "warmup": 5,
+        "timeout_seconds": 900,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_1048576",
+        "reps": 10,
+        "blocks": 2,
+        "warmup": 5,
+        "timeout_seconds": 900,
+        "class": "fixed_authored_synthetic"
+      }
+    ],
+    "cold": [
+      {
+        "workload_id": "nl_train_251",
+        "reps": 10,
+        "timeout_seconds": 300,
+        "class": "approved_corpus"
+      },
+      {
+        "workload_id": "nl_all_360",
+        "reps": 10,
+        "timeout_seconds": 300,
+        "class": "approved_corpus"
+      },
+      {
+        "workload_id": "longform_100x10k",
+        "reps": 10,
+        "timeout_seconds": 900,
+        "class": "derived_from_approved_corpus"
+      },
+      {
+        "workload_id": "derived_medium_10mb",
+        "reps": 10,
+        "timeout_seconds": 900,
+        "class": "derived_from_approved_corpus"
+      },
+      {
+        "workload_id": "multilingual_11docs",
+        "reps": 10,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "code_mixed_1mb",
+        "reps": 10,
+        "timeout_seconds": 900,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "adversarial_boundary",
+        "reps": 10,
+        "timeout_seconds": 300,
+        "class": "fixed_authored_synthetic"
+      },
+      {
+        "workload_id": "scaling_1048576",
+        "reps": 10,
+        "timeout_seconds": 900,
+        "class": "fixed_authored_synthetic"
+      }
+    ]
+  },
+  "design": {
+    "execution_modes": {
+      "warm": "one fresh worker process per (cell, block); 5 warmup reps discarded, then measured reps",
+      "cold": "one fresh worker process per (cell, rep); measures import, snapshot load, first encode, first decode",
+      "cache_policy": "Fresh process per cold rep. OS page/file cache is NOT cleared (no administrator cache-clear); cold here means fresh process, with page cache possibly warm. Documented, not equated to cold disk."
+    },
+    "schedule": {
+      "order_rule": "alternating AB/BA by block index for warm and by repetition index for cold",
+      "interleaving": "paired tokenizer blocks within each cell",
+      "seed": 20261205,
+      "outlier_removal": "none by default; Tukey-fence sensitivity reported only"
+    },
+    "cpu": {
+      "primary_method": "psutil_process_sampling",
+      "primary_available": false,
+      "fallback_used": "windows_GetProcessTimes_user_and_kernel (per process) with 1.0 s process sampler",
+      "system_idle_check": "windows_GetSystemTimes 1.0 s sampling",
+      "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+      "cpu_reliability_rule": "Cell-level CPU is reliable only when measured cell wall >= 0.5 s; shorter cells are labelled CPU_MEASUREMENT_COARSE."
+    },
+    "memory": {
+      "process_rss": "windows_GetProcessMemoryInfo WorkingSetSize + PeakWorkingSetSize",
+      "tokenizer_isolated_memory": "NOT_AVAILABLE",
+      "label": "process-wide, not tokenizer-isolated"
+    },
+    "statistics": {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261205,
+      "confidence_level": 0.95,
+      "metrics": [
+        "mean",
+        "median",
+        "std_sample",
+        "mad",
+        "cv_pct",
+        "min",
+        "max",
+        "p50",
+        "p95",
+        "p99",
+        "ci95_mean",
+        "ci95_median"
+      ],
+      "cv_inconclusive_threshold_pct": 10.0,
+      "outlier_sensitivity": "Tukey fences (Q1-1.5*IQR, Q3+1.5*IQR) on e2e_ms; primary aggregates keep all points"
+    },
+    "comparability": {
+      "directly_comparable": [
+        "encode_chars_per_s",
+        "encode_bytes_per_s",
+        "encode_docs_per_s",
+        "encode_latency_ms_per_doc",
+        "cold_import_time",
+        "cold_snapshot_load_time"
+      ],
+      "tokenizer_native_only": [
+        "decode throughput on own id stream",
+        "end-to-end encode+decode latency",
+        "tokens_per_second"
+      ],
+      "reason": "RTF emits a typed canonical atom stream with EOS; NRTF emits whole-word ids with EOS. Output work and token semantics differ, so decode/e2e/tokens-per-second are not cross-tokenizer speed rankings.",
+      "tokens_per_sec_rule": "Tokenizer-native, non-comparable across differing token semantics."
+    },
+    "winner_policy": {
+      "preregistered_winner_threshold": null,
+      "rule": "No performance winner is declared because no numeric winner threshold was preregistered and token semantics differ."
+    }
+  },
+  "tool_hashes": {
+    "build_workloads.py": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+    "bench_worker.py": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+    "run_benchmarks.py": "3997b139685cdb00a04aeea049431ef1b3627c11f1a944fe7fe709338e8f9ba1"
+  },
+  "stop_conditions": [
+    "Any frozen input hash mismatch -> STOP",
+    "Any worker timeout or nonzero exit -> mark INVALID_INTERRUPTED, retain raw, do not splice",
+    "Network activity attempt in a worker -> RuntimeError, mark invalid",
+    "Protected artifact hash change -> STOP",
+    "No winner claim without preregistered threshold"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.controlling_benchmark_plan_lock.v1",
+  "plan_lock_id": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+  "status": "CONTROLLING_FOR_C_R3_8_REMEDIATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+  "created_utc": "2026-12-08T00:00:00Z",
+  "supersedes_plan_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+    "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+    "status": "HISTORICAL_PRESERVED_NOT_MODIFIED"
+  },
+  "approved_amendment_binding": {
+    "amendment_id": "C-R3.7-AMEND-01",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_7_AMEND_01_FORMAL_PROTOCOL_AMENDMENT.md",
+    "sha256": "0ee8ff03b7ef3ff6a6255219094ff024ba836b64fc7b3b57d8f6f28b7918324f",
+    "approval_record_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/PROTOCOL_OWNER_APPROVAL_RECORD.json",
+    "approval_record_sha256": "ef98605b173eac277e8abd2deee79248448dc75f1a2995bfff9bcee23b7d9599"
+  },
+  "controlling_scope": {
+    "in_scope": [
+      "protocol/implementation remediation",
+      "synthetic/unit/static validation",
+      "documentary evidence packaging"
+    ],
+    "out_of_scope": [
+      "run_002 --execute",
+      "pilot execution",
+      "real workloads/benchmarks/training/inference",
+      "environment changes",
+      "dependency changes",
+      "tokenizer/package rebuilds",
+      "git/publish/upload",
+      "Workstream D/E"
+    ]
+  },
+  "decision_bindings": [
+    {
+      "decision_id": "DEC-C-R3.7-A7-CI-OBJECT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "OBJ-A7-2",
+      "correction_applied": "A7_CI_ESTIMAND_CORRECTION",
+      "normative_rule": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p))); paired bootstrap resamples matched block pairs jointly (B=10000, seed=20261205, 95% percentile), computes log-ratio median per resample, exponentiates CI endpoints; ci_halfwidth_pct=((CI_upper-CI_lower)/2)/ratio_hat*100; PASS iff <=10.0 per warm directly comparable cell-metric and per schedule independently (both A and B). Fail-closed on invalid/non-positive/non-finite/missing/malformed input; no silent drops.",
+      "supersedes": "Any interpretation using ratio of independent block-level medians for A7 CI point estimate."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB002-CV",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "CV-A",
+      "normative_rule": "Per schedule s in {A,B} and side t in {RTF,NRTF}, CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians for that side/schedule. PASS requires >=2 valid finite observations, abs(mean)>0, finite CV, CV<=10.0. All four combos (A/RTF,A/NRTF,B/RTF,B/NRTF) must pass. No pooling across schedules. No CV on paired ratios. No max-side aggregate substitute as the rule. Missing/malformed/non-finite/zero-mean/insufficient observations fail closed with explicit reason codes. A7 acceptance requires CI_HALF_WIDTH_PASS AND CV_PASS per eligible warm cell-metric and schedule."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB001-HOLM",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "HOLM-C",
+      "correction_applied": "HOLM_REMOVAL_CLEANUP",
+      "normative_rule": "Remove raw p-values, Holm-adjusted p-values/sequences, Holm-based winner decisions, and alpha 0.05 as an active decision threshold from C-R3.8 logic/protocol. Retain 4-metric transparency/reporting scope only (encode_chars_per_s, encode_bytes_per_s, encode_docs_per_s, encode_latency_ms_per_input) governed by approved A5/A6.2/A7/A10 only. No p-value/adjusted-p/significance/Holm decision produced. No new winner criterion. Tokenizer-native/cold excluded per frozen protocol."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-COND0704-FAMILY",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "AMEND_COND_07_04",
+      "normative_rule": "COND-07-04 is formally amended/superseded by C-R3.7-AMEND-01: Holm procedure removed; transparency/reporting scope of 4 warm throughput/latency metrics retained only; no p-values/adjusted p-values/Holm decision/alpha winner gate. Original COND-07-04 text preserved as history."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-FORMAL-AMENDMENT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "C-R3.7-AMEND-01_FORMALIZE",
+      "normative_rule": "C-R3.7-AMEND-01 is approved as the consolidated formal protocol amendment controlling C-R3.8 implementation/test/protocol artifacts."
+    }
+  ],
+  "a7_normative": {
+    "estimand": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+    "point_definition": "exponentiated median of matched log-ratios",
+    "forbidden_point_definition": "ratio of two independent block-level medians",
+    "bootstrap": {
+      "paired_joint_resample": true,
+      "B": 10000,
+      "seed": 20261205,
+      "ci": "percentile_95",
+      "statistic_per_resample": "median(log_ratio_p_resample)",
+      "endpoint_transform": "exp"
+    },
+    "halfwidth": "((CI_upper-CI_lower)/2)/ratio_hat*100",
+    "pass_threshold_pct": 10.0,
+    "evaluation": "per warm directly comparable cell-metric independently per schedule A and B; both must pass",
+    "fail_closed": [
+      "invalid",
+      "non-positive",
+      "non-finite",
+      "missing",
+      "malformed",
+      "length_mismatch",
+      "insufficient_pairs",
+      "n_resamples_lt_1000"
+    ]
+  },
+  "cv_a_normative": {
+    "rule": "per_side_per_schedule_block_level_median_cv_ddof1_all_four_required",
+    "schedules": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "sides": [
+      "RTF",
+      "NRTF"
+    ],
+    "required_combos": [
+      "A/RTF",
+      "A/NRTF",
+      "B/RTF",
+      "B/NRTF"
+    ],
+    "ddof": 1,
+    "formula": "CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians",
+    "pass_conditions": [
+      "n>=2 valid finite observations",
+      "abs(mean)>0",
+      "finite CV",
+      "CV_percent<=10.0"
+    ],
+    "forbidden": [
+      "pooling_across_schedules",
+      "cv_on_paired_ratios",
+      "max_side_aggregate_substitute_as_rule"
+    ],
+    "fail_closed_reason_codes": [
+      "CV_INVALID",
+      "CV_GT_10PCT",
+      "CV_SCHEDULE_ERROR"
+    ]
+  },
+  "holm_c_normative": {
+    "raw_p_values": "REMOVED",
+    "holm_adjusted_p_values": "REMOVED",
+    "holm_sequence_decision": "REMOVED",
+    "alpha_decision_threshold": "REMOVED",
+    "transparency_metric_scope_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "winner_gate_inputs": [
+      "A10_directional_MME_CI_same_sign_both_schedules",
+      "A7_CI_halfwidth",
+      "CV_A",
+      "existing_gates_validity"
+    ],
+    "new_winner_criterion_added": false
+  },
+  "preserved_controls": {
+    "a5_a6_2_a10_preserved": true,
+    "warm_cold_separation_preserved": true,
+    "tokenizer_native_cold_non_winner_preserved": true,
+    "cond_07_04_status": "AMENDED_BY_C_R3_7_AMEND_01_HOLM_C_TRANSPARENCY_SCOPE_RETAINED"
+  },
+  "unresolved_prelaunch_fields": {
+    "OD-05_numeric_ceiling": "UNRESOLVED",
+    "PILOT_VARIANCE_AND_BUDGET": "MISSING",
+    "runtime_environment_hashes": "UNRESOLVED",
+    "instrumentation_calibration_evidence": "MISSING",
+    "quiet_window_background_load_evidence": "MISSING",
+    "corpus_workload_readiness_license_manifest_freeze": "UNRESOLVED",
+    "nested_malformed_input_schema_hardening_C_R3_4_IR_F003": "UNRESOLVED",
+    "complete_approved_controlling_prelaunch_bindings": "INCOMPLETE_PENDING_FINAL_PRELAUNCH_LOCK"
+  },
+  "execution_gates": {
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE"
+  }
+}

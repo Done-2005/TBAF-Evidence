@@ -1,0 +1,384 @@
+{
+  "schema": "phase10.workstream_c.protocol_owner_decisions.register.v1",
+  "status": "PROPOSALS_ONLY_NOT_APPROVED_NOT_EXECUTION_AUTHORIZATION",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "evidence_refs": {
+    "readiness_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_instrumentation_quiet_window_readiness/READINESS_MANIFEST.sha256 (3e1400338f1bc06e48f10220b0885bb5bb906ce0cdae0240393cd722a00c7c40, verified)",
+    "runtime_corpus_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/EVIDENCE_CLOSURE_MANIFEST.sha256 (ce2c86dd2b3f439d6c717e1f1828826804593ddd8201494d20424adda1abe3b5, verified)",
+    "preflight_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_preflight_evidence_preparation/PREFLIGHT_PREPARATION_MANIFEST.sha256 (bafa555217b3d0c41e33a017dffa5f934bfb75c6ab36fcbe847fb996203bce6a, verified)",
+    "inventory_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/INSPECTION_MANIFEST.sha256 (5e505d7a6570128e146699df7d716c60b2c3314210c12a8e07f8b3a5544514c8, verified)"
+  },
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  },
+  "decisions": [
+    {
+      "id": "DEC-CAL-001",
+      "area": "CALIBRATION",
+      "parameter": "calibration_repetitions_and_sample_count",
+      "current_authoritative_status": "UNDEFINED (no protocol/calibration evidence; C-R3.9 lock has no calibration threshold)",
+      "recommended_value_or_policy": "3 independent calibration runs x 120 tick samples per run (360 total) at approved 1.0s interval; each run as separate raw JSONL with manifest. Minimum acceptable if constrained: 2 runs x 60 samples marked REDUCED_CONFIDENCE.",
+      "technical_rationale": "Smallest defensible evidence: multiple runs expose inter-run drift; 120 samples stabilizes p95/max jitter estimate without long capture.",
+      "evidence_supporting": [
+        "run002_drift.sustained_above_threshold requires scheduled_t_s/actual_t_s samples; no calibration artifact exists.",
+        "INSTRUMENTATION_GAP_ANALYSIS.md: no calibration routine/evidence.",
+        "Runtime closure: Windows 11 Python 3.12; no external timing reference."
+      ],
+      "alternative_consequences": "Fewer samples/runs: faster but weak jitter/overhead confidence. Many more: delays prelaunch with diminishing value absent known instability.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "INSTRUMENTATION_CALIBRATION_RECORD (v1)",
+        "calibration raw JSONL/manifest",
+        "PRELAUNCH_BINDINGS_FREEZE_RECORD"
+      ]
+    },
+    {
+      "id": "DEC-CAL-002",
+      "area": "CALIBRATION",
+      "parameter": "sampling_interval_and_calibration_duration",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "Sampling interval = 1.0s (monotonic). Per-run duration = 120s. Total ~6-8 minutes including 3 runs and brief pauses.",
+      "technical_rationale": "1.0s matches Windows counter granularity and quiet-window design; enough points for jitter distribution with low overhead.",
+      "evidence_supporting": [
+        "run002_drift default max_tick_delta_s=0.1 is code default NOT approved binding.",
+        "Windows perf counters/typeperf commonly 1s granularity."
+      ],
+      "alternative_consequences": "Sub-second: higher overhead/noise. >5s: misses bursty jitter/background activity.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "calibration record",
+        "quiet-window design alignment",
+        "monitoring implementation config"
+      ]
+    },
+    {
+      "id": "DEC-CAL-003",
+      "area": "CALIBRATION",
+      "parameter": "clock_resolution_and_monotonic_consistency",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "Report monotonic/perf_counter resolution; require <= 0.001s. Consistency check: monotonic-vs-perf_counter elapsed delta over 60s agrees within 0.5% or 250ms (whichever larger); else BLOCKED.",
+      "technical_rationale": "1ms resolution sufficient for 1s sampling; consistency bound catches clock-domain misuse/VM timer issues.",
+      "evidence_supporting": [
+        "Design requires single monotonic domain for scheduled/actual ticks.",
+        "No external reference clock available (runtime closure)."
+      ],
+      "alternative_consequences": "Tighter: may false-fail on loaded systems. Looser: risks undetected timer skew.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "calibration record component",
+        "collector_environment.json"
+      ]
+    },
+    {
+      "id": "DEC-CAL-004",
+      "area": "CALIBRATION",
+      "parameter": "scheduling_jitter_measurements_and_summary_statistics",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "Per sample tick_delta_s = actual_t_s - scheduled_t_s (monotonic). Report n, missing, min, max, mean, median, p95, p99, max_abs, stddev; plus inter-sample interval stats. Retain raw per-sample values.",
+      "technical_rationale": "Directly characterizes tick-delta gate used by run002_drift and reveals tails affecting sustained-breach detection.",
+      "evidence_supporting": [
+        "run002_drift.sustained_above_threshold uses abs(actual-scheduled) <= max_tick_delta_s.",
+        "Calibration design requires jitter distribution."
+      ],
+      "alternative_consequences": "Mean-only hides tails; full distribution needed for max_tick_delta binding.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "calibration record",
+        "OD-05/probe scheduling review"
+      ]
+    },
+    {
+      "id": "DEC-CAL-005",
+      "area": "CALIBRATION",
+      "parameter": "sampling_overhead_measurement",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "Measure per-sample overhead as actual_end_t_s - actual_start_t_s. Report min/max/mean/p95/max. Proposed pass: p95 <= 200ms, max <= 500ms at 1s interval (BLOCKED if exceeded).",
+      "technical_rationale": "Overhead must be small relative to 1s interval to avoid schedule slip/perturbation; Windows CIM/PowerShell calls can be slow.",
+      "evidence_supporting": [
+        "No collector exists; proposed collectors include subprocess/PowerShell/CIM calls which can have 100ms+ latency on Windows."
+      ],
+      "alternative_consequences": "Tighter may reject viable PowerShell collector; looser risks perturbation. If exceeded require lighter collector.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "calibration record",
+        "monitoring implementation choice"
+      ]
+    },
+    {
+      "id": "DEC-CAL-006",
+      "area": "CALIBRATION",
+      "parameter": "missing_sample_and_timing_gap_handling_calibration",
+      "current_authoritative_status": "UNDEFINED (run002_drift resets run on missing/tick-delta miss; no calibration-specific policy)",
+      "recommended_value_or_policy": "Missing = collector failure or timestamp unavailable. Timing gap = abs(tick_delta_s) > approved max_tick_delta_s. Allow 0 missing clock timestamps; allow <=1 timing-gap sample per run only if max_abs <= 2x approved max_tick_delta_s and cause recorded; else FAIL/BLOCKED.",
+      "technical_rationale": "Calibration must be clean because it justifies timing trust; tiny tolerance avoids rerun churn while preserving integrity.",
+      "evidence_supporting": [
+        "run002_drift treats missing/tick miss as run reset.",
+        "Calibration design requires fail-closed on missing raw evidence."
+      ],
+      "alternative_consequences": "Zero-tolerance: reruns on benign transient. Loose tolerance: weakens schedule trust.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "calibration record",
+        "invalidation rules"
+      ]
+    },
+    {
+      "id": "DEC-CAL-007",
+      "area": "CALIBRATION",
+      "parameter": "calibration_pass_fail_criteria",
+      "current_authoritative_status": "UNDEFINED (no protocol thresholds)",
+      "recommended_value_or_policy": "PROPOSED (approval required): PASS only if (a) clock resolution <=1ms monotonic+perf_counter; (b) consistency within DEC-CAL-003; (c) missing clock timestamps=0; (d) p95 abs tick_delta_s <=0.100s and max abs <=0.250s; (e) p95 overhead <=200ms max <=500ms; (f) >=3 runs completed with >=120 samples each; (g) runtime freeze ref present and env unchanged. Else BLOCKED/FAIL.",
+      "technical_rationale": "Smallest defensible set: ties tick jitter bound to code's existing 0.1s tick-delta concept as a *proposed* binding with explicit tail allowance. Not an existing approval.",
+      "evidence_supporting": [
+        "run002_drift code default max_tick_delta_s=0.1 (NOT approved).",
+        "1s sampling interval proposed.",
+        "No controlling-protocol numeric calibration threshold."
+      ],
+      "alternative_consequences": "Stricter p95 (20ms) safer but maybe unnecessary at 1s. Looser (>250ms) risks missing drift windows.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "calibration record overall_result",
+        "PRELAUNCH_BINDINGS_FREEZE_RECORD",
+        "gate checklist"
+      ]
+    },
+    {
+      "id": "DEC-CAL-008",
+      "area": "CALIBRATION",
+      "parameter": "calibration_invalidation_conditions",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "Invalidate when: required raw artifact missing/hash mismatch; runtime freeze ref missing or env changed (package/driver/OS/Python/power-plan/hardware/collector impl change); wrong machine; clock-domain mismatch; missing timestamps; criteria fail; stale (>30 days or any env change, whichever first).",
+      "technical_rationale": "Prevents stale/non-reproducible calibration reuse after environment drift.",
+      "evidence_supporting": [
+        "Calibration design invalidation rules.",
+        "Runtime closure: no immutable env image; mutable environment."
+      ],
+      "alternative_consequences": "No freshness limit risks stale evidence; too strict creates churn.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "calibration record status",
+        "PRELAUNCH_BINDINGS_FREEZE_RECORD"
+      ]
+    },
+    {
+      "id": "DEC-QW-001",
+      "area": "QUIET_WINDOW",
+      "parameter": "pre_window_baseline_duration",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "10 minutes pre-window baseline immediately before quiet-window candidate, same sampling interval/collectors.",
+      "technical_rationale": "Minimum defensible ambient-load baseline; ~600 samples at 1s without onerous setup.",
+      "evidence_supporting": [
+        "Quiet-window design requires pre-window baseline.",
+        "No protocol duration specified."
+      ],
+      "alternative_consequences": "<5m misses periodic tasks. >30m delays readiness with limited added value.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "quiet_window_capture_record.json",
+        "monitoring samples JSONL"
+      ]
+    },
+    {
+      "id": "DEC-QW-002",
+      "area": "QUIET_WINDOW",
+      "parameter": "quiet_window_capture_duration",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "30 minutes continuous quiet-window capture (minimum); 60 minutes preferred if schedule permits.",
+      "technical_rationale": "30m catches common Windows periodic tasks (AV/updaters) better than 5-10m while practical.",
+      "evidence_supporting": [
+        "No protocol duration; Windows background services spike periodically."
+      ],
+      "alternative_consequences": "10m too short. 2h+ burdens operator and increases interruption chance.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "quiet_window_capture_record.json",
+        "prelaunch gate"
+      ]
+    },
+    {
+      "id": "DEC-QW-003",
+      "area": "QUIET_WINDOW",
+      "parameter": "monitoring_sampling_interval",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "1.0s monotonic schedule; record scheduled/actual timestamps (same as calibration).",
+      "technical_rationale": "Consistent with calibration and run002_drift consecutive-sample model; adequate for sustained-breach detection.",
+      "evidence_supporting": [
+        "DEC-CAL-002 rationale; run002_drift consecutive-breach model."
+      ],
+      "alternative_consequences": "Faster: overhead/noise. Slower: may miss sustained-breach semantics.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "monitoring config",
+        "drift evaluator inputs"
+      ]
+    },
+    {
+      "id": "DEC-QW-004",
+      "area": "QUIET_WINDOW",
+      "parameter": "required_metrics_cpu_memory_gpu_disk_io",
+      "current_authoritative_status": "UNDEFINED (run002_drift consumes normalized_cpu_pct only)",
+      "recommended_value_or_policy": "Required: CPU total normalized % (0-100), system memory used%/available MB, process memory, disk read/write bytes/sec or IO util, timestamps/tick delta/missing flag. GPU: REQUIRED_TO_CAPTURE_IF_SUPPORTED; if no supported GPU metric source, record status=UNAVAILABLE with detection evidence (NOT 0). All metrics carry status OK/UNAVAILABLE/ERROR and source.",
+      "technical_rationale": "Covers dominant contention sources; GPU conditional prevents false block but forbids silent zero.",
+      "evidence_supporting": [
+        "Runtime closure: NVIDIA RTX 3050 + Intel UHD present; nvidia-smi presence unverified.",
+        "run002_drift expects normalized_cpu_pct only.",
+        "Design requires no silent substitution."
+      ],
+      "alternative_consequences": "CPU-only misses memory/disk contention. Mandatory GPU on unsupported setups creates false blocks.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "monitoring sample schema",
+        "quiet_window_capture_record.json"
+      ]
+    },
+    {
+      "id": "DEC-QW-005",
+      "area": "QUIET_WINDOW",
+      "parameter": "background_process_capture_and_exclusion_policy",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "Snapshot every 30s (top 10 CPU, top 10 memory, total process count). Exclusion policy: no user-launched workloads, no active Windows Update/install, no AV full scan, no browser media/ML/training jobs. Baseline system services allowed but recorded; excluded-process class observed => INVALIDATED.",
+      "technical_rationale": "Auditable evidence with low overhead. Conservative but feasible on Windows.",
+      "evidence_supporting": [
+        "No background-process policy in code/protocol.",
+        "Runtime is user Windows laptop with mutable background load."
+      ],
+      "alternative_consequences": "No snapshots: cannot explain spikes. 'No background processes' impossible on Windows.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "process_snapshots.jsonl",
+        "quiet window invalidation report"
+      ]
+    },
+    {
+      "id": "DEC-QW-006",
+      "area": "QUIET_WINDOW",
+      "parameter": "missing_sample_and_timing_gap_limits_quiet_window",
+      "current_authoritative_status": "UNDEFINED",
+      "recommended_value_or_policy": "For 30-min/1s window (1800 expected): missing/ERROR <=1.0% (18); consecutive missing <=3; tick gaps > approved max_tick_delta_s <=0.5% (9) and no gap >5s. Exceeding any => INVALIDATED/BLOCKED.",
+      "technical_rationale": "Small tolerance for transient OS jitter while preserving continuity; consecutive cap prevents blind intervals.",
+      "evidence_supporting": [
+        "run002_drift resets breach run on missing/tick miss.",
+        "No protocol limit defined."
+      ],
+      "alternative_consequences": "Zero tolerance fragile on Windows. Large tolerance hides unstable environment.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "quiet_window_capture_record.json",
+        "drift evaluation eligibility"
+      ]
+    },
+    {
+      "id": "DEC-QW-007",
+      "area": "QUIET_WINDOW",
+      "parameter": "resource_thresholds_invalidating_quiet_window",
+      "current_authoritative_status": "UNDEFINED (run002_drift has code defaults: required_consecutive=5, max_tick_delta_s=0.1; config drift threshold_pct=10.0 is probe-drift concept, different)",
+      "recommended_value_or_policy": "PROPOSED (approval required): CPU total >20% sustained 30 consecutive 1s samples OR >50% for 5 consecutive => INVALIDATED. Available memory <20% or <3GB sustained 30 => INVALIDATED. Disk IO util >50% or read/write >100MB/s sustained 30 => INVALIDATED. GPU util >25% sustained 30 only if GPU metric status OK => INVALIDATED. Unavailable metric is NOT a breach and NOT zero.",
+      "technical_rationale": "Conservative for 16GB/8C laptop; sustained rule avoids transient spikes. GPU conditional on measurable status.",
+      "evidence_supporting": [
+        "Runtime closure: 16GB RAM, 8C/12T i5-13420H, RTX 3050 laptop.",
+        "run002_drift sustained_above_threshold supports consecutive-sample model but threshold is caller-provided.",
+        "No approved protocol threshold."
+      ],
+      "alternative_consequences": "Too strict (CPU>5%) may be unachievable on Windows. Too loose allows contention corrupting timing. Proposal only.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "PRELAUNCH_BINDINGS_FREEZE_RECORD",
+        "quiet_window_capture_record.json",
+        "run002_drift threshold inputs if adopted"
+      ]
+    },
+    {
+      "id": "DEC-QW-008",
+      "area": "QUIET_WINDOW",
+      "parameter": "evidence_completeness_and_invalidation_rules",
+      "current_authoritative_status": "UNDEFINED (schema template exists; no completed record/bound rules)",
+      "recommended_value_or_policy": "Complete only when: raw JSONL + process snapshots + collector environment + summary record + SHA-256 manifest present; runtime freeze ref populated; window UTC bounds recorded; expected/actual/missing counts recorded; all required metrics have explicit status; no hash mismatch. Invalidate on missing artifacts/hash mismatch/env change/missing freeze ref/policy violation/approved-threshold breach/gap exceed/clock mismatch/wrong machine.",
+      "technical_rationale": "Fail-closed completeness prevents partial captures being treated as valid quiet windows.",
+      "evidence_supporting": [
+        "QUIET_WINDOW_CAPTURE_RECORD.schema.json requires observations/thresholds/evidence/result.",
+        "Runtime closure: no freeze approval."
+      ],
+      "alternative_consequences": "Loose completeness allows ambiguous evidence; strict completeness may require recapture but preserves auditability.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "quiet_window_capture_record.json",
+        "manifest",
+        "prelaunch checklist"
+      ]
+    },
+    {
+      "id": "DEC-OD05-001",
+      "area": "OD05",
+      "parameter": "probe_interval_n",
+      "current_authoritative_status": "UNRESOLVED/UNSET (BLK-OD05; config requires integer >=1 or REQUIRED_AT_FINAL_PRELAUNCH_LOCK)",
+      "recommended_value_or_policy": "NO NUMERIC VALUE RECOMMENDED. Derive from authorized preflight characterization on frozen target using approved monitoring; choose smallest interval where probe overhead <=5% of measured work-unit time and timing jitter within approved calibration bound. Record derivation worksheet + raw evidence.",
+      "technical_rationale": "Depends on actual workload unit duration/probe overhead on target machine; no preflight characterization exists and no workload executed.",
+      "evidence_supporting": [
+        "OD05_NUMERIC_DERIVATION_PROCEDURE.md: UNSET/no measurements.",
+        "run002_config.py requires positive integer when resolved.",
+        "C-R3.9 lock BLK-OD05 OPEN."
+      ],
+      "alternative_consequences": "Guessing risks too-frequent probes (overhead) or too-sparse probes (missed drift).",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "OD05_NUMERIC_CEILING record",
+        "run002_config.json fields.probe_interval_n",
+        "prelaunch freeze"
+      ]
+    },
+    {
+      "id": "DEC-OD05-002",
+      "area": "OD05",
+      "parameter": "r_max",
+      "current_authoritative_status": "UNRESOLVED/UNSET (BLK-OD05)",
+      "recommended_value_or_policy": "NO NUMERIC VALUE RECOMMENDED. Derive from authorized preflight consecutive-pass stability observations on frozen target; minimum r_max demonstrating stable consecutive passes without unbounded run length. Integer >=1 with rationale.",
+      "technical_rationale": "Controls acceptance stability; without observed probe pass/fail variability under real preflight conditions any number is arbitrary.",
+      "evidence_supporting": [
+        "OD05 procedure draft UNSET.",
+        "Config requires positive integer when resolved."
+      ],
+      "alternative_consequences": "Too small: false acceptance. Too large: unnecessary runtime/cost.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "OD05_NUMERIC_CEILING record",
+        "run002_config.json fields.r_max",
+        "prelaunch freeze"
+      ]
+    },
+    {
+      "id": "DEC-OD05-003",
+      "area": "OD05",
+      "parameter": "wall_time_cap_s",
+      "current_authoritative_status": "UNRESOLVED/UNSET (BLK-OD05)",
+      "recommended_value_or_policy": "NO NUMERIC VALUE RECOMMENDED. Derive from authorized preflight runtime envelope on frozen target plus explicit safety margin; finite >0 seconds; bounded by approved pilot budget/safety constraints. Require p95/p99/max observed unit runtime evidence.",
+      "technical_rationale": "Depends on actual per-unit runtime on target hardware and approved budget; no runtime measurements exist.",
+      "evidence_supporting": [
+        "OD05 procedure draft UNSET.",
+        "Runtime closure shows hardware identity but no workload timing data."
+      ],
+      "alternative_consequences": "Too low: false cap failures. Too high: safety/budget risk.",
+      "requires_protocol_owner_approval": true,
+      "downstream_artifacts": [
+        "OD05_NUMERIC_CEILING record",
+        "run002_config.json fields.wall_time_cap_s",
+        "pilot budget/safety review"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 19,
+    "requiring_protocol_owner_approval": 19,
+    "numeric_values_not_responsibly_recommendable": [
+      "probe_interval_n",
+      "r_max",
+      "wall_time_cap_s (numeric values require authorized preflight measurements on frozen target)"
+    ]
+  }
+}

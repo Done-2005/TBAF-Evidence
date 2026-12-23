@@ -1,0 +1,30 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.downstream_consumer_impact.v1",
+  "consumers": [
+    {
+      "artifact": "Future C-R3.x plan-lock/authorization review packages",
+      "impact": "MUST consume C-R3.8 base lock + this C-R3.9 addendum together; verify A7 per-schedule gate and HOLM removal bindings.",
+      "required": true
+    },
+    {
+      "artifact": "RUN_002 execution controller / prelaunch validator (future, if ever authorized)",
+      "impact": "MUST enforce per-schedule A7 gate (both A and B) and reject holm_alpha/holm_family; MUST NOT use pooled A+B/descriptive CV as gates.",
+      "required": true
+    },
+    {
+      "artifact": "Pilot/run_002 readiness assessment artifacts",
+      "impact": "MUST treat this addendum as required binding input; cannot claim readiness from C-R3.8 lock alone where A7/HOLM semantics are concerned.",
+      "required": true
+    },
+    {
+      "artifact": "Workstream D / Workstream E",
+      "impact": "NO START. No impact except continued block.",
+      "required": true
+    },
+    {
+      "artifact": "Historical C-R2.2-C-R3.9 packages",
+      "impact": "NO CHANGE. Preserved unchanged.",
+      "required": true
+    }
+  ]
+}

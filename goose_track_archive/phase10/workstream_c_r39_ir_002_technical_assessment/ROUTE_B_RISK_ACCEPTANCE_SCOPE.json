@@ -1,0 +1,59 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_b_risk_acceptance_scope.v1",
+  "status": "PROPOSAL_ONLY_NOT_ACCEPTED_NOT_SELECTED",
+  "route": "B_EXPLICIT_PROTOCOL_OWNER_RISK_ACCEPTANCE",
+  "residual_risk": {
+    "summary": "Nested malformed-input/schema cases outside the already-tested bounded set may bypass validation, produce uncaught exceptions, or (less likely given fail-closed patterns) be interpreted inconsistently.",
+    "affected_input_classes": [
+      "Nested config objects with wrong types/unknown keys in fixed-schema areas",
+      "Analysis input top-level/nested unknown keys and wrong-typed identifiers",
+      "Timer tick/probe metadata negative or structurally unexpected values not explicitly rejected",
+      "Malformed internal analysis-result objects passed to report builder",
+      "Oversized/deeply nested payloads (no explicit size/depth limits)"
+    ],
+    "failure_modes": [
+      "Fail-closed with wrong exception type (TypeError/KeyError) instead of controlled validation error",
+      "Unexpected acceptance of unknown keys/typos leading to operator confusion",
+      "Unhandled exception during prelaunch analysis/report generation",
+      "Potential resource exhaustion on oversized payload (unverified)"
+    ],
+    "possible_consequences": [
+      "Prelaunch/tooling failure or ambiguous diagnostics; possible invalid artifact generation if malformed data escapes into report path; no evidence of execution-path authorization bypass but not exhaustively proven"
+    ]
+  },
+  "what_existing_tests_do_and_do_not_establish": {
+    "do_establish": [
+      "80 synthetic tests pass for covered cases including several malformed/NaN/Inf/duplicate/empty/unknown-top-level-config cases",
+      "Config rejects unknown top-level keys and locked-param violations; execution denied by default",
+      "Bootstrap/config enforce locked params and fail closed for selected malformed cases"
+    ],
+    "do_not_establish": [
+      "Exhaustive nested-schema correctness",
+      "No unknown-key acceptance in nested objects",
+      "No unhandled exceptions for wrong-typed nested structures",
+      "Safety under adversarial/fuzzed payloads or size/depth abuse"
+    ]
+  },
+  "required_limitations_on_use": [
+    "Treat run_002_impl as analysis/preparation tooling only; no execution authorization.",
+    "Only use inputs/configs produced by controlled, reviewed generators; do not accept untrusted/adversarial payloads.",
+    "Manually/automatically re-verify input schema before analysis using reviewed procedure.",
+    "Do not claim schema-hardening closure or exhaustive validation.",
+    "Any malformed-input incident invalidates affected artifact and requires review."
+  ],
+  "claims_that_must_remain_prohibited": [
+    "No claim of exhaustive adversarial fuzzing/coverage.",
+    "No claim that malformed inputs cannot bypass validation.",
+    "No claim of production-hardening or security certification.",
+    "No claim that R39-IR-002 is technically closed."
+  ],
+  "required_owner_rationale_and_approval_evidence": [
+    "Named protocol owner and date",
+    "Explicit acceptance of residual risk scope (pilot/RUN_002 prelaunch tooling only)",
+    "Rationale why bounded hardening is deferred",
+    "Compensating controls (trusted-input-only, review gate, fail-on-unexpected-exception handling)",
+    "Expiry/review trigger (before pilot authorization / before RUN_002 authorization / after any code change)",
+    "Recorded in decision record with hash/manifest"
+  ],
+  "separate_prelaunch_condition_unresolved": "YES - BLK-SCHEMA-HARDENING-R39-IR-002 remains OPEN as risk-accepted (not technically closed); it still blocks execution-authorization review per carried-forward condition unless owner explicitly accepts and records scope/limits. Other prelaunch blockers also remain open."
+}

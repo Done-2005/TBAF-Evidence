@@ -1,0 +1,47 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "remediation_manifest_sha256": "63d4bc3e1b1821e709349aca639f6c3bf0337317ef2908d19844951276b6ff92",
+  "remediation_manifest_entries": 11,
+  "remediation_manifest_bad_count": 0,
+  "prior_references_verified": {
+    "prior_review_manifest_sha256": "c9a7ef5688778a548aec404f8fabb4f43fe32bf60161d3cf8b85ba288adff112",
+    "optimization_manifest_sha256": "66fad07b05358eb7da2b268a8a8fe8a0fe5f70915f442fcae1be54b12476d267",
+    "controlling_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "reproduced_commands": [
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_optimization.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py"
+  ],
+  "reproduced_result": {
+    "passed": 122,
+    "failed": 0,
+    "errors": 0,
+    "duration_s": 23.28
+  },
+  "reported_new_remediation_suite": {
+    "passed": 9,
+    "failed": 0,
+    "errors": 0
+  },
+  "reported_combined": {
+    "passed": 122,
+    "failed": 0,
+    "errors": 0
+  },
+  "reports_match_observed": true,
+  "drift_file_hash_observed": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+  "protocol_preservation_observed": {
+    "run002_drift_py_unchanged": true,
+    "max_tick_delta_s_0_100s": true,
+    "one_second_schedule": true,
+    "thirty_second_process_snapshot_cadence": true,
+    "default_deny_capture_preserved": true,
+    "od05_unset": true
+  },
+  "test_gaps": [
+    "No real Windows process/session integration test.",
+    "No test proving AsyncProcessSnapshotCache is used by coordinator (it is not).",
+    "No test for timeout-leaked thread/resource accounting.",
+    "No test for restart after timeout with real blocked callable cleanup.",
+    "No live overhead/CAL-005/CAL-007 measurement."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": "c_r3_7.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_7",
+  "scope": "DOCUMENTARY_STATIC_ONLY",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "source_refs": {
+    "STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "bytes": 22494
+    },
+    "AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "bytes": 73072
+    },
+    "BENCHMARK_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/BENCHMARK_PLAN_LOCK.json",
+      "sha256": "11f380ec777a258f00bc624dbbbb09b16a5a7ecca076bb85942cdc0012927d17",
+      "bytes": 17623
+    },
+    "C_R3_4_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "bytes": 12044
+    },
+    "C_R3_4_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+      "sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+      "bytes": 2749
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "bytes": 12622
+    },
+    "C_R3_4_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b61ed6d01ee8b9d3167e753183e2bbe8f8472aca34103b10b4bd9faa705c8365",
+      "bytes": 1160
+    },
+    "C_R3_4_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/FINDINGS.json",
+      "sha256": "55e06c6465da72e3c7da3e2ee8657d11ab548ac8443f63edefbb0d6daa7891d6",
+      "bytes": 5544
+    },
+    "C_R3_5_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/REVIEW_VERDICT.json",
+      "sha256": "470e6adf3100dc64b37213f633440afde5f63a4156ce5ed916704d301f2d3edf",
+      "bytes": 915
+    },
+    "C_R3_5_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/FINDINGS.json",
+      "sha256": "54c38ca111dabea21f6a1889f25213cd4e0ec17a2892632b3d2fa37c5a922d0b",
+      "bytes": 6349
+    },
+    "C_R3_6_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6_independent_review/REVIEW_VERDICT.json",
+      "sha256": "431542e5e2637101b47f90efed52b1eba5a47f2a57b6860793c8f7b242452c5f",
+      "bytes": 1868
+    },
+    "C_R3_6_IR_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+      "sha256": "0bc5ab8820872e00065d8894eb5640894b6ed7ac237fd3ae6b65af248b8773cf",
+      "bytes": 6632
+    },
+    "C_R3_6_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/C_R3_6_MANIFEST.sha256",
+      "sha256": "c324c9ec1a4cdb6fa79dccdf6ab55de26e1e97955f5ca8c4432f657fd8100783",
+      "bytes": 1105
+    },
+    "C_R3_6_SOURCE_REFS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/_SOURCE_REFS.json",
+      "sha256": "b1c4b296de8311c3deb436deb2b09f2dfb3e8aa50ec9746bdb9ac064cf019a62",
+      "bytes": 7898
+    },
+    "C_R3_6_HASH_RECONCILIATION_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6_hash_reconciliation/RECONCILIATION_VERDICT.json",
+      "sha256": "76160e88c053707ef3cca7f5f3ce8419d938e5615b86a5980194be5ee7c59fef",
+      "bytes": 1068
+    },
+    "C_R3_6_HOLM_TRACE": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/HOLM_FAMILY_PLAN_LOCK_TRACEABILITY.json",
+      "sha256": "b21a5510e05a0be90a09b03db2680c7a0ae508c1928d83ef626d588974e398b7",
+      "bytes": 11910
+    },
+    "RUN002_ANALYSIS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "bytes": 28819
+    },
+    "RUN002_STATS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    "RUN002_CONFIG": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "bytes": 8314
+    },
+    "RUN002_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "bytes": 830
+    },
+    "TEST_C_R3_3": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/tests/test_c_r3_3.py",
+      "sha256": "234383d29cd9778865e7e4607d19c1076b8a14d3974130e3c6156a55b8b78ede",
+      "bytes": 9359
+    },
+    "TEST_C_R3_4": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/tests/test_c_r3_4.py",
+      "sha256": "2a43b98c0c31a7719a31d931373a760a0681dfba579c303ef5e7d72ad66a9b9f",
+      "bytes": 11706
+    }
+  },
+  "schema": "phase10.c_r3_7.implementation_impact_map.v1",
+  "items": [
+    {
+      "decision": "DEC-C-R3.7-A7-CI-OBJECT",
+      "files": [
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/run002_stats.py",
+        "run_002_impl/run002_report.py",
+        "run_002_impl/run002_config.py"
+      ],
+      "changes": [
+        "Confirm/label CI halfwidth as paired ratio-of-block-level-medians (OBJ-A7-2).",
+        "Ensure per-schedule CI halfwidth gate is explicit and reported.",
+        "Fail-closed on non-positive/invalid medians/ratios."
+      ],
+      "tests": [
+        "per-schedule paired-ratio halfwidth pass/fail",
+        "invalid ratio inputs fail-closed"
+      ]
+    },
+    {
+      "decision": "DEC-C-R3.7-AMB002-CV",
+      "files": [
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/run002_stats.py",
+        "run_002_impl/run002_report.py"
+      ],
+      "changes": [
+        "Replace pooled-across-schedules CV with per-side per-schedule CV (CV-A).",
+        "Require both sides both schedules pass.",
+        "Report per side/schedule CV values."
+      ],
+      "tests": [
+        "pooled-masks-instability case fails",
+        "both-sides both-schedules required",
+        "ddof=1 and zero-mean fail-closed"
+      ]
+    },
+    {
+      "decision": "DEC-C-R3.7-AMB001-HOLM / FAMILY",
+      "files": [
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/run002_report.py",
+        "run_002_impl/run002_config.py",
+        "docs/protocol artifacts"
+      ],
+      "changes": [
+        "Remove/replace BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE placeholders with approved transparency fields if HOLM-C approved.",
+        "No p-value computation/gate added.",
+        "Keep fixed family transparency list."
+      ],
+      "tests": [
+        "no p-value gate in winner path",
+        "family list exact match/exclusions"
+      ]
+    },
+    {
+      "decision": "PLAN-LOCK",
+      "files": [
+        "new proposed plan lock artifact only (no in-place edit)"
+      ],
+      "changes": [
+        "Create approved controlling plan lock from C_R3_7_PROPOSED_PLAN_LOCK.json after owner approval."
+      ],
+      "tests": [
+        "plan-lock schema/field validation"
+      ]
+    },
+    {
+      "decision": "MANIFEST/REVIEW",
+      "files": [
+        "new manifests/review packages"
+      ],
+      "changes": [
+        "regenerate manifests for changed packages only",
+        "fresh independent review"
+      ],
+      "tests": [
+        "manifest raw-byte verification"
+      ]
+    }
+  ],
+  "no_code_changes_performed": true
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "phase10.c_r3_3.configuration_schema.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "required": {
+    "statistical_rules.p_value_winner_gate": false,
+    "statistical_rules.holm_family": "all_directly_comparable_warm_cell_metric_comparisons",
+    "statistical_rules.holm_alpha": 0.05,
+    "statistical_rules.mme_favorable_ratio_min": 1.1,
+    "statistical_rules.per_metric_pass_ci_halfwidth_pct_max": 10.0,
+    "statistical_rules.per_metric_pass_cv_pct_max": 10.0,
+    "statistical_rules.winner_requires_same_sign_both_schedules": true,
+    "execution_authorized": false,
+    "pilot_authorized": false
+  },
+  "notes": "Unresolved prelaunch/runtime fields remain pending and reject for execution."
+}

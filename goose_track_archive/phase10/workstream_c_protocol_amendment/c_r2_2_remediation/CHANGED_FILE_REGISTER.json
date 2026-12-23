@@ -1,0 +1,443 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.changed_file_register.v1",
+  "remediation_id": "C-R2.2",
+  "parent_remediation": "C-R2.1",
+  "generated": "2026-12-05T22:44:44+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "Lists every C-R2.2 file, whether it is new or copied-and-revised, the reason for the change, the findings and review revisions addressed, and the preserved historical artifacts that were not changed.",
+  "package_directory": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation",
+  "write_boundary": "Only files under c_r2_2_remediation/ were created or modified. No historical file was changed.",
+  "changed_files": [
+    {
+      "file": "SOURCE_ARTIFACT_INVENTORY.json",
+      "change_type": "NEW",
+      "reason": "Records every source path, raw-byte SHA-256, role and use; re-reads all ten historical manifests without regenerating them.",
+      "findings_addressed": [
+        "F-01..F-16",
+        "preservation"
+      ],
+      "review_revisions_addressed": [
+        "R-01..R-10"
+      ],
+      "exists": true,
+      "sha256": "2a3237167afea828d45071c7b117a6009c8d57f456d88926cfe3913d2d2e1360",
+      "size_bytes": 20894
+    },
+    {
+      "file": "STATISTICAL_DESIGN_REVISION.md",
+      "change_type": "COPIED_AND_REVISED",
+      "reason": "Rewrites the winner family (cold descriptive-only), the warm-only df floor, the paired-ratio pilot simulation, the non-invertible direction convention and the 10% minimum meaningful effect.",
+      "findings_addressed": [
+        "F-03",
+        "F-04",
+        "F-15"
+      ],
+      "review_revisions_addressed": [
+        "R-01",
+        "R-02",
+        "R-06"
+      ],
+      "exists": true,
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "size_bytes": 22494
+    },
+    {
+      "file": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+      "change_type": "COPIED_AND_REVISED",
+      "reason": "Corrects the throughput direction, adds favorable_ratio, records the cold descriptive-only partition change and corrects the historical range labels.",
+      "findings_addressed": [
+        "F-03",
+        "F-04",
+        "F-14"
+      ],
+      "review_revisions_addressed": [
+        "R-01",
+        "R-02",
+        "R-09"
+      ],
+      "exists": true,
+      "sha256": "c7c2c42ceb4767a24f6c2863c71da4c59732b97d379881992a322baa4cdd2cbc",
+      "size_bytes": 12621
+    },
+    {
+      "file": "ENVIRONMENT_CONTROL_REVISION.md",
+      "change_type": "COPIED_AND_REVISED",
+      "reason": "Makes the during-run breach classification total and operationalizes 'sustained >= 5 s' as five consecutive scheduled samples.",
+      "findings_addressed": [
+        "F-09",
+        "F-10"
+      ],
+      "review_revisions_addressed": [
+        "R-04",
+        "R-07"
+      ],
+      "exists": true,
+      "sha256": "b83e92dbc250b2e8f67047601c257b8dbbc813531ca45fd716592cfc69180597",
+      "size_bytes": 13038
+    },
+    {
+      "file": "PRESERVATION_MATRIX_REVISION.json",
+      "change_type": "NEW",
+      "reason": "Replaces the 52-bullet claim with an exact-unit map of 46 dash bullets plus 6 corpus-table rows, stable IDs, verbatim quotes and a mechanical coverage test.",
+      "findings_addressed": [
+        "F-07"
+      ],
+      "review_revisions_addressed": [
+        "R-03"
+      ],
+      "exists": true,
+      "sha256": "76f1576d45b7b285d52e2a81896250eac71cb47fa645b83ec6e30b5dedd0a9a5",
+      "size_bytes": 33642
+    },
+    {
+      "file": "GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json",
+      "change_type": "NEW",
+      "reason": "Defines exactly four gate entries and names the STATISTICAL_SUMMARY.json executed-source, analysis-manifest and summary-payload hash fields.",
+      "findings_addressed": [
+        "F-12"
+      ],
+      "review_revisions_addressed": [
+        "R-08"
+      ],
+      "exists": true,
+      "sha256": "fc15f37fe6a3fcd37df86dcbe307cda7ad30d7d3f61fd532501dd00c84447b88",
+      "size_bytes": 6252
+    },
+    {
+      "file": "AMENDMENT_CONDITIONS.json",
+      "change_type": "COPIED_AND_REVISED",
+      "reason": "Preserves all 45 condition IDs and applies only the documented F-03/F-04/F-07/F-09/F-10/F-12/F-15/COND-02-02 corrections; COND-02-02 becomes PENDING_EXECUTION.",
+      "findings_addressed": [
+        "F-01",
+        "F-03",
+        "F-04",
+        "F-07",
+        "F-09",
+        "F-10",
+        "F-12",
+        "F-15"
+      ],
+      "review_revisions_addressed": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-10"
+      ],
+      "exists": true,
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "size_bytes": 73072
+    },
+    {
+      "file": "AMENDMENT_CONDITIONS_BINDING.json",
+      "change_type": "NEW",
+      "reason": "Binds the conditions-file SHA-256 into the plan-lock field list and lists all 45 bound condition IDs.",
+      "findings_addressed": [
+        "F-01"
+      ],
+      "review_revisions_addressed": [
+        "R-05"
+      ],
+      "exists": true,
+      "sha256": "c711b829c8d73af4cef7a8bfad1effb5623b8db7b993de8c1826421a79747846",
+      "size_bytes": 4789
+    },
+    {
+      "file": "REMEDIATION_ACCEPTANCE_TESTS.json",
+      "change_type": "COPIED_AND_REVISED",
+      "reason": "Corrects AT-01 to 45 conditions and AT-07 to 46 dash bullets + 6 table rows; updates AT-03/04/09/10/12/14; keeps AT-15 unpassed.",
+      "findings_addressed": [
+        "F-01",
+        "F-03",
+        "F-04",
+        "F-07",
+        "F-09",
+        "F-10",
+        "F-12",
+        "F-14",
+        "F-15"
+      ],
+      "review_revisions_addressed": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-08",
+        "R-09"
+      ],
+      "exists": true,
+      "sha256": "85c79d8e36b711b52da6a87fdf7d7c0548a5097c0fca248e9b141b8b8cae629d",
+      "size_bytes": 21926
+    },
+    {
+      "file": "REVIEW_FINDING_TRACEABILITY.json",
+      "change_type": "COPIED_AND_REVISED",
+      "reason": "Traces all 16 findings to their C-R2.2 locations, review revisions and acceptance tests; no finding is claimed closed.",
+      "findings_addressed": [
+        "F-01..F-16"
+      ],
+      "review_revisions_addressed": [
+        "R-01..R-10"
+      ],
+      "exists": true,
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3",
+      "size_bytes": 22971
+    },
+    {
+      "file": "FINDING_TO_CORRECTION_TRACEABILITY.json",
+      "change_type": "NEW",
+      "reason": "Deliverable-name alias containing the same one-to-one finding-to-correction traceability required by the C-R2.2 task.",
+      "findings_addressed": [
+        "F-01..F-16"
+      ],
+      "review_revisions_addressed": [
+        "R-01..R-10"
+      ],
+      "exists": true,
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3",
+      "size_bytes": 22971
+    },
+    {
+      "file": "OPEN_CONDITIONS_AND_BLOCKERS.json",
+      "change_type": "COPIED_AND_REVISED",
+      "reason": "Adds the conditions hash to OD-05/OD-08 lock fields, records 29/8/8 condition statuses, and keeps lock/execution readiness blocked.",
+      "findings_addressed": [
+        "F-01",
+        "F-06",
+        "F-12",
+        "F-15"
+      ],
+      "review_revisions_addressed": [
+        "R-05",
+        "R-06",
+        "R-10"
+      ],
+      "exists": true,
+      "sha256": "58d754f5372549ed725897050b67daaff6cb368f3e2840f61705be243e7eb01e",
+      "size_bytes": 17572
+    },
+    {
+      "file": "C_R2_2_REMEDIATION_SUMMARY.json",
+      "change_type": "NEW",
+      "reason": "States the single allowed verdict, the three-way readiness split and the 13 required corrections; does not declare acceptance.",
+      "findings_addressed": [
+        "F-01..F-16"
+      ],
+      "review_revisions_addressed": [
+        "R-01..R-10"
+      ],
+      "exists": true,
+      "sha256": "155c62fcfd7003524b5409969d2c823bde88d76f407d4398069f26919d424aa7",
+      "size_bytes": 7098
+    },
+    {
+      "file": "C_R2_2_REMEDIATION_REPORT.md",
+      "change_type": "NEW",
+      "reason": "Narrates the C-R2.2 corrections, the cold decision, the preservation rebuild, the gate/hash schema and the corpus/F-16 addenda.",
+      "findings_addressed": [
+        "F-01..F-16"
+      ],
+      "review_revisions_addressed": [
+        "R-01..R-10"
+      ],
+      "exists": true,
+      "sha256": "2aa0777bf2afd87338b654dbd8263fc77694db9a9c4fb74cc857e4473d76d8bd",
+      "size_bytes": 15150
+    },
+    {
+      "file": "STATIC_VALIDATION_REPORT.json",
+      "change_type": "NEW",
+      "reason": "Records the static/documentary validation results, including any failures; no runtime, benchmark or environment evidence is claimed.",
+      "findings_addressed": [
+        "validation"
+      ],
+      "review_revisions_addressed": [
+        "R-01..R-10"
+      ],
+      "exists": true,
+      "sha256": "d4dbf1ff48f350e878a09b21e4111b7c063ef94fcf08818c062c823ebdfcf564",
+      "size_bytes": 5013
+    },
+    {
+      "file": "validate_c_r2_2.py",
+      "change_type": "NEW",
+      "reason": "Reproducible static validator for counts, IDs, preservation coverage, condition binding, acceptance-test criteria and historical manifest preservation.",
+      "findings_addressed": [
+        "validation"
+      ],
+      "review_revisions_addressed": [
+        "R-01..R-10"
+      ],
+      "exists": true,
+      "sha256": "3bc920ad2b9d7f0ffd1a8d3590b37ccc0b0b67af1fb14cae2bc451be53578614",
+      "size_bytes": 23459
+    },
+    {
+      "file": "C_R2_2_MANIFEST.sha256",
+      "change_type": "NEW",
+      "reason": "Self-excluding raw-byte SHA-256 manifest generated last and verified after generation.",
+      "findings_addressed": [
+        "preservation"
+      ],
+      "review_revisions_addressed": [],
+      "exists": false
+    }
+  ],
+  "preserved_unchanged_historical_artifacts": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/BENCHMARK_PROTOCOL.md",
+      "sha256": "21096722da12c373149077f735c51341c566e7c8f7184075c0cd4b8b8e13e4e5",
+      "role": "controlling benchmark protocol"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "98553ce70e1c67292921c8ed02cbb1764fa0578947bdc1e8576b4bb42094721c",
+      "role": "C-R2.1 statistical revision"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+      "sha256": "6c8374fc8fef876fd0f621ab42277374f0debfba402b9af30e31c299b4bfb02f",
+      "role": "C-R2.1 comparability revision"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/ENVIRONMENT_CONTROL_REVISION.md",
+      "sha256": "7d0df95a72973efdc5cb4518466d695c8b375ec71609d52ab7ead5c99f9cc282",
+      "role": "C-R2.1 environment revision"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md",
+      "sha256": "e27c83dd9d04b77945cd60db786aea3f5fe3258334991a408f1ac88918b6aff6",
+      "role": "C-R2.1 provenance revision"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md",
+      "sha256": "cd8125bc896d67364879c94bbadc73a9291eb71a182acb2d16cf614554afd4fd",
+      "role": "C-R2.1 instrumentation revision (inherited)"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "59835e28ca0d103240422028f48b14b861a8d5bfa224fc37613ed7a4ad7bb9ec",
+      "role": "C-R2.1 condition inventory"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/REMEDIATION_ACCEPTANCE_TESTS.json",
+      "sha256": "2b751f9435a35a6e39e5baff62548e12730d88ae357b2325df4a66cd5ebf8ebb",
+      "role": "C-R2.1 acceptance tests"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/AMD_01_TO_10_REVISED_DISPOSITION.json",
+      "sha256": "3d60a1c89a3747fef3a83ed0bdebb440779cc444f93a8536d3fe5ea2658c0f30",
+      "role": "C-R2.1 amendment disposition and preservation matrix"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "5a13971f97c01bd0ff72d5558fde28ff91fb61830673688b19495429b28a3fad",
+      "role": "C-R2.1 finding traceability"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/OPEN_DECISIONS_AND_BLOCKERS.json",
+      "sha256": "7c610978bb841a04767d41a0b4fb9d55c61b33ea28e4d72683cb4eff5c8202b5",
+      "role": "C-R2.1 open decisions and blockers"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/C_R2_1_REMEDIATION_REPORT.md",
+      "sha256": "426a3248ca5e7075b145536706da4ac760e49958db42493f61ff96b96ea7d6fd",
+      "role": "C-R2.1 narrative report"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/C_R2_1_READINESS_VERDICT.json",
+      "sha256": "d2eb06a82c0c038c032e39febdd98206528147118fec36df3c0a2d80d378e2af",
+      "role": "C-R2.1 readiness verdict"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/SHA256SUMS.txt",
+      "sha256": "b098d0da21d49845b354ef1c2dccd28ca18169699eaf18f6e9fa1980003f7041",
+      "role": "C-R2.1 package manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b04b81dfd4b2221b4101a37e393ff9f3b47d0ec9ea2a5c461173725679985722",
+      "role": "independent review verdict C-R2.1-IR-01"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/FINDING_BY_FINDING_VERDICT.json",
+      "sha256": "6a6483e06a322a76ec363323b8543c138aad2ce4bf40100dfad841c1461dabbb",
+      "role": "independent finding verdicts"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/CONDITION_BY_CONDITION_VERDICT.json",
+      "sha256": "1d58d9aac1847efe968edfe248d9f988c5256772c71cf5a363d2e17926c4afde",
+      "role": "independent condition verdicts"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/ACCEPTANCE_TEST_VERIFICATION.json",
+      "sha256": "e5d108fdd84444ee7f744a8866b2f5c4744ec8ba9e577ce906e77672e5bad97c",
+      "role": "independent acceptance-test verification"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/C_R2_1_INDEPENDENT_REVIEW_REPORT.md",
+      "sha256": "799d9a23965a88d73c3a3a809a84b7b35464849f773b842b65def31b2245a9a0",
+      "role": "independent review report"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_1_remediation/independent_review/SHA256SUMS.txt",
+      "sha256": "8f74e0c467d5c93e158223fbb1752cb704757ca761cf2c09c27a464eac03dea1",
+      "role": "C-R2.1 independent review manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/SHA256SUMS.txt",
+      "sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+      "role": "C-R2 package manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/independent_review/SHA256SUMS.txt",
+      "sha256": "f3342996d6c4dbcfb38b2df21cfd943bcc58b67037949e7e8680a46c5c1c0679",
+      "role": "C-R2 independent review manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_review/SHA256SUMS.txt",
+      "sha256": "ea689ff3ce57596e76f751773b10c957dcc0cc8bd6e1df594b91cf2ed86a0187",
+      "role": "C-R1 review manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/SHA256SUMS.txt",
+      "sha256": "15142e5b1065f7904e50d3cfd9b2c3285665087fc0fc4b691541187be3af9e16",
+      "role": "Workstream C manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256",
+      "sha256": "a2eb139b34292ee9ea94b67151a4786da054e5fa0288160a2f6fed9f7d7fbb05",
+      "role": "Workstream A manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256",
+      "sha256": "c40aa91330c5f3176aad9d1821486dec43baaded983b7053737fa35204aa7473",
+      "role": "Workstream B manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+      "sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0",
+      "role": "pre-execution locks manifest"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "sha256": "e6d1ff6406525488532761899409bceb747c6ff274bd8139b4d40af2473615b4",
+      "role": "planning review manifest"
+    }
+  ],
+  "summary": {
+    "files_created_or_revised": 16,
+    "new_files": 3,
+    "copied_and_revised_files": 7,
+    "historical_artifacts_preserved": 28,
+    "historical_files_modified": 0,
+    "note": "The manifest SHA256SUMS.txt is generated last and is intentionally excluded from its own list and hash."
+  },
+  "execution_authorization": "NONE"
+}

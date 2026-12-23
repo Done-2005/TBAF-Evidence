@@ -1,0 +1,78 @@
+{
+  "record_utc": "2026-12-11T01:21:55.809430Z",
+  "scope": "Bounded live calibration only (if separately approved and explicitly authorized). Documentary spec; not an authorization.",
+  "hard_stop_conditions": [
+    {
+      "id": "STOP-001",
+      "condition": "Any required manifest/hash/integrity mismatch in controlling lock, drift file, or approved calibration package/source refs.",
+      "action": "STOP before start; do not execute."
+    },
+    {
+      "id": "STOP-002",
+      "condition": "CAL-001..CAL-008 protocol decisions not explicitly approved by authorized project owner.",
+      "action": "STOP; proposals are not approvals."
+    },
+    {
+      "id": "STOP-003",
+      "condition": "Calibration execution specification not explicitly approved by authorized project owner.",
+      "action": "STOP."
+    },
+    {
+      "id": "STOP-004",
+      "condition": "Explicit live-calibration authorization record not issued by authorized project owner for the specific bounded run.",
+      "action": "STOP; no execution."
+    },
+    {
+      "id": "STOP-005",
+      "condition": "Runtime freeze/identity not reviewed/approved for the target (or approved exception not recorded).",
+      "action": "STOP."
+    },
+    {
+      "id": "STOP-006",
+      "condition": "Corpus legal/use/redistribution clearance or freeze ownership unresolved for intended use.",
+      "action": "STOP/DEFER pending legal/admin decision."
+    },
+    {
+      "id": "STOP-007",
+      "condition": "Environment/collector source differs from verified references without approved change record.",
+      "action": "STOP."
+    },
+    {
+      "id": "STOP-008",
+      "condition": "Clock resolution/monotonic consistency check fails per approved CAL-003 binding.",
+      "action": "ABORT run; mark calibration INVALID/FAIL."
+    },
+    {
+      "id": "STOP-009",
+      "condition": "Missing clock timestamps, tick-gap, or overhead exceed approved CAL-004/CAL-005/CAL-006/CAL-007 bounds.",
+      "action": "ABORT run; mark INVALID/FAIL; preserve raw evidence."
+    },
+    {
+      "id": "STOP-010",
+      "condition": "Any collector emits fabricated zero for unavailable metric, or status/error semantics are ambiguous.",
+      "action": "ABORT; preserve evidence; treat as FAIL/BLOCKED."
+    },
+    {
+      "id": "STOP-011",
+      "condition": "Unbounded runtime/queue growth/overlap/restart storm/cleanup failure/resource safety limit exceeded.",
+      "action": "ABORT; stop collectors; cleanup; preserve evidence."
+    },
+    {
+      "id": "STOP-012",
+      "condition": "Evidence cannot be written atomically/hashed/manifested immutably.",
+      "action": "ABORT; mark evidence incomplete/invalid."
+    },
+    {
+      "id": "STOP-013",
+      "condition": "Scope expands beyond bounded calibration into QW capture, OD-05 measurement, benchmark, RUN_002, pilot, training, inference, Workstream D/E.",
+      "action": "HARD STOP; out of scope."
+    }
+  ],
+  "abort_and_cleanup_requirements": [
+    "Stop scheduler/collectors on first hard-stop condition where safe.",
+    "Close PDH queries/handles and terminate child responder processes; confirm no orphan python/nvidia-smi processes remain.",
+    "Write partial raw artifacts with explicit ABORTED/INVALID status and reason code.",
+    "Generate manifest for all written artifacts; do not overwrite prior packages.",
+    "Do not proceed to QW/OD-05/benchmark after abort."
+  ]
+}

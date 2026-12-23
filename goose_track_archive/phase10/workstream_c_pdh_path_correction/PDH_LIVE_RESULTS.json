@@ -1,0 +1,183 @@
+{
+  "record_utc": "2026-12-11T01:09:17.021212Z",
+  "record_local": "2026-12-11T06:39:17.021212+05:30",
+  "test_type": "bounded_live_corrected_pdh_smoke",
+  "command": [
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r3_9\\run_002_impl\\run002_windows_persistent_responder.py",
+    "--enable-windows-telemetry"
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "samples": [
+    {
+      "i": 0,
+      "elapsed_ms": 286.187,
+      "status": "UNAVAILABLE",
+      "error": "disk_counter_initializing",
+      "payload": {
+        "status": "UNAVAILABLE",
+        "error": "disk_counter_initializing"
+      }
+    },
+    {
+      "i": 1,
+      "elapsed_ms": 0.538,
+      "status": "OK",
+      "error": null,
+      "payload": {
+        "disk_read_bytes_per_s": 0.0,
+        "disk_write_bytes_per_s": 2887014.63908728,
+        "disk_util_pct": 0.0,
+        "disk_util_note": "source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise"
+      }
+    },
+    {
+      "i": 2,
+      "elapsed_ms": 0.511,
+      "status": "OK",
+      "error": null,
+      "payload": {
+        "disk_read_bytes_per_s": 0.0,
+        "disk_write_bytes_per_s": 994621.1732784729,
+        "disk_util_pct": 0.1858604298485318,
+        "disk_util_note": "source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise"
+      }
+    },
+    {
+      "i": 3,
+      "elapsed_ms": 0.78,
+      "status": "OK",
+      "error": null,
+      "payload": {
+        "disk_read_bytes_per_s": 0.0,
+        "disk_write_bytes_per_s": 293558.10999669525,
+        "disk_util_pct": 1.0105425589980825,
+        "disk_util_note": "source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise"
+      }
+    },
+    {
+      "i": 4,
+      "elapsed_ms": 0.686,
+      "status": "OK",
+      "error": null,
+      "payload": {
+        "disk_read_bytes_per_s": 0.0,
+        "disk_write_bytes_per_s": 0.0,
+        "disk_util_pct": 0.020027592687341667,
+        "disk_util_note": "source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise"
+      }
+    }
+  ],
+  "all_counters_initialized_successfully": true,
+  "baseline_collection_succeeded": true,
+  "subsequent_samples_valid": true,
+  "idle_time_valid_and_labeled": true,
+  "no_zero_substitution_for_unavailable": true,
+  "handles_closed_cleanly": true,
+  "gpu_handler_sanity_check": {
+    "status": "OK",
+    "payload": {
+      "gpu_util_pct": 0.0,
+      "gpu_memory_util_pct": 0.0,
+      "gpu_memory_used_bytes": 0.0,
+      "gpu_memory_total_bytes": 6442450944.0
+    }
+  },
+  "events": [
+    {
+      "utc": "2026-12-11T01:08:01.126242Z",
+      "event": "start",
+      "pid": 7684,
+      "startup_ms": 11.666500009596348
+    },
+    {
+      "utc": "2026-12-11T01:08:01.412538Z",
+      "event": "collect_disk",
+      "i": 0,
+      "elapsed_ms": 286.18709999136627,
+      "status": "UNAVAILABLE",
+      "error": "disk_counter_initializing"
+    },
+    {
+      "utc": "2026-12-11T01:08:01.663103Z",
+      "event": "collect_disk",
+      "i": 1,
+      "elapsed_ms": 0.5381000228226185,
+      "status": "OK",
+      "error": null
+    },
+    {
+      "utc": "2026-12-11T01:08:01.914205Z",
+      "event": "collect_disk",
+      "i": 2,
+      "elapsed_ms": 0.511299935169518,
+      "status": "OK",
+      "error": null
+    },
+    {
+      "utc": "2026-12-11T01:08:02.165901Z",
+      "event": "collect_disk",
+      "i": 3,
+      "elapsed_ms": 0.7800000021234155,
+      "status": "OK",
+      "error": null
+    },
+    {
+      "utc": "2026-12-11T01:08:02.416540Z",
+      "event": "collect_disk",
+      "i": 4,
+      "elapsed_ms": 0.6858999840915203,
+      "status": "OK",
+      "error": null
+    },
+    {
+      "utc": "2026-12-11T01:08:04.657892Z",
+      "event": "collect_gpu_check",
+      "elapsed_ms": 1991.2613000487909,
+      "status": "OK",
+      "error": null
+    },
+    {
+      "utc": "2026-12-11T01:08:04.658897Z",
+      "event": "shutdown",
+      "elapsed_ms": 0.13069994747638702,
+      "response": {
+        "id": "22b131e0-d835-42cf-9212-574ca13bcb19",
+        "status": "OK",
+        "payload": {
+          "shutdown": true
+        }
+      },
+      "pid": 7684
+    },
+    {
+      "utc": "2026-12-11T01:08:04.759565Z",
+      "event": "stop",
+      "elapsed_ms": 0.613599899224937,
+      "returncode_before_stop": 0,
+      "session_started": false
+    }
+  ],
+  "notes": [
+    "Sample 0 returned UNAVAILABLE disk_counter_initializing (expected init-baseline behavior, not a zero measurement).",
+    "Samples 1-4 returned OK with real numeric disk_read_bytes_per_s/disk_write_bytes_per_s/disk_util_pct values and disk_util_note=source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise.",
+    "No artificial disk load/stress generated; values reflect idle/light background system activity.",
+    "GPU handler sanity check remained OK (not reworked)."
+  ],
+  "status_sequence": [
+    "UNAVAILABLE",
+    "OK",
+    "OK",
+    "OK",
+    "OK"
+  ],
+  "all_subsequent_have_required_fields": true,
+  "idle_time_label_present": true,
+  "any_numeric_value_is_none": false,
+  "unavailable_sample_has_no_numeric_disk_values": true,
+  "shutdown_clean": {
+    "shutdown_response_status": "OK",
+    "stop_returncode_before_stop": 0,
+    "session_started_after_stop": false
+  }
+}

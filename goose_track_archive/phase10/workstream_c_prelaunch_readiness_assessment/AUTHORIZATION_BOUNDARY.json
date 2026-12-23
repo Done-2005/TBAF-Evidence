@@ -1,0 +1,9 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.authorization_boundary.v1",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "workstream_d_started": false,
+  "workstream_e_started": false,
+  "assessment_does_not_grant_authorization": true,
+  "no_execution_performed": true
+}

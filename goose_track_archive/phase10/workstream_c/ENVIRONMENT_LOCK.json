@@ -1,0 +1,142 @@
+{
+  "schema": "phase10.workstream_c.environment_lock.v1",
+  "generated": "2026-12-05T05:49:33+0530",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "host_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "host_python_executable": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "cpu_model": {
+      "command": "(Get-CimInstance Win32_Processor).Name",
+      "returncode": 0,
+      "stdout": "13th Gen Intel(R) Core(TM) i5-13420H",
+      "stderr": ""
+    },
+    "cpu_cores": {
+      "command": "(Get-CimInstance Win32_Processor).NumberOfCores",
+      "returncode": 0,
+      "stdout": "8",
+      "stderr": ""
+    },
+    "cpu_logical": {
+      "command": "(Get-CimInstance Win32_Processor).NumberOfLogicalProcessors",
+      "returncode": 0,
+      "stdout": "12",
+      "stderr": ""
+    },
+    "total_ram_bytes": {
+      "command": "(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory",
+      "returncode": 0,
+      "stdout": "16869146624",
+      "stderr": ""
+    },
+    "power_scheme": {
+      "command": "powercfg /getactivescheme",
+      "returncode": 0,
+      "stdout": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+      "stderr": ""
+    },
+    "process_priority": {
+      "command": "(Get-Process -Id $PID).PriorityClass",
+      "returncode": 0,
+      "stdout": "Normal",
+      "stderr": ""
+    },
+    "top_processes_by_cpu": {
+      "command": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 12 Name,Id,CPU,WorkingSet | ConvertTo-Json -Compress",
+      "returncode": 0,
+      "stdout": "[{\"Name\":\"OpenCode\",\"Id\":11224,\"CPU\":1599.53125,\"WorkingSet\":251748352},{\"Name\":\"OpenCode\",\"Id\":19004,\"CPU\":640.453125,\"WorkingSet\":276541440},{\"Name\":\"opencode-cli\",\"Id\":16172,\"CPU\":167.625,\"WorkingSet\":759279616},{\"Name\":\"MSPCManagerService\",\"Id\":5536,\"CPU\":130.921875,\"WorkingSet\":126722048},{\"Name\":\"MSPCManager\",\"Id\":11948,\"CPU\":107.640625,\"WorkingSet\":268922880},{\"Name\":\"ChatGPT\",\"Id\":11752,\"CPU\":84.015625,\"WorkingSet\":543813632},{\"Name\":\"msedgewebview2\",\"Id\":5668,\"CPU\":76.171875,\"WorkingSet\":109514752},{\"Name\":\"ChatGPT\",\"Id\":17556,\"CPU\":65.5625,\"WorkingSet\":367095808},{\"Name\":\"Discord\",\"Id\":21532,\"CPU\":63.46875,\"WorkingSet\":423460864},{\"Name\":\"MSPCManagerCore\",\"Id\":22036,\"CPU\":58.5,\"WorkingSet\":143454208},{\"Name\":\"msedgewebview2\",\"Id\":7312,\"CPU\":58.046875,\"WorkingSet\":335634432},{\"Name\":\"OpenCode\",\"Id\":22224,\"CPU\":55.484375,\"WorkingSet\":67833856}]",
+      "stderr": ""
+    }
+  },
+  "network_control": {
+    "worker_guard": "PROCESS_SOCKET_BLOCK",
+    "downloads_permitted": false,
+    "firewall_modified": false,
+    "note": "Each benchmark worker monkeypatches socket connect/create_connection/getaddrinfo to raise; no network I/O is performed."
+  },
+  "cpu_sampling": {
+    "primary_method": "psutil_process_sampling",
+    "primary_available": false,
+    "fallback_used": "windows_GetProcessTimes_user_and_kernel (per process) + windows_GetSystemTimes (system idle check)",
+    "sampling_interval_seconds": 1.0,
+    "tokenizer_isolated_cpu": "NOT_AVAILABLE"
+  },
+  "memory": {
+    "process_rss": "windows_GetProcessMemoryInfo_WorkingSetSize_and_PeakWorkingSetSize",
+    "tokenizer_isolated_memory": "NOT_AVAILABLE"
+  },
+  "timer": {
+    "perf_counter": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    }
+  },
+  "packages": {
+    "rtf": {
+      "returncode": 0,
+      "stderr": "",
+      "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+      "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "version_attr": "0.2.2-rc1",
+      "dist_name": "relational-token-framework",
+      "dist_version": "0.2.2rc1",
+      "direct_url": {
+        "archive_info": {
+          "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "hashes": {
+            "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+          }
+        },
+        "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+      },
+      "pip_freeze": [
+        "relational-token-framework @ file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl#sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+      ],
+      "pip_freeze_returncode": 0,
+      "psutil_available": false
+    },
+    "nrtf": {
+      "returncode": 0,
+      "stderr": "",
+      "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+      "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+      "version_attr": "0.1.0",
+      "dist_name": "nrtf-aww-cleanroom-prototype",
+      "dist_version": "0.1.0",
+      "direct_url": {
+        "archive_info": {
+          "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "hashes": {
+            "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+          }
+        },
+        "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+      },
+      "pip_freeze": [
+        "nrtf-aww-cleanroom-prototype @ file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl#sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+      ],
+      "pip_freeze_returncode": 0,
+      "psutil_available": false
+    }
+  },
+  "expected_wheels": {
+    "rtf": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+    },
+    "nrtf": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001\\dist\\nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+      "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "01_extern_libm",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\interop\\01_extern_libm\\main.goose"
+  ],
+  "rc": 0,
+  "seconds": 0.04006505012512207,
+  "stdout": "3.5,9.0\n",
+  "stderr": ""
+}

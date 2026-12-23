@@ -1,0 +1,11 @@
+{
+  "case_id": "B04_huge_repeat_100k",
+  "category": "B-04",
+  "op": "encode_decode",
+  "input": {
+    "kind": "repeat_char",
+    "char": "a",
+    "count": 100000
+  },
+  "note": ""
+}

@@ -1,0 +1,50 @@
+{
+  "condition": "COND-RA-001",
+  "result": "CLOSED",
+  "summary": "A-07 canonical report validation tightened to require canonical C-R3.9 analyze_run result fields and fail closed on missing/malformed canonical shapes/flags; minimal legacy non-canonical dict rejected.",
+  "evidence": [
+    "run_002_impl/run002_report.py",
+    "tests/test_c_r3_8.py",
+    "tests/test_c_r3_9_route_a.py",
+    "SOURCE_CHANGE_TRACEABILITY.json",
+    "COND_RA_001_A07_REMEDIATION.md"
+  ],
+  "checks": [
+    {
+      "check": "Required canonical field list matches actual analyze_run output contract",
+      "pass": true,
+      "detail": "Required list is exact subset/contract of analyze_run keys: schema,run_id,gates,family,comparisons,descriptive_or_excluded,overall_decision,overall_winner_candidate,overall_winner_declared,limitations,execution_performed,execution_authorized,pilot_authorized,run_002_authorization. analyze_run returns these plus metadata fields; missing=[] on canonical result."
+    },
+    {
+      "check": "Missing canonical fields fail closed",
+      "pass": true,
+      "detail": "build_report raises ValueError listing missing required canonical field(s); test_a07_report_rejects_missing_required_canonical_field passes."
+    },
+    {
+      "check": "Malformed canonical fields fail closed",
+      "pass": true,
+      "detail": "Type/shape checks for comparisons/gates/family/descriptive_or_excluded/limitations/decision_reasons/comparison keys; wrong types/flags/schema/authorization values rejected; tests pass."
+    },
+    {
+      "check": "Valid canonical reports accepted",
+      "pass": true,
+      "detail": "test_regression_valid_input_still_passes builds report from analyze_run result and passes; C-R3.8 report metadata test passes with canonical-shaped input."
+    },
+    {
+      "check": "C-R3.8 test adjustment preserves intended metadata assertions",
+      "pass": true,
+      "detail": "Updated test still asserts execution_performed False, pilot_authorization NOT_GRANTED, run_002_authorization NONE, amendment/protocol owner/Holm status strings, and no-p-values limitation note."
+    },
+    {
+      "check": "No benchmark/statistical behavior change",
+      "pass": true,
+      "detail": "Only run002_report.py changed; run002_stats/analysis/config/runner/drift identical to route-a remediation."
+    },
+    {
+      "check": "No accidental compatibility/authorization bypass",
+      "pass": true,
+      "detail": "Legacy minimal non-canonical dict now rejected; report still enforces execution/pilot/run_002 authorization flags False/NONE and schema value."
+    }
+  ],
+  "residual_note": "A-07 now requires canonical fields; no separate legacy-compat path added. This closes the stated ambiguity."
+}

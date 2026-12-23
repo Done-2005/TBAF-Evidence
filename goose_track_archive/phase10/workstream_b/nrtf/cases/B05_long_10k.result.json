@@ -1,0 +1,45 @@
+{
+  "case_id": "B05_long_10k",
+  "category": "B-05",
+  "op": "encode_decode",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "21a3626e7735604358604e5040390cab978c2b91abd3f9fccd95066dc686bca5",
+  "input_len_bytes": 12000,
+  "input_len_chars": 12000,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 2540,
+  "output_sha256": "33d74438c81db8cd0587952861c53ff4259c7b3c4e7e99338e322c3b6e04e9c8",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 2.614,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": false,
+      "coverage_complete": false,
+      "oov_terms_preview": [
+        "fin"
+      ],
+      "oov_term_count": 1,
+      "expected_decode_preview": "the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds t",
+      "decoded_preview": "the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds t"
+    },
+    "oov": {
+      "oov_term_count": 1,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.011966,
+  "peak_rss_bytes": 26247168,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

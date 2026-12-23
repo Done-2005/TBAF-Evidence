@@ -1,0 +1,1 @@
+{"ok": true, "mode": "warm", "adapter": "nrtf_cleanroom", "workload_id": "nl_all_360", "out": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\raw\\run_001\\warm\\nrtf\\nl_all_360\\block_00.json"}

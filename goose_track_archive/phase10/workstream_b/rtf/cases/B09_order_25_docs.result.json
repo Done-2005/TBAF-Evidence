@@ -1,0 +1,31 @@
+{
+  "case_id": "B09_order_25_docs",
+  "category": "B-09",
+  "op": "ordering",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "3e153ed644f995999290e43b65b5275436bb14e3d14944087417e556b4bfff85",
+  "input_len_bytes": 986,
+  "input_len_chars": 25,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "per_item_output_independent_of_batch_order",
+  "token_count": 686,
+  "output_sha256": "0898e27ad5c0aa8841704893d73efb0eff89aa7e2aa3fa575227ab666238e7e2",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 4.978,
+  "repeat_index": null,
+  "details": {
+    "n_items": 25,
+    "original_equals_reversed": true,
+    "original_equals_shuffled": true
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.354349,
+  "peak_rss_bytes": 28889088,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

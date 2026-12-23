@@ -1,0 +1,45 @@
+{
+  "case_id": "B05_long_100k",
+  "category": "B-05",
+  "op": "encode_decode",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "48e62c702fd9806a1b23fec9aa21326020c5092f8703352ad8ce3a139eeb2022",
+  "input_len_bytes": 105000,
+  "input_len_chars": 105000,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 21391,
+  "output_sha256": "b91aa48ceb653782eb5e58b5f100d326ea1ab34af31a071acd5d20b68fa5b144",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 21.578,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": false,
+      "coverage_complete": false,
+      "oov_terms_preview": [
+        "be"
+      ],
+      "oov_term_count": 1,
+      "expected_decode_preview": "the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child ",
+      "decoded_preview": "the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child "
+    },
+    "oov": {
+      "oov_term_count": 1,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.030913,
+  "peak_rss_bytes": 28078080,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "B08_double_decode_stable",
+  "category": "B-08",
+  "op": "double_decode",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "8704c56d489016f15546358847e5cca72ce05e2b731844b7964ccfee4c1181de",
+  "input_len_bytes": 47,
+  "input_len_chars": 47,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "decode_stable",
+  "token_count": 12,
+  "output_sha256": "14254605e05d00f61798bc32dfc2ec4db8b9f429271b89e2e9ef7479a98a1ee3",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.198,
+  "repeat_index": null,
+  "details": {
+    "decode_equal": true
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.010907,
+  "peak_rss_bytes": 26013696,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

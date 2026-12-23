@@ -1,0 +1,23 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "future_bounded_live_backend_integration_smoke_test_may_be_considered": "YES_WITH_CONDITIONS",
+  "not_authorization": true,
+  "conditions": [
+    "Run a separately authorized bounded live backend integration/smoke test only (no calibration/QW/pilot/RUN_002).",
+    "Implement/inject real Windows collector handlers behind responder for disk/process/GPU (or explicit unavailable) and validate real JSONL subprocess lifecycle/orphan cleanup/timeouts on Windows.",
+    "Validate no stuck-thread/resource leak behavior under blocked real collectors; confirm OS-process termination semantics.",
+    "Measure real startup/IPC/serialization/shutdown/restart overhead and CAL-005/CAL-007 in later explicitly authorized calibration (not claimed now).",
+    "Keep OD-05 unset and all default-deny gates unchanged."
+  ],
+  "external_blockers": [
+    "BLK-LIVE-CAL-CAPTURE",
+    "BLK-LIVE-QW-CAPTURE",
+    "BLK-OD05",
+    "BLK-RUNTIME-HASHES",
+    "BLK-CORPUS-LICENSE-MANIFEST",
+    "BLK-PILOT-BUDGET",
+    "BLK-FINAL-PRELAUNCH-BINDINGS",
+    "BLK-PILOT-AUTH (NOT_GRANTED)",
+    "BLK-RUN002-AUTH (NONE)"
+  ]
+}

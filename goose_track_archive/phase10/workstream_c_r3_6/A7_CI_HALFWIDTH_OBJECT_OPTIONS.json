@@ -1,0 +1,267 @@
+{
+  "schema_version": "c_r3_6.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6",
+  "scope": "DOCUMENTARY_STATIC_ONLY",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "source_refs": {
+    "C_R3_5_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/C_R3_5_MANIFEST.sha256",
+      "sha256": "fc444d9c1ffaabc01105afbcd21bd4490588ec448d5fc32e9bfa355ef9a3fba9",
+      "bytes": 804
+    },
+    "C_R3_5_SOURCE_REFS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/_SOURCE_REFS.json",
+      "sha256": "87c573c18a8c6d17ad7c393a20d0256b0b2c6d9298d63e41a8ebbd19a79349f2",
+      "bytes": 5725
+    },
+    "C_R3_5_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/C_R3_5_PROTOCOL_CLARIFICATION_REPORT.md",
+      "sha256": "fbb328a8cd8fb83e61528bbaeadc0cc2caf113c2f16692816eee68e4238f3940",
+      "bytes": 10010
+    },
+    "C_R3_5_AMB001": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/AMB_001_HOLM_CLARIFICATION_OPTIONS.json",
+      "sha256": "f8e74ba263c8a580c0f84b92f00c5c7e952b2b1b80be289f18c0f57209351467",
+      "bytes": 18620
+    },
+    "C_R3_5_AMB002": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/AMB_002_CV_CLARIFICATION_OPTIONS.json",
+      "sha256": "6f4db3bac724bd0193940dc9f0e6c2c5e58019d37eb7c9cb90fe79ac1384c1b2",
+      "bytes": 15177
+    },
+    "C_R3_5_IMPACT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/PROTOCOL_CHANGE_IMPACT_MATRIX.json",
+      "sha256": "3b9fb364aa1acf219595a7632edbb6134dbb4ee0f45dbd3c46f3591a49caa3d3",
+      "bytes": 13960
+    },
+    "C_R3_5_AUTH": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/AUTHORIZATION_READINESS_ASSESSMENT.json",
+      "sha256": "157f063e2c8b1e35664b7b086fca89c271ee2bab74b53d5968704aaf66409bf2",
+      "bytes": 12666
+    },
+    "C_R3_5_BLOCKERS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/OUTSTANDING_BLOCKER_REGISTER.json",
+      "sha256": "55da5141527ea63972c5954ca917d38d0607f66e68d2462eee61c7650de094d7",
+      "bytes": 10514
+    },
+    "C_R3_5_IR_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+      "sha256": "a518d481a497acfbb2e255b7e1119e3cf34f912b3064531283bc7f92af671fda",
+      "bytes": 5152
+    },
+    "C_R3_5_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/FINDINGS.json",
+      "sha256": "54c38ca111dabea21f6a1889f25213cd4e0ec17a2892632b3d2fa37c5a922d0b",
+      "bytes": 6349
+    },
+    "C_R3_5_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/REVIEW_VERDICT.json",
+      "sha256": "470e6adf3100dc64b37213f633440afde5f63a4156ce5ed916704d301f2d3edf",
+      "bytes": 915
+    },
+    "C_R3_5_IR_MANIFEST_VERIFICATION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/MANIFEST_VERIFICATION.json",
+      "sha256": "223a1c81c923081eefd4016bc4b059947d914bf78d3a9536a689f87aed8c6b44",
+      "bytes": 3150
+    },
+    "C_R3_5_IR_SOURCE_TRACE": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/SOURCE_TRACEABILITY_ASSESSMENT.json",
+      "sha256": "6f09af80a2c55dbd17c1ea5fc31b86dedfc37fa3d09c29d7a93c652716b3ea1d",
+      "bytes": 10932
+    },
+    "C_R3_5_IR_AMB001": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/AMB_001_HOLM_REVIEW.json",
+      "sha256": "74accadf5a093c7b9db09876016a09bd47832d427851cb672e33f1eb4ad0a59c",
+      "bytes": 5092
+    },
+    "C_R3_5_IR_AMB002": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/AMB_002_CV_REVIEW.json",
+      "sha256": "63972be8059201def3cc327314c3c2f57253c868ce6ac75811f7b8e0ef92b703",
+      "bytes": 3782
+    },
+    "C_R3_5_IR_IMPACT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/PROTOCOL_IMPACT_REVIEW.json",
+      "sha256": "e9db1e3354a4a86b1764eaf73c7d247e121eb45b098f1d9333b5886be1137d18",
+      "bytes": 1641
+    },
+    "C_R3_5_IR_AUTH": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/AUTHORIZATION_READINESS_REVIEW.json",
+      "sha256": "4f9da7356bf46b9bfd1c2e2d5855bec5959669f86521cf7a3ddd855c45b7a381",
+      "bytes": 2427
+    },
+    "C_R3_5_IR_REVIEW_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "52747db4215d5f4410907f4f009f78c5ca81fe78a9e9262355fbd5bd9d0530fd",
+      "bytes": 937
+    },
+    "STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "bytes": 22494
+    },
+    "AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "bytes": 73072
+    },
+    "TRACEABILITY": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3",
+      "bytes": 22971
+    },
+    "C_R3_4_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "bytes": 12044
+    },
+    "C_R3_4_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+      "sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+      "bytes": 2749
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "bytes": 12622
+    },
+    "C_R3_4_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/FINDINGS.json",
+      "sha256": "55e06c6465da72e3c7da3e2ee8657d11ab548ac8443f63edefbb0d6daa7891d6",
+      "bytes": 5544
+    },
+    "C_R3_4_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b61ed6d01ee8b9d3167e753183e2bbe8f8472aca34103b10b4bd9faa705c8365",
+      "bytes": 1160
+    },
+    "RUN002_ANALYSIS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "bytes": 28819
+    },
+    "RUN002_STATS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    "RUN002_CONFIG": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "bytes": 8314
+    },
+    "RUN002_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "bytes": 830
+    },
+    "BENCHMARK_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/BENCHMARK_PLAN_LOCK.json",
+      "sha256": "11f380ec777a258f00bc624dbbbb09b16a5a7ecca076bb85942cdc0012927d17",
+      "bytes": 17623
+    }
+  },
+  "schema": "phase10.c_r3_6.a7_ci_halfwidth_object_options.v1",
+  "finding": "C-R3.5-IR-F-001",
+  "status": "UNRESOLVED_PENDING_FORMAL_PROTOCOL_OWNER_DECISION",
+  "frozen_wording": {
+    "source": "STATISTICAL_DESIGN_REVISION.md #7 (A7/AC-07a-R)",
+    "text": "CI95_halfwidth(block-level median) / block-level median <= 0.10 AND block-level CV <= 0.10. Each key directly comparable warm cell-metric is PASS only if its own block-level 95% CI half-width <= 10% of its block-level median AND its block-level CV <= 10%.",
+    "also": "AC-07i winner consumes only per-metric PASS classifications and only for warm winner-eligible metrics."
+  },
+  "observed_c_r3_4_implementation": {
+    "source": "run002_analysis.py / run002_stats.py",
+    "behavior": "For per-metric PASS, C-R3.4 uses ci_halfwidth_pct from paired_bootstrap_ratio_ci (bootstrap over paired block-level medians ratio: ratio_hat = exp(median(log(rtf/nrtf))); CI halfwidth = ((hi-lo)/2)/point*100). It also stores paired-ratio ci_halfwidth_pct in results. CV is computed separately over per-tokenizer-side block-level medians (pooled across schedules, max side) per C-R3.4 choice.",
+    "implication": "Implementation applies half-width gate to paired-ratio CI object, not to a per-tokenizer block-level median CI object."
+  },
+  "ambiguity": "A7 names \"block-level median\" as the CI object/denominator but does not explicitly bind that to the paired ratio estimand used by A5/A10, nor specify per-tokenizer-side vs paired-ratio object, per-schedule vs pooled, or aggregation when both tokenizer sides exist.",
+  "candidate_objects": [
+    {
+      "object_id": "OBJ-A7-1",
+      "name": "Per-tokenizer-side block-level median CI (separately for RTF and NRTF)",
+      "mathematical_interpretation": "For each schedule/cell/metric and tokenizer side t, let m_{t,i} be block-level median of measured warm units in block i. Estimate median_t = median(m_{t,1}..m_{t,B}) (or mean-of-medians as specified). Bootstrap resamples blocks (within side) to produce CI95 for median_t; halfwidth_pct = ((CI_hi-CI_lo)/2)/median_t*100.",
+      "input_observations": "Per-block medians per tokenizer side (not cross-tokenizer ratio).",
+      "pairing_structure": "No RTF-NRTF pairing required for this object; pairing remains relevant for A10 ratio gate.",
+      "resampling_unit": "Block (or matched pair resampled but statistic computed per side) - must be specified.",
+      "bootstrap_procedure": "Percentile bootstrap over block medians per side (not frozen by A5; A5 freezes paired-ratio bootstrap).",
+      "ci_construction": "Percentile CI of side median statistic.",
+      "halfwidth_calc": "((hi-lo)/2)/point * 100",
+      "denominator_for_10pct": "point estimate of side block-level median.",
+      "zero_near_zero_denominator": "If median_t == 0 => undefined/fail-closed; near-zero requires guard (not frozen).",
+      "schedule_implications": "Could be computed per schedule and/or pooled; A7 not explicit.",
+      "satisfies_c_r3_4": "NO. C-R3.4 does not compute per-side block-level median CI halfwidth.",
+      "notes": "Closest literal reading of \"CI95_halfwidth(block-level median) / block-level median\" but disconnected from A10 paired-ratio decision object."
+    },
+    {
+      "object_id": "OBJ-A7-2",
+      "name": "Paired ratio-of-block-level-medians CI (A5/A10 estimand)",
+      "mathematical_interpretation": "For matched pair p, d_p = log(m_{RTF,p}/m_{NRTF,p}); ratio_hat = exp(median(d_p)). Bootstrap resamples matched pairs jointly; CI95 over ratio_hat. halfwidth_pct = ((CI_hi-CI_lo)/2)/ratio_hat*100.",
+      "input_observations": "Matched per-block medians from RTF and NRTF (paired).",
+      "pairing_structure": "Matched AB/BA pair structure required (A5/A6).",
+      "resampling_unit": "Matched pair jointly (frozen by A5).",
+      "bootstrap_procedure": "Percentile bootstrap, 10000 resamples, seed 20261205, 95% CI (frozen by A5).",
+      "ci_construction": "Percentile CI of paired ratio statistic.",
+      "halfwidth_calc": "((hi-lo)/2)/point * 100",
+      "denominator_for_10pct": "ratio_hat (paired ratio point estimate).",
+      "zero_near_zero_denominator": "ratio_hat <=0 invalid/fail-closed; also m_{NRTF,p}<=0 invalid.",
+      "schedule_implications": "Can be computed per schedule (A6.2/A10) and/or pooled; C-R3.4 computes per-schedule and pooled descriptive.",
+      "satisfies_c_r3_4": "YES for current implementation shape (uses paired ratio CI halfwidth).",
+      "notes": "Matches A5/A10 estimand and existing code, but literal A7 text says \"block-level median\" not \"paired ratio\"."
+    },
+    {
+      "object_id": "OBJ-A7-3",
+      "name": "Median of paired ratios (per-pair ratio distribution) CI",
+      "mathematical_interpretation": "For each pair p compute r_p = m_{RTF,p}/m_{NRTF,p} (or favorable ratio). Estimate median(r_p). Bootstrap resample pairs to get CI95 for median(r_p); halfwidth_pct relative to median(r_p).",
+      "input_observations": "Per-pair ratios.",
+      "pairing_structure": "Matched pairs required.",
+      "resampling_unit": "Matched pair.",
+      "bootstrap_procedure": "Percentile bootstrap over pair ratios (not identical formula to A5 log-median-ratio but related).",
+      "ci_construction": "Percentile CI of median pair ratio.",
+      "halfwidth_calc": "((hi-lo)/2)/point * 100",
+      "denominator_for_10pct": "median pair ratio point estimate.",
+      "zero_near_zero_denominator": "median ratio <=0 invalid/fail-closed.",
+      "schedule_implications": "Per schedule possible.",
+      "satisfies_c_r3_4": "NO (different statistic from exp(median(log ratio))).",
+      "notes": "Not explicitly supported by A5 text; would change estimand."
+    }
+  ],
+  "options": [
+    {
+      "option_id": "A7-CI-A",
+      "label": "PROPOSED_NOT_APPROVED: Use per-tokenizer-side block-level median CI halfwidth (literal A7) per schedule, both sides pass",
+      "summary": "Compute CI95 halfwidth for block-level median per tokenizer side (RTF and NRTF), per schedule, using a specified bootstrap; require <=10% for both sides in both schedules.",
+      "approval_required": true,
+      "protocol_change": "Clarification/possible amendment depending on bootstrap details; diverges from C-R3.4 implementation.",
+      "implementation_impact": "C-R3.4 would require revision (new per-side median CI computation/reporting/gate).",
+      "risks": [
+        "Adds second CI object beside A10 paired-ratio CI; may be redundant/conflicting.",
+        "A5 bootstrap is frozen for paired ratio, not side median."
+      ]
+    },
+    {
+      "option_id": "A7-CI-B",
+      "label": "PROPOSED_NOT_APPROVED: Treat A7 CI halfwidth as the paired-ratio CI halfwidth (A5/A10 estimand) per schedule",
+      "summary": "Interpret \"block-level median\" context as block-level paired median ratio CI (current C-R3.4 object) and keep denominator/halfwidth as ratio_hat CI halfwidth percent.",
+      "approval_required": true,
+      "protocol_change": "Clarification of wording; aligns with existing implementation but not literal side-median text.",
+      "implementation_impact": "Minimal for C-R3.4 object choice; may need reporting/wording alignment.",
+      "risks": [
+        "Not literal to \"block-level median\" object; owner may reject."
+      ]
+    },
+    {
+      "option_id": "A7-CI-C",
+      "label": "PROPOSED_NOT_APPROVED: Require both (per-side block-level median CI halfwidth AND paired-ratio CI halfwidth) constraints",
+      "summary": "Conservative conjunction: both side-median stability and paired-ratio precision must pass.",
+      "approval_required": true,
+      "protocol_change": "Likely amendment/additional gate.",
+      "implementation_impact": "Requires new side-median CI calculations plus existing ratio CI.",
+      "risks": [
+        "Stricter; may block otherwise valid runs; more complex."
+      ]
+    }
+  ],
+  "recommendation": "NONE (neutral presentation per C-R3.5-IR-F-003).",
+  "required_owner_decision": "Protocol owner must clarify which CI object A7/AC-07a-R applies to, its bootstrap/resampling/denominator rules, and per-side/per-schedule aggregation."
+}

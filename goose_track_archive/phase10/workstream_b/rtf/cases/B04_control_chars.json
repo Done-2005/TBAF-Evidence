@@ -1,0 +1,11 @@
+{
+  "case_id": "B04_control_chars",
+  "category": "B-04",
+  "op": "encode_decode",
+  "input": {
+    "kind": "control_chars",
+    "start": 0,
+    "end": 32
+  },
+  "note": ""
+}

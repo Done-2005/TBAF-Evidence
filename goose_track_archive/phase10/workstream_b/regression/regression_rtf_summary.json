@@ -1,0 +1,116 @@
+{
+  "adapter": "rtf",
+  "experiment_id": "S1-P10B-RTF-001",
+  "ok": true,
+  "command": {
+    "argv": [
+      "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools\\cycle2\\suite1_cycle2.py",
+      "--adapter",
+      "rtf_frozen_canonical",
+      "--corpus",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+      "--out",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\suite1_rtf_phase10b.json",
+      "--workdir",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\work_rtf",
+      "--expected-dist",
+      "relational-token-framework",
+      "--expected-wheel-sha",
+      "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "--experiment-id",
+      "S1-P10B-RTF-001"
+    ],
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "timeout_seconds": 300,
+    "returncode": 0,
+    "elapsed_seconds": 2.0128,
+    "stdout_tail": "{\"ok\": true, \"out\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase10\\\\workstream_b\\\\regression\\\\suite1_rtf_phase10b.json\", \"summary\": {\"total\": 58, \"passed\": 58, \"failed\": 0, \"skipped\": 0}}\n",
+    "stderr_tail": "",
+    "timed_out": false
+  },
+  "summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "by_group": {
+    "functional": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unicode": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "reliability": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "robustness": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "baseline_summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline_experiment_id": "S1-C2-RTF-002",
+  "provenance": {
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "sys_path_first6": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools\\cycle2",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312",
+      "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1"
+    ],
+    "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+    "module_version_attr": "0.2.2-rc1",
+    "dist_version": "0.2.2rc1",
+    "dist_name": "relational-token-framework",
+    "dist_version_meta": "0.2.2rc1",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "hashes": {
+          "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+    },
+    "site_packages": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages",
+    "in_site_packages": true,
+    "forbidden_hits": [],
+    "wheel_path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+    "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+    "wheel_sha256_ok": true,
+    "ok": true
+  },
+  "meta": {
+    "adapter": "rtf_frozen_canonical",
+    "package": "relational-token-framework",
+    "version": "0.2.2-rc1",
+    "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+    "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+    "experiment_id": "S1-P10B-RTF-001"
+  },
+  "per_case_deltas": [],
+  "result_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\suite1_rtf_phase10b.json",
+  "result_sha256": "484b59d7559557d68a9aabd07b5e8f05feb4149faf3d9aa5a6e822a6eee36f33",
+  "matches_baseline_58_58": true
+}

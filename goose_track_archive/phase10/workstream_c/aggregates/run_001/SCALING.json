@@ -1,0 +1,223 @@
+{
+  "schema": "phase10.workstream_c.scaling.v1",
+  "run_id": "run_001",
+  "note": "Synthetic repeated-sentence scaling; NOT natural-language performance.",
+  "tiers": {
+    "64": {
+      "workload_id": "scaling_64",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 4429118.77394636,
+          "encode_chars_per_s_ci95": [
+            3916167.6646706588,
+            4848484.848484849
+          ],
+          "encode_latency_ms_median": 0.014450000000000001,
+          "decode_ms_median": 0.016399999999999998,
+          "encode_cv_pct": 37.018622633683506,
+          "n_reps": 30
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 595728.4911370515,
+          "encode_chars_per_s_ci95": [
+            365252.33799380704,
+            667484.4917738974
+          ],
+          "encode_latency_ms_median": 0.10765,
+          "decode_ms_median": 0.0060999999999999995,
+          "encode_cv_pct": 78.18189411428749,
+          "n_reps": 30
+        }
+      }
+    },
+    "256": {
+      "workload_id": "scaling_256",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 9575747.406102302,
+          "encode_chars_per_s_ci95": [
+            8291823.899371069,
+            11203554.73837432
+          ],
+          "encode_latency_ms_median": 0.026750000000000003,
+          "decode_ms_median": 0.027549999999999998,
+          "encode_cv_pct": 40.58449388064389,
+          "n_reps": 30
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 597379.66841717,
+          "encode_chars_per_s_ci95": [
+            454506.15682932554,
+            710580.6071323312
+          ],
+          "encode_latency_ms_median": 0.42855,
+          "decode_ms_median": 0.02885,
+          "encode_cv_pct": 45.282985002937465,
+          "n_reps": 30
+        }
+      }
+    },
+    "1024": {
+      "workload_id": "scaling_1024",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 18946215.357651442,
+          "encode_chars_per_s_ci95": [
+            16827972.027972028,
+            20963205.095968485
+          ],
+          "encode_latency_ms_median": 0.05405,
+          "decode_ms_median": 0.0635,
+          "encode_cv_pct": 77.85449826936689,
+          "n_reps": 30
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 1751458.718153397,
+          "encode_chars_per_s_ci95": [
+            1396533.1778411814,
+            1828919.0785889188
+          ],
+          "encode_latency_ms_median": 0.5847,
+          "decode_ms_median": 0.04505,
+          "encode_cv_pct": 65.45505392275221,
+          "n_reps": 30
+        }
+      }
+    },
+    "4096": {
+      "workload_id": "scaling_4096",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 25334735.37164407,
+          "encode_chars_per_s_ci95": [
+            14830830.902911251,
+            32507956.984099887
+          ],
+          "encode_latency_ms_median": 0.1617,
+          "decode_ms_median": 0.2742,
+          "encode_cv_pct": 94.98497103353996,
+          "n_reps": 30
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 930529.4045743005,
+          "encode_chars_per_s_ci95": [
+            691412.2662089218,
+            1529198.701020692
+          ],
+          "encode_latency_ms_median": 4.40455,
+          "decode_ms_median": 0.3277,
+          "encode_cv_pct": 60.03744559321162,
+          "n_reps": 30
+        }
+      }
+    },
+    "16384": {
+      "workload_id": "scaling_16384",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 33227449.85057015,
+          "encode_chars_per_s_ci95": [
+            23015724.379821926,
+            40966919.15336619
+          ],
+          "encode_latency_ms_median": 0.4931,
+          "decode_ms_median": 0.8976500000000001,
+          "encode_cv_pct": 74.17103033024617,
+          "n_reps": 30
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 1663545.4880892253,
+          "encode_chars_per_s_ci95": [
+            1375905.2813676833,
+            1944004.6954740095
+          ],
+          "encode_latency_ms_median": 9.92215,
+          "decode_ms_median": 1.07225,
+          "encode_cv_pct": 33.95124561188619,
+          "n_reps": 30
+        }
+      }
+    },
+    "65536": {
+      "workload_id": "scaling_65536",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 30857201.11967168,
+          "encode_chars_per_s_ci95": [
+            23741155.35496189,
+            36002700.117532656
+          ],
+          "encode_latency_ms_median": 2.12555,
+          "decode_ms_median": 4.1922,
+          "encode_cv_pct": 50.530128130948725,
+          "n_reps": 30
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 1492401.2524680127,
+          "encode_chars_per_s_ci95": [
+            1242341.2691981709,
+            1568745.1933530802
+          ],
+          "encode_latency_ms_median": 43.91735,
+          "decode_ms_median": 4.62355,
+          "encode_cv_pct": 33.093654504458144,
+          "n_reps": 30
+        }
+      }
+    },
+    "262144": {
+      "workload_id": "scaling_262144",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 38863844.88908031,
+          "encode_chars_per_s_ci95": [
+            27803495.996883728,
+            41582028.62778975
+          ],
+          "encode_latency_ms_median": 6.7452,
+          "decode_ms_median": 12.343150000000001,
+          "encode_cv_pct": 27.18832784984313,
+          "n_reps": 10
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 2070633.1822909224,
+          "encode_chars_per_s_ci95": [
+            1503129.8417942037,
+            2379115.106925903
+          ],
+          "encode_latency_ms_median": 126.765,
+          "decode_ms_median": 13.2081,
+          "encode_cv_pct": 37.92685412736022,
+          "n_reps": 10
+        }
+      }
+    },
+    "1048576": {
+      "workload_id": "scaling_1048576",
+      "by_tokenizer": {
+        "nrtf": {
+          "encode_chars_per_s_median": 20118847.328037914,
+          "encode_chars_per_s_ci95": [
+            14247324.319513682,
+            26448268.81701445
+          ],
+          "encode_latency_ms_median": 52.1417,
+          "decode_ms_median": 79.1322,
+          "encode_cv_pct": 45.76370699708086,
+          "n_reps": 10
+        },
+        "rtf": {
+          "encode_chars_per_s_median": 568169.5635848092,
+          "encode_chars_per_s_ci95": [
+            543408.3797198988,
+            730760.5087034691
+          ],
+          "encode_latency_ms_median": 1845.57945,
+          "decode_ms_median": 179.80295,
+          "encode_cv_pct": 15.574997433454064,
+          "n_reps": 10
+        }
+      }
+    }
+  }
+}

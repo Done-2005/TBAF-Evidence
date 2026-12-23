@@ -1,0 +1,37 @@
+{
+  "artifact_class": "synthetic_test_results",
+  "execution_performed": "SYNTHETIC_TESTS_ONLY",
+  "live_measurements_or_benchmark_execution": false,
+  "commands": [
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py",
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py"
+  ],
+  "results": {
+    "new_monitoring_calibration_tests": {
+      "passed": 12,
+      "failed": 0,
+      "errors": 0
+    },
+    "combined_regression_selected_run002_impl_suites": {
+      "passed": 92,
+      "failed": 0,
+      "errors": 0,
+      "duration_s_reported": 11.09
+    }
+  },
+  "coverage_cases": [
+    "normal sample + evaluator compatibility",
+    "delayed sample reset",
+    "missing sample reset",
+    "unavailable metric not coerced to zero",
+    "collector error preserved",
+    "threshold breach sustained counter behavior",
+    "calibration pass/fail and aggregate rules",
+    "cross-check formula",
+    "default-deny live capture guard",
+    "manifest/JSONL output",
+    "quiet-window invalidation/reset classification",
+    "process snapshot limitation field"
+  ],
+  "notes": "No live calibration/quiet-window capture/benchmark execution performed. Existing run002_drift.py semantics unchanged."
+}

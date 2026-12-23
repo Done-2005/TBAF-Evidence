@@ -1,0 +1,30 @@
+{
+  "schema": "phase10.c_r3_6_hash_reconciliation.raw_byte_hash_results.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "scope": "READ_ONLY_HASH_AUDIT",
+  "files": {
+    "C_R3_6_MANIFEST_SHA256": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/C_R3_6_MANIFEST.sha256",
+      "raw_byte_sha256": "c324c9ec1a4cdb6fa79dccdf6ab55de26e1e97955f5ca8c4432f657fd8100783",
+      "bytes": 1105,
+      "matches_pair_a": false,
+      "matches_pair_b": true
+    },
+    "C_R3_6_SOURCE_REFS_JSON": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/_SOURCE_REFS.json",
+      "raw_byte_sha256": "b1c4b296de8311c3deb436deb2b09f2dfb3e8aa50ec9746bdb9ac064cf019a62",
+      "bytes": 7898,
+      "matches_pair_a": false,
+      "matches_pair_b": true
+    }
+  },
+  "pair_a_reported": {
+    "manifest": "7c0f5d2c8c0a4e3b8d8f2f0f9f2a1b3c4d5e6f708192a3b4c5d6e7f8091a2b3c",
+    "source_refs": "0b1b4f5a0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d"
+  },
+  "pair_b_reported": {
+    "manifest": "c324c9ec1a4cdb6fa79dccdf6ab55de26e1e97955f5ca8c4432f657fd8100783",
+    "source_refs": "b1c4b296de8311c3deb436deb2b09f2dfb3e8aa50ec9746bdb9ac064cf019a62"
+  },
+  "conclusion": "Actual raw bytes match Pair B for both files. Pair A matches neither file."
+}

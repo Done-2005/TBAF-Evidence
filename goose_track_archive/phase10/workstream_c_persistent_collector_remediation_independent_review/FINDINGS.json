@@ -1,0 +1,64 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "date": "2026-12-10",
+  "overall_verdict": "INDEPENDENT_REVIEW_ACCEPTED_WITH_CONDITIONS",
+  "remediation_manifest_sha256": "63d4bc3e1b1821e709349aca639f6c3bf0337317ef2908d19844951276b6ff92",
+  "classifications": {
+    "F-001": "PARTIALLY_CLOSED",
+    "F-002": "PARTIALLY_CLOSED",
+    "F-003": "PARTIALLY_CLOSED",
+    "F-004": "PARTIALLY_CLOSED",
+    "F-005": "PARTIALLY_CLOSED"
+  },
+  "confirmed_defects": [
+    {
+      "id": "D-001",
+      "severity": "MATERIAL",
+      "finding": "F-003/F-004",
+      "title": "Coordinator process snapshot collection remains synchronous on due 1s tick",
+      "evidence": [
+        "run002_collector_coordinator.py calls process_worker.collect_snapshot() directly when due; AsyncProcessSnapshotCache exists but is unused."
+      ],
+      "impact": "A slow/hung process snapshot can block the 1s scheduler on 30s cadence ticks, violating the non-blocking/timeout intent."
+    },
+    {
+      "id": "D-002",
+      "severity": "MATERIAL",
+      "finding": "F-002",
+      "title": "Persistent Windows backend is wiring/placeholder only, no real responder implementation",
+      "evidence": [
+        "run002_persistent_windows_backend.py builds session requests and placeholder command; no real collector script/endpoints implemented; no real process started."
+      ],
+      "impact": "Cannot be treated as completed live integration; real Windows behavior/overhead unproven."
+    }
+  ],
+  "conditions_blocking_future_live_smoke_test_decision": [
+    "D-001 process snapshot path must be non-blocking/bounded.",
+    "D-002 real backend responder and real Windows process validation required under separate authorization.",
+    "Prove orphan/timeout cleanup on real Windows subprocesses.",
+    "Measure real lifecycle overheads and CAL-005/CAL-007 under authorized live smoke/calibration.",
+    "Harden AsyncLatestResultWorker failure/restart semantics and clarify max_collector_duration_s age-bound naming."
+  ],
+  "non_blocking_observations": [
+    "AsyncLatestResultWorker has no restart limit/backoff on repeated collect failures; can loop emitting errors.",
+    "max_collector_duration_s is an age/freshness bound, not a worker-call timeout; name can mislead.",
+    "Session backoff uses time.sleep (small in fake mode).",
+    "Cached disk/gpu per_collector_overhead duration_ms uses 0.0 for cache lookup path while marked measured/source=latest_cache_nonblocking."
+  ],
+  "synthetic_claims_independently_verified": [
+    "Remediation manifest SHA-256/entry count verified (11 entries, bad_count=0).",
+    "Prior review/optimization/controlling lock hashes verified unchanged.",
+    "Reported 9 remediation + 122 combined selected tests reproduced (122 passed, 0 failed).",
+    "Session framing ignores unrelated IDs; malformed JSON/child exit/read timeout/stop timeout handled in synthetic tests.",
+    "Blocked background disk collector did not stall 1s scheduler output in synthetic test; stale cache not returned as fresh OK.",
+    "CPU/memory callable durations measured via perf_now (non-zero in test).",
+    "run002_drift.py unchanged (hash observed) and evaluator compatibility tests pass."
+  ],
+  "live_claims_not_established": [
+    "Real persistent Windows disk/process/GPU backend works.",
+    "Real child process/session has no orphan/thread leaks under hangs/timeouts.",
+    "CAL-005/CAL-007 overhead/latency compliance.",
+    "Live smoke/calibration/quiet-window readiness or execution.",
+    "Any authorization for live capture, pilot, RUN_002, training, or inference."
+  ]
+}

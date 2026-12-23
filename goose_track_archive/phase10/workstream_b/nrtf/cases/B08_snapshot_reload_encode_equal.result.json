@@ -1,0 +1,31 @@
+{
+  "case_id": "B08_snapshot_reload_encode_equal",
+  "category": "B-08",
+  "op": "snapshot",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "056187627cd6b13423fc0b551427d5ba368e08c5f62a03385812dfebdfadc542",
+  "input_len_bytes": 22,
+  "input_len_chars": 22,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "snapshot_save_load_encode_equal",
+  "token_count": 6,
+  "output_sha256": "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 2.787,
+  "repeat_index": null,
+  "details": {
+    "reload_encode_equal": true,
+    "vocab_hash_equal": true,
+    "snapshot_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.013914,
+  "peak_rss_bytes": 25960448,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

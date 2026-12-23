@@ -1,0 +1,230 @@
+{
+  "lock_id": "C_R3_PLAN_LOCK_V1",
+  "schema": "phase10.c_r3.plan_lock.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "status": "FROZEN_PENDING_INDEPENDENT_REVIEW",
+  "execution_authorized": false,
+  "run_002_authorized": false,
+  "scope": "C-R3 plan-lock closure/preparation (documentary). Freezes decisions/bindings/provenance requirements; does not authorize benchmark/pilot/run_002.",
+  "accepted_amendment_identity": {
+    "c_r2_2_author_verdict": "C_R2_2_READY_FOR_INDEPENDENT_REVIEW",
+    "c_r2_2_independent_review_verdict": "C_R2_2_ACCEPTED_WITH_CONDITIONS",
+    "c_r2_2_review_verdict_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+    "c_r2_2_review_verdict_sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9",
+    "amendment_conditions_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+    "amendment_conditions_file_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "amendment_conditions_binding_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS_BINDING.json",
+    "amendment_conditions_binding_sha256": "c711b829c8d73af4cef7a8bfad1effb5623b8db7b993de8c1826421a79747846",
+    "c_r2_2_manifest_sha256_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_MANIFEST.sha256",
+    "c_r2_2_manifest_sha256": "c0a9d6124ac0463c3eb8b551179fdaf0d267c243d33d723a7e6a19ad92e69c5c"
+  },
+  "od05_primary_warm_variant": {
+    "primary_warm_variant_rule": "CELL_CLASS_AND_DRIFT_RULE_V1",
+    "micro_meso_primary": "STEADY_STATE_WARM",
+    "large_primary": "FRESH_PROCESS_WARM",
+    "state_drift_override": "FRESH_PROCESS_WARM (mandatory for the affected cell when STATE_DRIFT is detected under STEADY_STATE_WARM; STEADY_STATE_WARM estimate marked invalid for that cell)",
+    "cold_mode": "COLD_FRESH_PROCESS (descriptive only, not winner-eligible)",
+    "alternate_variants_treatment": "Non-primary warm variant is recorded as SECONDARY_CONTEXT_ONLY when available; never pooled with primary, never used for winner, never substitutes for missing primary except preregistered STATE_DRIFT fallback to FRESH_PROCESS_WARM.",
+    "rationale": "Matches C-R2.2 statistical design section 8 and prior recommended resolution: micro/meso use steady-state after warmup; large cells use fresh-process primary due to allocator/cache/drift exposure; drift fallback preserves validity. Documentary lock decision only; no benchmark executed.",
+    "configuration_identity_fields": {
+      "primary_warm_variant_rule": "CELL_CLASS_AND_DRIFT_RULE_V1",
+      "primary_mode_by_cell_class": {
+        "micro": "STEADY_STATE_WARM",
+        "meso": "STEADY_STATE_WARM",
+        "large": "FRESH_PROCESS_WARM"
+      },
+      "state_drift_fallback": "FRESH_PROCESS_WARM",
+      "probe_interval_n": "REQUIRED_NON_NULL_AT_PLAN_LOCK",
+      "drift_threshold_pct": 10.0,
+      "drift_alpha": 0.05,
+      "r_max": "REQUIRED_NON_NULL_AT_PLAN_LOCK",
+      "wall_time_cap_s": "REQUIRED_NON_NULL_AT_PLAN_LOCK",
+      "warmup_units_min": 5,
+      "min_wall_time_per_unit_ms": 10,
+      "target_wall_time_per_unit_ms": 50
+    },
+    "decision_artifact": "OD05_PRIMARY_WARM_VARIANT_DECISION.md"
+  },
+  "od08_platform_policy": {
+    "supported_benchmark_platform_for_comparative_claims": "Windows x64 only (preregistered run host family used for Phase 10 run_001 lineage), under frozen environment-control gate.",
+    "windows": {
+      "status": "SUPPORTED_CONDITIONAL",
+      "conditions": [
+        "Prelaunch environment gate PASS",
+        "quiet window",
+        "fixed power plan/plugged in",
+        "no updates/AV scan/backup/indexing active",
+        "tool/package/env manifests frozen and verified",
+        "same host-class policy recorded in plan lock"
+      ]
+    },
+    "linux": {
+      "status": "NOT_SUPPORTED_FOR_THIS_RUN",
+      "treatment": "Out of scope for current comparative claim. May be used only in a separately preregistered platform-specific evidence run with its own lock, manifests, env gate, and independent review; results are non-comparable to Windows run_001/C-R2.2 lineage unless a cross-platform protocol is separately designed and accepted."
+    },
+    "macos": {
+      "status": "NOT_SUPPORTED_FOR_THIS_RUN",
+      "treatment": "Out of scope for current comparative claim. Same separate-preregistration rule as Linux."
+    },
+    "cross_platform_direct_comparison": "PROHIBITED",
+    "cross_platform_claim_rule": "No cross-platform performance claim may be made. Windows/Linux/macOS numbers, if ever produced under separate locks, are reported as PLATFORM_SPECIFIC_NON_COMPARABLE unless an explicitly accepted cross-platform normalization protocol is locked before execution.",
+    "required_platform_unavailable": "If the required Windows preregistered host/quiet window is unavailable, the run is BLOCKED (no execution). Missing Linux/macOS does not block the Windows-scoped run; it only limits external validity.",
+    "reporting": {
+      "required_fields": [
+        "os_name",
+        "os_version",
+        "platform",
+        "machine",
+        "cpu_model",
+        "python_version",
+        "package_versions",
+        "host_id_hash_or_label",
+        "platform_scope_label"
+      ],
+      "platform_scope_label_values": [
+        "WINDOWS_X64_SUPPORTED_PRIMARY",
+        "LINUX_NOT_SUPPORTED_THIS_RUN",
+        "MACOS_NOT_SUPPORTED_THIS_RUN",
+        "PLATFORM_SPECIFIC_NON_COMPARABLE"
+      ]
+    },
+    "decision_artifact": "OD08_PLATFORM_POLICY.md"
+  },
+  "warm_variant_lock": {
+    "primary_warm_variant_rule": "CELL_CLASS_AND_DRIFT_RULE_V1",
+    "primary_mode_by_cell_class": {
+      "micro": "STEADY_STATE_WARM",
+      "meso": "STEADY_STATE_WARM",
+      "large": "FRESH_PROCESS_WARM"
+    },
+    "state_drift_fallback": "FRESH_PROCESS_WARM",
+    "probe_interval_n": "REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK",
+    "drift_threshold_pct": 10.0,
+    "drift_alpha": 0.05,
+    "r_max": "REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK",
+    "wall_time_cap_s": "REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK"
+  },
+  "timing_and_budget": {
+    "unit_target_ms": 50,
+    "unit_floor_ms": 10,
+    "min_units_per_block": {
+      "micro_meso": 10,
+      "large": 5
+    },
+    "warm_df_floor": 20,
+    "min_blocks": {
+      "micro_meso": 5,
+      "large": 8
+    },
+    "k_policy": "Preflight-derived per cell: smallest integer K>=1 with median wall time for K identical calls >=50ms; if K==1 and <10ms mark INSTRUMENTATION_FLOOR_RISK; K frozen before run and recomputable from preflight medians.",
+    "k_values": "REQUIRED_FROM_PREFLIGHT_AT_FINAL_PRELAUNCH_LOCK",
+    "unit_budget": "REQUIRED_FROM_PREFLIGHT_AT_FINAL_PRELAUNCH_LOCK",
+    "wall_time_cap_s": "REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK"
+  },
+  "pilot_budget_block": {
+    "status": "PENDING_AUTHORIZED_PILOT_EXECUTION",
+    "cond_02_02": "PENDING_EXECUTION",
+    "pilot_artifact_exists": false,
+    "pilot_artifact": "PILOT_VARIANCE_AND_BUDGET.json",
+    "tau_squared": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "sigma_squared": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "uncertainty_bounds": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "B_by_cell_class": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "cap": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "simulation_seed": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "minimum_blocks": {
+      "micro_meso": 5,
+      "large": 8
+    },
+    "simulation_datasets": 2000,
+    "ci_halfwidth_target_pct": 10,
+    "success_fraction_target": 0.9,
+    "data_dependent_stopping": "PROHIBITED"
+  },
+  "schedule_lock": {
+    "schedules": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "schedule_a_order": "AB",
+    "schedule_b_order": "BA",
+    "seed_A": "REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK",
+    "seed_B": "REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK",
+    "assignment_rule": "Preregistered AB/BA assignment for every pair_id in both schedules; full assignment regenerable from recorded seeds.",
+    "washout_duration_s": "REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK",
+    "independence_criteria": [
+      "disjoint blocks",
+      "disjoint worker processes",
+      "disjoint seeds",
+      "preregistered washout",
+      "no pair_id/process_id reuse across schedules"
+    ],
+    "same_sign_both_schedules_required": true
+  },
+  "instrumentation_lock": {
+    "secondary_instrumentation_enabled": false,
+    "flag_frozen_for_primary_run": true,
+    "instrumentation_validation_artifact": "INSTRUMENTATION_VALIDATION.json",
+    "instrumentation_validation_sha256": "REQUIRED_AT_PRELAUNCH",
+    "no_flag_change_after_lock": true
+  },
+  "statistical_decision_rules": {
+    "winner_family_warm_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "cold_metrics_descriptive_only": [
+      "cold_import_time",
+      "cold_snapshot_load_time"
+    ],
+    "ratio": "ratio_hat = exp(median_p(d_p)); d_p = log(median_RTF,p)-log(median_NRTF,p) (RTF/NRTF)",
+    "favorable_ratio": "throughput: ratio_hat; latency/cold: 1/ratio_hat; favorable_ratio>1 means RTF faster",
+    "mme": "favorable_ratio >= 1.10 (point estimate and CI lower bound)",
+    "ci": "95% percentile bootstrap over pair_ids, 10000 resamples, seed 20261205, joint pair resampling",
+    "per_metric_pass": "CI half-width <=10% of block-level median AND block-level CV <=10% (warm only)",
+    "holm_family": "all directly comparable warm cell-metric comparisons (4 metrics x approved comparable cells); tokenizer-native metrics excluded; alpha=0.05; Holm adjusted-p sequence required",
+    "holm_family_exact_list": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK_WHEN_CORPUS_CELLS_FROZEN",
+    "no_winner_conditions": [
+      "any gate fails",
+      "favorable_ratio CI includes 1.0",
+      "favorable_ratio < 1.10",
+      "same-sign replication fails",
+      "cold/decode/e2e/tokens-per-second used as winner evidence"
+    ]
+  },
+  "provenance_bindings": {
+    "tool_manifest_sha256": "REQUIRED_AT_PRELAUNCH",
+    "corpus_manifest_sha256": "d27004674d902351bfe504528a44526560ac43d2d9f720d31a9a6caabb8d8120",
+    "corpus_manifest_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.sha256",
+    "environment_record_sha256": "REQUIRED_AT_PRELAUNCH",
+    "analysis_manifest_sha256": "REQUIRED_AT_PRELAUNCH",
+    "amendment_conditions_file_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "amendment_conditions_binding_sha256": "c711b829c8d73af4cef7a8bfad1effb5623b8db7b993de8c1826421a79747846",
+    "blk07_provenance_lock_file": "BLK07_PROVENANCE_LOCK.json"
+  },
+  "required_prelaunch_gates": [
+    "pre_launch",
+    "post_run",
+    "pre_analysis",
+    "post_analysis"
+  ],
+  "gate_schema_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json",
+  "blockers_remaining": {
+    "plan_lock_review": "C_R3 independent review required",
+    "execution_blockers": [
+      "BLK-01",
+      "BLK-02",
+      "BLK-03",
+      "BLK-05",
+      "BLK-06 (pending C-R3 review acceptance path)",
+      "COND-02-02 pilot",
+      "execution authorization NONE"
+    ],
+    "lock_finalization_required": [
+      "numeric K/probe_interval_n/R_max/wall_time_cap_s/B/seeds/washout/Holm exact list/instrumentation validation hash/tool+env+analysis manifest hashes from actual authorized prelaunch environment"
+    ]
+  },
+  "change_control": "Any post-lock change to bound artifacts invalidates this lock; create new versioned lock + manifest + independent review. No silent updates."
+}

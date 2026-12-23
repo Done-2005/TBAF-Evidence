@@ -1,0 +1,31 @@
+{
+  "case_id": "B08_idempotence_doc",
+  "category": "B-08",
+  "op": "idempotence",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "82ba0108a5980aca2f6a16a9a7f21844cc82374e4f3b8bd2ba7409bfe388c517",
+  "input_len_bytes": 49,
+  "input_len_chars": 49,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "encode_decode_encode_idempotent",
+  "token_count": 12,
+  "output_sha256": "cea56ad7505a6582d50f626009c89d8214666ceef4520a37d396d63147640007",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.155,
+  "repeat_index": null,
+  "details": {
+    "ids_idempotent": true,
+    "n_ids_first": 12,
+    "n_ids_second": 12
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.03612,
+  "peak_rss_bytes": 26042368,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

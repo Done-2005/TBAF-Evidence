@@ -1,0 +1,29 @@
+{
+  "case_id": "B11_unknown_policy_error",
+  "category": "B-11",
+  "op": "unknown_policy_error",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "4f06a5a972dab70ad661f3c6cf17eee519e28b6c6cfc092d15fae78c57586d69",
+  "input_len_bytes": 24,
+  "input_len_chars": 24,
+  "encode_ok": null,
+  "decode_ok": null,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "error_policy_raises_on_oov",
+  "token_count": null,
+  "output_sha256": null,
+  "exception_type": "TokenizerError",
+  "exception_message_redacted": "unknown token under error policy: 'zzzqqq_unrepresented_term'",
+  "duration_ms": 0.147,
+  "repeat_index": null,
+  "details": {
+    "explicit_exception": true
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.098536,
+  "peak_rss_bytes": 26042368,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

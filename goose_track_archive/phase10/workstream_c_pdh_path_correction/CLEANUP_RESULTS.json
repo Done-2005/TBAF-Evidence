@@ -1,0 +1,22 @@
+{
+  "record_utc": "2026-12-11T01:09:17.021212Z",
+  "pdh_live_session": {
+    "start_pid": 7684,
+    "shutdown_response": {
+      "id": "22b131e0-d835-42cf-9212-574ca13bcb19",
+      "status": "OK",
+      "payload": {
+        "shutdown": true
+      }
+    },
+    "returncode_before_stop": 0,
+    "session_started_after_stop": false
+  },
+  "scheduler_sessions": {
+    "disk_none": true,
+    "process_none": true,
+    "cache_thread_alive": false
+  },
+  "no_temp_harness_left_running": true,
+  "notes": "All PDH live responder sessions stopped cleanly within bounded smoke; no lingering python/nvidia-smi processes observed from this smoke."
+}

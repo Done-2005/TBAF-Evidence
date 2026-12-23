@@ -1,0 +1,38 @@
+{
+  "schema": "phase10.d_entry_remediation.interchange_verification.v1",
+  "manifest_sha256": "ddb09b2767adfca778b11b36adc2efefc4807490b6df3a1d8a756d07091c35c0",
+  "corpus_sha256_recomputed": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+  "pipelines": {
+    "nrtf_cleanroom": {
+      "file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\nrtf_encoded.json",
+      "bytes": 83447,
+      "sha256_recomputed": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+      "sha256_manifest": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+      "sha256_campaign_config": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+      "matches_manifest": true,
+      "matches_campaign_config": true,
+      "vocab_size_manifest": 37,
+      "total_tokens_manifest": 3301
+    },
+    "rtf_frozen": {
+      "file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\rtf_encoded.json",
+      "bytes": 205213,
+      "sha256_recomputed": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "sha256_manifest": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "sha256_campaign_config": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "matches_manifest": true,
+      "matches_campaign_config": true,
+      "vocab_size_manifest": 37,
+      "total_tokens_manifest": 9646
+    }
+  },
+  "authority_status": {
+    "cam_rtf_auth": "PROPOSED_REQUIRES_APPROVAL",
+    "approval_record_present": false,
+    "semantic_equivalence_record_present": false,
+    "ir_c2_011": "NOT_VERIFIED"
+  },
+  "scope_decision_present": false,
+  "all_hashes_match": true,
+  "corpus_hash_matches_manifest": true
+}

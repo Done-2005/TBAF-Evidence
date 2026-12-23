@@ -1,0 +1,93 @@
+{
+  "schema": "phase10.c_r3_2.static_validation_report.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall_pass": true,
+  "command": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest -q run_002_impl/tests",
+  "isolated_copy": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\c_r3_2_static_validation_run",
+  "exit_code": 0,
+  "summary": "42 passed in 2.11s",
+  "passed": 42,
+  "failed": 0,
+  "skipped": 0,
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cwd": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\c_r3_2_static_validation_run"
+  },
+  "implementation_source_hashes": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/__init__.py",
+      "sha256": "1fa3242173f0c62e67c21a34686c49fabd06ffff4f1029d3cb141031d8cd1293"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py",
+      "sha256": "b534b55684c15228999f5e63988304b587b4936477ac3444be5d65aef83bfcd1"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_config.py",
+      "sha256": "a78c95413b71e0e4cca7ed537f7438083d1b00f28db3decd78c0faf2335e2ef0"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_runner.py",
+      "sha256": "9d7789cd87b484a26f4eaada2dcb451f3230d9906699980615164e07a757dd01"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_stats.py",
+      "sha256": "7aa1b6cec4863c390d7ef496ee7bd5630c63592f8009c30bd4ad563838d99603"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/helpers.py",
+      "sha256": "eba3e6ddd91f3f5a8aba155b8c89ce8629ace8bf1b186e76e65a27c3c2d44010"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_analysis.py",
+      "sha256": "bac60f4ede208d7ee46a2fd8d55624ace4f2ea4cf3328523d7af56bd55ca8e94"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_config.py",
+      "sha256": "25deb874c0d1275231fa523b8da80a765d257606ac3908fb4af4f582f00da39b"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_drift.py",
+      "sha256": "19ea366324ee549a93d18fb88e285e210239f3f0a51838a0e1e43e96ec7a92ef"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_stats.py",
+      "sha256": "ab8ebaf8dec6fb7af3701cc90d8ea95098398cc27c64bcaf4a9b74b7c8ed6ba7"
+    }
+  ],
+  "test_source_hashes": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/helpers.py",
+      "sha256": "eba3e6ddd91f3f5a8aba155b8c89ce8629ace8bf1b186e76e65a27c3c2d44010"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_analysis.py",
+      "sha256": "bac60f4ede208d7ee46a2fd8d55624ace4f2ea4cf3328523d7af56bd55ca8e94"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_config.py",
+      "sha256": "25deb874c0d1275231fa523b8da80a765d257606ac3908fb4af4f582f00da39b"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_drift.py",
+      "sha256": "19ea366324ee549a93d18fb88e285e210239f3f0a51838a0e1e43e96ec7a92ef"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_stats.py",
+      "sha256": "ab8ebaf8dec6fb7af3701cc90d8ea95098398cc27c64bcaf4a9b74b7c8ed6ba7"
+    }
+  ],
+  "notes": [
+    "Synthetic/static only. No real benchmark, pilot, smoke, training, or inference executed.",
+    "Runner --execute refusal covered by tests."
+  ]
+}

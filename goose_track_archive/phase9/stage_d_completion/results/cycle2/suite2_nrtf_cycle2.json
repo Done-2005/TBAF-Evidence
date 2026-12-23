@@ -1,0 +1,244 @@
+{
+  "generated": "2026-12-04T08:01:46+0530",
+  "experiment_id": "S2-C2-NRTF-001",
+  "meta": {
+    "adapter": "nrtf_cleanroom",
+    "expected_dist": "nrtf-aww-cleanroom-prototype",
+    "expected_wheel_sha": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+    "provenance": {
+      "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+      "module_version_attr": "0.1.0",
+      "dist_version": "0.1.0",
+      "dist_name": "nrtf-aww-cleanroom-prototype",
+      "dist_version_meta": "0.1.0",
+      "direct_url": {
+        "archive_info": {
+          "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+          "hashes": {
+            "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+          }
+        },
+        "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+      },
+      "in_site_packages": true,
+      "wheel_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001\\dist\\nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "wheel_sha256_ok": true,
+      "ok": true
+    },
+    "warmup": 2,
+    "reps": 9,
+    "n_docs": 360,
+    "total_chars": 13191,
+    "total_utf8_bytes": 13191,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "fit_seconds": 0.0003438,
+  "encode": {
+    "per_doc_seconds": {
+      "n": 3240,
+      "mean": 2.7305555555555553e-06,
+      "median": 1.8e-06,
+      "min": 9e-07,
+      "max": 0.0016254,
+      "stdev": 2.854415550111099e-05,
+      "p50": 1.8e-06,
+      "p90": 3.8e-06,
+      "p95": 4.5e-06,
+      "p99": 5.461000000000013e-06
+    },
+    "per_run_seconds": {
+      "n": 9,
+      "mean": 0.0011324555555555554,
+      "median": 0.0011233,
+      "min": 0.0006218,
+      "max": 0.0024203,
+      "stdev": 0.0005731209802691674,
+      "p50": 0.0011233,
+      "p90": 0.00183158,
+      "p95": 0.0021259399999999998,
+      "p99": 0.0023614279999999996
+    },
+    "docs_per_sec_mean": 317893.2702779604,
+    "chars_per_sec_mean": 11648139.245101599,
+    "utf8_bytes_per_sec_mean": 11648139.245101599,
+    "tokens_per_sec_mean": 2914904.6810765206
+  },
+  "decode": {
+    "per_doc_seconds": {
+      "n": 3240,
+      "mean": 4.2960185185185185e-06,
+      "median": 3.4e-06,
+      "min": 1.9e-06,
+      "max": 9.22e-05,
+      "stdev": 3.7825647220107515e-06,
+      "p50": 3.4e-06,
+      "p90": 7.5e-06,
+      "p95": 8.1e-06,
+      "p99": 1e-05
+    },
+    "per_run_seconds": {
+      "n": 9,
+      "mean": 0.0017019666666666666,
+      "median": 0.0015182,
+      "min": 0.0010666,
+      "max": 0.0025352,
+      "stdev": 0.0005768095333624244,
+      "p50": 0.0015182,
+      "p90": 0.0025070400000000003,
+      "p95": 0.00252112,
+      "p99": 0.002532384
+    },
+    "docs_per_sec_mean": 211520.00626725945,
+    "chars_per_sec_mean": 7750445.562976165,
+    "utf8_bytes_per_sec_mean": 7750445.562976165,
+    "tokens_per_sec_mean": 1939520.9463561762
+  },
+  "serialization": {
+    "serialize_seconds": {
+      "n": 9,
+      "mean": 0.0010685555555555557,
+      "median": 0.0007406,
+      "min": 0.0006444,
+      "max": 0.0030977,
+      "stdev": 0.0007335009052650797,
+      "p50": 0.0007406,
+      "p90": 0.0015091400000000004,
+      "p95": 0.002303419999999999,
+      "p99": 0.002938844
+    },
+    "deserialize_seconds": {
+      "n": 9,
+      "mean": 0.0016804666666666668,
+      "median": 0.001293,
+      "min": 0.0010154,
+      "max": 0.0030567,
+      "stdev": 0.0007058876271916248,
+      "p50": 0.001293,
+      "p90": 0.0028739800000000004,
+      "p95": 0.00296534,
+      "p99": 0.003038428
+    },
+    "snapshot_bytes": 884,
+    "note": "serialization measured in-process; snapshot format tokenizer-dependent"
+  },
+  "cold_process": {
+    "runs_seconds": [
+      0.05462230000011914,
+      0.22500169999966602,
+      0.053850499999498425
+    ],
+    "note": "Fresh Python process: import+fit+encode 20 docs. Includes interpreter/import overhead; not pure tokenizer cold-start."
+  },
+  "scaling": [
+    {
+      "target_chars": 64,
+      "actual_chars": 64,
+      "actual_utf8_bytes": 64,
+      "n_tokens": 15,
+      "encode_s": {
+        "n": 5,
+        "mean": 1.162e-05,
+        "median": 6.4e-06,
+        "min": 4.3e-06,
+        "max": 2.86e-05,
+        "stdev": 9.159781656786367e-06,
+        "p50": 6.4e-06,
+        "p90": 2.272e-05,
+        "p95": 2.5659999999999998e-05,
+        "p99": 2.8012e-05
+      }
+    },
+    {
+      "target_chars": 256,
+      "actual_chars": 256,
+      "actual_utf8_bytes": 256,
+      "n_tokens": 55,
+      "encode_s": {
+        "n": 5,
+        "mean": 8.04e-06,
+        "median": 6.7e-06,
+        "min": 6.3e-06,
+        "max": 1.42e-05,
+        "stdev": 3.0851904317237857e-06,
+        "p50": 6.7e-06,
+        "p90": 1.1200000000000001e-05,
+        "p95": 1.2699999999999999e-05,
+        "p99": 1.3899999999999999e-05
+      }
+    },
+    {
+      "target_chars": 1024,
+      "actual_chars": 1024,
+      "actual_utf8_bytes": 1024,
+      "n_tokens": 222,
+      "encode_s": {
+        "n": 5,
+        "mean": 2.7e-05,
+        "median": 2.66e-05,
+        "min": 2.58e-05,
+        "max": 2.91e-05,
+        "stdev": 1.1117553687749835e-06,
+        "p50": 2.66e-05,
+        "p90": 2.8219999999999997e-05,
+        "p95": 2.866e-05,
+        "p99": 2.9012e-05
+      }
+    },
+    {
+      "target_chars": 4096,
+      "actual_chars": 4096,
+      "actual_utf8_bytes": 4096,
+      "n_tokens": 890,
+      "encode_s": {
+        "n": 5,
+        "mean": 0.00010242,
+        "median": 0.0001028,
+        "min": 9.97e-05,
+        "max": 0.0001042,
+        "stdev": 1.7197674261364534e-06,
+        "p50": 0.0001028,
+        "p90": 0.00010415999999999999,
+        "p95": 0.00010418,
+        "p99": 0.000104196
+      }
+    },
+    {
+      "target_chars": 16384,
+      "actual_chars": 16384,
+      "actual_utf8_bytes": 16384,
+      "n_tokens": 3555,
+      "encode_s": {
+        "n": 5,
+        "mean": 0.00039536000000000004,
+        "median": 0.0003954,
+        "min": 0.0003777,
+        "max": 0.0004124,
+        "stdev": 1.4695659223049498e-05,
+        "p50": 0.0003954,
+        "p90": 0.00041188,
+        "p95": 0.00041214,
+        "p99": 0.000412348
+      }
+    }
+  ],
+  "memory": {
+    "process_wide": {
+      "available": true,
+      "scope": "process_wide_windows_counters",
+      "PeakWorkingSetSize": 30736384,
+      "WorkingSetSize": 30183424,
+      "PeakPagefileUsage": 17412096,
+      "PagefileUsage": 17412096
+    },
+    "tokenizer_isolated_rss": "NOT_AVAILABLE - psutil unavailable; no reliable isolated RSS in this harness",
+    "cpu_utilization": "NOT_AVAILABLE - psutil unavailable; no reliable per-process CPU sampling"
+  },
+  "notes": [
+    "Timing boundaries: fit timed separately; encode/decode timed per doc and per batch; serialization/deserialization timed separately.",
+    "Cold-process measured via subprocess; warm runs in-process after warmups.",
+    "Measurements include Python call overhead.",
+    "Scaling uses locally derived repeated corpus text; synthetic/derived, non-natural-language."
+  ]
+}

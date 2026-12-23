@@ -1,0 +1,10 @@
+{
+  "case_id": "B08_idempotence_unicode",
+  "category": "B-08",
+  "op": "idempotence",
+  "input": {
+    "kind": "literal",
+    "text": "café naïve résumé"
+  },
+  "note": ""
+}

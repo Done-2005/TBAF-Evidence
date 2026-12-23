@@ -1,0 +1,199 @@
+{
+  "mode": "warm",
+  "adapter": "nrtf_cleanroom",
+  "kind": "atomic_whole_word",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "provenance": {
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c",
+    "dist_name": "nrtf-aww-cleanroom-prototype",
+    "dist_version": "0.1.0",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+        "hashes": {
+          "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+    }
+  },
+  "network_guard": "PROCESS_SOCKET_BLOCK",
+  "workload_id": "len_medium",
+  "workload_sha256": "50b16dd23ff796120d5508de96aa1c3d72c50cc4f2044ca44931bd31333d2903",
+  "snapshot_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+  "n_docs": 27,
+  "total_chars": 1038,
+  "total_utf8_bytes": 1038,
+  "import_ns": 35407600,
+  "load_ns": 387300,
+  "warmup_reps": 5,
+  "measured_reps": 10,
+  "cell_cpu": {
+    "cpu_user_s": 0.03125,
+    "cpu_system_s": 0.0,
+    "wall_ns": 38767300,
+    "cpu_resolution_note": "Windows GetProcessTimes resolves to ~15.6 ms; cell-level CPU is the reliable aggregate"
+  },
+  "reps": [
+    {
+      "rep": 0,
+      "encode_ns": 56800,
+      "decode_ns": 168600,
+      "e2e_ns": 225400,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22130688,
+      "working_set_end_bytes": 22138880,
+      "peak_rss_bytes": 22138880,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 1,
+      "encode_ns": 146300,
+      "decode_ns": 257600,
+      "e2e_ns": 403900,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22142976,
+      "working_set_end_bytes": 22142976,
+      "peak_rss_bytes": 22142976,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 2,
+      "encode_ns": 89300,
+      "decode_ns": 150000,
+      "e2e_ns": 239300,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22142976,
+      "working_set_end_bytes": 22142976,
+      "peak_rss_bytes": 22142976,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 3,
+      "encode_ns": 87700,
+      "decode_ns": 150200,
+      "e2e_ns": 237900,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22142976,
+      "working_set_end_bytes": 22142976,
+      "peak_rss_bytes": 22142976,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 4,
+      "encode_ns": 100400,
+      "decode_ns": 167100,
+      "e2e_ns": 267500,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22142976,
+      "working_set_end_bytes": 22142976,
+      "peak_rss_bytes": 22142976,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 5,
+      "encode_ns": 116900,
+      "decode_ns": 218800,
+      "e2e_ns": 335700,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22142976,
+      "working_set_end_bytes": 22142976,
+      "peak_rss_bytes": 22142976,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 6,
+      "encode_ns": 123300,
+      "decode_ns": 207400,
+      "e2e_ns": 330700,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22147072,
+      "working_set_end_bytes": 22147072,
+      "peak_rss_bytes": 22147072,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 7,
+      "encode_ns": 104100,
+      "decode_ns": 180100,
+      "e2e_ns": 284200,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22147072,
+      "working_set_end_bytes": 22147072,
+      "peak_rss_bytes": 22147072,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 8,
+      "encode_ns": 95400,
+      "decode_ns": 159200,
+      "e2e_ns": 254600,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22147072,
+      "working_set_end_bytes": 22147072,
+      "peak_rss_bytes": 22147072,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 9,
+      "encode_ns": 85900,
+      "decode_ns": 141900,
+      "e2e_ns": 227800,
+      "token_count": 259,
+      "decoded_chars": 1038,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 22147072,
+      "working_set_end_bytes": 22147072,
+      "peak_rss_bytes": 22147072,
+      "gc_enabled_during_rep": true
+    }
+  ],
+  "memory": {
+    "sampling_interval_seconds": 1.0,
+    "samples": [],
+    "final_working_set_bytes": 22147072,
+    "peak_rss_bytes": 22147072,
+    "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+    "cpu_source": "windows_GetProcessTimes_user_and_kernel",
+    "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+    "tokenizer_isolated_memory": "NOT_AVAILABLE"
+  },
+  "timer": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "worker_process_wall_ns": 364694800
+}

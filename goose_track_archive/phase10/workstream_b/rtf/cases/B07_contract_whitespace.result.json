@@ -1,0 +1,42 @@
+{
+  "case_id": "B07_contract_whitespace",
+  "category": "B-07",
+  "op": "roundtrip",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "fe953ac7d977153fa9a251a1ed200289049079258ad1f7f67e2ebf636c62322d",
+  "input_len_bytes": 30,
+  "input_len_chars": 30,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "canonical_token_stream_ids_idempotent",
+  "token_count": 20,
+  "output_sha256": "c22a980d86c56b25fae9ca712fdbf54fcf081453ece9764fcd6c72a4e37c93b5",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.835,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "canonical_token_stream_ids_idempotent",
+      "ok": true,
+      "ids_idempotent": true,
+      "decode_stable": true,
+      "raw_text_recovered": false,
+      "raw_text_recovery_note": "RTF decode yields typed token strings, not raw text; raw-text equality is not part of the canonical contract",
+      "decoded_token_string_preview": "Q : T: ENGLISH E V: the V: robot V: finds V: a V: cup V: . ASK ENGLISH <eos>"
+    },
+    "oov": {
+      "oov_ids_count_incl_eos": 0,
+      "unknown_policy": "silent_unk_map (documented L04/L06)"
+    },
+    "decoded_type": "list"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.117411,
+  "peak_rss_bytes": 28971008,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

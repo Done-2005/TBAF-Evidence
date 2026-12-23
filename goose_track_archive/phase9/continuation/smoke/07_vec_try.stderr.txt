@@ -1,0 +1,3 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\07_vec_try.goose:2: error: expression expected, found '<'
+    let v = <f32>{1.0, 2.0, 3.0, 4.0};
+            ^

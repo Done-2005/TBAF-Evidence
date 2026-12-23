@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phase10.workstream_c.preflight.od05_preflight_evidence_binding.schema.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "controlling_lock",
+    "runtime_freeze_ref",
+    "fields",
+    "approval"
+  ],
+  "properties": {
+    "schema": {
+      "const": "phase10.workstream_c.preflight.od05_preflight_evidence_binding.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TEMPLATE_UNSET",
+        "EVIDENCE_CAPTURED_PENDING_APPROVAL",
+        "FROZEN_APPROVED"
+      ]
+    },
+    "controlling_lock": {
+      "type": "object"
+    },
+    "runtime_freeze_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fields": {
+      "type": "object"
+    },
+    "approval": {
+      "type": "object"
+    }
+  }
+}

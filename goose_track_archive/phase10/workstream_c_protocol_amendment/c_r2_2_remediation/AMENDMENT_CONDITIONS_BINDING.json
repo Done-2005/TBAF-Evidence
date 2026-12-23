@@ -1,0 +1,160 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.amendment_conditions_binding.v1",
+  "remediation_id": "C-R2.2",
+  "parent_remediation": "C-R2.1",
+  "parent_finding": "F-01",
+  "review_revision": "R-05",
+  "generated": "2026-12-05T22:46:43+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "Binds the exact AMENDMENT_CONDITIONS.json bytes into the plan-lock field list, so the 45 conditions cannot be silently altered after review. The hash is computed over the file's raw bytes, not a re-serialization.",
+  "conditions_file": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+    "relative_path": "c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+    "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "size_bytes": 73072,
+    "hash_method": "SHA-256 over the raw file bytes exactly as stored",
+    "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.amendment_conditions.v1",
+    "generated": "2026-12-05T22:36:42+05:30"
+  },
+  "bound_condition_ids": [
+    "COND-PKG-01",
+    "COND-PKG-02",
+    "COND-PKG-03",
+    "COND-01-01",
+    "COND-01-02",
+    "COND-01-03",
+    "COND-02-01",
+    "COND-02-02",
+    "COND-02-03",
+    "COND-02-04",
+    "COND-02-05",
+    "COND-02-06",
+    "COND-03-01",
+    "COND-03-02",
+    "COND-03-03",
+    "COND-03-04",
+    "COND-03-05",
+    "COND-04-01",
+    "COND-04-02",
+    "COND-04-03",
+    "COND-04-04",
+    "COND-04-05",
+    "COND-05-01",
+    "COND-05-02",
+    "COND-05-03",
+    "COND-05-04",
+    "COND-05-05",
+    "COND-05-06",
+    "COND-06-01",
+    "COND-06-02",
+    "COND-06-03",
+    "COND-06-04",
+    "COND-06-05",
+    "COND-07-01",
+    "COND-07-02",
+    "COND-07-03",
+    "COND-07-04",
+    "COND-07-05",
+    "COND-07-06",
+    "COND-10-01",
+    "COND-10-02",
+    "COND-10-03",
+    "COND-10-04",
+    "COND-10-05",
+    "COND-10-06"
+  ],
+  "bound_condition_count": 45,
+  "conditions_by_amendment": {
+    "AMD-01": [
+      "COND-01-01",
+      "COND-01-02",
+      "COND-01-03"
+    ],
+    "AMD-02": [
+      "COND-02-01",
+      "COND-02-02",
+      "COND-02-03",
+      "COND-02-04",
+      "COND-02-05",
+      "COND-02-06"
+    ],
+    "AMD-03": [
+      "COND-03-01",
+      "COND-03-02",
+      "COND-03-03",
+      "COND-03-04",
+      "COND-03-05"
+    ],
+    "AMD-04": [
+      "COND-04-01",
+      "COND-04-02",
+      "COND-04-03",
+      "COND-04-04",
+      "COND-04-05"
+    ],
+    "AMD-05": [
+      "COND-05-01",
+      "COND-05-02",
+      "COND-05-03",
+      "COND-05-04",
+      "COND-05-05",
+      "COND-05-06"
+    ],
+    "AMD-06": [
+      "COND-06-01",
+      "COND-06-02",
+      "COND-06-03",
+      "COND-06-04",
+      "COND-06-05"
+    ],
+    "AMD-07": [
+      "COND-07-01",
+      "COND-07-02",
+      "COND-07-03",
+      "COND-07-04",
+      "COND-07-05",
+      "COND-07-06"
+    ],
+    "AMD-08": [],
+    "AMD-09": [],
+    "AMD-10": [
+      "COND-10-01",
+      "COND-10-02",
+      "COND-10-03",
+      "COND-10-04",
+      "COND-10-05",
+      "COND-10-06"
+    ]
+  },
+  "plan_lock_binding": {
+    "required_field": "amendment_conditions_file_sha256",
+    "required_value": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "companion_field": "amendment_conditions_binding_sha256",
+    "companion_value_note": "The plan lock also records the SHA-256 of this binding file. The companion value is computed when the lock is frozen; it is not self-referential here.",
+    "additional_required_fields": [
+      "analysis_manifest_sha256",
+      "tool_manifest_sha256",
+      "corpus_manifest_sha256",
+      "environment_record_sha256"
+    ],
+    "freeze_rule": "The plan lock is frozen only after this hash is written. Any subsequent change to AMENDMENT_CONDITIONS.json changes the hash and invalidates the lock.",
+    "verification": "Recompute SHA-256 of AMENDMENT_CONDITIONS.json raw bytes and compare with the frozen plan-lock value. A mismatch is a hard STOP."
+  },
+  "verification_procedure": [
+    "Read AMENDMENT_CONDITIONS.json as raw bytes.",
+    "Compute SHA-256.",
+    "Assert equal to conditions_file.sha256 and to the frozen plan-lock amendment_conditions_file_sha256.",
+    "Parse the JSON and assert the 45 condition IDs equal bound_condition_ids as a set.",
+    "Assert no condition ID was added, removed or renamed."
+  ],
+  "status": "BINDING_DEFINED_PENDING_INDEPENDENT_REVIEW_AND_LOCK",
+  "boundary": {
+    "plan_lock_created": false,
+    "plan_lock_frozen": false,
+    "benchmark_executed": false,
+    "run_002_executed": false,
+    "execution_authorized": false
+  },
+  "execution_authorization": "NONE"
+}

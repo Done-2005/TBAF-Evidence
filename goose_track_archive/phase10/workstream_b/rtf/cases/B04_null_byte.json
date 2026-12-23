@@ -1,0 +1,10 @@
+{
+  "case_id": "B04_null_byte",
+  "category": "B-04",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "hello\u0000world"
+  },
+  "note": ""
+}

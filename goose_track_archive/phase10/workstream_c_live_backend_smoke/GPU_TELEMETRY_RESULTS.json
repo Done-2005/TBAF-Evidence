@@ -1,0 +1,21 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "persistent_responder_status": "UNAVAILABLE",
+  "persistent_responder_reason": "persistent_gpu_handler_not_configured",
+  "independent_read_only_query": {
+    "available": true,
+    "status": "OK",
+    "reason": null,
+    "query": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 0, 0, 6144, 43.19",
+    "stderr": "",
+    "elapsed_ms": 1770.1693999115378,
+    "command": [
+      "C:\\Windows\\system32\\nvidia-smi.EXE",
+      "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0
+  },
+  "model_training_or_inference": false,
+  "interpretation": "One-shot NVIDIA telemetry only; no Intel/NVIDIA interchangeability assumed and no sustained GPU claim made."
+}

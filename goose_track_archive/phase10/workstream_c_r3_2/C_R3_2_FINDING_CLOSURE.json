@@ -1,0 +1,86 @@
+{
+  "schema": "phase10.c_r3_2.finding_closure.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "source_review": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/independent_review/C_R3_1_FINDINGS.json",
+  "verdict": "C_R3_1_REVISION_REQUIRED",
+  "findings": [
+    {
+      "finding_id": "C-R3.1-IR-F-001",
+      "original_severity": "MAJOR",
+      "disposition": "REMEDIATED_IN_C_R3_2_PACKAGE",
+      "evidence_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_PLAN_LOCK.json",
+      "evidence_hash": "9ecdd4912d62ebc85af72075de610183a67ac5582c2485821077e13dce6c7882",
+      "verification_method": "Code+artifact inspection; plan lock binds all C-R3.2 control artifacts, impl/test sources, and run_001 NONCOMPLIANT reference scripts with raw-byte SHA-256; manifest verifies all package files.",
+      "remaining_limitations": "Runtime/prelaunch-generated hashes remain pending by design.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-002",
+      "original_severity": "MAJOR",
+      "disposition": "REMEDIATED_FOR_STATIC_SYNTHETIC_SCOPE",
+      "evidence_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py",
+      "evidence_hash": "b534b55684c15228999f5e63988304b587b4936477ac3444be5d65aef83bfcd1",
+      "verification_method": "Code inspection + synthetic pytest cases for schedule A/B presence/identity, observed favorable-sign computation, Holm family/adjustment, gates, MME/CI/per-metric PASS, both-schedule direction, report fields.",
+      "remaining_limitations": "No real execution evidence; drift inferential p-value remains pending validated method (execution blocked).",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-003",
+      "original_severity": "MAJOR",
+      "disposition": "REMEDIATED_FOR_STATIC_SYNTHETIC_SCOPE",
+      "evidence_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_config.py",
+      "evidence_hash": "a78c95413b71e0e4cca7ed537f7438083d1b00f28db3decd78c0faf2335e2ef0",
+      "verification_method": "Code inspection + pytest for class mapping, secondary-context exclusion, drift fallback, probe/r_max/wall-cap/warmup/missing-probe/tick boundaries, invalid config, unresolved prelaunch rejection.",
+      "remaining_limitations": "OD-05 numeric prelaunch values unresolved; no real runtime validation.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-004",
+      "original_severity": "MODERATE",
+      "disposition": "REMEDIATED_FOR_STATIC_SYNTHETIC_SCOPE",
+      "evidence_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_STATIC_VALIDATION_REPORT.json",
+      "evidence_hash": "c9cd355f2f8ad3b85c53eabd61fc43cbf290b17eb39f6dd9e7fa2c599e55f89e",
+      "verification_method": "Expanded pytest suite (42 tests) covering required C-R2.2 behaviors/boundaries; isolated rerun recorded.",
+      "remaining_limitations": "Synthetic only; cannot prove real benchmark/runtime behavior.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-005",
+      "original_severity": "MINOR",
+      "disposition": "REMEDIATED",
+      "evidence_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_PLAN_LOCK.json",
+      "evidence_hash": "9ecdd4912d62ebc85af72075de610183a67ac5582c2485821077e13dce6c7882",
+      "verification_method": "Package excludes __pycache__/pytest stdout from control artifacts; binding list explicit and matches claims.",
+      "remaining_limitations": "None for this documentary issue.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": false
+    },
+    {
+      "finding_id": "C-R3.1-IR-F-006",
+      "original_severity": "OBSERVATION",
+      "disposition": "PRESERVED",
+      "evidence_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_READINESS_ASSESSMENT.json",
+      "evidence_hash": "ba9c2359535f96e98d933a5e5bdc98ac1d6db7922245c66233c264827abb5f51",
+      "verification_method": "Report/readiness/spec/runner all state RUN_002_AUTHORIZATION = NONE and pilot NOT_GRANTED.",
+      "remaining_limitations": "Execution remains unauthorized.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": true
+    }
+  ],
+  "execution_dependent_items_still_pending": [
+    "COND-02-02/AT-15 pilot evidence",
+    "PILOT_VARIANCE_AND_BUDGET.json",
+    "runtime/env/tool/interpreter/package hashes",
+    "instrumentation validation",
+    "quiet-window evidence",
+    "corpus availability/final hashes for execution lock",
+    "final numeric prelaunch fields (probe_interval_n,r_max,wall_time_cap_s,B_micro_meso,B_large,seed_A,seed_B,washout_duration_s,k_values,unit_budget)",
+    "separate pilot authorization",
+    "separate run_002 authorization"
+  ],
+  "plan_lock_sha256": "9ecdd4912d62ebc85af72075de610183a67ac5582c2485821077e13dce6c7882"
+}

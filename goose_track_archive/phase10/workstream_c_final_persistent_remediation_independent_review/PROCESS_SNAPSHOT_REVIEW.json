@@ -1,0 +1,19 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "D-001",
+  "classification": "CLOSED_FOR_SYNTHETIC_SCOPE",
+  "verified": [
+    "Coordinator no longer calls collect_snapshot() synchronously; due tick uses request_snapshot() then reads latest() only (run002_collector_coordinator.py).",
+    "AsyncProcessSnapshotCache.request_snapshot() returns immediately and rejects overlap when in_progress/pending (in_progress_overlap_prevented, skipped_overlap_count).",
+    "Single background thread performs collection; no overlapping jobs created by request path.",
+    "Blocking test uses real threading.Event block and proves 35 samples emitted in <2.0s, due tick at index 29, only 1 snapshot call, overlap rejected, no completed snapshot before release, snapshot available after release, bounded stop.",
+    "Freshness/staleness computed by coordinator using monotonic produced_monotonic_s and max_process_snapshot_age_s; stale/no-result distinguished; old snapshot not relabeled fresh.",
+    "Process payload sanitized (no command_line) by worker and responder normalization; 30-sample cadence preserved."
+  ],
+  "gaps": [
+    "Synthetic only: no real Windows process snapshot backend/cleanup proof.",
+    "Python cannot force-kill blocked callable thread; stuck backend read may leak thread/resources until backend timeout/OS control.",
+    "Async worker poll/backoff uses real-time sleeps (acceptable for control path but not injected clock)."
+  ],
+  "test_would_fail_old_impl": "Yes. Old synchronous coordinator path called collect_snapshot() on due tick and would block on threading.Event before appending subsequent samples."
+}

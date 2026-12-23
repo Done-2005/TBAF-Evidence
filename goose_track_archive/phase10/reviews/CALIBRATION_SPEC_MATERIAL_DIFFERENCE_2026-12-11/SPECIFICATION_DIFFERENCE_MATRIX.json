@@ -1,0 +1,201 @@
+{
+  "schema": "phase10.calibration_spec_material_difference.matrix.v1",
+  "generated_utc": "2026-12-11T00:00:00Z",
+  "verification": {
+    "A": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md",
+      "sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe",
+      "bytes": 7053,
+      "sha256_verified": true
+    },
+    "B": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+      "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+      "bytes": 16259,
+      "sha256_verified": true
+    },
+    "identical": false
+  },
+  "sections": [
+    {
+      "section": "1",
+      "name": "Purpose and scope",
+      "spec_a": "Bounded, blocking, pre-flight calibration spec for persistent PDH disk, NVIDIA GPU telemetry, monotonic clock/overhead sanity, scheduler/error feasibility. Prohibits QW/RUN_002/benchmark/OD-05/stress/optimization/training/inference. Draft not approved/authorized.",
+      "spec_b": "Defines minimum safe, reproducible, approval-gated calibration package and proposed decision values. States it is NOT benchmark/protocol amendment/RUN_002/pilot/training/inference; no QW/OD-05. Also states 'no new benchmark logic was authored for this draft' and references reconciliation scope.",
+      "difference_class": "DOCUMENTATION_ONLY",
+      "impact": "DOCUMENTATION_ONLY",
+      "evidence": [
+        "A: 'Purpose (bounded, blocking)' + 'Out of scope (hard)'; B: 'Purpose and scope' + 'Boundaries / Out of scope'"
+      ],
+      "notes": "Both are bounded/calibration-only and prohibit QW/RUN_002/benchmark/OD-05/training/inference and approval/authorization. B adds explicit 'not protocol amendment' and decision-value framing; A frames as blocking pre-flight spec. No material scope expansion/contraction for execution itself."
+    },
+    {
+      "section": "2",
+      "name": "Calibration objectives",
+      "spec_a": "Objectives implied: PDH feasibility, NVML feasibility, monotonic clock/overhead sanity, scheduler/error feasibility; plus producing calibration evidence for thresholds/bindings.",
+      "spec_b": "Explicit objective list includes persistent PDH non-blocking feasibility/overhead/scheduler behavior, NVML feasibility/overhead/scheduler behavior, monotonic clock/interval sanity/gap behavior, missing-sample/timeout/error handling under bounded run, measurement overhead envelope, valid/invalid/inconclusive decision criteria, evidence package sufficient for owner review. No causal drift truth-claim.",
+      "difference_class": "DOCUMENTATION_ONLY",
+      "impact": "DOCUMENTATION_ONLY",
+      "evidence": [
+        "A sec 0/2; B sec 1"
+      ],
+      "notes": "B is more explicit and clearer, but objectives are consistent with A's purpose. No new measurement target that changes what would be executed."
+    },
+    {
+      "section": "3",
+      "name": "Experimental design",
+      "spec_a": "Lists preconditions and collectors; sampling plan gives intervals/counts but no explicit run-structure (no named standard 3x120 runs / 2x60 reduced-confidence). Max planned active sampling window 10 minutes; minimum post-preflight active sampling 180 samples at 1s.",
+      "spec_b": "Defines explicit run structure: Standard = 3 runs x 120 samples x 1.0s = 360 samples; optional 4th run only if one invalidated by CAL-008 with cause. Reduced-confidence = 2 runs x 60 samples only with owner pre-approval; never PASS/never authorizes launch. Disk/GPU collectors 'persistent for run' (started before window, stopped after).",
+      "difference_class": "MATERIAL",
+      "impact": "CALIBRATION_SCOPE_IMPACT",
+      "evidence": [
+        "A sec 3/13 ('Max planned active sampling window: 10 minutes', 'Minimum acceptable post-preflight active sampling evidence: 180 samples at 1 s'); B sec 3 ('Standard (required for standard PASS): 3 runs x 120 samples x 1.0s (360 samples total)'; 'Reduced-confidence... never standard PASS')"
+      ],
+      "notes": "B introduces explicit run structure (3x120 standard, 2x60 reduced-confidence), total sample count (360), and 4th-run rule. A lacks this structure and only states 10 min / >=180 samples. This materially affects evidence sufficiency, pass criteria, and what 'calibration complete' means."
+    },
+    {
+      "section": "4",
+      "name": "Sampling and measurement procedures",
+      "spec_a": "Scheduler 1.0s (PROPOSED); min 180 samples at 1s; optional 60 samples at 0.5s stress probe only if overhead within budget and owner-approved; disk 1s; GPU 1s; process snapshot every 30s and at start/end (>=20 for 10 min run). Missing timestamps/metric values must be counted/reported.",
+      "spec_b": "1.0s monotonic schedule per run (120 ticks); all series timestamped with monotonic start/end per tick and per-sample; disk/GPU persistent collectors polled/sampled once per 1s tick; process snapshots at start/end and every 30s (>=5/run, >=15/standard calibration); raw per-sample records required for every series including process.",
+      "difference_class": "MATERIAL",
+      "impact": "CALIBRATION_SCOPE_IMPACT",
+      "evidence": [
+        "A sec 3/9; B sec 4/6/7/8"
+      ],
+      "notes": "B removes A's optional 0.5s stress probe (60 samples) and makes process snapshot minimums explicit per run/standard total. B also requires raw per-sample process records and explicit per-tick monotonic timestamps. Different sampling procedure/detail; A's 0.5s probe is an extra procedure not present in B."
+    },
+    {
+      "section": "5",
+      "name": "Statistical assumptions",
+      "spec_a": "No explicit statistical model. Uses p95/max/jitter/timeout/missing counts as descriptive acceptance checks; 'No pass/fail thresholds are self-approved here' and no criteria approved.",
+      "spec_b": "States standard 3x120 = minimum evidence only, not formal power claim; 2x60 = reduced confidence never PASS; uses p50/p95/max/mean/stddev and missing/timeout/gap counts; confidence rule: only standard run with no invalidation can support launch-governance claims (still requires formal approvals).",
+      "difference_class": "MATERIAL",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 4 ('No pass/fail thresholds are self-approved here')/16; B sec 3 and sec 14 confidence rule"
+      ],
+      "notes": "B adds explicit confidence/evidence interpretation rules (360 minimum evidence, 2x60 reduced confidence, no launch-governance claims from reduced/invalidated runs). A explicitly avoids approved criteria and has no confidence classification. This changes how calibration outcomes can be interpreted."
+    },
+    {
+      "section": "6",
+      "name": "Estimators and variance calculations",
+      "spec_a": "Requires recording median/p95/max jitter; p95/max overhead; count/duration; rates. No full metric list by name beyond examples; no stddev/mean explicitly required.",
+      "spec_b": "Requires min/max/mean/median/p95/stddev for tick deltas and per-collector duration/overhead where applicable; plus missing_count, timeout_count, gap_count, invalidation_count, restart_count. Raw sample schema defines fields enabling these summaries.",
+      "difference_class": "MATERIAL",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 4/10/12; B sec 6/7/10/14"
+      ],
+      "notes": "B specifies richer required summary statistics (mean/stddev/median/p95/max) and explicit counters. A is looser ('median/p95/max jitter' etc.). Different required outputs can affect comparability and sufficiency checks."
+    },
+    {
+      "section": "7",
+      "name": "Acceptance thresholds and stopping conditions",
+      "spec_a": "No pass/fail thresholds self-approved. Stop conditions include any collector hang/timeout beyond bounded limit, >5 consecutive missing samples, >10% missing samples, disk I/O saturation, GPU temp/util unsafe, clock anomalies preventing interval validation, PDH English counter failure, any scope/approval boundary violation. Missing-sample: record null + reason; >5 consecutive or >10% invalidates calibration evidence (proposal). Timing gap >2s or negative delta after monotonic check = clock anomaly (proposal).",
+      "spec_b": "Explicit CAL-001..CAL-008 proposed thresholds and invalidation: 0 missing clock timestamps; 0 negative tick deltas; timing gap if abs(tick_delta_s-1.0)>0.100s; <=1 gap/run allowed only if abs(tick_delta_s)<=0.250s and cause recorded; max 1 timeout/restart per collector per run, 0 consecutive missing; p95 abs tick_delta <=0.100s; max abs tick_delta <=0.250s; overhead p95<=200ms max<=500ms per collector per tick. Abort/stop on invariant violation/scope breach/unsafe condition/missing required artifacts. CAL-008 lists invalidation rules including missing timestamps, negative deltas, gap beyond tolerance, >1 gap/run, >1 timeout/restart, consecutive missing, overhead over limit, schema/hash mismatch, partial artifacts, ambiguous clock, resource safety exceedance.",
+      "difference_class": "MATERIAL",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 4/5/14; B sec 5/9/11/13/14"
+      ],
+      "notes": "Materially different threshold model. A: 10% missing / >5 consecutive missing, 2s/negative delta clock anomaly, no overhead numeric threshold. B: 0 missing timestamps, 0 consecutive missing, gap tolerance 0.100s/0.250s, <=1 gap/run, <=1 timeout/restart, overhead p95<=200ms max<=500ms, explicit CAL table. These can classify the same run differently (e.g., 1 missing timestamp invalid in B but maybe not in A unless >10%; 1.5s gap invalid in A? A says >2s anomaly, B allows only <=0.250s)."
+    },
+    {
+      "section": "8",
+      "name": "Resource and runtime limits",
+      "spec_a": "Max planned active sampling window 10 minutes; total operator-attended session <= 30 minutes; minimum post-preflight 180 samples @1s; CPU <= 85% sustained for calibration process+children; working set <= 1.5 GB; disk evidence output <= 500 MB; GPU temp within vendor normal range and no throttling emergency.",
+      "spec_b": "Max wall-clock 10 minutes/run (<=45 minutes total incl setup/teardown/cooldown/report); max 3 standard runs + 1 invalidated replacement = 4; max 360 valid samples (+ up to 120 invalidated replacement); evidence payload <=256 MB total / <=64 MB per run raw logs; single raw log <=16 MB; process working set <=1.5 GB, sustained CPU <=85% on system <=16 logical CPUs; collector overhead <=200ms p95 / <=500ms max per tick per collector; GPU utilization not a pass criterion but >=95% sustained for >60s or unsafe temp/throttle -> INVALID/ABORT; disk free space >=10 GB before start and >=5 GB remaining.",
+      "difference_class": "MATERIAL",
+      "impact": "IMPLEMENTATION_IMPACT",
+      "evidence": [
+        "A sec 13; B sec 11"
+      ],
+      "notes": "B adds disk-free-space floor, per-log/run payload caps, max run count (4), total valid samples cap, explicit overhead numeric caps, GPU sustained-high-util abort condition, and tighter per-run wall clock (10 min/run, 45 total). A has looser 500 MB total and 10-min sampling window but no per-run structure/caps. Overlap exists but B is stricter/more specific."
+    },
+    {
+      "section": "9",
+      "name": "Instrumentation and telemetry",
+      "spec_a": "Process-local CPU/memory + system CPU%; disk via PDH cumulative idle/read/write/total + derived deltas; GPU via nvidia-smi/NVML fields (util, mem used/total, temp, pstate, clocks, power if available); process snapshot list; collector overhead/timestamp/error/timeout counts. No GPU power mandated.",
+      "spec_b": "Enumerates minimum per-series metrics: clock tick actual/perf_counter_ns/wall datetime, expected_tick_index, tick_delta_s; CPU sample timestamp/total%/process%/rss/rss_peak/working_set; memory sample RSS/peak/working set/available bytes/optional swap/pagefile; disk cumulative counters/read/write seconds/idle seconds/timestamp/derived delta/read/write/busy if derivable; GPU timestamp/util/mem used/total/temp/power/clocks/pstate (optional where unavailable) plus timeout/error/absence; process snapshot pid/name/cpu/rss/timestamp and top-N rule; collector overhead duration per collector per tick and cumulative counters.",
+      "difference_class": "MATERIAL",
+      "impact": "IMPLEMENTATION_IMPACT",
+      "evidence": [
+        "A sec 2/6/7/8/9/10/12; B sec 6/7/8/10"
+      ],
+      "notes": "B requires more explicit schema fields (perf_counter_ns, expected_tick_index, derived busy pct, per-collector per-tick duration, top-N rule, availability fields) and requires power/clocks/pstate capture where available. A is less prescriptive. B also requires run_id/host_id/platform fields in artifacts. This affects collector implementation/log schema."
+    },
+    {
+      "section": "10",
+      "name": "Quiet-window requirements",
+      "spec_a": "No QW execution. Requires explicit marker/field that no QW, no OD-05, no RUN_002, no benchmark was executed. Stop condition on scope/approval boundary violation.",
+      "spec_b": "Out of scope: no QW. Preconditions require QW not executed; post-run report must state no QW/OD-05/RUN_002/benchmark executed.",
+      "difference_class": "NO_MATERIAL_IMPACT",
+      "impact": "NO_MATERIAL_IMPACT",
+      "evidence": [
+        "A sec 12/14/15; B sec 1/12/13/16"
+      ],
+      "notes": "Both prohibit QW and require evidence/boundary statement. Equivalent effect."
+    },
+    {
+      "section": "11",
+      "name": "OD-05 requirements",
+      "spec_a": "No OD-05 execution/derivation. Out of scope and must be marked not executed.",
+      "spec_b": "No OD-05 measurement/derivation. Out of scope and precondition/report must state not executed.",
+      "difference_class": "NO_MATERIAL_IMPACT",
+      "impact": "NO_MATERIAL_IMPACT",
+      "evidence": [
+        "A sec 12/15; B sec 1/12/16"
+      ],
+      "notes": "Equivalent prohibition."
+    },
+    {
+      "section": "12",
+      "name": "Safety and failure handling",
+      "spec_a": "Overhead budget: collection overhead <=5% of 1s interval (50 ms) and <=200 ms absolute per collection cycle; overage => INVALID evidence (proposal). Timeout/hang beyond bounded limit => stop; cleanup partial outputs; mark INVALID_INCOMPLETE; no rerun without owner review. Restart not described as allowed except no rerun without owner review.",
+      "spec_b": "Overhead <=200ms p95 and <=500ms max per collector per tick (CAL-007). Max 1 timeout/restart per collector per run; 0 consecutive missing; restart only once, cause recorded; >1 timeout/restart => INVALID_ABORTED. On any stop condition: stop collection, preserve partial raw artifacts, mark INVALID_* / ABORTED, do not rerun without owner review, do not reinterpret as pass.",
+      "difference_class": "MATERIAL",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 5/10/11; B sec 7/9/11/13/14"
+      ],
+      "notes": "Materially different overhead/failure rules. A uses 5%/50ms target and 200ms absolute per cycle with INVALID on overage; B uses p95<=200ms/max<=500ms per collector per tick and allows one restart/timeout. A says timeout/hang beyond bounded limit => stop, no restart allowance stated. This changes pass/invalid behavior and operator actions."
+    },
+    {
+      "section": "13",
+      "name": "Data and artifact requirements",
+      "spec_a": "Requires raw timestamped logs (JSONL/CSV) per collector; run manifest (inputs, versions, hashes, host identity, start/end, durations, counts); summary report (pass/fail per required check is owner-approved later) but notes no criteria approved; failure log; SHA-256 manifest over all calibration outputs; immutable after write; boundary statement no QW/OD-05/RUN_002/benchmark.",
+      "spec_b": "Requires raw monotonic tick log (JSONL/CSV), per-series raw sample logs (CPU/memory/disk/GPU/process snapshots), collector overhead log, run manifest (run_id/host_id/timestamps/OS/Python/versions/interval/config hashes/start-end), summary report with pass/fail/invalid per CAL-001..CAL-008 and confidence class, raw-vs-summary consistency check output, stop-condition log, SHA-256 manifest. Immutable after write; no silent overwrite. Explicit schema fields listed.",
+      "difference_class": "MATERIAL",
+      "impact": "IMPLEMENTATION_IMPACT",
+      "evidence": [
+        "A sec 12; B sec 6/10/14"
+      ],
+      "notes": "B is much more prescriptive (explicit file classes, per-series raw logs, raw-vs-summary consistency check, CAL-001..CAL-008 pass/fail/invalid per item, confidence class, schema fields). A requires hashes/manifest but fewer mandated artifacts/fields. A also includes host identity/start/end but less schema detail."
+    },
+    {
+      "section": "14",
+      "name": "Reporting and reproducibility",
+      "spec_a": "Manifest with versions/hashes/host identity/start/end/counts; summary report; immutable outputs and SHA-256 manifest. No explicit raw-vs-summary consistency check or confidence class.",
+      "spec_b": "Requires run manifest with config hashes/start-end commands, raw-vs-summary consistency check, confidence class, explicit unresolved blockers list in report (CAL-005/007/008, OD-05, quiet window, runtime freeze not approved, corpus legal pending, spec/launch not approved), and states no launch authorization can be inferred.",
+      "difference_class": "DOCUMENTATION_ONLY",
+      "impact": "DOCUMENTATION_ONLY",
+      "evidence": [
+        "A sec 12; B sec 10/16"
+      ],
+      "notes": "Both require manifest/hashes/immutability. B adds stronger reproducibility/reporting controls (raw-vs-summary consistency check, confidence class, blockers list). This improves reporting but does not itself change measurement; still material as evidence quality control (see impact assessment)."
+    },
+    {
+      "section": "15",
+      "name": "Approval and authorization requirements",
+      "spec_a": "States no decision approved, no calibration authorized, no RUN_002/pilot implied. Preconditions require approval of this spec + CAL-001..008 and explicit live-calibration authorization; owner-approved thresholds/bindings; runtime immutable/freshness decided. Stop on scope/approval boundary violation.",
+      "spec_b": "Explicit approval table: CAL-001..CAL-008, calibration spec approval (this doc hash/version), runtime freeze/accepted-risk, resource/budget, final prelaunch bindings/scope-limited calibration authorization, corpus freeze/change-control owner + legal clearance, bounded live calibration authorization. States technical reconciliation is not approval; approval != authorization. Also includes post-approval execution boundary section (if separately authorized).",
+      "difference_class": "MATERIAL",
+      "impact": "EXECUTION_AUTHORIZATION_IMPACT",
+      "evidence": [
+        "A sec 1/14/16; B sec 0/12/15/16"
+      ],
+      "notes": "B is stricter and more explicit: adds CAL-SPEC approval by hash/version, budget approval, final prelaunch bindings, corpus freeze/change-control owner/legal clearance, and explicit post-approval execution boundary with narrow sequence. A requires approvals but less enumerated and omits corpus/budget/final-prelaunch-binding as explicit preconditions in same way. Both deny authorization now; B adds more explicit gates."
+    }
+  ]
+}

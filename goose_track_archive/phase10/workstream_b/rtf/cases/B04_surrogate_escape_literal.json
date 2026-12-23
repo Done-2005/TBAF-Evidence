@@ -1,0 +1,10 @@
+{
+  "case_id": "B04_surrogate_escape_literal",
+  "category": "B-04",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "\\ud800 \\udfff surrogate-like escape"
+  },
+  "note": ""
+}

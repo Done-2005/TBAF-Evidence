@@ -1,0 +1,50 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.plan_lock_review.v1",
+  "result": "PASS_WITH_GAPS",
+  "checks": [
+    {
+      "check": "amendment_and_approval_binding_hashes",
+      "pass": true,
+      "evidence": "Plan lock binds C-R3.7-AMEND-01 and approval record paths+SHA-256 matching actual files."
+    },
+    {
+      "check": "supersedes_c_r3_4_lock_hash",
+      "pass": true,
+      "evidence": "C-R3.4 lock path+SHA-256 recorded; historical preserved."
+    },
+    {
+      "check": "A7_formula_settings",
+      "pass": true,
+      "evidence": "Estimand, B=10000, seed=20261205, percentile 95, joint pair resample, exp endpoints, halfwidth formula/10% present."
+    },
+    {
+      "check": "CV_A_formula_gates",
+      "pass": true,
+      "evidence": "ddof=1, 4 combos, pass conditions, forbidden rules, fail-closed reasons present."
+    },
+    {
+      "check": "HOLM_removal_scope",
+      "pass": true,
+      "evidence": "p-values/Holm/sequence/alpha removed; transparency scope retained; no new winner criterion."
+    },
+    {
+      "check": "A5_A6_2_A10_and_warm_cold_preserved",
+      "pass": true,
+      "evidence": "preserved_controls set true."
+    },
+    {
+      "check": "execution_boundaries",
+      "pass": true,
+      "evidence": "remediation-only not execution authorization; pilot/run_002 not granted/none."
+    },
+    {
+      "check": "prelaunch_blockers_listed",
+      "pass": true,
+      "evidence": "OD-05, pilot variance/budget, runtime env hashes, calibration, quiet-window evidence, corpus/license+manifest freeze, nested malformed-input hardening, prelaunch bindings incomplete, authorizations absent."
+    }
+  ],
+  "gaps": [
+    "F-C38-IR-001: implementation does not evaluate A7 halfwidth independently per schedule.",
+    "F-C38-IR-002: residual holm_alpha/holm_family metadata conflicts with literal HOLM-C alpha-removal statement."
+  ]
+}

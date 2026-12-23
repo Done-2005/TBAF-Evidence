@@ -1,0 +1,69 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.condition_remediation.source_change_traceability.v1",
+  "scope": "COND-RA-001 and COND-RA-002 only; A-01..A-06 not reopened; no A-02..A-06 code changes",
+  "changes": [
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/run_002_impl/run002_report.py",
+      "before_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_report.py",
+      "before_sha256": "95650b3c921f569214784c3b0a54ba68ea865a3958338bb6296dda4877f731a2",
+      "before_bytes": 3803,
+      "after_sha256": "6c750c5eb66d113bc1762b3ba68c24b5f9fce69eef9f4dc8314edf2fb58f8824",
+      "after_bytes": 5638,
+      "changed": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/run_002_impl/tests/test_c_r3_8.py",
+      "before_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/tests/test_c_r3_8.py",
+      "before_sha256": "624017e2f49652f7708f24d93e74fcbd868de0c3c94c17332b9b70cc1275346b",
+      "before_bytes": 8072,
+      "after_sha256": "9476f3ccaa2afa6c3641b95cd199f2d7b43433ab14db4c84835ef04607a16069",
+      "after_bytes": 8456,
+      "changed": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/run_002_impl/tests/test_c_r3_9_route_a.py",
+      "before_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/tests/test_c_r3_9_route_a.py",
+      "before_sha256": "d2e108956f31cbdeb9058ea665a0936bafd51239f6fdec4a7a79979282785fb2",
+      "before_bytes": 8035,
+      "after_sha256": "10beb0df3e58c855aad4aebe4dcae904d730474207928dca84c5c8afd84137ef",
+      "after_bytes": 8743,
+      "changed": true
+    }
+  ],
+  "unchanged_source_files": [
+    {
+      "file": "run002_config.py",
+      "same": true,
+      "sha256": "5ccb66264148cc9ff3178a7107bb85dd5e0651042b9ab09485ade66e3fe52d34"
+    },
+    {
+      "file": "run002_analysis.py",
+      "same": true,
+      "sha256": "e53b047a9defea5ae39c0cdb829b7c1046efe3944eda7a811ec955e60c53aa7c"
+    },
+    {
+      "file": "run002_stats.py",
+      "same": true,
+      "sha256": "89faab3e7252edb6f62170944fced2f1a72c81eb7967ba845108734f2922f734"
+    },
+    {
+      "file": "run002_runner.py",
+      "same": true,
+      "sha256": "95bd6d7243ca481e7b962460fbc8ce18a6d8dd14b96b9141c14d8caca294f3a8"
+    },
+    {
+      "file": "run002_drift.py",
+      "same": true,
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+    },
+    {
+      "file": "__init__.py",
+      "same": true,
+      "sha256": "1fa3242173f0c62e67c21a34686c49fabd06ffff4f1029d3cb141031d8cd1293"
+    }
+  ],
+  "notes": [
+    "Only run002_report.py and two test files changed relative to route-a remediation impl copy.",
+    "No changes to run002_config.py, run002_analysis.py, run002_stats.py, run002_runner.py, run002_drift.py."
+  ]
+}

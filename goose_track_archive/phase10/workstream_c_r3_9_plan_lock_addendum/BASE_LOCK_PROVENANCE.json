@@ -1,0 +1,21 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.base_lock_provenance.v1",
+  "authoritative_base_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "version": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "schema": "phase10.workstream_c.c_r3_8.controlling_benchmark_plan_lock.v1",
+    "status_in_base": "CONTROLLING_FOR_C_R3_8_REMEDIATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "bytes": 7861,
+    "preserved_unchanged": true
+  },
+  "historical_plan_lock_reference": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+    "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+    "bytes": 12044,
+    "status": "HISTORICAL_PRESERVED_NOT_MODIFIED",
+    "note": "C-R3.4 plan lock remains historical; C-R3.8 superseded it for C-R3.8 remediation scope. This addendum binds C-R3.9 accepted semantics as a versioned patch/addendum to the C-R3.8 controlling lock without overwriting either."
+  },
+  "resolution_method": "Resolved by actual repository evidence: C-R3.8 lock declares itself controlling and references C-R3.4 as historical superseded; C-R3.9 independent review and C-R3.9 plan-lock-impact artifacts both identify C-R3.8 controlling lock as the pre-execution binding target. No filename assumption used.",
+  "controlling_source_ambiguity": null
+}

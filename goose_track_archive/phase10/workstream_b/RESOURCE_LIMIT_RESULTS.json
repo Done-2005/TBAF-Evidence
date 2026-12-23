@@ -1,0 +1,364 @@
+{
+  "schema": "phase10.workstream_b.resource_limits.v1",
+  "limits": {
+    "global_suite_wall_seconds": 1800,
+    "global_process_rss_mb": 1024,
+    "b05_wall_seconds": 120,
+    "b06_wall_seconds": 120,
+    "b12_wall_seconds": 180,
+    "b12_repeated_calls": 10000,
+    "b12_line_chars": 1048576
+  },
+  "rtf": {
+    "suite_wall_seconds": 46.703,
+    "suite_wall_within_limit": true,
+    "max_observed_peak_rss_bytes": 171069440,
+    "rows": [
+      {
+        "case_id": "B05_long_10k",
+        "category": "B-05",
+        "op": "encode_decode",
+        "status": "PASS",
+        "duration_ms": 7.827,
+        "token_count": 5546,
+        "peak_rss_bytes": 29978624,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 12000,
+        "details": {
+          "contract": {
+            "contract": "canonical_token_stream_ids_idempotent",
+            "ok": true,
+            "ids_idempotent": true,
+            "decode_stable": true,
+            "raw_text_recovered": false,
+            "raw_text_recovery_note": "RTF decode yields typed token strings, not raw text; raw-text equality is not part of the canonical contract",
+            "decoded_token_string_preview": "Q : T: ENGLISH E V: the V: cat V: sees V: the V: map V: because V: the V: dog V: finds V: the V: key V: . V: the V: cat V: sees V: the V: map V: because V: the V: dog V: finds V: the V: key V: . V: the V: cat V: sees V: the V: map V: because V: the V: dog V: finds V: the V: key V: . V: the V: cat V: sees V: the V: map V: because V: the V: dog V: finds V: the V: key V: . V: the V: cat V: sees V: th"
+          },
+          "oov": {
+            "oov_ids_count_incl_eos": 1,
+            "unknown_policy": "silent_unk_map (documented L04/L06)"
+          },
+          "decoded_type": "list"
+        }
+      },
+      {
+        "case_id": "B05_long_100k",
+        "category": "B-05",
+        "op": "encode_decode",
+        "status": "PASS",
+        "duration_ms": 78.368,
+        "token_count": 46676,
+        "peak_rss_bytes": 35368960,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 105000,
+        "details": {
+          "contract": {
+            "contract": "canonical_token_stream_ids_idempotent",
+            "ok": true,
+            "ids_idempotent": true,
+            "decode_stable": true,
+            "raw_text_recovered": false,
+            "raw_text_recovery_note": "RTF decode yields typed token strings, not raw text; raw-text equality is not part of the canonical contract",
+            "decoded_token_string_preview": "Q : T: ENGLISH E V: the V: robot V: holds V: a V: cup V: because V: a V: child V: likes V: the V: book V: . V: the V: robot V: holds V: a V: cup V: because V: a V: child V: likes V: the V: book V: . V: the V: robot V: holds V: a V: cup V: because V: a V: child V: likes V: the V: book V: . V: the V: robot V: holds V: a V: cup V: because V: a V: child V: likes V: the V: book V: . V: the V: robot V: "
+          },
+          "oov": {
+            "oov_ids_count_incl_eos": 1,
+            "unknown_policy": "silent_unk_map (documented L04/L06)"
+          },
+          "decoded_type": "list"
+        }
+      },
+      {
+        "case_id": "B06_determinism_30_inprocess",
+        "category": "B-06",
+        "op": "determinism_inprocess",
+        "status": "PASS",
+        "duration_ms": 3.261,
+        "token_count": 20,
+        "peak_rss_bytes": 29077504,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 22,
+        "details": {
+          "encode_equal_30": true,
+          "decode_equal_30": true,
+          "repeat_index": 30
+        }
+      },
+      {
+        "case_id": "B06_determinism_5_fresh",
+        "category": "B-06",
+        "op": "determinism_fresh",
+        "status": "PASS",
+        "duration_ms": 2849.436,
+        "token_count": 20,
+        "peak_rss_bytes": 29511680,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 22,
+        "details": {
+          "fresh_process_equal": true,
+          "fresh_process_runs": 5,
+          "fresh_output_sha256": [
+            "15cc7c20c40ea7ac527cd351b0dea7638391a42d669502dc7cb3b5e8d0ac3c5d",
+            "15cc7c20c40ea7ac527cd351b0dea7638391a42d669502dc7cb3b5e8d0ac3c5d",
+            "15cc7c20c40ea7ac527cd351b0dea7638391a42d669502dc7cb3b5e8d0ac3c5d",
+            "15cc7c20c40ea7ac527cd351b0dea7638391a42d669502dc7cb3b5e8d0ac3c5d",
+            "15cc7c20c40ea7ac527cd351b0dea7638391a42d669502dc7cb3b5e8d0ac3c5d"
+          ],
+          "baseline_match": true,
+          "failures": []
+        }
+      },
+      {
+        "case_id": "B12_repeated_calls_10000",
+        "category": "B-12",
+        "op": "resource_repeat",
+        "status": "PASS",
+        "duration_ms": 401.435,
+        "token_count": 20,
+        "peak_rss_bytes": 29364224,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 22,
+        "details": {
+          "calls_target": 10000,
+          "calls_completed": 10000,
+          "elapsed_ms": 401.41,
+          "per_call_us": 40.141
+        }
+      },
+      {
+        "case_id": "B12_long_line_1m",
+        "category": "B-12",
+        "op": "resource_longline",
+        "status": "PASS",
+        "duration_ms": 4.524,
+        "token_count": 10,
+        "peak_rss_bytes": 30973952,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 1048576,
+        "details": {
+          "chars": 1048576,
+          "elapsed_ms": 4.507
+        }
+      },
+      {
+        "case_id": "B12_deep_repetition",
+        "category": "B-12",
+        "op": "resource_repeat_text",
+        "status": "PASS",
+        "duration_ms": 1089.576,
+        "token_count": 600008,
+        "peak_rss_bytes": 171069440,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 900000,
+        "details": {
+          "chars": 900000,
+          "elapsed_ms": 1085.419
+        }
+      },
+      {
+        "case_id": "B12_memory_plateau",
+        "category": "B-12",
+        "op": "resource_memory",
+        "status": "PASS",
+        "duration_ms": 61.325,
+        "token_count": 34,
+        "peak_rss_bytes": 29200384,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 809,
+        "details": {
+          "cycles": 100,
+          "docs_per_cycle": 20,
+          "total_calls": 2000,
+          "elapsed_ms": 61.305
+        }
+      }
+    ]
+  },
+  "nrtf": {
+    "suite_wall_seconds": 35.787,
+    "suite_wall_within_limit": true,
+    "max_observed_peak_rss_bytes": 48263168,
+    "rows": [
+      {
+        "case_id": "B05_long_10k",
+        "category": "B-05",
+        "op": "encode_decode",
+        "status": "PASS",
+        "duration_ms": 2.614,
+        "token_count": 2540,
+        "peak_rss_bytes": 26247168,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 12000,
+        "details": {
+          "contract": {
+            "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+            "ok": true,
+            "raw_text_equal": false,
+            "coverage_complete": false,
+            "oov_terms_preview": [
+              "fin"
+            ],
+            "oov_term_count": 1,
+            "expected_decode_preview": "the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds t",
+            "decoded_preview": "the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds the key. the cat sees the map because the dog finds t"
+          },
+          "oov": {
+            "oov_term_count": 1,
+            "unknown_policy": "config.unknown_policy='unk'"
+          },
+          "decoded_type": "str"
+        }
+      },
+      {
+        "case_id": "B05_long_100k",
+        "category": "B-05",
+        "op": "encode_decode",
+        "status": "PASS",
+        "duration_ms": 21.578,
+        "token_count": 21391,
+        "peak_rss_bytes": 28078080,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 105000,
+        "details": {
+          "contract": {
+            "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+            "ok": true,
+            "raw_text_equal": false,
+            "coverage_complete": false,
+            "oov_terms_preview": [
+              "be"
+            ],
+            "oov_term_count": 1,
+            "expected_decode_preview": "the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child ",
+            "decoded_preview": "the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child likes the book. the robot holds a cup because a child "
+          },
+          "oov": {
+            "oov_term_count": 1,
+            "unknown_policy": "config.unknown_policy='unk'"
+          },
+          "decoded_type": "str"
+        }
+      },
+      {
+        "case_id": "B06_determinism_30_inprocess",
+        "category": "B-06",
+        "op": "determinism_inprocess",
+        "status": "PASS",
+        "duration_ms": 0.167,
+        "token_count": 6,
+        "peak_rss_bytes": 25997312,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 22,
+        "details": {
+          "encode_equal_30": true,
+          "decode_equal_30": true,
+          "repeat_index": 30
+        }
+      },
+      {
+        "case_id": "B06_determinism_5_fresh",
+        "category": "B-06",
+        "op": "determinism_fresh",
+        "status": "PASS",
+        "duration_ms": 1950.886,
+        "token_count": 6,
+        "peak_rss_bytes": 26398720,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 22,
+        "details": {
+          "fresh_process_equal": true,
+          "fresh_process_runs": 5,
+          "fresh_output_sha256": [
+            "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+            "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+            "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+            "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+            "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69"
+          ],
+          "baseline_match": true,
+          "failures": []
+        }
+      },
+      {
+        "case_id": "B12_repeated_calls_10000",
+        "category": "B-12",
+        "op": "resource_repeat",
+        "status": "PASS",
+        "duration_ms": 11.347,
+        "token_count": 6,
+        "peak_rss_bytes": 26046464,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 22,
+        "details": {
+          "calls_target": 10000,
+          "calls_completed": 10000,
+          "elapsed_ms": 11.319,
+          "per_call_us": 1.132
+        }
+      },
+      {
+        "case_id": "B12_long_line_1m",
+        "category": "B-12",
+        "op": "resource_longline",
+        "status": "PASS",
+        "duration_ms": 0.809,
+        "token_count": 2,
+        "peak_rss_bytes": 28098560,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 1048576,
+        "details": {
+          "chars": 1048576,
+          "elapsed_ms": 0.794
+        }
+      },
+      {
+        "case_id": "B12_deep_repetition",
+        "category": "B-12",
+        "op": "resource_repeat_text",
+        "status": "PASS",
+        "duration_ms": 53.787,
+        "token_count": 300001,
+        "peak_rss_bytes": 48263168,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 900000,
+        "details": {
+          "chars": 900000,
+          "elapsed_ms": 53.386
+        }
+      },
+      {
+        "case_id": "B12_memory_plateau",
+        "category": "B-12",
+        "op": "resource_memory",
+        "status": "PASS",
+        "duration_ms": 3.009,
+        "token_count": 12,
+        "peak_rss_bytes": 26030080,
+        "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+        "timeout_seconds": null,
+        "input_len_bytes": 809,
+        "details": {
+          "cycles": 100,
+          "docs_per_cycle": 20,
+          "total_calls": 2000,
+          "elapsed_ms": 2.98
+        }
+      }
+    ]
+  }
+}

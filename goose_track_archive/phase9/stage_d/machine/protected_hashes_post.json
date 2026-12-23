@@ -1,0 +1,14 @@
+{
+  "generated": "2026-12-04T06:13:15.445860+05:30",
+  "aww_original": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+  "rtf_wheel": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+  "rtf_sdist": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+  "aww_cleanroom": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+  "matches": {
+    "aww_original": true,
+    "rtf_wheel": true,
+    "rtf_sdist": true,
+    "aww_cleanroom": true
+  },
+  "all_ok": true
+}

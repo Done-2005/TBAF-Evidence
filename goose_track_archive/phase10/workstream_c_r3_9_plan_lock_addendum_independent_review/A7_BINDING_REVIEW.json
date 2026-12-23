@@ -1,0 +1,56 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.a7_binding_review.v1",
+  "binding": "BIND-A7-001",
+  "result": "PASS",
+  "checks": [
+    {
+      "item": "estimand ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+      "pass": true,
+      "evidence": "C-R3.8 base lock a7_normative.estimand matches; C-R3.9 addendum matches; run002_stats.paired_bootstrap_ratio_ci computes logs median then exp and returns ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))."
+    },
+    {
+      "item": "matched pairs jointly resampled",
+      "pass": true,
+      "evidence": "run002_stats resamples indices over paired log list (joint pair index)."
+    },
+    {
+      "item": "Schedule A and B independently resampled/evaluated",
+      "pass": true,
+      "evidence": "run002_analysis.py loops `for sid in [\"SCHEDULE_A\",\"SCHEDULE_B\"]` and computes bootstrap from that schedule's own sr['rtf_medians']/sr['nrtf_medians']; stores per-schedule result in a7_halfwidth_by_schedule."
+    },
+    {
+      "item": "B=10000, seed=20261205, 95% percentile, exponentiated endpoints",
+      "pass": true,
+      "evidence": "run002_stats strict_locked default enforces n_resamples==10000, seed==20261205, alpha==0.05 (95%); uses percentile indices and exp() endpoints; config validates fixed values."
+    },
+    {
+      "item": "approved halfwidth formula and inclusive <=10%",
+      "pass": true,
+      "evidence": "run002_analysis computes hw=((ci_upper-ci_lower)/2.0)/ratio_hat*100 and hw_pass = hw <= float(cfg...per_metric_pass_ci_halfwidth_pct_max) (10.0)."
+    },
+    {
+      "item": "both schedules must pass independently for eligible warm metric",
+      "pass": true,
+      "evidence": "a7_halfwidth_gate_pass requires both schedule passes; per_metric_pass=(a7_halfwidth_gate_pass and r[\"cv_ok\"])."
+    },
+    {
+      "item": "pooled A+B descriptive-only and cannot influence pass/fail/winner/authorization",
+      "pass": true,
+      "evidence": "pooled stored as pooled_descriptive_only with note DESCRIPTIVE_ONLY_NOT_A_GATE_DO_NOT_USE_FOR_PASS_FAIL; gate uses a7_halfwidth_gate_pass only. No pooled field used in pass/fail/winner decision lines."
+    },
+    {
+      "item": "invalid/insufficient evidence fails closed",
+      "pass": true,
+      "evidence": "StatsError on bad pairs/nonpositive/non-finite/param mismatch; analysis catches and sets A7_CI_INVALID_OR_INSUFFICIENT fail-closed; missing schedule/CV schedule errors also fail closed."
+    },
+    {
+      "item": "field names / decision-path references match actual C-R3.9 implementation",
+      "pass": true,
+      "evidence": "Addendum names a7_halfwidth_by_schedule, a7_halfwidth_gate_pass, per_metric_pass requires a7_halfwidth_gate_pass AND cv_ok, pooled_descriptive_only.* — all present in run002_analysis.py."
+    }
+  ],
+  "wording_risk_check": {
+    "pooled_can_compensate_for_failed_schedule": "NO — addendum states MUST NOT and implementation does not use pooled in gate.",
+    "residual_note": "Addendum prohibits pooled_descriptive_only.* and any pooled A+B CI/halfwidth field by policy; implementation also retains legacy top-level ratio/ci fields as descriptive-only mirrors (run002_analysis.py lines 486-494) which are not individually enumerated in DESCRIPTIVE_ONLY_FIELDS.json. Documentary naming gap only, not a gate bypass (fields not used in decision path). See R39-IR-001 / F-ADDREV-001."
+  }
+}

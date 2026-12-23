@@ -1,0 +1,2246 @@
+{
+  "seeded": false,
+  "order_rule": "alternating AB/BA by block/rep index",
+  "entries": [
+    {
+      "phase": "warm",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_short",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_short",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_short",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_short",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_short",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_short",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_medium",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_medium",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_medium",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_medium",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_medium",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_medium",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_long",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_long",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_long",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_long",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_long",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "len_long",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_64",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_64",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_64",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_64",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_64",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_64",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_256",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_256",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_256",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_256",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_256",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_256",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1024",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1024",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1024",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1024",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1024",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1024",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_4096",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_4096",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_4096",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_4096",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_4096",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_4096",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_16384",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_16384",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_16384",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_16384",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_16384",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_16384",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_65536",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_65536",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_65536",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_65536",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_65536",
+      "tokenizer": "rtf",
+      "block": 2,
+      "order_position": 0,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_65536",
+      "tokenizer": "nrtf",
+      "block": 2,
+      "order_position": 1,
+      "reps": 10,
+      "warmup": 5,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "warm",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_262144",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_262144",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_262144",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_262144",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "block": 0,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "block": 0,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "block": 1,
+      "order_position": 0,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "warm",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "block": 1,
+      "order_position": 1,
+      "reps": 5,
+      "warmup": 5,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 300
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 0,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 0,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 1,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 1,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 2,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 2,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 3,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 3,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 4,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 4,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 5,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 5,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 6,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 6,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 7,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 7,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 8,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 8,
+      "order_position": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "rep": 9,
+      "order_position": 0,
+      "timeout_seconds": 900
+    },
+    {
+      "phase": "cold",
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "rep": 9,
+      "order_position": 1,
+      "timeout_seconds": 900
+    }
+  ]
+}

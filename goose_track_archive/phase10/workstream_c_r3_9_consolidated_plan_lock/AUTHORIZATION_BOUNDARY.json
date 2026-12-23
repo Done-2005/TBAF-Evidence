@@ -1,0 +1,19 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.authorization_boundary.v1",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "execution_authorized": false,
+  "workstream_d_started": false,
+  "workstream_e_started": false,
+  "this_artifact_is": "PROTOCOL_CONTROL_ARTIFACT_ONLY_NOT_EXECUTION_AUTHORIZATION",
+  "this_artifact_does_not_grant": [
+    "pilot authorization",
+    "RUN_002 authorization",
+    "benchmark execution",
+    "real workload execution",
+    "training",
+    "inference",
+    "Workstream D start",
+    "Workstream E start"
+  ]
+}

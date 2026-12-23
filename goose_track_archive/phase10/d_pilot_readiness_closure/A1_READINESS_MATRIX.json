@@ -1,0 +1,229 @@
+{
+  "schema": "phase10.d_pilot_readiness_closure.a1_readiness_matrix.v1",
+  "task": "D_PILOT_READINESS_CLOSURE_001",
+  "generated": "2026-12-13",
+  "scope": "A1 bounded pilot only (300 steps, 1 sequence/step, repeat runs for determinism, seed runtime equivalence). A2 full campaign is out of scope and unavailable.",
+  "authorization": {
+    "odr_d_010": "NOT_GRANTED",
+    "execution_permitted": false,
+    "a1_granted": false,
+    "a2_available": false,
+    "statement": "No training, inference, pilot, benchmark, or calibration was executed. This matrix evaluates readiness; it does not authorize anything."
+  },
+  "status_definitions": {
+    "EVIDENCED": "Evidence required for the condition exists and has been independently checked; only the owner recording act remains.",
+    "PARTIAL": "Material evidence exists, but at least one required element (decision, approval, applied correction, or measurement) is missing.",
+    "NOT_SATISFIED": "The condition's substance is absent or unmeasured."
+  },
+  "conditions": [
+    {
+      "id": "A1-1",
+      "condition": "Adopt BPC as the cross-tokenizer unit, or explicitly forgo cross-tokenizer loss claims; if BPC, accept the alignment audit as preregistered.",
+      "odr": "ODR-D-003",
+      "requirement_ref": "D-REQ-004 / CAM-ENDPOINT",
+      "status": "PARTIAL",
+      "verification_status": "VERIFIED_READ_ONLY",
+      "evidence": [
+        "phase10/d_pilot_readiness_closure/results/rtf_semantic_equivalence_audit.json",
+        "phase10/d_pilot_readiness_closure/results/data_lineage.json",
+        "phase9/stage_d/reports/STAGE_D_RESULTS.json",
+        "phase9/stage_d_completion/configs/model_benchmark_config.json"
+      ],
+      "established": [
+        "Alignment is lossless 360/360 for both tokenizers; source text spans tile all 13,191 characters.",
+        "BPC is constructible: NRTF 0.36969515916733664, RTF 0.6286543348368893, using 469/1,459 test target tokens over the same 2,103 test characters.",
+        "The per-token ranking inverts under BPC, so the unit choice is material, not cosmetic.",
+        "Supervised-token exposure at 300 steps is 2,412 vs 7,656 = 3.174129353233831x at equal sequence passes."
+      ],
+      "remaining_gap": "No owner decision selects BPC, alternative, or descriptive-only reporting. The alignment audit is not adopted as preregistered. The register's ODR-D-003 text still recommends token-level CE/perplexity, which the reconciliation rejected as invalid cross-tokenizer; the owner should record the replacement, not the stale option.",
+      "required_approval": "ODR-D-003",
+      "execution_permitted": false,
+      "blocks_a1": true,
+      "blocks_a2": true
+    },
+    {
+      "id": "A1-2",
+      "condition": "Declare which RTF interchange is authoritative (historical quarantined vs Cycle 2 revalidated); do not silently load the quarantined file.",
+      "odr": "ODR-D-007",
+      "requirement_ref": "D-REQ-008 / CAM-RTF-AUTH",
+      "status": "PARTIAL",
+      "verification_status": "VERIFIED_READ_ONLY",
+      "evidence": [
+        "phase10/d_pilot_readiness_closure/RTF_ARTIFACT_PROVENANCE_RESOLUTION.md",
+        "phase10/d_pilot_readiness_closure/results/rtf_semantic_equivalence_audit.json",
+        "phase9/stage_d_completion/results/cycle2/rtf_revalidation/rtf_revalidation_manifest.json",
+        "phase9/stage_d_completion/cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.json"
+      ],
+      "established": [
+        "Historical 2a6d30a7... is classified HISTORICAL_UNPROVENANCED_QUARANTINED for unprovable origin (no wheel hash or module path inside the file).",
+        "Cycle 2 0c166bd2... is provenance-verified against wheel e1ffdb9b... via manifest 5760623f..., but authority is PROPOSED_REQUIRES_APPROVAL.",
+        "The two interchanges are token-identical for 360/360 documents (9,646 tokens, 0 mismatches).",
+        "CAMPAIGN_CONFIG_V1 base config still cites the quarantined path and hash 2a6d30a7...; the Cycle 4 amendment proposes Cycle 2 authority but was never applied to the path/hash."
+      ],
+      "remaining_gap": "Owner has not selected the authoritative artifact; no corrected campaign config has been applied; IR-C3-009 remains PROPOSED_REQUIRES_APPROVAL. The register's ODR-D-007 text recommends a wheels-only D scope, while the campaign design and Cycle 4 authority proposal require/propose an interchange artifact; the owner must reconcile that scope conflict.",
+      "required_approval": "ODR-D-007",
+      "execution_permitted": false,
+      "blocks_a1": true,
+      "blocks_a2": true
+    },
+    {
+      "id": "A1-3",
+      "condition": "Scope out semantic equivalence for the pilot, or require the read-only audit.",
+      "odr": "ODR-D-008",
+      "requirement_ref": "D-REQ-009 / IR-C2-011",
+      "status": "PARTIAL",
+      "verification_status": "VERIFIED_READ_ONLY",
+      "evidence": [
+        "phase10/d_pilot_readiness_closure/results/rtf_semantic_equivalence_audit.json",
+        "phase10/d_pilot_readiness_closure/results/rtf_semantic_equivalence_audit.log",
+        "phase9/stage_d_completion/cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json"
+      ],
+      "established": [
+        "The read-only equivalence audit that IR-C2-011 says was missing has now been performed: 360/360 text hashes, token ids, token counts, and decoded token lists equal; 0 mismatches.",
+        "The training datasets and embedded arrays equal both the historical and Cycle 2 id streams in every split, so switching sources would change no training token."
+      ],
+      "remaining_gap": "The register still records IR-C2-011 as NOT_VERIFIED. A status change is an owner/register act and was deliberately not made here. No scope-out or verification acceptance is recorded. The register's ODR-D-008 text recommends a wheels-only conditional scope-out; the audit now permits acceptance as token-stream evidence, so the owner should choose scope-out vs evidence-accepted explicitly.",
+      "required_approval": "ODR-D-008",
+      "execution_permitted": false,
+      "blocks_a1": true,
+      "blocks_a2": true
+    },
+    {
+      "id": "A1-4",
+      "condition": "Approve the engine identity object (path + SHA-256 + version).",
+      "odr": "ODR-D-009",
+      "requirement_ref": "D-REQ-004 / CAM-GOOSE-IDENT",
+      "status": "PARTIAL",
+      "verification_status": "VERIFIED_READ_ONLY",
+      "evidence": [
+        "phase10/d_pilot_readiness_closure/results/evidence_hashes.json",
+        "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/command_line.md",
+        "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/stdlib.md",
+        "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/implementation.md"
+      ],
+      "established": [
+        "goose.exe SHA-256 7461be2d7417bfac6c6fe7abb05a14be5edaca3322e4d8c2dc8b57424f13dc01, 8,796,672 bytes, goose v2026.5 (runtime e5a0f153665a).",
+        "goose run resolves the C99 math functions the program uses; the program starts no threads, so no build is required.",
+        "Float text is backend-stable shortest round-trip; FP contraction is explicitly disabled."
+      ],
+      "remaining_gap": "Engine identity object is not approved. The register's ODR-D-009 text says 'model identity (same as ODR-D-004)', but the controlling risk register defines CAM-GOOSE-IDENT as Goose executable identity/version/SHA-256; the owner should confirm which object ODR-D-009 covers. The historical Stage D invocation mode (goose run vs built executable) was not preserved and is unrecorded.",
+      "required_approval": "ODR-D-009",
+      "execution_permitted": false,
+      "blocks_a1": true,
+      "blocks_a2": true
+    },
+    {
+      "id": "A1-5",
+      "condition": "Define stop criteria (max wall-clock) and the harness stdout contract, including tolerance for SEED_USED.",
+      "odr": "ODR-D-006",
+      "requirement_ref": "D-REQ-007 / CAM-HW / CAM-DET",
+      "status": "PARTIAL",
+      "verification_status": "PARTIAL_READ_ONLY",
+      "evidence": [
+        "phase10/d_pilot_readiness_closure/TRAINING_HARNESS_IO_CONTRACT.md",
+        "phase10/d_pilot_readiness_closure/GOOSE_DETERMINISM_POLICY.md",
+        "phase10/d_pilot_readiness_closure/results/harness_artifact_consistency.json"
+      ],
+      "established": [
+        "A complete, prefix-based stdout grammar is specified: 1 init line, 6 step lines at 1/50/100/150/200/300, 3 final lines, 1 checkpoint block with 6 headers and 4,245 parameters; 4,263 lines original, 4,264 patched.",
+        "SEED_USED= is specified as an optional single line present only in patched runs, stripped only for original comparison.",
+        "Evaluation scopes are fixed: step-line train eval is the first 64 sequences; init and final use the full split.",
+        "Checkpoints are params-only and non-resumable; recovery is a full rerun.",
+        "A determinism policy is proposed: D0 same-machine byte identity is the only accepted reproducibility level; no cross-machine bitwise claim."
+      ],
+      "remaining_gap": "The contract and policy are proposals, not adopted. No maximum wall-clock or timeout value is approved. No harness has been built or validated against the five contract acceptance tests.",
+      "required_approval": "ODR-D-006",
+      "execution_permitted": false,
+      "blocks_a1": true,
+      "blocks_a2": true
+    },
+    {
+      "id": "A1-6",
+      "condition": "Require and accept a seed-42 runtime equivalence test (default equivalent to -- 42; -- 43 differs and is repeatable).",
+      "odr": "seed patch acceptance (no separate ODR id)",
+      "requirement_ref": "C-5 seed parameterization",
+      "status": "NOT_SATISFIED",
+      "verification_status": "STATIC_STRUCTURE_CONFIRMED_RUNTIME_UNMEASURED",
+      "evidence": [
+        "phase10/d_pilot_readiness_closure/SEED_RUNTIME_EQUIVALENCE_PLAN.md",
+        "phase10/d_pilot_readiness_closure/results/seed_expectations.json",
+        "phase10/d_pilot_readiness_closure/results/seed_init_forward_check.json",
+        "phase10/d_entry_remediation_verification/SEED_PATCH_VERIFICATION.md"
+      ],
+      "established": [
+        "The patch is a 7-line additive change per file and reverses to the original byte-for-byte; goose check exits 0 with warning parity.",
+        "The initialization predictor is validated: an independent scalar reimplementation of the forward pass reproduces the recorded seed-42 init loss and accuracy with abs_delta 0.0 for both pipelines.",
+        "Pre-registered expectations exist for all five seeds: predicted init loss/accuracy for both pipelines (runtime-observable) plus static init-vector fingerprints and parameter canaries (predictor identity, not printed by the program)."
+      ],
+      "remaining_gap": "No runtime equivalence test has been executed. Default vs -- 42 vs -- 43, same-binary repeatability, and seeds 44-46 are all unmeasured. ODR-D-010 forbids execution.",
+      "required_approval": "owner authorization (ODR-D-010) plus seed patch acceptance after A1-A7 pass",
+      "execution_permitted": false,
+      "blocks_a1": true,
+      "blocks_a2": true
+    },
+    {
+      "id": "A1-7",
+      "condition": "Record ODR-D-001/002/004/005 as needed for the pilot scope.",
+      "odr": "ODR-D-001, ODR-D-002, ODR-D-004, ODR-D-005",
+      "requirement_ref": "D-REQ-001/002/003/006/010",
+      "status": "NOT_SATISFIED",
+      "verification_status": "REGISTER_PENDING",
+      "evidence": [
+        "phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md",
+        "phase10/d_pilot_readiness_closure/MODEL_IDENTITY_VERIFIER_CORRECTION.md",
+        "phase9/stage_d_completion/cycle3/campaign_design/SEED_REGISTRY_V1.json"
+      ],
+      "established": [
+        "Model identity is independently reproduced at 4,245 parameters from the real config schema (training) plus checkpoint vocab; the original verifier's silent-default defect is corrected in an additive v2 with 20 passing tests.",
+        "The seed set [42,43,44,45,46] and N=5 are preregistered in multiple preserved artifacts."
+      ],
+      "remaining_gap": "All four ODR entries are PENDING in the register. ODR-D-005 still carries an older N=3 recommendation [42,1337,20261212], while the later campaign design/seed registry preregister N=5 [42-46] and the reconciliation proposes S1 (N=5 [42-46]) or S2 (N=3 prefix [42-44]); the owner must record which applies. No decision was recorded by this task, and the register was not modified.",
+      "required_approval": "ODR-D-001, ODR-D-002, ODR-D-004, ODR-D-005",
+      "execution_permitted": false,
+      "blocks_a1": true,
+      "blocks_a2": true
+    }
+  ],
+  "summary": {
+    "conditions_total": 7,
+    "evidenced": 0,
+    "partial": 5,
+    "not_satisfied": 2,
+    "all_execution_permitted": false,
+    "blocking_conditions_for_a1": 7
+  },
+  "technical_readiness": {
+    "conclusion": "PILOT_TECHNICALLY_FEASIBLE_WITH_TWO_UNMEASURED_GATES",
+    "basis": [
+      "Training program, engine, model identity, data lineage, and token streams are all fixed and independently checked.",
+      "The 300-step run is small: approximately 4.2 s NRTF and 15.7 s RTF in the recorded environment.",
+      "The seed interface is structurally sound and its initialization is validated to 0.0 delta against recorded output.",
+      "The remaining technical unknowns are empirical and cheap: same-machine byte determinism and runtime seed equivalence."
+    ],
+    "unmeasured_gates": [
+      "D0 same-machine byte-identical repeatability (GOOSE_DETERMINISM_POLICY.md)",
+      "seed-42 default vs -- 42 vs -- 43 runtime equivalence (SEED_RUNTIME_EQUIVALENCE_PLAN.md)"
+    ]
+  },
+  "authorization_readiness": {
+    "conclusion": "NOT_READY",
+    "basis": [
+      "0 of 9 substantive ODR decisions are recorded; ODR-D-010 is NOT_GRANTED.",
+      "All seven A1 conditions remain open at the decision layer even where the technical evidence is now strong.",
+      "No harness is adopted; no stop criterion is approved; no runtime test has been authorized."
+    ]
+  },
+  "a2_assessment": {
+    "available": false,
+    "reason": "Campaign blockers remain open (IR-C2-011, IR-C2-013, IR-C2-014, IR-C2-015, IR-C3-004, IR-C3-005, IR-C3-008, IR-C3-009, BDC-006). Determinism is unmeasured, checkpoints are non-resumable, RTF authority and semantic-equivalence disposition are unapproved, and no owner decision is recorded."
+  },
+  "preserved_unchanged": [
+    "Workstream C/D evidence",
+    "independent reviews and reconciliation",
+    "original remediation package and its defective v1 verifier",
+    "checkpoints, tokenizers, datasets, frozen specs",
+    "OWNER_DECISION_REGISTER.md",
+    "IR-C2-011 and IR-C3-009 statuses"
+  ],
+  "verdict": "PILOT_READINESS_PARTIAL"
+}

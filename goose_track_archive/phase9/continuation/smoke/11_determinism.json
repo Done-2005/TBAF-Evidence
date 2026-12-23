@@ -1,0 +1,13 @@
+{
+  "name": "11_determinism",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\11_determinism.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\11_determinism.goose"
+  ],
+  "rc": 0,
+  "expect_rc": 0,
+  "seconds": 0.08289670944213867,
+  "stdout": "765949312786246614",
+  "stderr": ""
+}

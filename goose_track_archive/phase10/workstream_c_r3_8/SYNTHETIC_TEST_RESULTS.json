@@ -1,0 +1,55 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.synthetic_test_results.v1",
+  "executed": true,
+  "execution_environment": {
+    "os": "Windows (win32)",
+    "python": "Python 3.12.10",
+    "pytest": "pytest 9.2.0",
+    "command_cwd": "C:\\Users\\Done m s\\RTF-V5",
+    "pythonpath_used": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl"
+  },
+  "commands": [
+    {
+      "name": "c_r3_8_synthetic_tests_final",
+      "command": "$env:PYTHONPATH='NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl'; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/tests/test_c_r3_8.py",
+      "result_summary": "9 passed in 0.10s",
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "c_r3_4_regression_after_c_r3_8_remediation",
+      "command": "$env:PYTHONPATH='NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl'; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/tests/test_c_r3_4.py",
+      "result_summary": "31 passed in 1.41s (2 historical expectation tests updated to approved C-R3.8 semantics: HOLM-C removed status; CV-A per-side/per-schedule ddof=1; runner invocation adapted to copied impl dir)",
+      "passed": 31,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "c_r3_3_regression_after_c_r3_8_remediation",
+      "command": "$env:PYTHONPATH='NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl'; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/tests/test_c_r3_3.py",
+      "result_summary": "20 passed in 0.80s (2 historical expectation tests updated to approved C-R3.8 semantics: HOLM-C removed status; CV-A per-side/per-schedule ddof=1)",
+      "passed": 20,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "combined_regression_final",
+      "command": "$env:PYTHONPATH='NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl'; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/tests/test_c_r3_3.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/tests/test_c_r3_4.py",
+      "result_summary": "51 passed in 2.08s",
+      "passed": 51,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0
+    }
+  ],
+  "notes": [
+    "All tests are synthetic/unit/static; no real workloads, no pilot, no run_002 --execute.",
+    "C-R3.3/C-R3.4 tests that asserted pre-amendment placeholder statuses (AMB-001 unresolved blocked-pending-pvalue-source; AMB-002 provisional pooled max-side CV) were updated to assert the approved C-R3.8/C-R3.7-AMEND-01 semantics; documented in IMPLEMENTATION_CHANGELOG/IMPACT_CLOSURE.",
+    "Runner subprocess tests were adapted to execute the copied C-R3.8 impl directory directly (run002_runner.py) because C-R3.8 is a versioned remediation copy, not the historical C-R3.4 package path.",
+    "An intermediate syntax/import error occurred during iterative patching and was fixed before final passing runs; final recorded runs all exit 0."
+  ]
+}

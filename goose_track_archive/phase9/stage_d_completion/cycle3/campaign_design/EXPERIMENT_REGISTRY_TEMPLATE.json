@@ -1,0 +1,41 @@
+{
+  "template_version": "EXPERIMENT_REGISTRY_TEMPLATE_V1",
+  "generated": "2026-12-04T08:16:05.626508+05:30",
+  "status": "TEMPLATE_ONLY_NOT_EXECUTED",
+  "instructions": "Fill one record per run. Do not create records for unexecuted runs as completed. Unique experiment_id required.",
+  "records": [
+    {
+      "experiment_id": "P9D-C3-<TOKENIZER>-S<SEED>",
+      "tokenizer_identity": "nrtf_cleanroom|rtf_frozen_canonical",
+      "package_name": "",
+      "package_version": "",
+      "wheel_sha256": "",
+      "module_file": "",
+      "dist_metadata": "",
+      "seed": 0,
+      "dataset_corpus_id": "stage_d_synth_research_corpus_v1",
+      "dataset_corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "dataset_split_manifest_sha256": "",
+      "interchange_path": "",
+      "interchange_sha256": "",
+      "config_path": "",
+      "config_sha256": "",
+      "goose_exe_path": "UNRESOLVED",
+      "goose_exe_sha256": "UNRESOLVED",
+      "goose_version": "UNRESOLVED",
+      "python_version": "",
+      "env_path": "",
+      "cwd": "",
+      "command_line": "",
+      "start_ts": "",
+      "end_ts": "",
+      "exit_status": "",
+      "checkpoint_identity": "",
+      "checkpoint_sha256": "",
+      "fresh_process_reload_status": "NOT_RUN",
+      "telemetry_path": "",
+      "result_path": "",
+      "notes": ""
+    }
+  ]
+}

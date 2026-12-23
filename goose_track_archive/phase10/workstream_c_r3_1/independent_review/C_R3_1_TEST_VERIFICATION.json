@@ -1,0 +1,17 @@
+{
+  "schema": "phase10.c_r3_1.independent_review.test_verification.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "author_claim": "python -m pytest -q .../run_002_impl/tests => 18 passed",
+  "independent_rerun": {
+    "performed": true,
+    "method": "Copied run_002_impl to temp dir C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\c_r3_1_review_run and ran pytest -q there",
+    "result": "18 passed in 0.32s",
+    "exit_code": 0
+  },
+  "coverage_assessment": "INSUFFICIENT_FOR_C_R2_2_COMPLIANCE_CLAIM",
+  "observations": [
+    "Tests are synthetic/in-memory only (compliant with boundary).",
+    "Happy-path and a few invariants covered: config accepts valid pending-marked config; rejects run_001 run_id, missing probe_interval_n, wrong winner family; favorable_ratio direction for throughput/latency/cold; bootstrap deterministic; Holm adjust basic; same_sign/cv; drift flat/percent-change; breach table cases; sustained missing-tick reset; cold descriptive-only; one warm candidate pass case; breach eligible aggregate.",
+    "Missing: SCHEDULE_A/B result handling, both-schedules-favorable failure, Holm integration/family completeness, MME/CI boundary failures, latency warm-candidate path, CV and CI-halfwidth failure cases, gate_fail rejection, classify_warm_primary fallback case, runner --execute refusal and unresolved field report, config rejection for missing r_max/wall_time_cap_s/cell class mapping/schedule values, run_001 reference rejection by content, missing probe/tick behavior in drift inputs, report schema/provenance fields."
+  ]
+}

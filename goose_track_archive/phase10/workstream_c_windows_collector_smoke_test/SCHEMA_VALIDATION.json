@@ -1,0 +1,231 @@
+{
+  "artifact_class": "schema_validation",
+  "checks": [
+    {
+      "check": "cpu_first_status_unavailable",
+      "pass": true,
+      "detail": "{'status': 'UNAVAILABLE', 'value': None, 'unit': 'pct', 'error': 'initializing_first_sample_delta_required'}"
+    },
+    {
+      "check": "cpu_first_has_init_reason",
+      "pass": true,
+      "detail": "{'status': 'UNAVAILABLE', 'value': None, 'unit': 'pct', 'error': 'initializing_first_sample_delta_required'}"
+    },
+    {
+      "check": "cpu_second_status_ok",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 25.517241379310345, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "cpu_second_value_number_0_100",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 25.517241379310345, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "cpu_unit_pct",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 25.517241379310345, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "memory_memory_total_bytes_present",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 16869146624.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_memory_available_bytes_present",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 4030615552.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_memory_used_bytes_present",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 12838531072.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_memory_used_pct_present",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 76.10658297162715, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "memory_total_bytes_ok_number",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 16869146624.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_total_bytes_unit_bytes",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 16869146624.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_available_bytes_ok_number",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 4030615552.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_available_bytes_unit_bytes",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 4030615552.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_used_bytes_ok_number",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 12838531072.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_used_bytes_unit_bytes",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 12838531072.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "memory_used_pct_range",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 76.10658297162715, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "memory_used_pct_unit",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 76.10658297162715, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "process_memory_status_ok_or_unavailable",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 21999616.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "process_memory_bytes_positive",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 21999616.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "process_memory_unit_bytes",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 21999616.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "disk_disk_read_bytes_per_s_present",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 57209.546124697736, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_disk_write_bytes_per_s_present",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 565455.0675003607, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_disk_util_pct_present",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 1.120532958971637, 'unit': 'pct', 'error': 'source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise'}"
+    },
+    {
+      "check": "disk_read_bytes_per_s_status_ok_unavailable_or_error",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 57209.546124697736, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_read_bytes_per_s_nonnegative",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 57209.546124697736, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_read_bytes_per_s_unit",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 57209.546124697736, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_write_bytes_per_s_status_ok_unavailable_or_error",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 565455.0675003607, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_write_bytes_per_s_nonnegative",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 565455.0675003607, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_write_bytes_per_s_unit",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 565455.0675003607, 'unit': 'bytes_per_s', 'error': None}"
+    },
+    {
+      "check": "disk_util_status_valid",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 1.120532958971637, 'unit': 'pct', 'error': 'source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise'}"
+    },
+    {
+      "check": "disk_util_range",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 1.120532958971637, 'unit': 'pct', 'error': 'source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise'}"
+    },
+    {
+      "check": "disk_util_has_not_saturation_note",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 1.120532958971637, 'unit': 'pct', 'error': 'source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise'}"
+    },
+    {
+      "check": "gpu_detection_present",
+      "pass": true,
+      "detail": "{'nvidia_smi_found': True, 'nvidia_smi_path': 'C:\\\\Windows\\\\system32\\\\nvidia-smi.EXE'}"
+    },
+    {
+      "check": "gpu_util_pct_status_valid",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 0.0, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "gpu_util_pct_value_number",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 0.0, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "gpu_memory_util_pct_status_valid",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 0.0, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "gpu_memory_util_pct_value_number",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 0.0, 'unit': 'pct', 'error': None}"
+    },
+    {
+      "check": "gpu_memory_used_bytes_status_valid",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 61865984.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "gpu_memory_used_bytes_value_number",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 61865984.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "gpu_memory_total_bytes_status_valid",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 6442450944.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "gpu_memory_total_bytes_value_number",
+      "pass": true,
+      "detail": "{'status': 'OK', 'value': 6442450944.0, 'unit': 'bytes', 'error': None}"
+    },
+    {
+      "check": "process_snapshot_status_present",
+      "pass": true,
+      "detail": "{'collector_status': 'OK', 'total_process_count': 298, 'top_cpu_sanitized': [{'pid': 3532, 'name': 'Memory Compression', 'memory_bytes': 1110466560, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 3764, 'name': 'opencode-cli.exe', 'memory_bytes': 1015570432, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 22520, 'name': 'ChatGPT.exe', 'memory_bytes': 567160832, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 9484, 'name': 'Discord.exe', 'memory_bytes': 341729280, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 5212, 'name': 'MsMpEng.exe', 'memory_bytes': 297345024, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}], 'top_memory_sanitized': [{'pid': 3532, 'name': 'Memory Compression', 'memory_bytes': 1110466560, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 3764, 'name': 'opencode-cli.exe', 'memory_bytes': 1015570432, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 22520, 'name': 'ChatGPT.exe', 'memory_bytes': 567160832, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 9484, 'name': 'Discord.exe', 'memory_bytes': 341729280, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 5212, 'name': 'MsMpEng.exe', 'memory_bytes': 297345024, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}], 'limitation': '30s process snapshots cannot prove absence of short-lived activity between snapshots', 'error': None, 'command_line_fields_included': False}"
+    },
+    {
+      "check": "process_count_int",
+      "pass": true,
+      "detail": "298"
+    },
+    {
+      "check": "process_snapshot_no_command_lines",
+      "pass": true,
+      "detail": "{'collector_status': 'OK', 'total_process_count': 298, 'top_cpu_sanitized': [{'pid': 3532, 'name': 'Memory Compression', 'memory_bytes': 1110466560, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 3764, 'name': 'opencode-cli.exe', 'memory_bytes': 1015570432, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 22520, 'name': 'ChatGPT.exe', 'memory_bytes': 567160832, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 9484, 'name': 'Discord.exe', 'memory_bytes': 341729280, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 5212, 'name': 'MsMpEng.exe', 'memory_bytes': 297345024, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}], 'top_memory_sanitized': [{'pid': 3532, 'name': 'Memory Compression', 'memory_bytes': 1110466560, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 3764, 'name': 'opencode-cli.exe', 'memory_bytes': 1015570432, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 22520, 'name': 'ChatGPT.exe', 'memory_bytes': 567160832, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 9484, 'name': 'Discord.exe', 'memory_bytes': 341729280, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 5212, 'name': 'MsMpEng.exe', 'memory_bytes': 297345024, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}], 'limitation': '30s process snapshots cannot prove absence of short-lived activity between snapshots', 'error': None, 'command_line_fields_included': False}"
+    },
+    {
+      "check": "process_snapshot_limitation_present",
+      "pass": true,
+      "detail": "{'collector_status': 'OK', 'total_process_count': 298, 'top_cpu_sanitized': [{'pid': 3532, 'name': 'Memory Compression', 'memory_bytes': 1110466560, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 3764, 'name': 'opencode-cli.exe', 'memory_bytes': 1015570432, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 22520, 'name': 'ChatGPT.exe', 'memory_bytes': 567160832, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 9484, 'name': 'Discord.exe', 'memory_bytes': 341729280, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 5212, 'name': 'MsMpEng.exe', 'memory_bytes': 297345024, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}], 'top_memory_sanitized': [{'pid': 3532, 'name': 'Memory Compression', 'memory_bytes': 1110466560, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 3764, 'name': 'opencode-cli.exe', 'memory_bytes': 1015570432, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 22520, 'name': 'ChatGPT.exe', 'memory_bytes': 567160832, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 9484, 'name': 'Discord.exe', 'memory_bytes': 341729280, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}, {'pid': 5212, 'name': 'MsMpEng.exe', 'memory_bytes': 297345024, 'memory_status': 'OK', 'cpu_pct_status': 'UNAVAILABLE'}], 'limitation': '30s process snapshots cannot prove absence of short-lived activity between snapshots', 'error': None, 'command_line_fields_included': False}"
+    }
+  ],
+  "all_pass": true
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_zero_width",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "zero​width ﻿BOM ⁠wj"
+  },
+  "note": ""
+}

@@ -1,0 +1,21 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204",
+  "generated": "2026-12-04T09:29:55.991842+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "path": "reviews/INDEPENDENT_REVIEW_20261204_C3/",
+  "manifest": {
+    "entries": 9,
+    "ordering_ok": true,
+    "self_excluded": true,
+    "mismatches": [],
+    "lf_only": true,
+    "final_lf": true
+  },
+  "provenance_labels_present": {
+    "recovered_record": true,
+    "not_previously_persisted": true,
+    "os_error_206": true,
+    "distinguishes_assertion_classes": true
+  },
+  "assessment": "Recovered C3 review package is clearly labeled as recovered, not originally persisted. Manifest verifies for included files. Content should be treated as recovered/reconstructed record, not fresh independent re-execution."
+}

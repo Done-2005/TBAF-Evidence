@@ -1,0 +1,1 @@
+{"ok": true, "mode": "cold", "adapter": "nrtf_cleanroom", "workload_id": "derived_medium_10mb", "out": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\raw\\run_001\\cold\\nrtf\\derived_medium_10mb\\rep_08.json"}

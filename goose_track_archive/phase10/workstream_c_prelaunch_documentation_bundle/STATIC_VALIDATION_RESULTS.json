@@ -1,0 +1,74 @@
+{
+  "schema": "phase10.workstream_c.prelaunch.documentation_bundle.static_validation.v1",
+  "checks": [
+    {
+      "id": "VAL-JSON",
+      "pass": "all_json_valid",
+      "detail": true
+    },
+    {
+      "id": "VAL-REQUIRED-FILES",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "VAL-OD05-UNSET",
+      "pass": true,
+      "detail": "OD-05 numeric values are null/unset"
+    },
+    {
+      "id": "VAL-NO-AUTH-INFERRED",
+      "pass": true,
+      "detail": "authorization preserved"
+    },
+    {
+      "id": "VAL-R39-NO-SELECTION",
+      "pass": true,
+      "detail": "R39-IR-002 route not selected"
+    },
+    {
+      "id": "VAL-DEFAULT-DENY",
+      "pass": true,
+      "detail": "default-deny enforced"
+    },
+    {
+      "id": "VAL-PILOT-RUN002-SEPARATE",
+      "pass": true,
+      "detail": "pilot and RUN_002 separated"
+    },
+    {
+      "id": "VAL-REFS-EXIST",
+      "pass": true,
+      "detail": [
+        {
+          "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+          "exists": true
+        },
+        {
+          "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+          "exists": true
+        },
+        {
+          "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_readiness_assessment/PRELAUNCH_READINESS_REPORT.md",
+          "exists": true
+        },
+        {
+          "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_readiness_assessment/BLOCKER_MATRIX.json",
+          "exists": true
+        },
+        {
+          "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/OD05_NUMERIC_FIELD_RESOLUTION.json",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": "VAL-R39-OPEN",
+      "pass": true,
+      "detail": "R39-IR-002 remains open until resolved/accepted"
+    }
+  ],
+  "overall": "PASS"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.final_independent_review.finding_disposition.v1",
+  "finding": "BLK-SCHEMA-HARDENING-R39-IR-002 / R39-IR-002 / F-CONSREV-003 / F-C38-IR-006",
+  "final_verdict": "R39_IR_002_CLOSED",
+  "disposition": "CLOSED_BOUNDED_WITH_DISCLOSED_RESIDUAL_LIMITATIONS",
+  "closure_basis": [
+    "COND-RA-001 closed: canonical C-R3.9 report input validation now fails closed on missing/malformed canonical fields; valid canonical reports accepted.",
+    "COND-RA-002 closed: final targeted/regression evidence reconciled and independently rerun (107 passed).",
+    "COND-RA-003 closed as disclosed limitation: no exhaustive fuzz/property testing and no authoritative size/depth limits; explicitly documented, not claimed."
+  ],
+  "residual_limitations": [
+    "No exhaustive adversarial fuzzing/property-based testing performed.",
+    "No authoritative numeric size/depth limits defined/invented.",
+    "A-03 allows internal injected schedule key for compatibility (minor residual).",
+    "Unknown keys inside provenance_bindings/fields remain possible outside stated A-01 gap (minor residual)."
+  ],
+  "blocks_pilot": "NO (this finding). Pilot remains separately blocked by existing prelaunch/authorization blockers.",
+  "blocks_run_002": "NO (this finding). RUN_002 remains separately blocked by existing prelaunch/authorization blockers.",
+  "authorization": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.statistical_correctness_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "FAIL",
+  "checks": [
+    {
+      "id": "STAT-01",
+      "area": "Paired block construction/validation",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py:_validate_block",
+        "_collect_pairs"
+      ],
+      "detail": "Validates required block fields, non-empty observations, finite values, pair_id uniqueness per side, exact pair_id set match, >=2 matched pairs. Warm blocks require warmup_discarded>=0 int and wall_time_cap_reached bool."
+    },
+    {
+      "id": "STAT-02",
+      "area": "Schedule A and B completeness",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py:analyze_run schedules check"
+      ],
+      "detail": "Requires schedules object with exact keys {SCHEDULE_A,SCHEDULE_B}; each must contain cells list; missing schedule fails."
+    },
+    {
+      "id": "STAT-03",
+      "area": "Favorable direction derived from observed paired medians",
+      "result": "PASS_WITH_LIMITATION",
+      "evidence": [
+        "run002_analysis.py:_compute_schedule_signs"
+      ],
+      "detail": "Direction computed from observed per-pair differences (rtf-nrtf for throughput, nrtf-rtf for latency/cold). No caller-supplied sign bypass. Limitation: sign is +1 only when ALL paired differences favorable, -1 when ALL unfavorable, else 0; this is stricter than \"same sign / CI excludes 1.0\" wording in C-R2.2 but conservative and deterministic. Not a hidden bypass."
+    },
+    {
+      "id": "STAT-04",
+      "area": "Same favorable direction across both schedules",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py same_favorable_direction_both_schedules"
+      ],
+      "detail": "Requires both schedule signs equal and in (1,-1) and both_schedules_favorable true."
+    },
+    {
+      "id": "STAT-05",
+      "area": "Throughput/latency ratio direction",
+      "result": "PASS",
+      "evidence": [
+        "run002_stats.py:ratio_hat_from_pairs,favorable_ratio"
+      ],
+      "detail": "ratio_hat=exp(median(log(rtf/nrtf))). Throughput favorable_ratio=ratio_hat; latency/cold favorable_ratio=1/ratio_hat. Matches C-R2.2 A5.2.1."
+    },
+    {
+      "id": "STAT-06",
+      "area": "Complete preregistered warm metric family assembly",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py family construction"
+      ],
+      "detail": "Family built from primary warm winner-family comparisons present in both schedules; expected vs actual members tracked; blocking exclusions make family incomplete."
+    },
+    {
+      "id": "STAT-07",
+      "area": "Raw p-value calculation",
+      "result": "FAIL",
+      "evidence": [
+        "run002_stats.py:sign_test_p_value_two_sided",
+        "run002_analysis.py uses sign_test_p_value_two_sided"
+      ],
+      "detail": "C-R2.2 A5/A10 defines paired-ratio CI / CI-excludes-1.0 as the inferential evidence and joint matched-pair bootstrap; it does not define a sign test on per-pair favorable differences as the winner-rule p-value. The implementation uses an exact two-sided binomial sign test over paired favorable differences and then Holm-adjusts those p-values. This is deterministic and may be conservative, but it is not the protocol-stated statistical procedure. The code/report also does not state this as an approved protocol amendment; config/plan-lock/report claim C-R2.2 compliance without freezing this substitution."
+    },
+    {
+      "id": "STAT-08",
+      "area": "Holm family membership/adjusted p-values",
+      "result": "PASS_WITH_LIMITATION",
+      "evidence": [
+        "run002_stats.py:holm_adjust",
+        "run002_analysis.py Holm application"
+      ],
+      "detail": "Holm adjustment is implemented and applied over comparison_rows p-values; raw+adjusted recorded; family name recorded. Limitation: family completeness is computed after exclusions and can be subtly permissive in expression (see STAT-10). Also p-values being adjusted are from non-protocol sign test (STAT-07)."
+    },
+    {
+      "id": "STAT-09",
+      "area": "No omitted/duplicated/selectively excluded primary comparisons",
+      "result": "PASS_WITH_LIMITATION",
+      "evidence": [
+        "run002_analysis.py duplicate identity check, groups, blocking_exclusions"
+      ],
+      "detail": "Duplicate cell identities rejected. Missing schedule causes exclusion/blocking. Secondary context excluded by policy (documented). But analysis silently excludes invalid/missing-field warm cells into descriptive_or_excluded and then marks family incomplete; it does not hard-fail the analysis. This is conservative for winner decision but can mask malformed inputs in a synthetic validation path."
+    },
+    {
+      "id": "STAT-10",
+      "area": "MME threshold enforcement",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py mme_ok"
+      ],
+      "detail": "Requires favorable_ratio >= 1.10 and favorable_ratio_ci_low >= 1.10. Correct for favorable_ratio."
+    },
+    {
+      "id": "STAT-11",
+      "area": "Confidence interval calculations/interpretation",
+      "result": "PASS",
+      "evidence": [
+        "run002_stats.py:paired_bootstrap_ratio_ci",
+        "run002_analysis.py CI transform"
+      ],
+      "detail": "Percentile bootstrap, 10000 resamples, seed 20261205, matched-pair joint resampling by index. CI halfwidth computed as ((hi-lo)/2)/point*100. For latency, favorable CI bounds are transformed as 1/ratio_high,1/ratio_low - correct."
+    },
+    {
+      "id": "STAT-12",
+      "area": "CV and CI-half-width gates",
+      "result": "FAIL",
+      "evidence": [
+        "run002_analysis.py cv_pct([ (r/n if throughput else n/r) ...])"
+      ],
+      "detail": "CV is computed over per-pair favorable ratios (r/n or n/r) across pairs, not over block-level medians / per-metric cell median as C-R2.2 A7 states (\"block-level CV <= 0.10\"). For the common case where within-side observations are constant (as in tests) this collapses to variability of pair ratios and can pass/fail differently than the intended cell-level median CV. The implementation also computes point-estimate CV in some descriptive-only cold path as cv_pct([fr]) which is always 0.0 (n<2) - misleading but not winner-path."
+    },
+    {
+      "id": "STAT-13",
+      "area": "Per-metric PASS requirements",
+      "result": "PASS_WITH_LIMITATION",
+      "evidence": [
+        "run002_analysis.py per_metric_pass"
+      ],
+      "detail": "Requires CI halfwidth <=10% and CV <=10%. But CV input is wrong (STAT-12), so PASS can be incorrect."
+    },
+    {
+      "id": "STAT-14",
+      "area": "Overall CANDIDATE vs NOT_DECLARED",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py overall_decision"
+      ],
+      "detail": "Overall candidate only when all comparisons winner_candidate and family complete and gates pass; otherwise NOT_DECLARED. No accepted winner declared (overall_winner_declared False)."
+    },
+    {
+      "id": "STAT-15",
+      "area": "No hardcoded winner / hidden caller-supplied decision input",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py",
+        "run002_runner.py"
+      ],
+      "detail": "No winner field accepted as input; decisions computed. Candidate only, never accepted winner."
+    },
+    {
+      "id": "STAT-16",
+      "area": "Cold metrics descriptive-only",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py cold handling"
+      ],
+      "detail": "Cold metrics produce DESCRIPTIVE_ONLY_COLD rows, winner_eligible False, excluded from warm family comparisons."
+    }
+  ],
+  "key_defects": [
+    "STAT-07 sign-test/Holm procedure not frozen by C-R2.2 protocol",
+    "STAT-12 CV computed on wrong quantity (per-pair ratios) not block-level median CV per C-R2.2 A7"
+  ]
+}

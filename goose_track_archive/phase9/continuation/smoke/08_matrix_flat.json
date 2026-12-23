@@ -1,0 +1,13 @@
+{
+  "name": "08_matrix_flat",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_flat.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_flat.goose"
+  ],
+  "rc": 1,
+  "expect_rc": 0,
+  "seconds": 0.09475135803222656,
+  "stdout": "",
+  "stderr": "goose runtime error: index 2 out of bounds (length 2) (C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/smoke/08_matrix_flat.goose:3)"
+}

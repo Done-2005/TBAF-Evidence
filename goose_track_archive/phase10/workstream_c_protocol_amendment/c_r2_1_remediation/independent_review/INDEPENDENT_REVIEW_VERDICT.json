@@ -1,0 +1,331 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.verdict.v1",
+  "review_id": "C-R2.1-IR-01",
+  "remediation_id": "C-R2.1",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "reviewer_role": "independent",
+  "source_package": "workstream_c_protocol_amendment/c_r2_1_remediation",
+  "parent_review_id": "C-R2-IR-01",
+  "parent_review_verdict": "C_R2_REVISION_REQUIRED",
+  "verdict": "C_R2_1_REVISION_REQUIRED",
+  "verdict_allowed_values": [
+    "C_R2_1_INDEPENDENTLY_ACCEPTED",
+    "C_R2_1_ACCEPTED_WITH_CONDITIONS",
+    "C_R2_1_REVISION_REQUIRED",
+    "C_R2_1_REJECTED",
+    "C_R2_1_REVIEW_BLOCKED"
+  ],
+  "verdict_scope": "Suitability of the C-R2.1 remediation package for amendment acceptance. This verdict does not freeze a plan lock, does not authorize execution and does not declare a winner.",
+  "verdict_basis": {
+    "findings_total": 16,
+    "informational": [
+      "F-16"
+    ],
+    "acceptance_tests": {
+      "independently_verified": [
+        "AT-02",
+        "AT-06",
+        "AT-08",
+        "AT-13",
+        "AT-16"
+      ],
+      "partially_verified": [
+        "AT-01",
+        "AT-03",
+        "AT-04",
+        "AT-05",
+        "AT-07",
+        "AT-09",
+        "AT-10",
+        "AT-11",
+        "AT-12",
+        "AT-14"
+      ],
+      "requires_authorized_pilot": [
+        "AT-15"
+      ],
+      "not_verified": [],
+      "blocked_by_missing_evidence": [],
+      "at_15_passed": false,
+      "criterion_defects": [
+        "AT-01",
+        "AT-07"
+      ]
+    },
+    "required_corrections_total": 13,
+    "required_corrections_resolved_in_substance": 9,
+    "required_corrections_not_resolved_in_substance": 4,
+    "required_corrections_not_resolved_ids": [
+      "F-03",
+      "F-04",
+      "F-07",
+      "F-09"
+    ],
+    "required_corrections_with_editorial_or_closure_residual": [
+      "F-01",
+      "F-10",
+      "F-12"
+    ],
+    "non_required_minor_residual": [
+      "F-14"
+    ],
+    "closure_test_defects": [
+      {
+        "test_id": "AT-01",
+        "defect": "Pass criterion asserts 34 unique conditions; the file contains 45."
+      },
+      {
+        "test_id": "AT-07",
+        "defect": "Pass criterion asserts 52 bullets; BENCHMARK_PROTOCOL.md has 46 dash bullets (52 = 46 bullets + 6 table rows)."
+      }
+    ],
+    "condition_level_findings": [
+      "COND-02-02 unauthorized-pilot dependency mislabeled as satisfied"
+    ],
+    "condition_review_arithmetic": {
+      "statically_verified": 24,
+      "pending_lock": 8,
+      "pending_execution": 6,
+      "flagged": 7,
+      "total": 45,
+      "sums_to_total": true
+    }
+  },
+  "required_revisions": [
+    {
+      "id": "R-01",
+      "finding": "F-03",
+      "severity": "MAJOR",
+      "artifact": "STATISTICAL_DESIGN_REVISION.md",
+      "action": "Reconcile the cold-cell rule with the df_within_cell>=20 floor. Either give cold cells a between-block df rule (e.g. B-1>=9) or require repeated fresh-process units so n_i>1, and update §2.2-§2.4 and AC-01g so cold_import_time and cold_snapshot_load_time can be winner-eligible."
+    },
+    {
+      "id": "R-02",
+      "finding": "F-04",
+      "severity": "MAJOR",
+      "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+      "action": "Correct the throughput direction row: for encode_*_per_s, ratio_hat>1.0 means RTF has higher throughput and is faster. Make the sign convention explicit per metric and ensure §10's 'declared direction' cannot be inverted."
+    },
+    {
+      "id": "R-03",
+      "finding": "F-07",
+      "severity": "MAJOR",
+      "artifact": "AMD_01_TO_10_REVISED_DISPOSITION.json",
+      "action": "Reconcile the preservation matrix with BENCHMARK_PROTOCOL.md: the file has 46 dash bullets (not 52). Either enumerate the six corpus-table slices as separate refs, quote bullets exactly, or relabel the matrix as a semantic mapping and recompute unmapped_requirements honestly."
+    },
+    {
+      "id": "R-04",
+      "finding": "F-09",
+      "severity": "MODERATE",
+      "artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+      "action": "Complete the §3.2 violation table so exactly 2 non-consecutive and exactly 3 total breaching windows map to a defined eligibility label."
+    },
+    {
+      "id": "R-05",
+      "finding": "F-01",
+      "severity": "MINOR",
+      "artifact": "AMENDMENT_CONDITIONS.json / plan-lock spec",
+      "action": "Add an explicit plan-lock binding (conditions-file hash) and correct AT-01's pass criterion from '34 unique conditions' to 45. The finding is resolved in substance; this is a closure-test/binding fix."
+    },
+    {
+      "id": "R-06",
+      "finding": "F-15/SD-D3",
+      "severity": "MODERATE",
+      "artifact": "STATISTICAL_DESIGN_REVISION.md §4.2",
+      "action": "State that the pilot Monte Carlo simulates the paired-ratio statistic used by the winner rule, and define/freeze the '10% minimum meaningful effect' in §10 item 3 (including its sign/threshold convention)."
+    },
+    {
+      "id": "R-07",
+      "finding": "F-10",
+      "severity": "MINOR",
+      "artifact": "ENVIRONMENT_CONTROL_REVISION.md §4.2",
+      "action": "Define 'sustained for >=5 s' operationally (e.g. five consecutive 1 Hz samples)."
+    },
+    {
+      "id": "R-08",
+      "finding": "F-12",
+      "severity": "MINOR",
+      "artifact": "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md",
+      "action": "Name the STATISTICAL_SUMMARY.json field that embeds the executed-source hash and reconcile the three-vs-four gate-entry wording."
+    },
+    {
+      "id": "R-09",
+      "finding": "F-14",
+      "severity": "MINOR",
+      "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §6",
+      "action": "Relabel the ranges as the range of per-cell medians or use the full observed sample range, and update AT-14 to match."
+    },
+    {
+      "id": "R-10",
+      "finding": "condition-level (COND-02-02)",
+      "severity": "MODERATE",
+      "artifact": "AMENDMENT_CONDITIONS.json",
+      "action": "Reclassify COND-02-02 from SATISFIED_IN_REVISION to PENDING_LOCK_RESOLUTION/PENDING_EXECUTION, or split it into a satisfied design rule and a pending pilot-evidence condition. The predicate must not claim a preflight pilot that has not been authorized."
+    }
+  ],
+  "evidence_verification": {
+    "method": "Independent SHA-256 recalculation with completeness-aware manifest verifier; no reliance on author verification.",
+    "manifests": {
+      "c_r2_1_remediation": {
+        "entries": 13,
+        "ok": 13,
+        "missing": 0,
+        "mismatch": 0,
+        "uncovered": 0,
+        "phantom": 0,
+        "pass": true,
+        "manifest_sha256": "b098d0da21d49845b354ef1c2dccd28ca18169699eaf18f6e9fa1980003f7041"
+      },
+      "c_r2_package": {
+        "entries": 12,
+        "ok": 12,
+        "missing": 0,
+        "mismatch": 0,
+        "pass": true,
+        "manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+        "coverage_anomaly": "Does not cover the later-added c_r2_1_remediation/ subtree (26 uncovered files); this is expected because the C-R2 manifest predates C-R2.1."
+      },
+      "c_r2_independent_review": {
+        "entries": 11,
+        "ok": 11,
+        "missing": 0,
+        "mismatch": 0,
+        "pass": true,
+        "manifest_sha256": "f3342996d6c4dbcfb38b2df21cfd943bcc58b67037949e7e8680a46c5c1c0679"
+      },
+      "c_r1_review": {
+        "entries": 12,
+        "ok": 12,
+        "pass": true,
+        "manifest_sha256": "ea689ff3ce57596e76f751773b10c957dcc0cc8bd6e1df594b91cf2ed86a0187"
+      },
+      "workstream_c": {
+        "entries": 830,
+        "ok": 830,
+        "pass": true,
+        "manifest_sha256": "15142e5b1065f7904e50d3cfd9b2c3285665087fc0fc4b691541187be3af9e16"
+      },
+      "workstream_a": {
+        "entries": 11,
+        "ok": 11,
+        "pass": true,
+        "manifest_sha256": "a2eb139b34292ee9ea94b67151a4786da054e5fa0288160a2f6fed9f7d7fbb05"
+      },
+      "workstream_b": {
+        "entries": 326,
+        "ok": 326,
+        "pass": true,
+        "manifest_sha256": "c40aa91330c5f3176aad9d1821486dec43baaded983b7053737fa35204aa7473",
+        "coverage_anomaly": "MANIFEST_VERIFICATION.json (A28378998FF682212D2813B19019C505E410346382ABEFA7165E11AE1FCBCC33) is uncovered by the manifest."
+      },
+      "pre_execution_locks": {
+        "entries": 6,
+        "ok": 6,
+        "pass": true,
+        "manifest_sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0"
+      },
+      "planning_review": {
+        "entries": 5,
+        "ok": 5,
+        "pass": true,
+        "manifest_sha256": "e6d1ff6406525488532761899409bceb747c6ff274bd8139b4d40af2473615b4"
+      }
+    },
+    "all_declared_hashes_match": true,
+    "frozen_evidence_modified": false
+  },
+  "boundary": {
+    "review_was_read_only": true,
+    "benchmark_executed": false,
+    "smoke_test_executed": false,
+    "run_002_executed": false,
+    "pilot_executed": false,
+    "corpus_downloaded": false,
+    "corpus_substituted": false,
+    "package_or_environment_changed": false,
+    "historical_evidence_modified": false,
+    "git_operation_performed": false,
+    "published": false,
+    "workstream_d_or_e_entered": false,
+    "goose_training_or_inference_performed": false,
+    "execution_authorized": false,
+    "winner_declared": false,
+    "self_acceptance_declared": false
+  },
+  "execution_authorization": "NONE",
+  "next_step": "Author revises R-01..R-10; a fresh independent review of the revised package is required before amendment acceptance. Lock readiness and execution readiness remain separate and blocked. No execution is authorized by this review.",
+  "condition_review": {
+    "total": 45,
+    "statically_verified": 24,
+    "pending_lock_resolution": [
+      "COND-01-03",
+      "COND-02-03",
+      "COND-03-03",
+      "COND-06-04",
+      "COND-07-04",
+      "COND-07-06",
+      "COND-10-03",
+      "COND-10-05"
+    ],
+    "pending_execution": [
+      "COND-02-06",
+      "COND-04-05",
+      "COND-05-04",
+      "COND-05-05",
+      "COND-05-06",
+      "COND-10-02"
+    ],
+    "flagged": [
+      {
+        "condition_id": "COND-PKG-02",
+        "finding": "F-07",
+        "severity": "BLOCKING",
+        "stage": "SATISFIED_IN_REVISION",
+        "issue": "Matrix declares 52 bullets; protocol has 46 dash bullets; 47 text refs are not numeric indices, so the line-by-line closure test is not mechanically reproducible."
+      },
+      {
+        "condition_id": "COND-01-02",
+        "finding": "F-03",
+        "severity": "BLOCKING",
+        "stage": "SATISFIED_IN_REVISION",
+        "issue": "Universal df_within_cell>=20 contradicts one-unit cold cells (df=0), permanently excluding cold_import_time and cold_snapshot_load_time from the winner family."
+      },
+      {
+        "condition_id": "COND-02-01",
+        "finding": "F-04",
+        "severity": "BLOCKING",
+        "stage": "SATISFIED_IN_REVISION",
+        "issue": "Estimator/pairing/bootstrap specified, but the §4.2 throughput direction row is inverted; the closure test also depends on the absent analysis script (BLK-07)."
+      },
+      {
+        "condition_id": "COND-04-02",
+        "finding": "F-09",
+        "severity": "BLOCKING",
+        "stage": "SATISFIED_IN_REVISION",
+        "issue": "Violation table leaves exactly 2 non-consecutive and exactly 3 total breaching windows unlabelled."
+      },
+      {
+        "condition_id": "COND-02-02",
+        "finding": "condition-level",
+        "severity": "MODERATE",
+        "stage": "SATISFIED_IN_REVISION",
+        "issue": "Closure requires an unauthorized preflight pilot and PILOT_VARIANCE_AND_BUDGET.json; status overclaims satisfaction."
+      },
+      {
+        "condition_id": "COND-04-03",
+        "finding": "F-10",
+        "severity": "MINOR",
+        "stage": "SATISFIED_IN_REVISION",
+        "issue": "'Sustained for >=5 s' is not operationally defined (e.g., five consecutive 1 Hz samples)."
+      },
+      {
+        "condition_id": "COND-10-06",
+        "finding": "F-12",
+        "severity": "MINOR",
+        "stage": "PENDING_EXECUTION",
+        "issue": "Predicate says three gate entries; the revision and AC-10j describe four (pre_launch, post_run, pre_analysis, post_analysis)."
+      }
+    ],
+    "note": "Every one of the 45 conditions is dispositioned in CONDITION_BY_CONDITION_VERDICT.json. The 8 pending-lock and 6 pending-execution conditions are unresolved by design at their declared stage, not amendment defects. COND-10-06 is staged PENDING_EXECUTION but is counted once, under flagged, because of its wording inconsistency. COND-10-02 is objectively pending execution; its F-12 field-naming note is tracked as R-08. Four flags map to the four normative blockers; three flags (COND-02-02, COND-04-03, COND-10-06) are required edits that do not independently reopen a required finding."
+  }
+}

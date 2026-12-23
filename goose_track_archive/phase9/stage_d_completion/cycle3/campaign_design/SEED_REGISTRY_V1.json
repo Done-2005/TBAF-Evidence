@@ -1,0 +1,96 @@
+{
+  "registry_version": "SEED_REGISTRY_V1",
+  "generated": "2026-12-04T08:16:05.626508+05:30",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED",
+  "fixed_before_execution": true,
+  "random_generation_during_execution": "PROHIBITED",
+  "seeds": [
+    {
+      "seed": 42,
+      "label": "seed_42",
+      "status": "RESERVED"
+    },
+    {
+      "seed": 43,
+      "label": "seed_43",
+      "status": "RESERVED"
+    },
+    {
+      "seed": 44,
+      "label": "seed_44",
+      "status": "RESERVED"
+    },
+    {
+      "seed": 45,
+      "label": "seed_45",
+      "status": "RESERVED"
+    },
+    {
+      "seed": 46,
+      "label": "seed_46",
+      "status": "RESERVED"
+    }
+  ],
+  "runs": [
+    {
+      "experiment_id": "P9D-C3-NRTF-S42",
+      "tokenizer": "NRTF",
+      "seed": 42,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-NRTF-S43",
+      "tokenizer": "NRTF",
+      "seed": 43,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-NRTF-S44",
+      "tokenizer": "NRTF",
+      "seed": 44,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-NRTF-S45",
+      "tokenizer": "NRTF",
+      "seed": 45,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-NRTF-S46",
+      "tokenizer": "NRTF",
+      "seed": 46,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-RTF-S42",
+      "tokenizer": "RTF",
+      "seed": 42,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-RTF-S43",
+      "tokenizer": "RTF",
+      "seed": 43,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-RTF-S44",
+      "tokenizer": "RTF",
+      "seed": 44,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-RTF-S45",
+      "tokenizer": "RTF",
+      "seed": 45,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "experiment_id": "P9D-C3-RTF-S46",
+      "tokenizer": "RTF",
+      "seed": 46,
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

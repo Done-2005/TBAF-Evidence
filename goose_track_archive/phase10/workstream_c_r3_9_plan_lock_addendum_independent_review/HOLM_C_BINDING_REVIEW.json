@@ -1,0 +1,33 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.holm_c_binding_review.v1",
+  "binding": "BIND-HOLM-001",
+  "result": "PASS",
+  "checks": [
+    {
+      "item": "holm_alpha and holm_family forbidden/absent; legacy presence rejected",
+      "pass": true,
+      "evidence": "run002_config.py rejects holm_alpha/holm_family must be absent and rejects active holm/p-value controls when present."
+    },
+    {
+      "item": "no raw/adjusted p-value decision gate; no Holm sequence/winner decision; no active alpha threshold for winner selection",
+      "pass": true,
+      "evidence": "run002_analysis.py emits p_values_computed False, holm_adjusted_p_values_computed False, holm_decision NOT_APPLICABLE_REMOVED..., alpha_decision_threshold_used False, holm_procedure_used False, winner_decision_uses_p_values False, p_value_gate_used False. No alpha comparison in decision path."
+    },
+    {
+      "item": "deprecated helpers cannot influence authoritative decision path",
+      "pass": true,
+      "evidence": "holm_adjust/sign_test_pvalue_greater defined only in run002_stats.py; no imports/usages found in run002_analysis/config/report/runner. Addendum correctly qualifies them as NON_AUTHORITATIVE_NOT_DECISION_PATH (does not overclaim source removal)."
+    },
+    {
+      "item": "four-metric transparency scope retained without becoming winner criterion",
+      "pass": true,
+      "evidence": "Addendum and C-R3.8 base preserve encode_chars_per_s, encode_bytes_per_s, encode_docs_per_s, encode_latency_ms_per_input as transparency scope only; no new winner criterion added."
+    },
+    {
+      "item": "unrelated A5/A6.2/A10/CV-A and other non-Holm gates preserved",
+      "pass": true,
+      "evidence": "Addendum preserves A5/A6.2/A10/CV-A/family/validity gates unchanged; analysis still enforces MME A6.2, A10.4 sign/CI exclusion, CV-A gate, A7 gate, family completeness, and existing validity constraints."
+    }
+  ],
+  "overstatement_check": "No overstatement. Addendum states deprecated helpers remain but are NON_AUTHORITATIVE_NOT_DECISION_PATH; code inspection confirms they exist only in stats.py and are not imported by decision-path modules."
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.synthetic_test_results.v1",
+  "executed": true,
+  "real_workloads_executed": false,
+  "environment": {
+    "os": "win32",
+    "python": "Python 3.12.10",
+    "pytest": "pytest 9.2.0",
+    "cwd": "C:\\\\Users\\\\Done m s\\\\RTF-V5",
+    "pythonpath": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl"
+  },
+  "command": "cd \"C:\\\\Users\\\\Done m s\\\\RTF-V5\"; $env:PYTHONPATH='NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl'; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py",
+  "summary": "80 passed in 15.81s",
+  "exit_code": 0,
+  "counts": {
+    "passed": 80,
+    "failed": 0,
+    "errors": 0
+  },
+  "notes": [
+    "Includes mandatory pooled-pass/schedule-fail A7 regression and Holm config-removal regressions.",
+    "No real benchmark workloads, no run_002 execution, no pilot, no training/inference."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "B04_invalid_utf8_bytes",
+  "category": "B-04",
+  "op": "bytes_contract",
+  "input": {
+    "kind": "bytes_literal",
+    "hex": "fffe80c328"
+  },
+  "note": "APIs accept str; invalid UTF-8 bytes case is CONTRACT_NOT_APPLICABLE / rejection expected"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "phase10.workstream_c.protocol_owner_decisions.protocol_preservation_validation.v1",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "verified": true
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "item": "A7 bootstrap estimand/CI method unchanged",
+      "pass": true,
+      "detail": "No change to A7 estimand (exp(median(log(m_rtf/m_nrtf)))), paired joint bootstrap B=10000 seed=20261205 95% percentile, halfwidth formula, per-schedule pass rule."
+    },
+    {
+      "item": "CV-A requirements unchanged",
+      "pass": true,
+      "detail": "No change to per-side/per-schedule CV (ddof=1, all four combos, no pooling, no ratio CV)."
+    },
+    {
+      "item": "HOLM-C removal unchanged",
+      "pass": true,
+      "detail": "No p-value/Holm/alpha decision gate proposed or reintroduced."
+    },
+    {
+      "item": "Four eligible warm inferential metrics unchanged",
+      "pass": true,
+      "detail": "encode_chars_per_s, encode_bytes_per_s, encode_docs_per_s, encode_latency_ms_per_input unchanged."
+    },
+    {
+      "item": "Per-schedule acceptance requirements unchanged",
+      "pass": true,
+      "detail": "Both SCHEDULE_A and SCHEDULE_B must pass independently; no pooling-for-pass rule introduced."
+    },
+    {
+      "item": "Default-deny execution behavior unchanged",
+      "pass": true,
+      "detail": "No execution path enabled; proposals keep default-deny and explicit authorization boundaries."
+    },
+    {
+      "item": "Existing authorization boundaries unchanged",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE",
+        "workstream_d": "NOT_STARTED",
+        "workstream_e": "NOT_STARTED"
+      }
+    },
+    {
+      "item": "Controlling plan lock not modified",
+      "pass": true,
+      "detail": "Lock hash verified unchanged."
+    },
+    {
+      "item": "No source/config/implementation changes",
+      "pass": true,
+      "detail": "Decision package only; no code/config edits."
+    },
+    {
+      "item": "R39-IR-002 not reopened",
+      "pass": true,
+      "detail": "Closed bounded with disclosed residual limitations."
+    }
+  ]
+}

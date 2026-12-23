@@ -1,0 +1,45 @@
+{
+  "schema": "phase10.c_r3.benchmark_implementation_inventory.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "status": "DOCUMENTARY_FROZEN_PENDING_REVIEW",
+  "artifacts": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/bench_worker.py",
+      "exists": true,
+      "size_bytes": 14509,
+      "sha256": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+      "role": "Per-package benchmark worker (warm/cold modes); clean-venv subprocess; emits JSON. RUN_001 artifact - requires C-R2.2-aligned revision/review before any run_002 use."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/run_benchmarks.py",
+      "exists": true,
+      "size_bytes": 19690,
+      "sha256": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd",
+      "role": "Benchmark orchestrator/scheduler; verifies inputs, captures env lock/idle, executes interleaved schedule in subprocesses. RUN_001 artifact - requires C-R2.2-aligned revision/review before any run_002 use."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/build_workloads.py",
+      "exists": true,
+      "size_bytes": 13831,
+      "sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "role": "Deterministic workload/corpus manifest builder (approved Stage D source only)."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/make_manifest.py",
+      "exists": true,
+      "size_bytes": 1155,
+      "sha256": "38cf0d41f7cda15c0f34e5857fc123ae15ff4660d27ce4db088f6a1c25840984",
+      "role": "Generic SHA-256 manifest generator for a directory."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/make_plan_lock.py",
+      "exists": true,
+      "size_bytes": 9548,
+      "sha256": "2283f477d2eb1b976f884debf58da4bdd783c274bd96185f9d8f771613929f14",
+      "role": "Run_001 plan-lock generator (frozen protocol v1). RUN_001 artifact - superseded for future run by C-R3 plan lock; do not reuse without amendment."
+    }
+  ],
+  "notes": [
+    "RUN_001 benchmark code is inventoried for provenance; it is NOT declared C-R2.2-compliant for run_002. run_002 requires revised scripts locked and reviewed under C-R2.2/C-R3."
+  ]
+}

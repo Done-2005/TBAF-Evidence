@@ -1,0 +1,42 @@
+{
+  "case_id": "B03_hebrew",
+  "category": "B-03",
+  "op": "encode_decode",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "5fdd1afb5cef74cd5b28d3e00fd12a2b638cefdc0642b99eb82822924713faca",
+  "input_len_bytes": 17,
+  "input_len_chars": 9,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "canonical_token_stream_ids_idempotent",
+  "token_count": 24,
+  "output_sha256": "982be10830d99bdab297f1c7cac0cfe52f939a149eb24bee74c468397987154a",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.858,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "canonical_token_stream_ids_idempotent",
+      "ok": true,
+      "ids_idempotent": true,
+      "decode_stable": true,
+      "raw_text_recovered": false,
+      "raw_text_recovery_note": "RTF decode yields typed token strings, not raw text; raw-text equality is not part of the canonical contract",
+      "decoded_token_string_preview": "Q : T: ENGLISH E V: <unk> V: <unk> V: <unk> V: <unk> V: <unk> V: <unk> V: <unk> V: <unk> ASK ENGLISH <eos>"
+    },
+    "oov": {
+      "oov_ids_count_incl_eos": 8,
+      "unknown_policy": "silent_unk_map (documented L04/L06)"
+    },
+    "decoded_type": "list"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.117872,
+  "peak_rss_bytes": 28913664,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

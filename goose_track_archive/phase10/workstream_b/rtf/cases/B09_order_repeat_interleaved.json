@@ -1,0 +1,21 @@
+{
+  "case_id": "B09_order_repeat_interleaved",
+  "category": "B-09",
+  "op": "ordering_repeat",
+  "input": {
+    "kind": "corpus_docs",
+    "doc_ids": [
+      "doc_0346",
+      "doc_0129",
+      "doc_0212",
+      "doc_0089",
+      "doc_0151",
+      "doc_0095",
+      "doc_0302",
+      "doc_0080",
+      "doc_0083",
+      "doc_0125"
+    ]
+  },
+  "note": ""
+}

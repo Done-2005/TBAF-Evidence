@@ -1,0 +1,16 @@
+{
+  "verdict": "LIVE_BACKEND_SMOKE_PASS_WITH_LIMITATIONS",
+  "basis": [
+    "Real persistent responder/session startup and cleanup passed.",
+    "Valid, multiple, malformed, unknown, timeout, child termination, restart, shutdown protocol behaviors passed.",
+    "Real Windows PSAPI process snapshots passed through persistent session and async cache.",
+    "Three-sample one-second scheduler smoke passed after CPU baseline, with zero tick-boundary exceedances and explicit non-OK handling."
+  ],
+  "limitations": [
+    "No persistent disk collector handler was available; disk read/write/utilization remain UNAVAILABLE.",
+    "Responder GPU handler was unavailable; one-shot nvidia-smi query succeeded but is not persistent telemetry integration.",
+    "No 30-second cadence campaign, formal calibration, quiet-window capture, benchmark, pilot, RUN_002, training, or inference.",
+    "CAL-005/CAL-007 not claimed."
+  ],
+  "recommendation": "A separately authorized bounded task may implement and validate persistent disk/GPU handlers; this smoke does not authorize it or any later phase."
+}

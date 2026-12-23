@@ -1,0 +1,55 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.binding_map.v1",
+  "base_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "version": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "schema": "phase10.workstream_c.c_r3_8.controlling_benchmark_plan_lock.v1",
+    "status_in_base": "CONTROLLING_FOR_C_R3_8_REMEDIATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "bytes": 7861,
+    "preserved_unchanged": true
+  },
+  "addendum_id": "C-R3.9-PLAN-LOCK-ADDENDUM-v1",
+  "entries": [
+    {
+      "binding_id": "BIND-A7-001",
+      "target": "A7 CI halfwidth gate",
+      "base_field": "a7_normative / decision_bindings.DEC-C-R3.7-A7-CI-OBJECT",
+      "action": "BIND_CLARIFY_PER_SCHEDULE_GATE",
+      "normative": true,
+      "descriptive_only": false
+    },
+    {
+      "binding_id": "BIND-HOLM-001",
+      "target": "HOLM-C config/metadata/decision removal",
+      "base_field": "holm_c_normative / decision_bindings.DEC-C-R3.7-AMB001-HOLM / DEC-C-R3.7-COND0704-FAMILY",
+      "action": "BIND_CLARIFY_REMOVE_CONFIG_METADATA",
+      "normative": true,
+      "descriptive_only": false
+    },
+    {
+      "binding_id": "BIND-CVA-001",
+      "target": "CV-A gate",
+      "base_field": "cv_a_normative / decision_bindings.DEC-C-R3.7-AMB002-CV",
+      "action": "PRESERVE",
+      "normative": true,
+      "descriptive_only": false
+    },
+    {
+      "binding_id": "BIND-DESC-001",
+      "target": "pooled A+B A7 and legacy pooled CV fields",
+      "base_field": "report/analysis descriptive fields",
+      "action": "CONSTRAIN_DESCRIPTIVE_ONLY",
+      "normative": true,
+      "descriptive_only": true
+    },
+    {
+      "binding_id": "BIND-EXEC-001",
+      "target": "execution boundary",
+      "base_field": "execution_gates / controlling_scope / unresolved_prelaunch_fields",
+      "action": "PRESERVE_DEFAULT_DENY",
+      "normative": true,
+      "descriptive_only": false
+    }
+  ]
+}

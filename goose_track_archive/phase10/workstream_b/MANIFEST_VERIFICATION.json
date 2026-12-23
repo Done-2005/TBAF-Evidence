@@ -1,0 +1,15 @@
+{
+  "generated": "2026-12-05T05:24:36+0530",
+  "algorithm": "sha256",
+  "manifest": "WORKSTREAM_B_MANIFEST.sha256",
+  "self_excluded": true,
+  "excluded_files": [
+    "MANIFEST_VERIFICATION.json",
+    "WORKSTREAM_B_MANIFEST.sha256"
+  ],
+  "entry_count": 326,
+  "verified_ok": 326,
+  "bad": [],
+  "all_ok": true,
+  "note": "Manifest covers every file in the workstream_b package except the manifest itself and this verification attestation."
+}

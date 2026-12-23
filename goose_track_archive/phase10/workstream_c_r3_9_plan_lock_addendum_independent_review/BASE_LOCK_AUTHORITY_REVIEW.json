@@ -1,0 +1,32 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.base_lock_authority_review.v1",
+  "authoritative_base_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "bytes": 7861,
+    "expected_sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "match": true,
+    "plan_lock_id": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "schema": "phase10.workstream_c.c_r3_8.controlling_benchmark_plan_lock.v1",
+    "status": "CONTROLLING_FOR_C_R3_8_REMEDIATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "supersedes": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "status": "HISTORICAL_PRESERVED_NOT_MODIFIED"
+    },
+    "execution_gates": {
+      "pilot_authorization": "NOT_GRANTED",
+      "run_002_authorization": "NONE"
+    }
+  },
+  "historical_c_r3_4_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+    "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+    "bytes": 12044,
+    "match": true,
+    "status_in_c38_record": "HISTORICAL_PRESERVED_NOT_MODIFIED"
+  },
+  "authority_ambiguity": null,
+  "authority_resolution": "Unambiguous. C-R3.8 lock is self-declared controlling (C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK) and records C-R3.4 as HISTORICAL_PRESERVED_NOT_MODIFIED with matching hash. C-R3.9 review/impact artifacts reference C-R3.8 as binding target.",
+  "pass": true
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "B09_order_repeat_interleaved",
+  "category": "B-09",
+  "op": "ordering_repeat",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "58313618753abd869bb3ee1b3ddb96d71896a2952d9de57a24683eaffeb80597",
+  "input_len_bytes": 375,
+  "input_len_chars": 10,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "interleaved_repeat_per_item_stable",
+  "token_count": 266,
+  "output_sha256": "5d006e5411a97b0a6e8de1fe91837ea592772ebbe9c2ddb14e2142342eda6890",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 1.628,
+  "repeat_index": null,
+  "details": {
+    "n_items": 10,
+    "interleaved_ok": true
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.125191,
+  "peak_rss_bytes": 29036544,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

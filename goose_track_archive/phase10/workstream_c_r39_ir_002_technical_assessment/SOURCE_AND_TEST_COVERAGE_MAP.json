@@ -1,0 +1,307 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.source_and_test_coverage_map.v1",
+  "finding_id": "BLK-SCHEMA-HARDENING-R39-IR-002",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "review_references": {
+    "original_review_condition": {
+      "id": "R39-IR-002",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/REVIEW_CONDITION_AND_BLOCKER_REVIEW.json",
+      "status": "OPEN_PARTIAL",
+      "text": "Nested malformed-input/schema hardening remains partial; bounded hardening exists; exhaustive adversarial fuzzing not performed; complete schema-hardening closure NOT claimed."
+    },
+    "consolidated_review_finding": {
+      "id": "F-CONSREV-003",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/FINDINGS.json",
+      "severity": "MEDIUM",
+      "status": "OPEN_CONDITION_CARRIED_FORWARD"
+    },
+    "prior_implementation_finding": {
+      "id": "F-C38-IR-006",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/FINDING_DISPOSITION.json",
+      "disposition": "PARTIALLY_REMEDIATED"
+    },
+    "related_blocker": {
+      "id": "BLK-C39-008 / BLK-SCHEMA-HARDENING-R39-IR-002",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/OUTSTANDING_BLOCKER_REGISTER.json"
+    }
+  },
+  "existing_evidence_hashes": {
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py": {
+      "sha256": "dd7a2b7b4b4033fcf34cf3f591a58c4acf5d923204baa1dd55be8266f8ea9656",
+      "bytes": 36954,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py": {
+      "sha256": "5b109bec117e1fe9a894ac8a4c1383d27d920481fba9ed9e9530af53f2f811c7",
+      "bytes": 8964,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py": {
+      "sha256": "9741034ab0eb49ea22ba72ad9ffb7121f0a7ae8b060c38f7d16b0176a4cf26c5",
+      "bytes": 7315,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py": {
+      "sha256": "0225efdca18ac800a27715cb47275ef4477872fbee341fc6ab17526772d73c4a",
+      "bytes": 1756,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_runner.py": {
+      "sha256": "95bd6d7243ca481e7b962460fbc8ce18a6d8dd14b96b9141c14d8caca294f3a8",
+      "bytes": 3215,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py": {
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py": {
+      "sha256": "d9f2192957cc66695985100f332e30ec6a04e303383f6a26cb402e8b8fac106c",
+      "bytes": 17637,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py": {
+      "sha256": "624017e2f49652f7708f24d93e74fcbd868de0c3c94c17332b9b70cc1275346b",
+      "bytes": 8072,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py": {
+      "sha256": "5e94a2ee7b2fbb4516487509142f40b0a3c0f0cd6f0d02415daa9928ff5234cd",
+      "bytes": 12134,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/helpers.py": {
+      "sha256": "97de8d3547f563fda1ae8239ca9edfcb7f85cf7265665bea4f3428e2d9eda370",
+      "bytes": 4781,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/FINDING_DISPOSITION.json": {
+      "sha256": "7b81681e5da6fe3ff5d43415d867a43fa44d87c07cecb2a1403cf9a5380ffb56",
+      "bytes": 4499,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/SYNTHETIC_TEST_RESULTS.json": {
+      "sha256": "5c52511129e43a510208bf71736a2f9a750c9c2cc59e89bada0c922843e38b40",
+      "bytes": 1309,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/SYNTHETIC_TEST_SPECIFICATION.json": {
+      "sha256": "b58bd6bbd2e4e37bebd6b2ab14bfb8ef6c531630cc37baa0ed231a0ac5604df9",
+      "bytes": 2290,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/IMPLEMENTATION_CHANGELOG.md": {
+      "sha256": "d9b7971a0e714dd339e81a5cd909997285eacea03db0f1e723ef23965ba58703",
+      "bytes": 3731,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/OUTSTANDING_BLOCKER_REGISTER.json": {
+      "sha256": "e05e9d30cd1c7e0eeca88e707b30e36bd2a9c84cd778e661332c0b9ae7e73160",
+      "bytes": 2661,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/FINDINGS.json": {
+      "sha256": "087ee3cbb1d2eb1fb77456af6561397ac3ec1a2ff7c9a871479eff6b5b3877f0",
+      "bytes": 1419,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/REVIEW_CONDITION_AND_BLOCKER_REVIEW.json": {
+      "sha256": "662006667219e1cd0bab7c952186d7cbb2df43a3269a6132a9c56287d473b687",
+      "bytes": 1464,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/REVIEW_MANIFEST.sha256": {
+      "sha256": "7c5a7cba416f0708a99ed4c4347e9dd3b84b1d1b03f89ff85102f9502ec240ab",
+      "bytes": 1020,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_preflight_evidence_preparation/R39_IR_002_PROTOCOL_OWNER_DECISION_MEMO.md": {
+      "sha256": "f45c02842eeef85fbb833bdc5d34510d18c621b83a4c049423d2ff761c2bbc5e",
+      "bytes": 2414,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_preflight_evidence_preparation/WORKSTREAM_C_PREFLIGHT_READINESS_MATRIX.json": {
+      "sha256": "b99522116547b55b0cdad1ec65ce4015b41cc15cb9059f6ce4bb5d17969999e1",
+      "bytes": 7900,
+      "exists": true
+    },
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json": {
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "bytes": 13849,
+      "exists": true
+    }
+  },
+  "affected_implementation": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "functions": [
+        "_finite",
+        "_validate_block",
+        "_collect_pairs",
+        "_compute_schedule_signs",
+        "_validate_gates",
+        "_validate_warm_cell_meta",
+        "analyze_run"
+      ],
+      "role": "primary input validation and analysis entry point"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py",
+      "functions": [
+        "_require",
+        "_is_pending",
+        "_is_number",
+        "load_config",
+        "validate_config",
+        "unresolved_fields"
+      ],
+      "role": "config schema/field validation and default-deny"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py",
+      "functions": [
+        "_finite",
+        "median",
+        "paired_log_ratios",
+        "ratio_hat_from_pairs",
+        "paired_bootstrap_ratio_ci",
+        "cv_pct"
+      ],
+      "role": "numeric/statistical input validation and locked-param enforcement"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py",
+      "functions": [
+        "build_report"
+      ],
+      "role": "report assembly (minimal input shape assumptions)"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_runner.py",
+      "functions": [
+        "main/CLI"
+      ],
+      "role": "CLI/arg parsing; execution default-deny (not deep schema parser)"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "functions": [
+        "classify_breach_sequence",
+        "sustained_above_threshold",
+        "evaluate_probe_drift"
+      ],
+      "role": "drift input evaluation"
+    }
+  ],
+  "existing_validation_behavior": [
+    "run002_config.validate_config: top-level type must be dict; unknown top-level keys rejected; required keys required; run_id/execution flags/constant controls exact-match; rejects run_001 string contamination in dumped config (excluding reject_run_001_config flag); validates statistical_rules/drift/gates/breach/fields with pending-marker rules; for_execution rejects unresolved pending fields.",
+    "run002_analysis.analyze_run: validates config first; requires input dict/run_id==run_002/schedules+gates present; schedules must be dict with exact SCHEDULE_A/B; gates schema pass-bool checks; duplicate cell identity rejected; _validate_warm_cell_meta checks required keys/types/classes/variants/warmup/wall-cap/min-units/timer-ticks/probe shape/ordering/spacing/value finiteness; _validate_block checks observations non-empty finite, warmup/wall_time_cap types, timer tick object/fields/finite/missing bool; _collect_pairs rejects duplicate pair ids, <2 pairs, mismatched pair sets, non-positive/non-finite medians via stats; CV/bootstraps fail-closed on invalid/insufficient data with CV_SCHEDULE_ERROR / A7_CI_INVALID_OR_INSUFFICIENT; malformed per-schedule evidence raises AnalysisError.",
+    "run002_stats: _finite rejects bool/non-number/non-finite; paired_log_ratios rejects length mismatch/<2/non-positive; paired_bootstrap_ratio_ci rejects bad resamples/seed types, enforces strict_locked B=10000/seed=20261205/alpha=0.05; cv_pct rejects ddof!=1, <2, zero mean, negative/non-finite variance.",
+    "run002_runner: default deny --execute, refuses real input without --dry-run-validate (per changelog/inspection context)."
+  ],
+  "known_cases_already_covered_by_existing_tests": [
+    {
+      "case": "config unknown top-level key rejected",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_config_rejects_unknown_keys_fail_closed"
+    },
+    {
+      "case": "legacy holm fields rejected/cannot reactivate",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py"
+    },
+    {
+      "case": "analysis missing schedule fails closed",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_a7_missing_schedule_fails_closed"
+    },
+    {
+      "case": "insufficient matched pairs (<2) fails closed",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_a7_insufficient_matched_pairs_fails_closed"
+    },
+    {
+      "case": "malformed nested blocks not-a-list and block item not object",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_malformed_nested_input_fail_closed"
+    },
+    {
+      "case": "empty observations fail closed",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_missing_metric_or_empty_observations_fail_closed"
+    },
+    {
+      "case": "NaN observation fails closed",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_nan_inf_observation_fails_closed"
+    },
+    {
+      "case": "Inf observation fails closed",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_nan_inf_observation_fails_closed"
+    },
+    {
+      "case": "duplicate pair_id fails closed",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_duplicate_pair_id_fails_closed"
+    },
+    {
+      "case": "stats rejects unlocked bootstrap params by default",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_stats_api_rejects_unlocked_params_by_default"
+    },
+    {
+      "case": "CV one-combo fail gate fails",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py::test_cva_one_combo_fails_gate_fails"
+    },
+    {
+      "case": "historical suites also include config/input contract checks (c_r3_3/c_r3_4/c_r3_8)",
+      "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/"
+    }
+  ],
+  "known_gaps_or_unverified_cases": [
+    {
+      "gap": "No exhaustive adversarial fuzz/property-based testing over nested input shapes.",
+      "evidence": "R39-IR-002/F-C38-IR-006/BLK-C39-008"
+    },
+    {
+      "gap": "Top-level config type checked, but many nested config objects/fields rely on direct indexing and may raise TypeError/KeyError instead of ConfigError for wrong-typed nested values (e.g., statistical_rules not dict, drift not dict, breach_classification not dict, fields not dict already checked but nested members).",
+      "evidence": "static inspection run002_config.py"
+    },
+    {
+      "gap": "run002_analysis accepts extra unknown keys inside cells/blocks/input (no allowlist) because it only checks required fields; unknown nested fields may hide typos.",
+      "evidence": "static inspection run002_analysis.py/_validate_warm_cell_meta/_validate_block"
+    },
+    {
+      "gap": "Gates: _validate_gates checks presence/pass bool but does not reject unknown gate names or non-dict extra metadata types beyond storing details; gates object extra keys not rejected.",
+      "evidence": "static inspection _validate_gates"
+    },
+    {
+      "gap": "probe_indices/values elements: ints checked for indices but negative/zero not explicitly rejected (spacing/ordering checks catch some but negative increasing sequences possible); probe values accept bool? _finite rejects bool - covered; but extremely large ints accepted.",
+      "evidence": "static inspection"
+    },
+    {
+      "gap": "timer_ticks: missing required keys checked; extra keys allowed; scheduled_t_s/actual_t_s negative values not rejected.",
+      "evidence": "static inspection _validate_block"
+    },
+    {
+      "gap": "run002_report.build_report assumes dict/list shapes (e.g., res.get(\"comparisons\",[]), comp.get(\"a7_halfwidth_by_schedule\",{})) but not hardened for malformed analysis result objects. Lower risk (internal output) but unverified.",
+      "evidence": "static inspection run002_report.py"
+    },
+    {
+      "gap": "run002_runner CLI JSON load/path handling not deeply schema-hardened beyond existing checks; not audited for malformed nested CLI payload classes.",
+      "evidence": "static inspection boundary"
+    },
+    {
+      "gap": "Unicode/size/DoS-style oversized payloads not tested; no explicit max-depth/max-size guards.",
+      "evidence": "no tests/review evidence"
+    }
+  ],
+  "what_existing_review_established": [
+    "Bounded hardening was added in C-R3.9 (explicit dict/list/type checks, CV_SCHEDULE_ERROR, bootstrap strict param/type validation, malformed/nan/inf/duplicate/empty tests).",
+    "All 80 synthetic tests passed in recorded run (includes C-R3.9/C-R3.8/C-R3.3/C-R3.4 suites).",
+    "No real benchmark/workload/pilot/training/inference executed.",
+    "C-R3.9 consolidation/review accepted with conditions; R39-IR-002 remained OPEN_PARTIAL."
+  ],
+  "what_remains_unverified": [
+    "Exhaustive adversarial nested malformed-input coverage.",
+    "Absence of schema-shape bypasses for untested nested wrong-type/unknown-key/negative/oversized cases.",
+    "Behavior under malformed inputs to report/runner paths not covered by synthetic tests.",
+    "No independent re-review after any future remediation (none performed)."
+  ]
+}

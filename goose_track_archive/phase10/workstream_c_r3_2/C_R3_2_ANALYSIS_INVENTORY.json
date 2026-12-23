@@ -1,0 +1,91 @@
+{
+  "schema": "phase10.c_r3_2.analysis_inventory.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "status": "PREPARED_STATIC_ONLY",
+  "analysis_artifacts": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py",
+      "sha256": "b534b55684c15228999f5e63988304b587b4936477ac3444be5d65aef83bfcd1",
+      "size": 24678,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_config.py",
+      "sha256": "a78c95413b71e0e4cca7ed537f7438083d1b00f28db3decd78c0faf2335e2ef0",
+      "size": 7855,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "size": 4664,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "size": 830,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_runner.py",
+      "sha256": "9d7789cd87b484a26f4eaada2dcb451f3230d9906699980615164e07a757dd01",
+      "size": 2711,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_stats.py",
+      "sha256": "7aa1b6cec4863c390d7ef496ee7bd5630c63592f8009c30bd4ad563838d99603",
+      "size": 5322,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/helpers.py",
+      "sha256": "eba3e6ddd91f3f5a8aba155b8c89ce8629ace8bf1b186e76e65a27c3c2d44010",
+      "size": 4715,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_analysis.py",
+      "sha256": "bac60f4ede208d7ee46a2fd8d55624ace4f2ea4cf3328523d7af56bd55ca8e94",
+      "size": 11673,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_config.py",
+      "sha256": "25deb874c0d1275231fa523b8da80a765d257606ac3908fb4af4f582f00da39b",
+      "size": 1725,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_drift.py",
+      "sha256": "19ea366324ee549a93d18fb88e285e210239f3f0a51838a0e1e43e96ec7a92ef",
+      "size": 2848,
+      "status": "VERIFIED_EXISTING_FILE"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_stats.py",
+      "sha256": "ab8ebaf8dec6fb7af3701cc90d8ea95098398cc27c64bcaf4a9b74b7c8ed6ba7",
+      "size": 1732,
+      "status": "VERIFIED_EXISTING_FILE"
+    }
+  ],
+  "run_001_analysis_reference": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/analyze.py",
+      "sha256": "f409a9c6bbb5b2dcb7d2be6e2807d8e56679d49c98c4c2d5955e7896570e38ac",
+      "size": 17165,
+      "run_002_compliance_status": "NONCOMPLIANT_FOR_RUN_002",
+      "required_for_execution": false,
+      "role": "RUN_001 reference only; preserved unchanged; must not be used as run_002 implementation."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/build_report.py",
+      "sha256": "78b4c370bbb4984f121a42491bebc023299329ac1522bbc0d0c30d4ae4150440",
+      "size": 41921,
+      "run_002_compliance_status": "NONCOMPLIANT_FOR_RUN_002",
+      "required_for_execution": false,
+      "role": "RUN_001 reference only; preserved unchanged; must not be used as run_002 implementation."
+    }
+  ]
+}

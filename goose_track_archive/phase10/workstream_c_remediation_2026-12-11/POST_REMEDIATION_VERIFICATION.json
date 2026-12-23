@@ -1,0 +1,182 @@
+{
+  "schema": "phase10.workstream_c.remediation.post_remediation_verification.v1",
+  "record_utc": "2026-12-11T00:00:00Z",
+  "mode": "STATIC_DOCUMENTARY_VALIDATION_ONLY_NO_EXECUTION",
+  "integrity_precondition_spec_B": {
+    "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+    "bytes": 16259,
+    "matches_expected": true,
+    "byte_count_discrepancy_resolution": "Prior forensic note reported 8358 bytes (incorrect) while manifest/actual file is 16259 bytes (16247 bytes on some CRLF/byte-count reports) \u2014 resolved by direct byte read: actual is 16259 bytes with SHA-256 4561... matching expected; content unchanged, no modification made."
+  },
+  "preserved_historical_files": [
+    {
+      "name": "spec_A",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md",
+      "sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe",
+      "bytes": 7053,
+      "expected_sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe",
+      "matches_expected": true
+    },
+    {
+      "name": "spec_B",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+      "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+      "bytes": 16259,
+      "expected_sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r3_1",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/run_002_impl/run002_drift.py",
+      "sha256": "6520e32cd5033ed4d4101c6dd6140538ae152593c6f7545e95a92921d9f5bc35",
+      "bytes": 4036,
+      "expected_sha256": "6520e32cd5033ed4d4101c6dd6140538ae152593c6f7545e95a92921d9f5bc35",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r3_2",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r3_3",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r3_4",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r3_8",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r3_9",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r39_ir_002_condition_remediation",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "matches_expected": true
+    },
+    {
+      "name": "run002_r39_ir_002_route_a_remediation",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "matches_expected": true
+    },
+    {
+      "name": "old_lock",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "bytes": 13849,
+      "expected_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "matches_expected": true
+    },
+    {
+      "name": "old_source_traceability",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json",
+      "sha256": "9a2cb45b66066caecf83d5c25512496735acf70bd91ff4311e79431e0d1bbf4e",
+      "bytes": 11577,
+      "expected_sha256": "9a2cb45b66066caecf83d5c25512496735acf70bd91ff4311e79431e0d1bbf4e",
+      "matches_expected": true
+    },
+    {
+      "name": "old_lock_manifest",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256",
+      "sha256": "e762a569e0731a1ba917b0a0c12b36f9b57718b98f7f01d737dfc1f7f986edb8",
+      "bytes": 1619,
+      "expected_sha256": "e762a569e0731a1ba917b0a0c12b36f9b57718b98f7f01d737dfc1f7f986edb8",
+      "matches_expected": true
+    },
+    {
+      "name": "formal_register",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_STATUS_REGISTER.json",
+      "sha256": "72bda7f7786a1a7110324e289b8ea3fe3293a9d1527a7e5e9f664d263eac07c4",
+      "bytes": 3064,
+      "expected_sha256": "72bda7f7786a1a7110324e289b8ea3fe3293a9d1527a7e5e9f664d263eac07c4",
+      "matches_expected": true
+    },
+    {
+      "name": "consolidated_register",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/CONSOLIDATED_DECISION_REGISTER.json",
+      "sha256": "0613de33e2929fb6d06e882ded7fe2506c30071d071b499df622f5a055118980",
+      "bytes": 5674,
+      "expected_sha256": "0613de33e2929fb6d06e882ded7fe2506c30071d071b499df622f5a055118980",
+      "matches_expected": true
+    }
+  ],
+  "all_preserved_hashes_match_expected": true,
+  "new_lock_binding_checks": {
+    "spec_B_bound": true,
+    "run002_drift_bound": true,
+    "historical_spec_A_bound": true,
+    "historical_r3_1_run002_bound": true,
+    "overall": true
+  },
+  "updated_source_traceability_checks": {
+    "all_required_entries_present_and_correct": true
+  },
+  "terminology_clarification_checks": {
+    "mandatory_rule_present": true,
+    "states_not_upgraded": true,
+    "original_registers_preserved": true
+  },
+  "authorization_states_unchanged": {
+    "bounded_calibration_authorization_not_authorized": true,
+    "no_execution_authorization_granted": true,
+    "pilot_run002_workstream_d_e_unchanged": true
+  },
+  "new_artifact_hashes_at_time_of_verification": {
+    "CANONICAL_SPECIFICATION_DECISION.json": {
+      "sha256": "fe0a4f5ca24ca2a5f328179c5016a85c880a6edcf8ac8468564e113cbc232b90",
+      "bytes": 2109
+    },
+    "SUPERSEDING_C_R3_9_LOCK.json": {
+      "sha256": "a94a4ded07f90d1e13076969063469eb3a5295029191a6353c6fe8887321876d",
+      "bytes": 20309
+    },
+    "UPDATED_SOURCE_TRACEABILITY.json": {
+      "sha256": "1e762cd2105c5f8063ff699ea23a4b9c2146630bab4a07d3263426f0575ee586",
+      "bytes": 14103
+    },
+    "APPROVAL_STATE_CLARIFICATION.md": {
+      "sha256": "1ea0db53aa8ad335686ee471d63230ca1e3131de36eda4bda7fa7dbf359faea3",
+      "bytes": 3403
+    },
+    "CHANGE_INVENTORY.json": {
+      "sha256": "e71c74140fcb46a35eb72d7e829e7908b854272ed1a8d11f48b352b71ba0c395",
+      "bytes": 5266
+    },
+    "REMEDIATION_EXECUTION_REPORT.md": {
+      "sha256": "b1637ee1fe67b0a960779e5b74c0e95888dd5f6b336dc87388a469da256e09a6",
+      "bytes": 8247
+    }
+  },
+  "overall_pass": true,
+  "new_artifact_hashes_note": "POST_REMEDIATION_VERIFICATION.json hash omitted from self to avoid circularity; see MANIFEST.sha256 for authoritative package hashes."
+}

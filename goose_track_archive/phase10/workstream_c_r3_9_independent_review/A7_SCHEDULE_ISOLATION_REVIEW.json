@@ -1,0 +1,93 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_independent_review.a7_schedule_isolation_review.v1",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "per_schedule_independent_bootstrap_and_gate",
+      "pass": true,
+      "evidence": "run002_analysis.py computes sboot per sid in SCHEDULE_A/B via paired_bootstrap_ratio_ci(sr[\"rtf_medians\"], sr[\"nrtf_medians\"]...) and stores a7_halfwidth_by_schedule[sid] with ratio_hat/ci_lower/ci_upper/ci_halfwidth_pct/ci_halfwidth_pass; a7_halfwidth_gate_pass requires both pass; per_metric_pass=(a7_halfwidth_gate_pass and cv_ok)."
+    },
+    {
+      "check": "each_schedule_uses_own_pairs_only",
+      "pass": true,
+      "evidence": "Bootstrap called with sr[\"rtf_medians\"], sr[\"nrtf_medians\"] for that schedule only; no cross-schedule merge into bootstrap inputs. Mandatory isolation case shows A constant 1.2 / B constant 2.0 behavior in tests; independent check confirms B fails alone."
+    },
+    {
+      "check": "approved_estimand_log_ratio_median_exp",
+      "pass": true,
+      "evidence": "run002_stats uses paired_log_ratios log(rv/nv) then median then exp; returns estimand ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))."
+    },
+    {
+      "check": "joint_matched_pair_resampling",
+      "pass": true,
+      "evidence": "stats resamples index over precomputed paired log list: sample=[logs[rng.randrange(n)] ...]."
+    },
+    {
+      "check": "locked_bootstrap_settings_enforced",
+      "pass": true,
+      "evidence": "strict_locked default enforces n_resamples==10000, seed==20261205, alpha==0.05/ci_level 0.95; config also validates same fixed values."
+    },
+    {
+      "check": "endpoints_exponentiated_halfwidth_formula_inclusive",
+      "pass": true,
+      "evidence": "ci_lower/upper=exp(stats[lo/hi]); halfwidth=((ci_upper-ci_lower)/2.0)/point*100.0; pass uses <= max (10.0)."
+    },
+    {
+      "check": "both_schedules_required",
+      "pass": true,
+      "evidence": "a7_halfwidth_gate_pass False if either schedule fails or invalid."
+    },
+    {
+      "check": "pooled_ab_descriptive_only_no_gate_effect",
+      "pass": true,
+      "evidence": "pooled boot stored as pooled_descriptive_only with note DESCRIPTIVE_ONLY_NOT_A_GATE_DO_NOT_USE_FOR_PASS_FAIL; not used in per_metric_pass/winner_candidate. Mandatory case: pooled pass but schedule B fails => overall fail."
+    },
+    {
+      "check": "missing_malformed_nonfinite_nonpositive_insufficient_fail_closed",
+      "pass": true,
+      "evidence": "StatsError on bad inputs; analysis sets A7_CI_INVALID_OR_INSUFFICIENT and fail-closed; missing schedule raises AnalysisError."
+    },
+    {
+      "check": "no_alternate_pooled_gate_path_found",
+      "pass": true,
+      "evidence": "Searched analysis control flow: only a7_halfwidth_gate_pass and cv_ok feed per_metric_pass; pooled_descriptive_only not referenced in decision."
+    }
+  ],
+  "independent_regressions": {
+    "mandatory_pooled_pass_schedule_b_fails": {
+      "pooled_halfwidth_pct": 0.0,
+      "pooled_pass_le_10": true,
+      "schedule_A_halfwidth_pct": 0.0,
+      "schedule_A_pass": true,
+      "schedule_B_halfwidth_pct": 37.99802978286741,
+      "schedule_B_pass": false,
+      "analysis_schedule_A_pass": true,
+      "analysis_schedule_B_pass": false,
+      "analysis_a7_gate_pass": false,
+      "analysis_per_metric_pass": false,
+      "analysis_winner_candidate": false,
+      "pooled_descriptive_note": "DESCRIPTIVE_ONLY_NOT_A_GATE_DO_NOT_USE_FOR_PASS_FAIL",
+      "overall_pass_blocked_by_schedule_B": true
+    },
+    "inverse_schedule_a_fails_schedule_b_passes": {
+      "analysis_schedule_A_pass": false,
+      "analysis_schedule_B_pass": true,
+      "analysis_a7_gate_pass": false,
+      "analysis_per_metric_pass": false,
+      "blocked": true
+    },
+    "boundary_10pct_formula": {
+      "formula_halfwidth_pct": 9.999999999999998,
+      "exact_10_pass": true,
+      "above_10_fail": true
+    },
+    "missing_schedule_fail_closed": {
+      "pass": true,
+      "error": "both SCHEDULE_A and SCHEDULE_B required"
+    },
+    "nonpositive_fail_closed": {
+      "pass": true,
+      "error": "non-positive median in ratio"
+    }
+  }
+}

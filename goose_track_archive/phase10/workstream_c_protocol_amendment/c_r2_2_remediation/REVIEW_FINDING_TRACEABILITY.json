@@ -1,0 +1,489 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.review_finding_traceability.v1",
+  "remediation_id": "C-R2.2",
+  "parent_remediation": "C-R2.1",
+  "parent_review": "C-R2.1-IR-01",
+  "parent_review_verdict": "C_R2_1_REVISION_REQUIRED",
+  "generated": "2026-12-05T22:44:44+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "One-to-one traceability from every C-R2 finding to its C-R2.2 remediation location, the C-R2.1 review revision it addresses, its acceptance test and its remaining dependency. Finding IDs and severities are preserved exactly. 'Encoded' is not 'closed'.",
+  "finding_traceability": [
+    {
+      "finding_id": "F-01",
+      "original_severity": "MAJOR",
+      "original_title": "The four conditional dispositions do not contain an explicit, structured conditions field",
+      "c_r2_1_review_disposition": "RESOLVED_WITH_MINOR_GAP",
+      "c_r2_1_review_requirement": "Add structured condition arrays with unique IDs, predicates, evidence, owner, failure consequence; keep AC separate; freeze conditions in plan lock.",
+      "c_r2_2_action": "Added the explicit conditions-file hash binding and corrected AT-01 from 34 to 45 conditions.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-05"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "summary.conditions_total = 45; all 45 IDs preserved",
+          "change": "The conditions inventory is arithmetically correct."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS_BINDING.json",
+          "location": "conditions_file.sha256; plan_lock_binding",
+          "change": "The conditions file hash is bound into the plan-lock field list."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-01",
+          "change": "Pass criterion now says 45 unique conditions and checks the binding."
+        }
+      ],
+      "acceptance_test_id": "AT-01",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-02",
+      "original_severity": "MAJOR",
+      "original_title": "AC-01e introduces an 80% aggregate pass that relaxes the original per-metric 10% CV rule",
+      "c_r2_1_review_disposition": "RESOLVED",
+      "c_r2_1_review_requirement": "Withdraw AC-01e aggregate 80% gate; keep per-metric PASS only.",
+      "c_r2_2_action": "Preserved the per-metric gate and extended it to exclude cold metrics from the winner path.",
+      "c_r2_2_review_revisions_addressed": [],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§2.5, §7, §10",
+          "change": "AC-01e remains withdrawn; AC-01e-R and AC-07a-R are per-metric and warm-only."
+        }
+      ],
+      "acceptance_test_id": "AT-02",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-03",
+      "original_severity": "MAJOR",
+      "original_title": "AMD-01 replaces the 30/10 repetition minimum with no explicit minimum timed-unit count",
+      "c_r2_1_review_disposition": "NOT_RESOLVED",
+      "c_r2_1_review_requirement": "Add explicit minimum measured timed-unit count and degrees-of-freedom floor; label deficient cells UNDERPOWERED.",
+      "c_r2_2_action": "Resolved the cold-cell df contradiction by making cold metrics descriptive-only and removing them from inferential winner eligibility, instead of fabricating df or adding unauthorized cold blocks.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-01"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§1.1, §1.2, §2.2, §2.3, §2.4, §2.5, §10",
+          "change": "The df floor applies only to warm cells; cold cells are DESCRIPTIVE_ONLY_COLD, never UNDERPOWERED, and absent from the winner rule; AC-01g-R added."
+        },
+        {
+          "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+          "location": "§1.2, §2, §7",
+          "change": "Cold metrics are DIRECTLY_COMPARABLE_DESCRIPTIVE_ONLY (P-01-R); labels and AC-07m encode the change."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-01-02",
+          "change": "Predicate and closure test now state the warm-only df rule and the cold descriptive rule."
+        }
+      ],
+      "acceptance_test_id": "AT-03",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-04",
+      "original_severity": "MAJOR",
+      "original_title": "The cross-tokenizer ratio estimator, confidence interval and block pairing are not specified",
+      "c_r2_1_review_disposition": "NOT_RESOLVED",
+      "c_r2_1_review_requirement": "Specify cross-tokenizer estimand, matched AB/BA pairing, joint matched-pair bootstrap, CI and seed; unpaired only as sensitivity.",
+      "c_r2_2_action": "Corrected the inverted throughput direction, added a non-invertible favorable_ratio, and made the pilot simulate the paired-ratio statistic.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-02",
+        "R-06"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§4.2, §5.2.1, §5.6, §10",
+          "change": "Throughput ratio_hat > 1 means RTF faster; favorable_ratio removes sign ambiguity; the pilot simulates exp(median_p d_p); the 10% MME is defined."
+        },
+        {
+          "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+          "location": "§4.3, §7",
+          "change": "Normative direction table corrected; AC-07l adds a synthetic throughput/latency fixture."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-02-01",
+          "change": "Closure test recomputes throughput and latency fixtures in the declared direction."
+        }
+      ],
+      "acceptance_test_id": "AT-04",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Analysis script for numeric end-to-end recomputation (BLK-07)"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-05",
+      "original_severity": "MAJOR",
+      "original_title": "The winner replication rule is ambiguous and may be unexecutable with only run_002 authorized",
+      "c_r2_1_review_disposition": "RESOLVED",
+      "c_r2_1_review_requirement": "Define replication unit explicitly within run_002.",
+      "c_r2_2_action": "Preserved the two-schedule replication unit and its disjointness predicates.",
+      "c_r2_2_review_revisions_addressed": [],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§6",
+          "change": "SCHEDULE_A/SCHEDULE_B and the same-sign predicate are retained."
+        }
+      ],
+      "acceptance_test_id": "AT-05",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-06",
+      "original_severity": "MAJOR",
+      "original_title": "OD-05 and OD-08 are marked non-blocking although they are prerequisites for locking AMD-01, AMD-02 and AMD-03",
+      "c_r2_1_review_disposition": "RESOLVED",
+      "c_r2_1_review_requirement": "Reclassify OD-05 and OD-08 as pre-launch lock blockers; keep execution blockers separate.",
+      "c_r2_2_action": "Preserved the PRE_LAUNCH_LOCK classification of OD-05 and OD-08 and the three-way readiness split.",
+      "c_r2_2_review_revisions_addressed": [],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "OPEN_CONDITIONS_AND_BLOCKERS.json",
+          "location": "open_decisions[OD-05], open_decisions[OD-08], readiness_split",
+          "change": "Both remain blocking PRE_LAUNCH_LOCK decisions; the conditions hash is added to the lock fields."
+        }
+      ],
+      "acceptance_test_id": "AT-06",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Phase-owner decision on OD-05/OD-08"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-07",
+      "original_severity": "MAJOR",
+      "original_title": "The traceability matrix overclaims full coverage of the original protocol requirements",
+      "c_r2_1_review_disposition": "PARTIALLY_RESOLVED",
+      "c_r2_1_review_requirement": "Add explicit preservation rows for every original requirement and correct unmapped_requirements; coverage check independently reproducible.",
+      "c_r2_2_action": "Rebuilt the preservation matrix as an exact-unit map of 46 dash bullets plus 6 corpus-table data rows, with stable IDs, verbatim quotes and a mechanical coverage test.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-03"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "PRESERVATION_MATRIX_REVISION.json",
+          "location": "extraction_rule, rows[BP-B01..BP-B46], rows[BP-T01..BP-T06], coverage_summary, machine_verification",
+          "change": "52 source units are individually mapped; the 52-bullet claim is replaced by 46+6."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-07",
+          "change": "Pass criterion corrected to 46+6 and set equality."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-PKG-02",
+          "change": "Predicate and closure test use the exact-unit extraction rule."
+        }
+      ],
+      "acceptance_test_id": "AT-07",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-08",
+      "original_severity": "MAJOR",
+      "original_title": "High Performance is accepted as a fixed-frequency plan, which it does not guarantee",
+      "c_r2_1_review_disposition": "RESOLVED",
+      "c_r2_1_review_requirement": "Replace High Performance assumption with measured frequency/power-state gate.",
+      "c_r2_2_action": "Preserved the ENV-05R measured frequency/power-state gate.",
+      "c_r2_2_review_revisions_addressed": [],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+          "location": "§2",
+          "change": "Restated unchanged from C-R2.1 with the required telemetry."
+        }
+      ],
+      "acceptance_test_id": "AT-08",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Authorized environment preflight"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-09",
+      "original_severity": "MODERATE",
+      "original_title": "The during-run CPU ceiling is looser than the pre-launch gate",
+      "c_r2_1_review_disposition": "PARTIALLY_RESOLVED",
+      "c_r2_1_review_requirement": "Align during-run CPU ceiling with pre-launch ceiling.",
+      "c_r2_2_action": "Made the during-run breach classification total: every count and arrangement, including exactly 2 non-consecutive and exactly 3 total, now has exactly one label.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-04"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+          "location": "§3.2, §3.3",
+          "change": "Deterministic N/C algorithm plus expanded table covers 0, 1, 2 consecutive, 2 non-consecutive, exactly 3 total and >3."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-04-02",
+          "change": "Predicate and closure test enumerate every sequence and require exactly one label."
+        }
+      ],
+      "acceptance_test_id": "AT-09",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Authorized run and retained 1 s series"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-10",
+      "original_severity": "MODERATE",
+      "original_title": "Harness, antivirus and sync activity detection has no measurable threshold",
+      "c_r2_1_review_disposition": "RESOLVED_WITH_MINOR_CLARIFICATION",
+      "c_r2_1_review_requirement": "Make background-activity detection measurable with numeric thresholds and recomputable binary result.",
+      "c_r2_2_action": "Operationalized 'sustained for >= 5 s' as five consecutive scheduled 1 Hz samples above threshold with a missing-tick break and no interpolation.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-07"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+          "location": "§4.2, §4.4, §4.6",
+          "change": "Normative pseudo-code, tick tolerance and audit record fields make ACTIVITY_DETECTED recomputable."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-04-03",
+          "change": "Predicate and closure test use the five-consecutive-sample rule."
+        }
+      ],
+      "acceptance_test_id": "AT-10",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Authorized preflight"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-11",
+      "original_severity": "MODERATE",
+      "original_title": "Secondary instrumentation may contaminate primary timing and the 5% overhead allowance is too loose",
+      "c_r2_1_review_disposition": "RESOLVED",
+      "c_r2_1_review_requirement": "Prevent secondary instrumentation from contaminating primary timing; tighten 5% to <=1% on exact cell.",
+      "c_r2_2_action": "Preserved the instrumentation separation and the <= 1% interleaving bound.",
+      "c_r2_2_review_revisions_addressed": [],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "C-R2.1 INSTRUMENTATION_ISOLATION_REVISION.md",
+          "location": "§2-§6 (preserved)",
+          "change": "No change; the C-R2.1 file remains byte-identical."
+        }
+      ],
+      "acceptance_test_id": "AT-11",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Authorized validation preflight"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-12",
+      "original_severity": "MODERATE",
+      "original_title": "The provenance gate does not cover the analysis script after the run",
+      "c_r2_1_review_disposition": "RESOLVED_WITH_MINOR_CLARIFICATION",
+      "c_r2_1_review_requirement": "Add pre-analysis hash gate and preserve exact executed analysis source.",
+      "c_r2_2_action": "Named the summary hash field and reconciled the three-vs-four gate-entry wording to exactly four entries.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-08"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json",
+          "location": "gate_chain, statistical_summary_schema, wording_corrections",
+          "change": "Four gates; analysis_provenance.executed_source_sha256, analysis_provenance.analysis_manifest_sha256 and analysis_provenance.summary_payload_sha256 are named."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-10-01, COND-10-02, COND-10-06",
+          "change": "All three conditions now say four gates and name the summary fields."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-12",
+          "change": "Pass criterion checks four gate entries and the named fields."
+        }
+      ],
+      "acceptance_test_id": "AT-12",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Plan-lock freeze",
+        "Authorized run"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-13",
+      "original_severity": "MINOR",
+      "original_title": "The NL-longform slice has an inconsistent size and document-regime specification",
+      "c_r2_1_review_disposition": "RESOLVED",
+      "c_r2_1_review_requirement": "Make NL_LONGFORM_V2 predicates mathematically consistent.",
+      "c_r2_2_action": "Preserved the consistent NL_LONGFORM_V2 conjunction in the C-R2.2 report addendum.",
+      "c_r2_2_review_revisions_addressed": [],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "C_R2_2_REMEDIATION_REPORT.md",
+          "location": "#corpus-requirements-addendum",
+          "change": "Restates the satisfiable conjunction and the pass/fail fixtures."
+        }
+      ],
+      "acceptance_test_id": "AT-13",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-14",
+      "original_severity": "MINOR",
+      "original_title": "The permitted historical cold-import ranges are slightly imprecise",
+      "c_r2_1_review_disposition": "PARTIALLY_RESOLVED",
+      "c_r2_1_review_requirement": "Use exact observed cold ranges or containing rounded ranges, labelled order-of-magnitude.",
+      "c_r2_2_action": "Corrected the historical range labels: the narrow range is the per-cell median range, and the full observed sample range is reported separately.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-09"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+          "location": "§6.1, §6.2, §6.3, §7",
+          "change": "Full sample ranges RTF 115.0929-416.1945, NRTF 27.8905-85.9859; per-cell median ranges RTF 122.3509-194.7999, NRTF 29.6261-45.6792; labelled and rounded correctly."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-14",
+          "change": "Pass criterion checks both range types and the labels."
+        }
+      ],
+      "acceptance_test_id": "AT-14",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-15",
+      "original_severity": "MAJOR",
+      "original_title": "The block-count floors are not derived from a pilot variance decomposition",
+      "c_r2_1_review_disposition": "RESOLVED_SPECIFICATION_PENDING_PILOT",
+      "c_r2_1_review_requirement": "Derive block budget from a pilot variance decomposition; freeze B, cap and stop rule; 5/8 as minima only.",
+      "c_r2_2_action": "Preserved the pilot-derived budget rule and made the pilot simulate the paired-ratio statistic actually consumed by the winner rule; AT-15 remains unpassed because no pilot is authorized.",
+      "c_r2_2_review_revisions_addressed": [
+        "R-06"
+      ],
+      "c_r2_2_disposition": "ENCODED_PENDING_INDEPENDENT_REVIEW",
+      "exact_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§4.2, §4.4",
+          "change": "B_req is derived from the paired-ratio statistic, not a per-tokenizer median."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-15",
+          "change": "Status remains DEFINED_PENDING_EXECUTION; at_15_passed=false."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-02-02",
+          "change": "Reclassified from satisfied to PENDING_EXECUTION; no pilot artifact is created."
+        }
+      ],
+      "acceptance_test_id": "AT-15",
+      "remaining_dependencies": [
+        "Independent re-review",
+        "Separate pilot authorization",
+        "Plan-lock freeze"
+      ],
+      "new_independent_review_required": true
+    },
+    {
+      "finding_id": "F-16",
+      "original_severity": "INFO",
+      "original_title": "The C-R1 register's within-block CV values differ from the C-R1 analysis file used by C-R2",
+      "c_r2_1_review_disposition": "RECORDED",
+      "c_r2_1_review_requirement": "Record C-R1 CV discrepancy without editing frozen evidence.",
+      "c_r2_2_action": "Recorded the C-R1 CV discrepancy in the maintenance note without editing frozen evidence.",
+      "c_r2_2_review_revisions_addressed": [],
+      "c_r2_2_disposition": "RECORDED_NO_CHANGE",
+      "exact_locations": [
+        {
+          "artifact": "C_R2_2_REMEDIATION_REPORT.md",
+          "location": "#maintenance-note",
+          "change": "Records 5.2%/2.3% versus 3.761% and names the controlling analysis file."
+        }
+      ],
+      "acceptance_test_id": "AT-16",
+      "remaining_dependencies": [],
+      "new_independent_review_required": false
+    }
+  ],
+  "summary": {
+    "total_findings": 16,
+    "major": 9,
+    "moderate": 4,
+    "minor": 2,
+    "info": 1,
+    "required_before_acceptance": 13,
+    "required_encoded_in_c_r2_2": 13,
+    "required_not_encoded": 0,
+    "non_required_addressed": 2,
+    "recorded_no_change": 1,
+    "renamed_findings": 0,
+    "merged_findings": 0,
+    "dropped_findings": 0,
+    "new_independent_review_required": 15,
+    "review_not_required": [
+      "F-16"
+    ],
+    "finding_id_preservation": "All 16 IDs are present exactly once with their original severities.",
+    "note": "C-R2.2 encodes the four substantive corrections (F-03, F-04, F-07, F-09) and the three closure/binding corrections (F-01, F-10, F-12). No finding is claimed closed until an independent reviewer executes its acceptance test."
+  },
+  "execution_authorization": "NONE"
+}

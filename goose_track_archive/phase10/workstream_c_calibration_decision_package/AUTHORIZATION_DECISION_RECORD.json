@@ -1,0 +1,70 @@
+{
+  "record_utc": "2026-12-11T01:21:55.809430Z",
+  "schema": "phase10.workstream_c.calibration_decision_package.authorization_decision_record.v1",
+  "status": "DRAFT_FOR_REVIEW_NO_APPROVALS_GRANTED",
+  "important_separation": [
+    "Approval of protocol decision (CAL-001..CAL-008) is separate from approval of execution specification.",
+    "Approval of execution specification is separate from authorization to perform live calibration.",
+    "No approval or authorization is granted by this package or by the assistant."
+  ],
+  "decision_table": [
+    {
+      "decision_id": "CAL-PROTOCOL-DECISIONS",
+      "subject": "Approve/reject/defer CAL-001..CAL-008 protocol decisions",
+      "allowed_outcomes": [
+        "APPROVE",
+        "APPROVE_WITH_CONDITIONS",
+        "REJECT",
+        "DEFER",
+        "BLOCKED"
+      ],
+      "current_status": "BLOCKED",
+      "reason": "Proposals exist but no explicit protocol-owner approval record; unresolved ambiguities remain (thresholds/bindings/freshness)."
+    },
+    {
+      "decision_id": "CAL-EXEC-SPEC",
+      "subject": "Approve bounded calibration execution specification",
+      "allowed_outcomes": [
+        "APPROVE",
+        "APPROVE_WITH_CONDITIONS",
+        "REJECT",
+        "DEFER",
+        "BLOCKED"
+      ],
+      "current_status": "BLOCKED",
+      "reason": "Spec depends on approved CAL decisions and unresolved runtime/corpus/binding/admin prerequisites."
+    },
+    {
+      "decision_id": "CAL-LIVE-AUTH",
+      "subject": "Authorize bounded live calibration execution (specific run)",
+      "allowed_outcomes": [
+        "APPROVE",
+        "APPROVE_WITH_CONDITIONS",
+        "REJECT",
+        "DEFER",
+        "BLOCKED"
+      ],
+      "current_status": "BLOCKED",
+      "reason": "Requires approved protocol decisions + approved execution spec + runtime/corpus freeze decisions + explicit live-calibration authorization. No live calibration authorized."
+    }
+  ],
+  "required_approvals_before_any_live_calibration": [
+    "Explicit protocol-owner approval record for each of CAL-001..CAL-008 (or explicit reject/defer with no execution).",
+    "Explicit approval of BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md (including accepted thresholds/bindings/stop conditions).",
+    "Explicit approval/acceptance of runtime identity & reproducibility freeze for target machine/environment (or recorded accepted risk).",
+    "Explicit legal/admin decision on corpus identity/use/redistribution clearance and freeze ownership (no clearance claimed here).",
+    "Explicit approval of final prelaunch bindings relevant to calibration (or documented scope-limited binding for calibration-only).",
+    "Explicit resource/execution budget approval for bounded calibration window.",
+    "Explicit written live-calibration authorization for a specific bounded run (who/when/scope/machine/artifact path/stop authority)."
+  ],
+  "explicitly_not_approved": [
+    "CAL-001..CAL-008",
+    "BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md",
+    "Any live calibration / CAL-005 / CAL-007 execution",
+    "Any quiet-window capture",
+    "Any OD-05 measurement",
+    "Any benchmark/RUN_002/pilot/training/inference",
+    "Any Workstream D/E start"
+  ],
+  "authority_note": "This record is prepared by the assistant as documentary packaging only. It is not a human approval, not a legal clearance, and not an execution authorization."
+}

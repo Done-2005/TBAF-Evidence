@@ -1,0 +1,1130 @@
+{
+  "generated": "2026-12-04T21:37:45.100798+05:30",
+  "rtf_022rc1_wheel": {
+    "type": "wheel",
+    "filename": "relational_token_framework-0.2.2rc1-py3-none-any.whl",
+    "file_count": 82,
+    "dist_info": [
+      "relational_token_framework-0.2.2rc1.dist-info/METADATA",
+      "relational_token_framework-0.2.2rc1.dist-info/RECORD",
+      "relational_token_framework-0.2.2rc1.dist-info/WHEEL",
+      "relational_token_framework-0.2.2rc1.dist-info/licenses/LICENSE",
+      "relational_token_framework-0.2.2rc1.dist-info/top_level.txt"
+    ],
+    "METADATA": "Metadata-Version: 2.4\r\nName: relational-token-framework\r\nVersion: 0.2.2rc1\r\nSummary: Relational Token Framework: TAG/ROW/VALUE/CELL representation, [T,R,V] and canonical typed-atom tokenizers, structural registries and the Copy-3 architecture\r\nLicense: MIT\r\nKeywords: tokenizer,relational,representation,language-model\r\nClassifier: Programming Language :: Python :: 3\r\nClassifier: License :: OSI Approved :: MIT License\r\nClassifier: Operating System :: OS Independent\r\nClassifier: Topic :: Scientific/Engineering :: Artificial Intelligence\r\nRequires-Python: >=3.10\r\nDescription-Content-Type: text/markdown\r\nLicense-File: LICENSE\r\nProvides-Extra: torch\r\nRequires-Dist: torch; extra == \"torch\"\r\nProvides-Extra: xlsx\r\nRequires-Dist: openpyxl; extra == \"xlsx\"\r\nProvides-Extra: dev\r\nRequires-Dist: pytest; extra == \"dev\"\r\nDynamic: license-file\r\n\r\n# relational-token-framework (RTF) 0.2.2-rc1 (candidate)\r\n\r\nThe **Relational Token Framework** as an installable package: the\r\ntokenizer, the TAG/ROW/VALUE/CELL representation, the method\r\n(TAG → parse → ROW → VALUE → CELL → occurrences → structures), and\r\nthe Copy-3 architecture.\r\n\r\n```bash\r\npip install relational-token-framework          # tokenizer + representation + method (stdlib only)\r\npip install \"relational-token-framework[torch]\" # + Copy-3 architecture\r\n```\r\n\r\n> **Candidate status:** `0.2.2-rc1` is an implementation candidate prepared under OA-12.\r\n> It is **not** validated, not release-approved, and not published. Published\r\n> `relational_token_framework==0.2.1` artifacts remain immutable.\r\n\r\nThe stdlib-only and torch-extra claims on the install lines above are\r\nbacked by package metadata intent (`Requires-Dist` for torch only under\r\n`[torch]` extra) and import-boundary cleanup in this candidate. Optional\r\npaths must be guarded; core import/install should not require optional\r\npackages. `rtf/cross_domain/validator.py:evaluate()` preserves its callable\r\nsignature and scorecard contract for 0.2.2-rc1 compatibility; optional\r\nruntime dependencies (e.g. torch/model context) must be supplied by the\r\ncaller. Internal experimental module imports are isolated (OA-11). OA-13\r\nvalidation must confirm clean-install/import behavior.\r\n\r\nThis is the tokenizer package of the two-package split (user decision\r\nU-NAME-A, 2026-11-15). The independent benchmark toolkit ships\r\nseparately as [`rtf-bench`](https://pypi.org/project/rtf-bench/) (local\r\nartifact until any registry release is separately authorized).\r\n\r\n## 30-second start\r\n\r\n```python\r\nfrom rtf import RTF\r\n\r\nm = RTF()  # runtime schema 5.3.0 (rtf.core.model.SCHEMA_VERSION), in-memory\r\nm.add_text(\"def add(a, b):\\n    return a + b\", language=\"python\")\r\nm.add_text(\"Photosynthesis converts sunlight into energy.\", language=\"text\")\r\nm.add_file(\"main.py\")   # language auto-detected\r\nm.add_dir(\"corpus/\")    # ingest a directory tree\r\n\r\ntok = m.fit_tokenizer(\"structured\")   # or \"combined\" / \"structural\" / \"char\"\r\nids = tok.encode_document(1)\r\nprint(tok.decode(ids)[:6])            # ['T:TAG_000001', 'R:ROW_000023', ...]\r\nprint(tok.decode_atoms(ids)[:2])      # [('TAG_000001', 'ROW_000023', 'def'), ...]\r\n\r\ntok.save(\"vocab.json\")\r\ntok2 = RTFTokenizer.load(\"vocab.json\")   # travels as plain JSON\r\n```\r\n\r\nDB-free text path (no corpus connection needed):\r\n\r\n```python\r\nfrom rtf import RTFTokenizer\r\n\r\ntok = RTFTokenizer(kind=\"atoms\").fit_texts(\r\n    [\"def add(a, b): return a + b\", \"The cat sat.\", \"10 + 32 = 42\"],\r\n    [\"python\", \"english\", \"math\"])\r\nids = tok.encode_text(\"a = 2 + 3\", \"python\")\r\ntok.decode_atoms(ids)   # [('PYTHON', 'VARIABLE_BINDING', 'a'), ...]\r\n```\r\n\r\nCanonical Copy-3 typed-atom grammar (0.1.7 lineage, DB-free):\r\n\r\n```python\r\nfrom rtf import CanonicalTokenizer\r\n\r\nct = CanonicalTokenizer().fit()\r\nstream = ct.serialize(\"What is 10 times 5?\", \"ARITHMETIC\", \"arithmetic\")\r\n# ['Q', ':', 'T:', 'ARITHMETIC', 'E', 'N:', '10', 'N:', '5',\r\n#  'R:', 'TIMES', 'ASK', 'ARITHMETIC']\r\nids = ct.encode(stream)                    # unknown symbols map to <unk> silently (no error, count, or report); <eos>-terminated\r\npair = ct.make_pair(problem, answer)       # problem + [SEP] + answer + [EOS]\r\n```\r\n\r\n## Tokenizer kinds\r\n\r\n| kind           | fit                | encode                 | notes                                   |\r\n| -------------- | ------------------ | ---------------------- | --------------------------------------- |\r\n| `char`         | `fit_texts(texts)` | `encode_text(text)`    | char-level; exact round-trip for fitted text |\r\n| `atoms`        | `fit_texts(...)`   | `encode_text` / `encode_tool_call` | [T,R,V] typed atoms, five domains |\r\n| `structured`   | `fit(conn)`        | `encode_document(id)`  | DB-backed registry symbols              |\r\n| `combined`     | `fit(conn)`        | `encode_document(id)`  | structured + value stream               |\r\n| `structural`   | `fit(conn)`        | `encode_document(id)`  | typed-atom triples from documents       |\r\n\r\nFive campaign domains for `atoms`: `python`, `java`, `math`, `tool`\r\n(function calling), `english`.\r\n\r\n### Explicit domain hints for raw text\r\n\r\nAutomatic domain detection is heuristic. When the source domain is known,\r\npass it explicitly; `language=` is authoritative and avoids detector side\r\neffects. This is the supported workaround for TeX and other material whose\r\nextension evidence is not otherwise reachable through the text-only call:\r\n\r\n```python\r\ntok = RTFTokenizer(kind=\"atoms\").fit_texts(\r\n    [tex_text], languages=[\"math\"])\r\nids = tok.encode_text(tex_text, language=\"math\")\r\n```\r\n\r\n`CanonicalTokenizer.encode_text(..., language=\"math\")` accepts the same\r\nexplicit hint. Uncovered symbols still map to `<unk>` silently; see\r\n\"Failure behavior\" below.\r\n\r\nBoth tokenizer pathways also accept optional keyword-only filename evidence.\r\nIt is used only when no explicit `language` is supplied:\r\n\r\n```python\r\ntok = RTFTokenizer(kind=\"atoms\").fit_texts(\r\n    [tex_text], filenames=[\"paper.tex\"])\r\nids = tok.encode_text(tex_text, filename=\"paper.tex\")\r\n\r\nct = CanonicalTokenizer().fit_texts([tex_text], filenames=[\"paper.tex\"])\r\nct_ids = ct.encode_text(tex_text, filename=\"paper.tex\")\r\n```\r\n\r\nAn explicit language always wins, for example\r\n`encode_text(tex_text, language=\"english\", filename=\"paper.tex\")`.\r\n\r\nTool calls are structured specs:\r\n\r\n```python\r\ntok.encode_tool_call({\"function\": \"get_weather\",\r\n                      \"arguments\": {\"city\": \"Chennai\"}})\r\n# T:TOOL_CALL R:FUNCTION_NAME V:get_weather\r\n# T:TOOL_CALL R:ARGUMENT_NAME  V:city\r\n# T:TOOL_CALL R:ARGUMENT_VALUE V:Chennai\r\n```\r\n\r\n## Unicode policy (normalization and preservation limits)\r\n\r\nNo Unicode normalization (NFC, NFKC, or any other scheme) happens\r\nanywhere in the tokenizer path: composed (`café`) and decomposed\r\n(`cafe + combining accent`) forms remain **distinct token sequences**.\r\nWhen the fitted vocabulary covers a symbol, every non-whitespace\r\ncharacter (including emoji, astral-plane and ZWJ sequences, CJK,\r\nArabic RTL text, and combining marks) survives as an atom value;\r\nuncovered symbols map to `<unk>` at the id level, and the original\r\nvalue is not recoverable from the ids (see Failure behavior below).\r\n`kind='char'` reconstructs fitted text exactly (whitespace included);\r\n`kind='atoms'` preserves the ordered token sequence (inter-token\r\nwhitespace is normalized to layout, not content; characters are never\r\nnormalized). Normalization can only ever appear as an explicit opt-in\r\nfeature in a future release (user decision U-UNI, 2026-11-15).\r\n\r\n## Failure behavior\r\n\r\n- Unfitted tokenizers fail closed (`ValueError`) on every entry point.\r\n- Unknown characters/symbols map to `<unk>` at the id level, and the\r\n  original value is not recoverable from the ids (audit finding B01;\r\n  remediation specified, not yet implemented). Nothing is dropped or\r\n  invented at the atom level.\r\n- Unknown language codes fall back deterministically to the `english`\r\n  domain (documented behavior; see CHANGELOG 0.2.0 findings).\r\n- Malformed tool specs (non-dict) render as a degenerate\r\n  `T:TOOL_CALL … <eos>` stream (documented behavior).\r\n- Empty/whitespace-only inputs produce the documented degenerate\r\n  stream (`T… <eos>`).\r\n- Truncated or corrupt `save()`/`load()` files fail closed only at\r\n  the JSON-parsing layer (`JSONDecodeError`). A file that parses as\r\n  JSON is loaded as-is: `load()` assigns the fields directly and\r\n  performs no integrity validation; schema fields and load-time\r\n  validation are specified remediation, not yet implemented. The\r\n  Registration monotonic guard never lets ids be reused after loading.\r\n\r\n## The registries and the permanent identity layer\r\n\r\nTwo identity concepts, never conflated:\r\n\r\n1. **Permanent registration** — global, monotonic, never restarted or\r\n   reused:\r\n\r\n   ```python\r\n   from rtf import Registration\r\n\r\n   reg = Registration()\r\n   reg.tag_id(\"PYTHON\")            # 1\r\n   reg.row_id(\"INTEGER_LITERAL\")   # 2  (one shared counter)\r\n   reg.value_id(\"x\")               # 3\r\n   reg.cell(\"PYTHON\", \"INTEGER_LITERAL\", \"x\")   # (1, 2, 3, cell_id)\r\n   reg.save(\"reg.json\"); reg2 = Registration.load(\"reg.json\")\r\n   ```\r\n\r\n   The permanence rule is the registry layer's design guarantee. The\r\n   `save()`/`load()` persistence path currently round-trips state\r\n   without schema fields or load-time integrity validation;\r\n   persistence integrity is the specified next-version remediation,\r\n   not yet implemented in this release.\r\n\r\n2. **The learned tokenizer vocabulary** — ephemeral, per-corpus,\r\n   unrelated to permanent ids.\r\n\r\nPer-kind canonical registries (TAG-/ROW-/COL-/CELL- prefixed labels):\r\n\r\n```python\r\nfrom rtf.canonical.registry import Registry\r\n\r\nrows = Registry(\"row\", \"ROW\")\r\nn = rows.register(\"INTEGER_LITERAL\", domain=\"PYTHON\")\r\nrows.label(n)          # 'ROW-000001' (idempotent by key)\r\n```\r\n\r\n### `RowRegistry.get_or_register(canonical_name)`\r\n\r\nThe canonical rows registry (0.1.8 lineage) additionally provides\r\n**find-or-create**: it returns the existing row id for\r\n`canonical_name`, or creates a new row with origin `AUTO` and an empty\r\ndefinition when none exists. Registered rows are never renumbered, so\r\nthe operation is safe to call from ingest paths (implementation:\r\n`rtf.registries.rows.RowRegistry.get_or_register`):\r\n\r\n```python\r\nfrom rtf.registries import RowRegistry\r\n\r\nrr = RowRegistry(conn)                       # conn from rtf.core.schema\r\nrow_id = rr.get_or_register(\"NEW_CONCEPT\")   # AUTO origin, \"\" definition\r\nassert rr.get_or_register(\"NEW_CONCEPT\") == row_id\r\n```\r\n\r\n## Validation\r\n\r\n`tok.validate()` runs the portable guards V01–V05 (specials present;\r\ncontiguous ids; stoi/itos bijective; typed-atom symbols parseable;\r\nreverse-map sample). `ct.validate()` runs the canonical guards C01–C07\r\n(specials incl. `<sep>`; contiguity; bijection; grammar round-trip;\r\nschema guard row length 6; input→answer collision audit;\r\nparameter-check hook: self-comparison; independent parity not\r\nestablished). Collisions abort (`SystemExit`) before any training.\r\n\r\n## The Copy-3 architecture\r\n\r\n`rtf.architecture` uses the optional torch extra. The tokenizer,\r\nregistries, method and validation modules can be imported without\r\nthird-party dependencies (wheel `METADATA`: `Requires-Dist`).\r\nHowever, `rtf/cross_domain/validator.py` (`evaluate()`) attempts a\r\nfunction-scoped torch import; that execution path requires torch.\r\n\r\n## Scope and no-claims statement\r\n\r\nRTF provides typed, structured tokenization for supported text and\r\ndomain representations, with reconstruction guarantees dependent on\r\ntokenizer kind, vocabulary coverage, input type and serialization\r\nbehavior (the approved external description wording). It preserves and\r\nexposes structure within those limits. It makes no claims of model\r\ndiscovery, reasoning, or superiority, and none may be derived from it.\r\nResearch claims about structural discovery are handled by the\r\nseparately preregistered R1/R2 programmes, not by this package.\r\n\r\n## Special tokens and per-kind contract (OA-09)\r\n\r\n| Kind | Specials | Encode EOS | Decode behavior | PAD/SEP notes |\r\n|---|---|---:|---|---|\r\n| `char` | `<pad>, <unk>, <eos>` | appended by char encoder | returns symbol list; no silent EOS/PAD stripping policy added | PAD reserved; SEP not used |\r\n| `atoms` | `<pad>, <unk>, <eos>` (vocab) | appended by `encode_text`/`encode_tool_call` | `decode()` returns symbols; `decode_atoms()` skips PAD/UNK/EOS as structural markers | PAD reserved; SEP not used |\r\n| `structured/combined/structural` | per tokenizer vocab; EOS used in encoders | DB-backed document encoders append EOS as implemented | decode behavior follows existing tokenizer contract; no new stripping | PAD/SEP only where tokenizer defines them |\r\n| `canonical` | `<pad>, <unk>, <sep>, <eos>` | `encode()` appends EOS | `decode()` preserves tokens by id; `decode_triples()` ignores PAD/EOS as stream markers while preserving content | SEP used in pairs (`problem + [SEP] + answer + [EOS]`); no silent EOS/PAD stripping in `decode()` |\r\n\r\nFrozen L06 behavior is preserved. Any ambiguity is recorded in `UNRESOLVED_ISSUES.md`, not resolved by silent contract change.\r\n\r\n## Serialization and DB-backed load contract (OA-04/OA-05)\r\n\r\n- `RTFTokenizer.save()` writes `format_version`, `kind`, `stoi`, `itos`, `domains`.\r\n- `RTFTokenizer.load()` / `from_dict()` validates payload and reconstructs supported state.\r\n- Legacy 0.2.1 payloads without `format_version` are treated as format 1 and loaded only when safely reconstructible.\r\n- `kind='char'` reconstructs internal char encoder state required for `encode_text()`.\r\n- `kind='atoms'` is DB-free; loaded vocab supports encode/decode.\r\n- `kind in {structured,combined,structural}`: vocab can be inspected/decoded; DB-dependent ops require `attach_connection(conn)` or refit with a live corpus connection. No credentials serialized; no DB invented.\r\n\r\n## Dependencies and import boundaries (OA-11)\r\n\r\n- Core runtime: Python stdlib (target).\r\n- Optional: `torch` extra for `rtf.architecture` and torch-dependent paths only.\r\n- Optional: `openpyxl` for XLSX export; guarded import with clear error.\r\n- Internal experimental modules (e.g. `experiments.cross_domain.run_value_diag`) are not runtime dependencies of core package.\r\n- OA-13 must validate minimal clean install/import and optional extras separately.\r\n\r\n## Version history\r\n\r\n- 0.2.0 — two-package split (tokenizer package; benchmark moves to the\r\n  independent `rtf-bench` distribution). Version module aligned with\r\n  distribution metadata. `get_or_register` documented. Unicode policy\r\n  frozen as preserve-exact (U-UNI). See `CHANGELOG.md`.\r\n- 0.1.7 — canonical Copy-3 tokenizer generation (`CanonicalTokenizer`,\r\n  per-kind registries, five diagnostic demos).\r\n- 0.1.6 — portable [T,R,V] tokenizer (`atoms` kind), tool-call\r\n  rendering, `Registration` identity layer, cross-domain graph,\r\n  guards V01–V05.\r\n- Earlier history (0.1.5 and prior) lives in the research programme\r\n  records.\r\n",
+    "METADATA_sha256": "15816bc8a77ad33f69f9f54b92b29e35037487b2048eb7397df4ecda099cdd2d",
+    "WHEEL": "Wheel-Version: 1.0\nGenerator: setuptools (78.1.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+    "WHEEL_sha256": "0a6c85234931e5c7443132e238d4116c64308c8a11d5a21807b782010e0a3c9d",
+    "entry_points.txt": null,
+    "RECORD": "relational_token_framework-0.2.2rc1.dist-info/licenses/LICENSE,sha256=x_JYhkmCd7tT7y6-nKUvZUusKW69GpSiQEFU4WGukF8,1076\nrtf/__init__.py,sha256=ml_xdRiEjIc_7BAO24IMOQ4C23YNyQkW8Q19N-zAbYQ,1747\nrtf/_version.py,sha256=ta235ii0KKjOVtwe3oggNG-jT3Q6s66nuDeWsQrNXx4,89\nrtf/architecture.py,sha256=saRcqwtwfjihGsskjGx4FFKyYqYGI-gp86inKnvFrVA,4025\nrtf/engine.py,sha256=nH1uQGwFX_mFmV1VxpjVtiBO9v3_ID8uXqli0sCHY1g,13704\nrtf/lifecycle.py,sha256=idhAOxHy-4kxY6Fo2wireqJQTWZTEOXWN1DM0FBHo4w,7528\nrtf/method.py,sha256=CE8UoxBzvjMBP4hfuO8_5rLAL1uN2zID7Ycz0JgG4wg,8527\nrtf/registration.py,sha256=rgVH9EvU7uu3PMNM1LFog39TNtm7xLiwS7qguwBWKzI,5671\nrtf/representation.py,sha256=GY4YNywdKfeGwxRqiPsZU7xMXkikDvU5XgM2TBnJYMg,2676\nrtf/roles.py,sha256=KV_ClY_uh0mLpJDlDeeHVDNuVavYK9DVEnh0Qf8G30c,4358\nrtf/tokenizer.py,sha256=T4T44c-hyOcK38ru2keq1q3hJFVGOCTMcje7e7p5EqU,27510\nrtf/ast/__init__.py,sha256=uL_QFmPT6U70SdB0FxxAYHAnpwL9S09RzStzUZE_aXI,66\nrtf/ast/builder.py,sha256=f8Rn5LYOKV1EstZdRZJQeKit3-9Ej-icOzBTIviu__E,2067\nrtf/atomic/__init__.py,sha256=wtZOubCgU7c0horaktvqM9KqLxNRumQYOsZKW01fD28,54\nrtf/atomic/rules.py,sha256=BzqH1k4wiKIRijtZ1y6eDWILam25X6fMQUpsjCSsYEA,512\nrtf/canonical/__init__.py,sha256=mQUjBHiL-8w3g3httfbCeowbZChMV5rS3p3aciflFDU,5747\nrtf/canonical/case_diag.py,sha256=xbPSd78uPgUVYu_A9h49Tj4VV4vwqLwp4x8EZeVzkHs,6206\nrtf/canonical/case_variant.py,sha256=i4yxUJiSHxH-bwmgHko4DqUnp4MktbWDa6VBju4Vrpg,4298\nrtf/canonical/cell_diag.py,sha256=HruECpdp7UoM0Fvp_oWRj9rm4vj0tNB9-rCLAd7bHH0,11828\nrtf/canonical/data.py,sha256=-0quC1sCQr5hxj-duAfYlpSFKseZ5zkcswe4rA3y7UM,5482\nrtf/canonical/encoder.py,sha256=-5_dmFO_BbDXaxY46oexo0ixfJ7rwJL3J2fgxW5n654,5338\nrtf/canonical/meanings.py,sha256=vMe58gvDe_iKO8fPFPcIQh06SgzZFClX8zkZTQ1Tyok,2469\nrtf/canonical/registry.py,sha256=MbY05YEvIimo1f3prBLBnxxPsMuL3Lll8YLSc24AKW4,7323\nrtf/canonical/serializer.py,sha256=4x89N5AMibdGEe2JOLVXlg66TkecgZ4Z0NDv0aThrVY,3285\nrtf/canonical/slot_diag.py,sha256=9IJzX1ZwOWCxD6QN3rNIAsaCygPphRwtF2hMtuBTyEk,10031\nrtf/canonical/tags.py,sha256=8P5qhxy14LMMpH-H7zm14skNpp5VaFAoIMz6nl1b0TI,1639\nrtf/canonical/tokenizer.py,sha256=BKBK0J4Wa8e7_SRF3zE5Ybn5IxR3tCrNgJsD0JJ9V5U,19359\nrtf/canonical/typed_atoms.py,sha256=laGGhpzDD96JJryX3uB-DZg_cDHH83uhdwOvqjix6mE,2282\nrtf/canonical/validation.py,sha256=28pA5N5zLRQrJNPnTdB6LF0AP93NR7Oi5dm8zOw_uyE,4696\nrtf/canonical/value_diag.py,sha256=nHcPW-NGjEewaLeCFlwceABWy3ZVmoyxPmmHLWHfn_Q,17366\nrtf/cells/__init__.py,sha256=V9REf73j-BbTX937Dmq175jBj1pEnGkcON7jxHdMjnc,88\nrtf/cells/builder.py,sha256=ui1iZLSm0wIT1Ym4FY34GQB77yJwiIrdDsIloFOSUAI,2718\nrtf/core/codes.py,sha256=RWoraii-KNJEjD3hGlOle2HtzXbBxp-lmLF2nGmjNQg,605\nrtf/core/errors.py,sha256=qzGv7yH_UHQV8S8nKbgOeRf7QdzFenvgT6xTcm3NMlg,801\nrtf/core/model.py,sha256=GMEbBIUrdJXN0WhAkTfqFDBJw7ofZweF4ZSUQ5w9Bu8,4018\nrtf/core/schema.py,sha256=kKkY0JwLqYKPjvOqU5UUCN-MzEjscdhC3-zo-QpOY6w,15898\nrtf/cross_domain/__init__.py,sha256=5SpwNWucR1Lsw30vp0GVFDOG_vDexyIeaAdjlQtjGrI,976\nrtf/cross_domain/deterministic_executor.py,sha256=TeAZxmbiXt0d_l_dQqrCZS0G_unCDQM2LOjzMgOg1Vc,4651\nrtf/cross_domain/graph.py,sha256=eDDgX-6JJUKfSg6s4jSdjxXNAfx-5T1u3iYFbqG6f0M,1044\nrtf/cross_domain/relationships.py,sha256=JaAKMQfQTn8_6M8m8Zc_sxdXIXt58yANl89nug7ug7s,1504\nrtf/cross_domain/router.py,sha256=W5nBpRfK419L-1ZlPOGV59JA1Nl_uYyeNbPMb2Xczu0,992\nrtf/cross_domain/tags.py,sha256=QYU2-4rihrx3wwJ5VF9-lr2b8NIj3MhwAhUoKHc46kg,1532\nrtf/cross_domain/validator.py,sha256=r-VQmeR7FJmjvMrXkPuHPpFO6m_18TJgOdhgNuvusNc,7553\nrtf/crossdomain/__init__.py,sha256=xSNDeuYpS-K40aN3yrpNXU9NTUYL7IYceabpwplycnU,255\nrtf/crossdomain/lookup.py,sha256=yq9IADXZF8o3HSqtEupVJrfhS0EJLQnmMr1VuDK2KzQ,7439\nrtf/matrix/__init__.py,sha256=XUTBOuSEqrcHnvaAPwhWHcYq6Q0JTP4DgggWLgdgEag,87\nrtf/matrix/view.py,sha256=TSmheWwZ-6cgokpnqvmkhtKJrWKQBijy2n3I_hGcc0E,3719\nrtf/parsing/__init__.py,sha256=vQ__pM6baYzO-ighuECIdFz1gItmBvT4mBF3cfHHRwg,4450\nrtf/parsing/base.py,sha256=W-1K3dFPL_Kft6ljxR8SbhJ2ZHpHnbaBVaD9jXhdPIA,2692\nrtf/parsing/comment_span.py,sha256=anjFJABnyLM6MS3CjcZWvUgfRAaKGfwwiu6zufouJ6E,5826\nrtf/parsing/domain_line.py,sha256=yp3rVWthrJ2SXodkkelzwlpwxcRocwv6J0Rm15JdUJw,3950\nrtf/parsing/generic_parser.py,sha256=gBsxFBavdwV-I3_vYYKdC3B101V0TO-GngQpHnG7ycw,2932\nrtf/parsing/java_parser.py,sha256=604HgVl9o_2jV4dNBGhPPOkoUY_tkn-hCLoUq9Ib-Do,19602\nrtf/parsing/math_parser.py,sha256=Jd6jpTk1ztTugczwXv-MWPdfjRtOX1vlDRZDiWWh_gQ,5780\nrtf/parsing/python_parser.py,sha256=BLIvs9lQV_afNOEu4HB7jke40ayqCQLsO24UL4fYSag,17612\nrtf/parsing/r_parser.py,sha256=2LxVYiAEzKj6VNlFkadwz5Pc3ZMt96dhOzIMoVmcYa4,7279\nrtf/parsing/rust_parser.py,sha256=y9v12SwpsTHYexV-ZfhEQXkxah5mowvya6IUhR3Zze8,17034\nrtf/parsing/sql_parser.py,sha256=q9lCyZSqBWEJSVGLOa2XBwY34ONQNoccOZTQ9VcYkdQ,5685\nrtf/registries/__init__.py,sha256=SmBoZ3WsYOFul25Gcck3J1JuNBEhUg2tKRY8xey1pm4,153\nrtf/registries/rows.py,sha256=uMW0MzJHdC_o_HT_XrKTEtYcl_7DMUufjQltABI3IJw,3077\nrtf/registries/tags.py,sha256=sqPsGRHBs1PiwaTo9NBqV7UN7lVg52Pf20xC_xL_Qtk,2207\nrtf/registries/values.py,sha256=9TAosULEUOAD3z7LRfaBppw1ATGlC7WjYUnz6mHLyWk,1509\nrtf/semantics/__init__.py,sha256=0tpMyzjctxCKMBJhdB8ROIDHM6wL9n_v95AYMKrEjhQ,132\nrtf/semantics/concepts.py,sha256=F-vC2MqdX1LHk5DS0IR4FreWmZMzoI67D-g_DPvxx3Y,14776\nrtf/semantics/mapper.py,sha256=cRJuzc1E5Dws6eUXlPfyyDkLI0_KHFsElmYJQ29ttFw,5681\nrtf/sequences/__init__.py,sha256=kNXX-1GC11OvzjErhlax8mzz1BYLtyOCeHjiqPIoL5s,68\nrtf/sequences/occurrences.py,sha256=B39Q4f3uoV5WsK8B75rERuHzRLRZ37LirjrXVk-R2zs,4934\nrtf/serialization/__init__.py,sha256=oxVKKACAJ4edmPuQMmwM94n1vLDQYwfGM-pi0IaAHec,119\nrtf/serialization/export.py,sha256=TyBqrvfOy8u2OEgPuPWJWeVfYK8bOzKhR2NZ7IiwKCc,1770\nrtf/structures/__init__.py,sha256=infgd5d0toBmGLB2DGtdWLWVTeUsmQxUWP48nSYDhuw,64\nrtf/structures/store.py,sha256=Fbi4jY9-OU_SW-5UrTtiKdMgMxfYCuqP6anH9PvgAFc,3223\nrtf/tokenization/__init__.py,sha256=WgB49qxh4HM3KziXFwHWkoPMGsfdRkb22BaJCre4H-Y,596\nrtf/tokenization/addresses.py,sha256=EpDPuKZEMucpDmOO9OkYTE-boJUlmfPDLBrgyOt_wcY,1148\nrtf/tokenization/codec.py,sha256=HEJckbo7Lhr3XjMXQYKi0uvMpAx75ZEoGSpxXWMgldQ,2940\nrtf/tokenization/domains.py,sha256=Mgqo2Nc8osG4QADFoNu7cYaEGN3z6t0VCoSoH30UvxY,10725\nrtf/tokenization/tokens.py,sha256=eDaNSf5lh_F_kS_YiNc-ZLnejZDK_NZhzN6CIdQOpuE,11969\nrtf/validation/__init__.py,sha256=PP1bacN8rNscQkH2mGKTjA3HMgXbmpuhX2VH2E1U_TU,78\nrtf/validation/validator.py,sha256=Kafy26WsYhNa7aqJbsDCzFTpdNPg7Ik0arSvrxWjF-4,4160\nrelational_token_framework-0.2.2rc1.dist-info/METADATA,sha256=FYFryKd60z9p-fVLkrKeNQN0h7IEjrc5ffTs2gmc3S0,14971\nrelational_token_framework-0.2.2rc1.dist-info/WHEEL,sha256=CmyFI0kx5cdEMTLiONQRbGQwjIoR1aIYB7eCAQ4KPJ0,91\nrelational_token_framework-0.2.2rc1.dist-info/top_level.txt,sha256=FQyOHHcCw9iWTd6JQ2YYtzUGc7yccb5SGsVnQkVpVVM,4\nrelational_token_framework-0.2.2rc1.dist-info/RECORD,,\n",
+    "RECORD_sha256": "489f4a4c7fccf841bd7426e0f9c3f0592638e60d5461d25872e0dba3bbb6539f",
+    "parsed": {
+      "Name": [
+        "relational-token-framework"
+      ],
+      "Version": [
+        "0.2.2rc1"
+      ],
+      "Summary": [
+        "Relational Token Framework: TAG/ROW/VALUE/CELL representation, [T,R,V] and canonical typed-atom tokenizers, structural registries and the Copy-3 architecture"
+      ],
+      "Requires-Python": [
+        ">=3.10"
+      ],
+      "Requires-Dist": [
+        "torch; extra == \"torch\"",
+        "openpyxl; extra == \"xlsx\"",
+        "pytest; extra == \"dev\""
+      ],
+      "Home-page": null,
+      "License": [
+        "MIT"
+      ]
+    },
+    "top_level": "rtf\n"
+  },
+  "nrtf_cleanroom_wheel": {
+    "type": "wheel",
+    "filename": "nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+    "file_count": 6,
+    "dist_info": [
+      "nrtf_aww_cleanroom_prototype-0.1.0.dist-info/METADATA",
+      "nrtf_aww_cleanroom_prototype-0.1.0.dist-info/RECORD",
+      "nrtf_aww_cleanroom_prototype-0.1.0.dist-info/WHEEL",
+      "nrtf_aww_cleanroom_prototype-0.1.0.dist-info/top_level.txt"
+    ],
+    "METADATA": "Metadata-Version: 2.4\r\nName: nrtf-aww-cleanroom-prototype\r\nVersion: 0.1.0\r\nSummary: Independent clean-room Atomic Whole-Word tokenizer prototype for NRTF (internal research/evaluation; rights and distribution review pending)\r\nAuthor: NRTF Clean-Room Prototype Contributors (unverified)\r\nClassifier: Private :: Do Not Upload\r\nClassifier: Programming Language :: Python :: 3\r\nRequires-Python: >=3.10\r\nDescription-Content-Type: text/markdown\r\n\r\n# nrtf-aww-cleanroom-prototype\r\n\r\nIndependent clean-room Atomic Whole-Word (AWW) tokenizer prototype for the NRTF workstream.\r\n\r\n## Status\r\n- Internal research/evaluation prototype.\r\n- Rights and distribution review pending.\r\n- **Not** a repaired build of original `nrtf-aww-experiment` 0.1.0.\r\n- **Not** canonical NRTF/AWW.\r\n- **Not** authorized for public distribution.\r\n\r\n## Identity\r\n- Distribution: `nrtf-aww-cleanroom-prototype`\r\n- Import package: `nrtf_aww_cleanroom`\r\n- Version: `0.1.0`\r\n\r\n## Contract (implemented)\r\n- Atomic whole-word tokenization, whitespace-delimited boundaries (`str.split()` over NFC-normalized text).\r\n- Explicit NFC Unicode normalization before tokenization.\r\n- Special tokens: `<pad>=0`, `<unk>=1`, `<eos>=2`.\r\n- Deterministic vocabulary construction and token IDs.\r\n- Unknown policies: `unk` (map to `<unk>`) or `error` (raise).\r\n- Strict decode: rejects invalid IDs/types/out-of-range/bool.\r\n- Deterministic JSON serialization/deserialization with integrity validation.\r\n- Fresh-process save/load verification supported by tests.\r\n\r\n## Non-goals / exclusions\r\n- No casing/punctuation/stemming/subword/byte fallback/BPE behavior.\r\n- No claim of equivalence to original AWW 0.1.0.\r\n- No RTF dependency or RTF artifact reuse.\r\n\r\n## Build\r\n```bash\r\npython -m build\r\n```\r\n\r\n## Test\r\n```bash\r\npython -m pytest -q\r\n```\r\n\r\n## OOV tool\r\nSee `scripts/measure_oov.py`. Historical 25.12% remains `HISTORICAL_UNVALIDATED`.\r\n",
+    "METADATA_sha256": "09adf22c10950541430c68cb9dd6fccc707019ab76b7ec5e47c4253301d6fbb1",
+    "WHEEL": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+    "WHEEL_sha256": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa",
+    "entry_points.txt": null,
+    "RECORD": "nrtf_aww_cleanroom/__init__.py,sha256=GQ5xlyGTfKP6WF_tQkSp1uAhI4kH4D52iWCxJ6aHhFo,385\nnrtf_aww_cleanroom/tokenizer.py,sha256=712ezh05D4X22kAyeZkK1CRazc2l_-jbiNt8y6bD-ps,8046\nnrtf_aww_cleanroom_prototype-0.1.0.dist-info/METADATA,sha256=Ca3yLBCVBUFDDGjLndb8zHBwGat2t-xeR8QlMwHW-7E,1889\nnrtf_aww_cleanroom_prototype-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\nnrtf_aww_cleanroom_prototype-0.1.0.dist-info/top_level.txt,sha256=GjfKA27Xr8zg-Y8_-KMqHkRkOxHd965DVCfD8Ae4q90,19\nnrtf_aww_cleanroom_prototype-0.1.0.dist-info/RECORD,,\n",
+    "RECORD_sha256": "f8c5842a3a0d978b77d01a50947d252a5d29014a11929c65f13ca083ff63d780",
+    "parsed": {
+      "Name": [
+        "nrtf-aww-cleanroom-prototype"
+      ],
+      "Version": [
+        "0.1.0"
+      ],
+      "Summary": [
+        "Independent clean-room Atomic Whole-Word tokenizer prototype for NRTF (internal research/evaluation; rights and distribution review pending)"
+      ],
+      "Requires-Python": [
+        ">=3.10"
+      ],
+      "Requires-Dist": null,
+      "Home-page": null,
+      "License": null
+    },
+    "top_level": "nrtf_aww_cleanroom\n"
+  },
+  "rtf_021_wheel_reference": {
+    "type": "wheel",
+    "filename": "relational_token_framework-0.2.1-py3-none-any.whl",
+    "file_count": 82,
+    "dist_info": [
+      "relational_token_framework-0.2.1.dist-info/METADATA",
+      "relational_token_framework-0.2.1.dist-info/RECORD",
+      "relational_token_framework-0.2.1.dist-info/WHEEL",
+      "relational_token_framework-0.2.1.dist-info/licenses/LICENSE",
+      "relational_token_framework-0.2.1.dist-info/top_level.txt"
+    ],
+    "METADATA": "Metadata-Version: 2.4\r\nName: relational-token-framework\r\nVersion: 0.2.1\r\nSummary: Relational Token Framework: TAG/ROW/VALUE/CELL representation, [T,R,V] and canonical typed-atom tokenizers, structural registries and the Copy-3 architecture\r\nLicense: MIT\r\nKeywords: tokenizer,relational,representation,language-model\r\nClassifier: Programming Language :: Python :: 3\r\nClassifier: License :: OSI Approved :: MIT License\r\nClassifier: Operating System :: OS Independent\r\nClassifier: Topic :: Scientific/Engineering :: Artificial Intelligence\r\nRequires-Python: >=3.10\r\nDescription-Content-Type: text/markdown\r\nLicense-File: LICENSE\r\nProvides-Extra: torch\r\nRequires-Dist: torch; extra == \"torch\"\r\nDynamic: license-file\r\n\r\n# relational-token-framework (RTF) 0.2.0\r\n\r\nThe **Relational Token Framework** as an installable package: the\r\ntokenizer, the TAG/ROW/VALUE/CELL representation, the method\r\n(TAG → parse → ROW → VALUE → CELL → occurrences → structures), and\r\nthe Copy-3 architecture.\r\n\r\n```bash\r\npip install relational-token-framework          # tokenizer + representation + method (stdlib only)\r\npip install \"relational-token-framework[torch]\" # + Copy-3 architecture\r\n```\r\n\r\nThe stdlib-only and torch-extra claims on the install lines above are\r\nbacked by the wheel `METADATA` (`Requires-Dist`: torch declared only\r\nunder the `[torch]` extra) and the implementation import surface:\r\n`rtf.architecture` handles torch conditionally, without requiring it\r\nfor module import. A function-scoped torch import also exists in\r\n`rtf/cross_domain/validator.py` (`evaluate()`); see the recorded\r\nlimitation. These are installation and module-import claims; executing\r\nthe noted function path requires torch.\r\n\r\nThis is the tokenizer package of the two-package split (user decision\r\nU-NAME-A, 2026-11-15). The independent benchmark toolkit ships\r\nseparately as [`rtf-bench`](https://pypi.org/project/rtf-bench/) (local\r\nartifact until any registry release is separately authorized).\r\n\r\n## 30-second start\r\n\r\n```python\r\nfrom rtf import RTF\r\n\r\nm = RTF()  # runtime schema 5.3.0 (rtf.core.model.SCHEMA_VERSION), in-memory\r\nm.add_text(\"def add(a, b):\\n    return a + b\", language=\"python\")\r\nm.add_text(\"Photosynthesis converts sunlight into energy.\", language=\"text\")\r\nm.add_file(\"main.py\")   # language auto-detected\r\nm.add_dir(\"corpus/\")    # ingest a directory tree\r\n\r\ntok = m.fit_tokenizer(\"structured\")   # or \"combined\" / \"structural\" / \"char\"\r\nids = tok.encode_document(1)\r\nprint(tok.decode(ids)[:6])            # ['T:TAG_000001', 'R:ROW_000023', ...]\r\nprint(tok.decode_atoms(ids)[:2])      # [('TAG_000001', 'ROW_000023', 'def'), ...]\r\n\r\ntok.save(\"vocab.json\")\r\ntok2 = RTFTokenizer.load(\"vocab.json\")   # travels as plain JSON\r\n```\r\n\r\nDB-free text path (no corpus connection needed):\r\n\r\n```python\r\nfrom rtf import RTFTokenizer\r\n\r\ntok = RTFTokenizer(kind=\"atoms\").fit_texts(\r\n    [\"def add(a, b): return a + b\", \"The cat sat.\", \"10 + 32 = 42\"],\r\n    [\"python\", \"english\", \"math\"])\r\nids = tok.encode_text(\"a = 2 + 3\", \"python\")\r\ntok.decode_atoms(ids)   # [('PYTHON', 'VARIABLE_BINDING', 'a'), ...]\r\n```\r\n\r\nCanonical Copy-3 typed-atom grammar (0.1.7 lineage, DB-free):\r\n\r\n```python\r\nfrom rtf import CanonicalTokenizer\r\n\r\nct = CanonicalTokenizer().fit()\r\nstream = ct.serialize(\"What is 10 times 5?\", \"ARITHMETIC\", \"arithmetic\")\r\n# ['Q', ':', 'T:', 'ARITHMETIC', 'E', 'N:', '10', 'N:', '5',\r\n#  'R:', 'TIMES', 'ASK', 'ARITHMETIC']\r\nids = ct.encode(stream)                    # unknown symbols map to <unk> silently (no error, count, or report); <eos>-terminated\r\npair = ct.make_pair(problem, answer)       # problem + [SEP] + answer + [EOS]\r\n```\r\n\r\n## Tokenizer kinds\r\n\r\n| kind           | fit                | encode                 | notes                                   |\r\n| -------------- | ------------------ | ---------------------- | --------------------------------------- |\r\n| `char`         | `fit_texts(texts)` | `encode_text(text)`    | char-level; exact round-trip for fitted text |\r\n| `atoms`        | `fit_texts(...)`   | `encode_text` / `encode_tool_call` | [T,R,V] typed atoms, five domains |\r\n| `structured`   | `fit(conn)`        | `encode_document(id)`  | DB-backed registry symbols              |\r\n| `combined`     | `fit(conn)`        | `encode_document(id)`  | structured + value stream               |\r\n| `structural`   | `fit(conn)`        | `encode_document(id)`  | typed-atom triples from documents       |\r\n\r\nFive campaign domains for `atoms`: `python`, `java`, `math`, `tool`\r\n(function calling), `english`. Tool calls are structured specs:\r\n\r\n```python\r\ntok.encode_tool_call({\"function\": \"get_weather\",\r\n                      \"arguments\": {\"city\": \"Chennai\"}})\r\n# T:TOOL_CALL R:FUNCTION_NAME V:get_weather\r\n# T:TOOL_CALL R:ARGUMENT_NAME  V:city\r\n# T:TOOL_CALL R:ARGUMENT_VALUE V:Chennai\r\n```\r\n\r\n## Unicode policy (normalization and preservation limits)\r\n\r\nNo Unicode normalization (NFC, NFKC, or any other scheme) happens\r\nanywhere in the tokenizer path: composed (`café`) and decomposed\r\n(`cafe + combining accent`) forms remain **distinct token sequences**.\r\nWhen the fitted vocabulary covers a symbol, every non-whitespace\r\ncharacter (including emoji, astral-plane and ZWJ sequences, CJK,\r\nArabic RTL text, and combining marks) survives as an atom value;\r\nuncovered symbols map to `<unk>` at the id level, and the original\r\nvalue is not recoverable from the ids (see Failure behavior below).\r\n`kind='char'` reconstructs fitted text exactly (whitespace included);\r\n`kind='atoms'` preserves the ordered token sequence (inter-token\r\nwhitespace is normalized to layout, not content; characters are never\r\nnormalized). Normalization can only ever appear as an explicit opt-in\r\nfeature in a future release (user decision U-UNI, 2026-11-15).\r\n\r\n## Failure behavior\r\n\r\n- Unfitted tokenizers fail closed (`ValueError`) on every entry point.\r\n- Unknown characters/symbols map to `<unk>` at the id level, and the\r\n  original value is not recoverable from the ids (audit finding B01;\r\n  remediation specified, not yet implemented). Nothing is dropped or\r\n  invented at the atom level.\r\n- Unknown language codes fall back deterministically to the `english`\r\n  domain (documented behavior; see CHANGELOG 0.2.0 findings).\r\n- Malformed tool specs (non-dict) render as a degenerate\r\n  `T:TOOL_CALL … <eos>` stream (documented behavior).\r\n- Empty/whitespace-only inputs produce the documented degenerate\r\n  stream (`T… <eos>`).\r\n- Truncated or corrupt `save()`/`load()` files fail closed only at\r\n  the JSON-parsing layer (`JSONDecodeError`). A file that parses as\r\n  JSON is loaded as-is: `load()` assigns the fields directly and\r\n  performs no integrity validation; schema fields and load-time\r\n  validation are specified remediation, not yet implemented. The\r\n  Registration monotonic guard never lets ids be reused after loading.\r\n\r\n## The registries and the permanent identity layer\r\n\r\nTwo identity concepts, never conflated:\r\n\r\n1. **Permanent registration** — global, monotonic, never restarted or\r\n   reused:\r\n\r\n   ```python\r\n   from rtf import Registration\r\n\r\n   reg = Registration()\r\n   reg.tag_id(\"PYTHON\")            # 1\r\n   reg.row_id(\"INTEGER_LITERAL\")   # 2  (one shared counter)\r\n   reg.value_id(\"x\")               # 3\r\n   reg.cell(\"PYTHON\", \"INTEGER_LITERAL\", \"x\")   # (1, 2, 3, cell_id)\r\n   reg.save(\"reg.json\"); reg2 = Registration.load(\"reg.json\")\r\n   ```\r\n\r\n   The permanence rule is the registry layer's design guarantee. The\r\n   `save()`/`load()` persistence path currently round-trips state\r\n   without schema fields or load-time integrity validation;\r\n   persistence integrity is the specified next-version remediation,\r\n   not yet implemented in this release.\r\n\r\n2. **The learned tokenizer vocabulary** — ephemeral, per-corpus,\r\n   unrelated to permanent ids.\r\n\r\nPer-kind canonical registries (TAG-/ROW-/COL-/CELL- prefixed labels):\r\n\r\n```python\r\nfrom rtf.canonical.registry import Registry\r\n\r\nrows = Registry(\"row\", \"ROW\")\r\nn = rows.register(\"INTEGER_LITERAL\", domain=\"PYTHON\")\r\nrows.label(n)          # 'ROW-000001' (idempotent by key)\r\n```\r\n\r\n### `RowRegistry.get_or_register(canonical_name)`\r\n\r\nThe canonical rows registry (0.1.8 lineage) additionally provides\r\n**find-or-create**: it returns the existing row id for\r\n`canonical_name`, or creates a new row with origin `AUTO` and an empty\r\ndefinition when none exists. Registered rows are never renumbered, so\r\nthe operation is safe to call from ingest paths (implementation:\r\n`rtf.registries.rows.RowRegistry.get_or_register`):\r\n\r\n```python\r\nfrom rtf.registries import RowRegistry\r\n\r\nrr = RowRegistry(conn)                       # conn from rtf.core.schema\r\nrow_id = rr.get_or_register(\"NEW_CONCEPT\")   # AUTO origin, \"\" definition\r\nassert rr.get_or_register(\"NEW_CONCEPT\") == row_id\r\n```\r\n\r\n## Validation\r\n\r\n`tok.validate()` runs the portable guards V01–V05 (specials present;\r\ncontiguous ids; stoi/itos bijective; typed-atom symbols parseable;\r\nreverse-map sample). `ct.validate()` runs the canonical guards C01–C07\r\n(specials incl. `<sep>`; contiguity; bijection; grammar round-trip;\r\nschema guard row length 6; input→answer collision audit;\r\nparameter-check hook: self-comparison; independent parity not\r\nestablished). Collisions abort (`SystemExit`) before any training.\r\n\r\n## The Copy-3 architecture\r\n\r\n`rtf.architecture` uses the optional torch extra. The tokenizer,\r\nregistries, method and validation modules can be imported without\r\nthird-party dependencies (wheel `METADATA`: `Requires-Dist`).\r\nHowever, `rtf/cross_domain/validator.py` (`evaluate()`) attempts a\r\nfunction-scoped torch import; that execution path requires torch.\r\n\r\n## Scope and no-claims statement\r\n\r\nRTF provides typed, structured tokenization for supported text and\r\ndomain representations, with reconstruction guarantees dependent on\r\ntokenizer kind, vocabulary coverage, input type and serialization\r\nbehavior (the approved external description wording). It preserves and\r\nexposes structure within those limits. It makes no claims of model\r\ndiscovery, reasoning, or superiority, and none may be derived from it.\r\nResearch claims about structural discovery are handled by the\r\nseparately preregistered R1/R2 programmes, not by this package.\r\n\r\n## Version history\r\n\r\n- 0.2.0 — two-package split (tokenizer package; benchmark moves to the\r\n  independent `rtf-bench` distribution). Version module aligned with\r\n  distribution metadata. `get_or_register` documented. Unicode policy\r\n  frozen as preserve-exact (U-UNI). See `CHANGELOG.md`.\r\n- 0.1.7 — canonical Copy-3 tokenizer generation (`CanonicalTokenizer`,\r\n  per-kind registries, five diagnostic demos).\r\n- 0.1.6 — portable [T,R,V] tokenizer (`atoms` kind), tool-call\r\n  rendering, `Registration` identity layer, cross-domain graph,\r\n  guards V01–V05.\r\n- Earlier history (0.1.5 and prior) lives in the research programme\r\n  records.\r\n",
+    "METADATA_sha256": "ef4703d0eb717e4be6be75d7751309f4240aaa098c67182993787d1ab1f83304",
+    "WHEEL": "Wheel-Version: 1.0\nGenerator: setuptools (78.1.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+    "WHEEL_sha256": "0a6c85234931e5c7443132e238d4116c64308c8a11d5a21807b782010e0a3c9d",
+    "entry_points.txt": null,
+    "RECORD": "relational_token_framework-0.2.1.dist-info/licenses/LICENSE,sha256=x_JYhkmCd7tT7y6-nKUvZUusKW69GpSiQEFU4WGukF8,1076\nrtf/__init__.py,sha256=s_Mjj7-PH3hmxPaRyzhUe_CyBZKtN5uvzFnyiSQa3Ko,1695\nrtf/_version.py,sha256=IwaKwYf4e8wvlfEmEFjBwvp8clMnH8A6ESiXcP82YxY,85\nrtf/architecture.py,sha256=saRcqwtwfjihGsskjGx4FFKyYqYGI-gp86inKnvFrVA,4025\nrtf/engine.py,sha256=nH1uQGwFX_mFmV1VxpjVtiBO9v3_ID8uXqli0sCHY1g,13704\nrtf/lifecycle.py,sha256=idhAOxHy-4kxY6Fo2wireqJQTWZTEOXWN1DM0FBHo4w,7528\nrtf/method.py,sha256=CE8UoxBzvjMBP4hfuO8_5rLAL1uN2zID7Ycz0JgG4wg,8527\nrtf/registration.py,sha256=rgVH9EvU7uu3PMNM1LFog39TNtm7xLiwS7qguwBWKzI,5671\nrtf/representation.py,sha256=GY4YNywdKfeGwxRqiPsZU7xMXkikDvU5XgM2TBnJYMg,2676\nrtf/roles.py,sha256=KV_ClY_uh0mLpJDlDeeHVDNuVavYK9DVEnh0Qf8G30c,4358\nrtf/tokenizer.py,sha256=sL5_C_vEJ3kS4kryW6eAy1kHzSteehMUWZmcI5OE5Bs,16531\nrtf/ast/__init__.py,sha256=uL_QFmPT6U70SdB0FxxAYHAnpwL9S09RzStzUZE_aXI,66\nrtf/ast/builder.py,sha256=f8Rn5LYOKV1EstZdRZJQeKit3-9Ej-icOzBTIviu__E,2067\nrtf/atomic/__init__.py,sha256=wtZOubCgU7c0horaktvqM9KqLxNRumQYOsZKW01fD28,54\nrtf/atomic/rules.py,sha256=BzqH1k4wiKIRijtZ1y6eDWILam25X6fMQUpsjCSsYEA,512\nrtf/canonical/__init__.py,sha256=mQUjBHiL-8w3g3httfbCeowbZChMV5rS3p3aciflFDU,5747\nrtf/canonical/case_diag.py,sha256=xbPSd78uPgUVYu_A9h49Tj4VV4vwqLwp4x8EZeVzkHs,6206\nrtf/canonical/case_variant.py,sha256=i4yxUJiSHxH-bwmgHko4DqUnp4MktbWDa6VBju4Vrpg,4298\nrtf/canonical/cell_diag.py,sha256=HruECpdp7UoM0Fvp_oWRj9rm4vj0tNB9-rCLAd7bHH0,11828\nrtf/canonical/data.py,sha256=-0quC1sCQr5hxj-duAfYlpSFKseZ5zkcswe4rA3y7UM,5482\nrtf/canonical/encoder.py,sha256=-5_dmFO_BbDXaxY46oexo0ixfJ7rwJL3J2fgxW5n654,5338\nrtf/canonical/meanings.py,sha256=vMe58gvDe_iKO8fPFPcIQh06SgzZFClX8zkZTQ1Tyok,2469\nrtf/canonical/registry.py,sha256=MbY05YEvIimo1f3prBLBnxxPsMuL3Lll8YLSc24AKW4,7323\nrtf/canonical/serializer.py,sha256=4x89N5AMibdGEe2JOLVXlg66TkecgZ4Z0NDv0aThrVY,3285\nrtf/canonical/slot_diag.py,sha256=9IJzX1ZwOWCxD6QN3rNIAsaCygPphRwtF2hMtuBTyEk,10031\nrtf/canonical/tags.py,sha256=8P5qhxy14LMMpH-H7zm14skNpp5VaFAoIMz6nl1b0TI,1639\nrtf/canonical/tokenizer.py,sha256=Ubcsnmxn5YhP-TIhDm-gnF9CNFEvENQ8UMGjwEVkOy4,17291\nrtf/canonical/typed_atoms.py,sha256=laGGhpzDD96JJryX3uB-DZg_cDHH83uhdwOvqjix6mE,2282\nrtf/canonical/validation.py,sha256=28pA5N5zLRQrJNPnTdB6LF0AP93NR7Oi5dm8zOw_uyE,4696\nrtf/canonical/value_diag.py,sha256=nHcPW-NGjEewaLeCFlwceABWy3ZVmoyxPmmHLWHfn_Q,17366\nrtf/cells/__init__.py,sha256=V9REf73j-BbTX937Dmq175jBj1pEnGkcON7jxHdMjnc,88\nrtf/cells/builder.py,sha256=ui1iZLSm0wIT1Ym4FY34GQB77yJwiIrdDsIloFOSUAI,2718\nrtf/core/codes.py,sha256=RWoraii-KNJEjD3hGlOle2HtzXbBxp-lmLF2nGmjNQg,605\nrtf/core/errors.py,sha256=qzGv7yH_UHQV8S8nKbgOeRf7QdzFenvgT6xTcm3NMlg,801\nrtf/core/model.py,sha256=GMEbBIUrdJXN0WhAkTfqFDBJw7ofZweF4ZSUQ5w9Bu8,4018\nrtf/core/schema.py,sha256=kKkY0JwLqYKPjvOqU5UUCN-MzEjscdhC3-zo-QpOY6w,15898\nrtf/cross_domain/__init__.py,sha256=5SpwNWucR1Lsw30vp0GVFDOG_vDexyIeaAdjlQtjGrI,976\nrtf/cross_domain/deterministic_executor.py,sha256=TeAZxmbiXt0d_l_dQqrCZS0G_unCDQM2LOjzMgOg1Vc,4651\nrtf/cross_domain/graph.py,sha256=eDDgX-6JJUKfSg6s4jSdjxXNAfx-5T1u3iYFbqG6f0M,1044\nrtf/cross_domain/relationships.py,sha256=JaAKMQfQTn8_6M8m8Zc_sxdXIXt58yANl89nug7ug7s,1504\nrtf/cross_domain/router.py,sha256=W5nBpRfK419L-1ZlPOGV59JA1Nl_uYyeNbPMb2Xczu0,992\nrtf/cross_domain/tags.py,sha256=QYU2-4rihrx3wwJ5VF9-lr2b8NIj3MhwAhUoKHc46kg,1532\nrtf/cross_domain/validator.py,sha256=aHAOJ9PKJJDLzzkIxbeZzkz-GK4I465fXDUW3llSH2Y,6608\nrtf/crossdomain/__init__.py,sha256=xSNDeuYpS-K40aN3yrpNXU9NTUYL7IYceabpwplycnU,255\nrtf/crossdomain/lookup.py,sha256=yq9IADXZF8o3HSqtEupVJrfhS0EJLQnmMr1VuDK2KzQ,7439\nrtf/matrix/__init__.py,sha256=XUTBOuSEqrcHnvaAPwhWHcYq6Q0JTP4DgggWLgdgEag,87\nrtf/matrix/view.py,sha256=TSmheWwZ-6cgokpnqvmkhtKJrWKQBijy2n3I_hGcc0E,3719\nrtf/parsing/__init__.py,sha256=vQ__pM6baYzO-ighuECIdFz1gItmBvT4mBF3cfHHRwg,4450\nrtf/parsing/base.py,sha256=W-1K3dFPL_Kft6ljxR8SbhJ2ZHpHnbaBVaD9jXhdPIA,2692\nrtf/parsing/comment_span.py,sha256=anjFJABnyLM6MS3CjcZWvUgfRAaKGfwwiu6zufouJ6E,5826\nrtf/parsing/domain_line.py,sha256=yp3rVWthrJ2SXodkkelzwlpwxcRocwv6J0Rm15JdUJw,3950\nrtf/parsing/generic_parser.py,sha256=gBsxFBavdwV-I3_vYYKdC3B101V0TO-GngQpHnG7ycw,2932\nrtf/parsing/java_parser.py,sha256=604HgVl9o_2jV4dNBGhPPOkoUY_tkn-hCLoUq9Ib-Do,19602\nrtf/parsing/math_parser.py,sha256=Jd6jpTk1ztTugczwXv-MWPdfjRtOX1vlDRZDiWWh_gQ,5780\nrtf/parsing/python_parser.py,sha256=BLIvs9lQV_afNOEu4HB7jke40ayqCQLsO24UL4fYSag,17612\nrtf/parsing/r_parser.py,sha256=2LxVYiAEzKj6VNlFkadwz5Pc3ZMt96dhOzIMoVmcYa4,7279\nrtf/parsing/rust_parser.py,sha256=y9v12SwpsTHYexV-ZfhEQXkxah5mowvya6IUhR3Zze8,17034\nrtf/parsing/sql_parser.py,sha256=q9lCyZSqBWEJSVGLOa2XBwY34ONQNoccOZTQ9VcYkdQ,5685\nrtf/registries/__init__.py,sha256=SmBoZ3WsYOFul25Gcck3J1JuNBEhUg2tKRY8xey1pm4,153\nrtf/registries/rows.py,sha256=uMW0MzJHdC_o_HT_XrKTEtYcl_7DMUufjQltABI3IJw,3077\nrtf/registries/tags.py,sha256=sqPsGRHBs1PiwaTo9NBqV7UN7lVg52Pf20xC_xL_Qtk,2207\nrtf/registries/values.py,sha256=9TAosULEUOAD3z7LRfaBppw1ATGlC7WjYUnz6mHLyWk,1509\nrtf/semantics/__init__.py,sha256=0tpMyzjctxCKMBJhdB8ROIDHM6wL9n_v95AYMKrEjhQ,132\nrtf/semantics/concepts.py,sha256=F-vC2MqdX1LHk5DS0IR4FreWmZMzoI67D-g_DPvxx3Y,14776\nrtf/semantics/mapper.py,sha256=cRJuzc1E5Dws6eUXlPfyyDkLI0_KHFsElmYJQ29ttFw,5681\nrtf/sequences/__init__.py,sha256=kNXX-1GC11OvzjErhlax8mzz1BYLtyOCeHjiqPIoL5s,68\nrtf/sequences/occurrences.py,sha256=B39Q4f3uoV5WsK8B75rERuHzRLRZ37LirjrXVk-R2zs,4934\nrtf/serialization/__init__.py,sha256=oxVKKACAJ4edmPuQMmwM94n1vLDQYwfGM-pi0IaAHec,119\nrtf/serialization/export.py,sha256=nf2aFuuZxHo1zoCyzgWHbzqDj4UgF1-d5k9RosvMA_4,1519\nrtf/structures/__init__.py,sha256=infgd5d0toBmGLB2DGtdWLWVTeUsmQxUWP48nSYDhuw,64\nrtf/structures/store.py,sha256=Fbi4jY9-OU_SW-5UrTtiKdMgMxfYCuqP6anH9PvgAFc,3223\nrtf/tokenization/__init__.py,sha256=WgB49qxh4HM3KziXFwHWkoPMGsfdRkb22BaJCre4H-Y,596\nrtf/tokenization/addresses.py,sha256=EpDPuKZEMucpDmOO9OkYTE-boJUlmfPDLBrgyOt_wcY,1148\nrtf/tokenization/codec.py,sha256=HEJckbo7Lhr3XjMXQYKi0uvMpAx75ZEoGSpxXWMgldQ,2940\nrtf/tokenization/domains.py,sha256=5qisVghZWNSW8s2wwHsOeOAxJcxhNqzge1M9QXksPG0,10398\nrtf/tokenization/tokens.py,sha256=eDaNSf5lh_F_kS_YiNc-ZLnejZDK_NZhzN6CIdQOpuE,11969\nrtf/validation/__init__.py,sha256=PP1bacN8rNscQkH2mGKTjA3HMgXbmpuhX2VH2E1U_TU,78\nrtf/validation/validator.py,sha256=Kafy26WsYhNa7aqJbsDCzFTpdNPg7Ik0arSvrxWjF-4,4160\nrelational_token_framework-0.2.1.dist-info/METADATA,sha256=70cD0OtxfkvmvnXXdRMJ9CQKqgmMZxgpk3h9GrH4MwQ,10884\nrelational_token_framework-0.2.1.dist-info/WHEEL,sha256=CmyFI0kx5cdEMTLiONQRbGQwjIoR1aIYB7eCAQ4KPJ0,91\nrelational_token_framework-0.2.1.dist-info/top_level.txt,sha256=FQyOHHcCw9iWTd6JQ2YYtzUGc7yccb5SGsVnQkVpVVM,4\nrelational_token_framework-0.2.1.dist-info/RECORD,,\n",
+    "RECORD_sha256": "f3e366e5d7c7dbbe19eb3cbcaed292f8ca579c8b175ec7e0a4303c28e4509d38",
+    "parsed": {
+      "Name": [
+        "relational-token-framework"
+      ],
+      "Version": [
+        "0.2.1"
+      ],
+      "Summary": [
+        "Relational Token Framework: TAG/ROW/VALUE/CELL representation, [T,R,V] and canonical typed-atom tokenizers, structural registries and the Copy-3 architecture"
+      ],
+      "Requires-Python": [
+        ">=3.10"
+      ],
+      "Requires-Dist": [
+        "torch; extra == \"torch\""
+      ],
+      "Home-page": null,
+      "License": [
+        "MIT"
+      ]
+    },
+    "top_level": "rtf\n"
+  },
+  "aww_original_control": {
+    "type": "wheel",
+    "filename": "nrtf_aww_experiment-0.1.0-py3-none-any.whl",
+    "file_count": 4,
+    "dist_info": [
+      "nrtf_aww_experiment-0.1.0.dist-info/METADATA",
+      "nrtf_aww_experiment-0.1.0.dist-info/WHEEL"
+    ],
+    "METADATA": "Metadata-Version: 2.1\nName: nrtf-aww-experiment-candidate\nVersion: 0.1.0\nSummary: Isolated corrected AWW tokenizer candidate for the RTF/NRTF optimizer PoC\nLicense: PROPOSED-NOT-APPROVED; original code only; not a grant of rights\n",
+    "METADATA_sha256": "5f234ce0cd82537778363a90f9914f326c8262b56d9cef1083bef8682349828d",
+    "WHEEL": "Wheel-Version: 1.0\nGenerator: rtf-nrtf-optimizer-poc\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+    "WHEEL_sha256": "9c64e8db1b7ab912b3c5ea61e09c91d37ea985d4cc186bf94e2ef3c592c0f5bb",
+    "entry_points.txt": null,
+    "RECORD": null,
+    "parsed": {
+      "Name": [
+        "nrtf-aww-experiment-candidate"
+      ],
+      "Version": [
+        "0.1.0"
+      ],
+      "Summary": [
+        "Isolated corrected AWW tokenizer candidate for the RTF/NRTF optimizer PoC"
+      ],
+      "Requires-Python": null,
+      "Requires-Dist": null,
+      "Home-page": null,
+      "License": [
+        "PROPOSED-NOT-APPROVED; original code only; not a grant of rights"
+      ]
+    }
+  },
+  "rtf_022rc1_sdist_metadata_only": {
+    "type": "sdist",
+    "filename": "relational_token_framework-0.2.2rc1.tar.gz",
+    "file_count": 104,
+    "files": [
+      {
+        "name": "relational_token_framework-0.2.2rc1/LICENSE",
+        "size": 1076
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/PKG-INFO",
+        "size": 14971
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/README.md",
+        "size": 13838
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/pyproject.toml",
+        "size": 840
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/setup.cfg",
+        "size": 42
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/PKG-INFO",
+        "size": 14971
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/SOURCES.txt",
+        "size": 3106
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/dependency_links.txt",
+        "size": 1
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/requires.txt",
+        "size": 46
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/top_level.txt",
+        "size": 4
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/__init__.py",
+        "size": 1747
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/_version.py",
+        "size": 89
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/architecture.py",
+        "size": 4025
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/ast/__init__.py",
+        "size": 66
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/ast/builder.py",
+        "size": 2067
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/atomic/__init__.py",
+        "size": 54
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/atomic/rules.py",
+        "size": 512
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/__init__.py",
+        "size": 5747
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/case_diag.py",
+        "size": 6206
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/case_variant.py",
+        "size": 4298
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/cell_diag.py",
+        "size": 11828
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/data.py",
+        "size": 5482
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/encoder.py",
+        "size": 5338
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/meanings.py",
+        "size": 2469
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/registry.py",
+        "size": 7323
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/serializer.py",
+        "size": 3285
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/slot_diag.py",
+        "size": 10031
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/tags.py",
+        "size": 1639
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/tokenizer.py",
+        "size": 19359
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/typed_atoms.py",
+        "size": 2282
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/validation.py",
+        "size": 4696
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/value_diag.py",
+        "size": 17366
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cells/__init__.py",
+        "size": 88
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cells/builder.py",
+        "size": 2718
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/codes.py",
+        "size": 605
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/errors.py",
+        "size": 801
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/model.py",
+        "size": 4018
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/schema.py",
+        "size": 15898
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/__init__.py",
+        "size": 976
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/deterministic_executor.py",
+        "size": 4651
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/graph.py",
+        "size": 1044
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/relationships.py",
+        "size": 1504
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/router.py",
+        "size": 992
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/tags.py",
+        "size": 1532
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/validator.py",
+        "size": 7553
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/crossdomain/__init__.py",
+        "size": 255
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/crossdomain/lookup.py",
+        "size": 7439
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/engine.py",
+        "size": 13704
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/lifecycle.py",
+        "size": 7528
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/matrix/__init__.py",
+        "size": 87
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/matrix/view.py",
+        "size": 3719
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/method.py",
+        "size": 8527
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/__init__.py",
+        "size": 4450
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/base.py",
+        "size": 2692
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/comment_span.py",
+        "size": 5826
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/domain_line.py",
+        "size": 3950
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/generic_parser.py",
+        "size": 2932
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/java_parser.py",
+        "size": 19602
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/math_parser.py",
+        "size": 5780
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/python_parser.py",
+        "size": 17612
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/r_parser.py",
+        "size": 7279
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/rust_parser.py",
+        "size": 17034
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/sql_parser.py",
+        "size": 5685
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registration.py",
+        "size": 5671
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/__init__.py",
+        "size": 153
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/rows.py",
+        "size": 3077
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/tags.py",
+        "size": 2207
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/values.py",
+        "size": 1509
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/representation.py",
+        "size": 2676
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/roles.py",
+        "size": 4358
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/semantics/__init__.py",
+        "size": 132
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/semantics/concepts.py",
+        "size": 14776
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/semantics/mapper.py",
+        "size": 5681
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/sequences/__init__.py",
+        "size": 68
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/sequences/occurrences.py",
+        "size": 4934
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/serialization/__init__.py",
+        "size": 119
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/serialization/export.py",
+        "size": 1770
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/structures/__init__.py",
+        "size": 64
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/structures/store.py",
+        "size": 3223
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/__init__.py",
+        "size": 596
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/addresses.py",
+        "size": 1148
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/codec.py",
+        "size": 2940
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/domains.py",
+        "size": 10725
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/tokens.py",
+        "size": 11969
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenizer.py",
+        "size": 27510
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/validation/__init__.py",
+        "size": 78
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/validation/validator.py",
+        "size": 4160
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_exact_reconstruction.py",
+        "size": 5534
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_guards.py",
+        "size": 3570
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_malformed.py",
+        "size": 5312
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_registries.py",
+        "size": 5682
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_serialization.py",
+        "size": 3612
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_typed_atoms.py",
+        "size": 4134
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_unicode.py",
+        "size": 3275
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_case_variant.py",
+        "size": 7442
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_cell_diag.py",
+        "size": 8523
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_slot_diag.py",
+        "size": 9130
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_v017.py",
+        "size": 10892
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_value_diag.py",
+        "size": 9131
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_controlled_remediation.py",
+        "size": 6600
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_dtk001_tool_call_encode_text.py",
+        "size": 1295
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_package_independence.py",
+        "size": 1791
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_rows_registry.py",
+        "size": 3798
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_tokenizer_v016.py",
+        "size": 12527
+      }
+    ],
+    "member_hashes": [
+      {
+        "name": "relational_token_framework-0.2.2rc1/LICENSE",
+        "size": 1076,
+        "sha256": "c7f25886498277bb53ef2ebe9ca52f654bac296ebd1a94a2404154e161ae905f"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/PKG-INFO",
+        "size": 14971,
+        "sha256": "15816bc8a77ad33f69f9f54b92b29e35037487b2048eb7397df4ecda099cdd2d"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/README.md",
+        "size": 13838,
+        "sha256": "b4437a41721eed2392216bd7d9382fe43c3727a133a01a8f493dcbc0eeb678ee"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/pyproject.toml",
+        "size": 840,
+        "sha256": "936b557c5c625344cd5622fe9f1f86030f3772d1f8f04fcbcc4c8e022f9ed33d"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/setup.cfg",
+        "size": 42,
+        "sha256": "a29823dd9fbb34b0b00c45fe5823d7c25a3133805e072cad4920cf76dee85bfa"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/PKG-INFO",
+        "size": 14971,
+        "sha256": "15816bc8a77ad33f69f9f54b92b29e35037487b2048eb7397df4ecda099cdd2d"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/SOURCES.txt",
+        "size": 3106,
+        "sha256": "2af705346f2691ed5af146b2c81a155e58dfd366d6c5534bfd9ae605e5c0aa4d"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/dependency_links.txt",
+        "size": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/requires.txt",
+        "size": 46,
+        "sha256": "278b0a86a512bdf522386717910c3a07b415080c952087af4bc162ff120fd9d5"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/relational_token_framework.egg-info/top_level.txt",
+        "size": 4,
+        "sha256": "150c8e1c7702c3d8964dde89436618b7350673bc9c71be521ac5674245695553"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/__init__.py",
+        "size": 1747,
+        "sha256": "9a5ff17518848c873fec100edb820c390e02db760dc90916f10d7d37ecc06d84"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/_version.py",
+        "size": 89,
+        "sha256": "b5adb7e628b428a8ce56dc1ede8820346fa34f743ab3aea7b83796b10acd5f1e"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/architecture.py",
+        "size": 4025,
+        "sha256": "b1a45cab0b707e38a11acb248c6c781452b262a60623e829f3a8a72a7bc5ad50"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/ast/__init__.py",
+        "size": 66,
+        "sha256": "b8bfd01663d3e94ef449d074171c40607027a702fd4b4f51cd2b7351913f6972"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/ast/builder.py",
+        "size": 2067,
+        "sha256": "7fc467e4b60e295d44b2d65d45925078a8addfef448fe89c3b305322f8aefff1"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/atomic/__init__.py",
+        "size": 54,
+        "sha256": "c2d64eb9b0a053b734868ada92dbea33d2aa2f1351ba64183ac64a5b4d5f0f6f"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/atomic/rules.py",
+        "size": 512,
+        "sha256": "073a87d64e3088a2118a3b59d72e9e0d620b6a6db95fa7cc414a6c8c24ac6040"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/__init__.py",
+        "size": 5747,
+        "sha256": "99052304788bfbcc3783786db5f6c27a8c1b64284c579ad2de9dda7227e51435"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/case_diag.py",
+        "size": 6206,
+        "sha256": "c5b3d277bf2e3e051562efc0f61e3d4e3e15578bf0a8bc29e31f0465e573907b"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/case_variant.py",
+        "size": 4298,
+        "sha256": "8b8cb15098921f11fe6f09a01e4a380ea527a78324b5b5836ba5418eee15ae98"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/cell_diag.py",
+        "size": 11828,
+        "sha256": "1ebb840a9769ed4a0cd05be9fe85918fdae6e2f8f4b4d07dfab08b01dedb1c7d"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/data.py",
+        "size": 5482,
+        "sha256": "fb4aae0b5b0242be61c63f9db807d89694852ac799e7391cb307b8ac0df2ed43"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/encoder.py",
+        "size": 5338,
+        "sha256": "fb9fdd9853bf05b0d76b1638ea87b1a348b17c9eebc092f72767e0c56e67eb9e"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/meanings.py",
+        "size": 2469,
+        "sha256": "bcc7b9f20bc37bf88a3bc7cf14f708421d3a4a0cd9142957f339194d0d53ca89"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/registry.py",
+        "size": 7323,
+        "sha256": "31b634e5812f2229a8d5fde9ac12c19f1c4fb0cb8bdcb965f182d2736e00296e"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/serializer.py",
+        "size": 3285,
+        "sha256": "e31f3d37900c89b74611ed8938b557960eba4e479c819e19d0d0efd1a4e1ad56"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/slot_diag.py",
+        "size": 10031,
+        "sha256": "f482735f56703960b10fa40ddeb34802c682ca03e9851c2d17684cb6e053c849"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/tags.py",
+        "size": 1639,
+        "sha256": "f0fe6a871cb5e0b30ca47f87ef39b5e2c90da69e5568502820ccfa9e5d5bd132"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/tokenizer.py",
+        "size": 19359,
+        "sha256": "04a04ad09e166bc7bbfd2445df313961b9f9231477b42acd809b03d0927d5795"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/typed_atoms.py",
+        "size": 2282,
+        "sha256": "95a186869cc30fde8926bc97dee07e0d983f7031c7f37ba17703afaa38b1ea61"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/validation.py",
+        "size": 4696,
+        "sha256": "dbca40e4de732d142b24d3e74dd07a2c5d003fddcd47b3a2e5d9bcccec3fbb21"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/canonical/value_diag.py",
+        "size": 17366,
+        "sha256": "9c770f5be3468c47b068b782165c1c780056cb76559a8cb13e69872d61df9ff4"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cells/__init__.py",
+        "size": 88,
+        "sha256": "57d4447fbde3f816d35fddfb0e6ab5ef98c18f5a449c691c38dee3c4774c8e77"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cells/builder.py",
+        "size": 2718,
+        "sha256": "ba2d6264b4a6d30213d589b8158df819007bef2270888add0ec225a053925002"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/codes.py",
+        "size": 605,
+        "sha256": "456a2b6a28be28d2448c3de11a53a57b61edcd76c1c69fa598b1769c69a33508"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/errors.py",
+        "size": 801,
+        "sha256": "ab31afef21ff507415f12f2729b80e7917fb41dcc57a7be04fac53726dcd3258"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/model.py",
+        "size": 4018,
+        "sha256": "18c11b04852b7495cdd168409137ea143049c3ba1f670785e19494439c3d06ef"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/core/schema.py",
+        "size": 15898,
+        "sha256": "90a918d09c0ba9828f8ef3aa53951408df8ccc48ec71d842dfece8f90a4e63ac"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/__init__.py",
+        "size": 976,
+        "sha256": "e52a70356b9c4752ecc37d2fa74195143386fef0dec7221e680763950b631ab2"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/deterministic_executor.py",
+        "size": 4651,
+        "sha256": "4de019c666e25edd1dfe5fdd42aac2652d06fee9c20d03362ce8f33203a0d557"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/graph.py",
+        "size": 1044,
+        "sha256": "7830e05fee8925429f4a0eace2349d8f15cd01fc7ee53d6ede26056ea1ba7f43"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/relationships.py",
+        "size": 1504,
+        "sha256": "25a00a3107d04e7f3fe8cf26f1973fb31757217b79f3200d97cf67ba0eee83bb"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/router.py",
+        "size": 992,
+        "sha256": "5b99c1a517cae35f4bfb56653ce195e7d240d4d97fb98c9e35b3cc6f65dcceed"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/tags.py",
+        "size": 1532,
+        "sha256": "418536fb8ae286bc77c30279545f7e96bd9bf0d223dcc870021528287738ea48"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/cross_domain/validator.py",
+        "size": 7553,
+        "sha256": "afe55099e47b1499a3bccad790fb873e914eea6ff5f1326039d86036ebeeb0d7"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/crossdomain/__init__.py",
+        "size": 255,
+        "sha256": "c523437ae6294be2b8d1a377caba4d5d4f4d4d460bec861c79a6e9c299727275"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/crossdomain/lookup.py",
+        "size": 7439,
+        "sha256": "caaf480035d917ca371d2aad12ea5526b7e14b41092d09e632bd55b832b62b34"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/engine.py",
+        "size": 13704,
+        "sha256": "9c7d6e406c055ff985995d55c698d5b6204ef6fdff203f2e5ea962d2c0876358"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/lifecycle.py",
+        "size": 7528,
+        "sha256": "89d8403b11f2fb893163a168db08ab7aa2504d665310e5d63750ccd05047a38c"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/matrix/__init__.py",
+        "size": 87,
+        "sha256": "5d44c13ae484aab7079ef6803f08561dc62ae90d094cfe038208162e076011a8"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/matrix/view.py",
+        "size": 3719,
+        "sha256": "4d29a1796c19fba720a24a67aaf9a486d289ad62900628f2da7dc8fe119c7341"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/method.py",
+        "size": 8527,
+        "sha256": "084f14a31073be33013f885fb8ef3fe6b2c02f5b8ddb3203ed8733d09806e308"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/__init__.py",
+        "size": 4450,
+        "sha256": "bd0fffa4ce9b698ccefa2821b84088745cf5808b6606f4f898117771f1c74708"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/base.py",
+        "size": 2692,
+        "sha256": "5bed4addd14f2ff29fb7a963c51f126e1276647a479db68155a0fd8d785d3c80"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/comment_span.py",
+        "size": 5826,
+        "sha256": "6a78c5240067c8b33a312dc28dc656bd481f44068a19fc308aeeb3b9fa2e27a1"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/domain_line.py",
+        "size": 3950,
+        "sha256": "ca9deb556b61ac9d925e876491e973c25a70c5c468730bfa274466d7925d509c"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/generic_parser.py",
+        "size": 2932,
+        "sha256": "801b311416af77057e237fef61829d0b7075d355744cef869e04291e71bbc9cc"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/java_parser.py",
+        "size": 19602,
+        "sha256": "eb4e0781597da3fda357874d04684f3ce928518fed927fa108ba14abd21bf83a"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/math_parser.py",
+        "size": 5780,
+        "sha256": "25dea3a53935ced4ee81ccf05eff8c58f75f8d1b4e5f5be50d16438965a1fe04"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/python_parser.py",
+        "size": 17612,
+        "sha256": "04b22fb3d95057f69f34e12ee0707b8e47b8d1acaa0902ec3b6e142f87d849a8"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/r_parser.py",
+        "size": 7279,
+        "sha256": "d8bc55622004cca8fa54d94591a770cf93dcdd932df7a7613b320ca1599c61ae"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/rust_parser.py",
+        "size": 17034,
+        "sha256": "cbdbf5d92c29b131d87b157e65f8444179316a1e66a30bf26ba214851dd9cdef"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/parsing/sql_parser.py",
+        "size": 5685,
+        "sha256": "abd942c994aa05610949518b39ad97070637e0e35036871c3994d0f5571891d4"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registration.py",
+        "size": 5671,
+        "sha256": "ae0547f44bd4eeebb73cc34cd4b168837f5336d9bbc4b8b04bbaa0bb00562b32"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/__init__.py",
+        "size": 153,
+        "sha256": "4a60686775ac60e16e976e4671c93727526e341121520dad29163cc5ecb5a66e"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/rows.py",
+        "size": 3077,
+        "sha256": "b8c5b4333247742fe8fc74ff5eb29312d61c97fec3314b9f8d096d001237209c"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/tags.py",
+        "size": 2207,
+        "sha256": "b2a3ec1911c1b353e2c1a4e8f4d06a57b50dee5560e763dfdb4c42ff12ff42d9"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/registries/values.py",
+        "size": 1509,
+        "sha256": "f53028b142c450e003df3ecb45f681a69c350131a50bb5a36149f3ea61cbc969"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/representation.py",
+        "size": 2676,
+        "sha256": "198e18372c1d29f786c3146a88fb1953bc4c5e48a40ef5395e03364c19c960c8"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/roles.py",
+        "size": 4358,
+        "sha256": "295fc2958fee87498ba490e50de78754336e55abd82bd0d512787441ff06df47"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/semantics/__init__.py",
+        "size": 132,
+        "sha256": "d2da4ccb38dcb7108a301261741f113880c733ac0bf67feff7901830aac48e14"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/semantics/concepts.py",
+        "size": 14776,
+        "sha256": "17ebc2d8ca9d5f52c79390d2d0847816b796999333a08ebb0fe83f0cfbf1c776"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/semantics/mapper.py",
+        "size": 5681,
+        "sha256": "71126ecdcd44e43c2ce9e51794f7f2c8390b234fca1c5b04966609436f6db45c"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/sequences/__init__.py",
+        "size": 68,
+        "sha256": "90d5d7fb5182d753afce312b8656b1f26cf3d4160bb723827878e2a8f2282f9b"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/sequences/occurrences.py",
+        "size": 4934,
+        "sha256": "077f50e1fdeea15e56b0af01ef9ac446e1f344b459dfb2e2ae3ad7564f91db3b"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/serialization/__init__.py",
+        "size": 119,
+        "sha256": "a3154a28008027879d98fb90326c0cf789f5bcb0d06307c633ea62d086801de7"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/serialization/export.py",
+        "size": 1770,
+        "sha256": "4f206aaef7cecbcbb638480fb8f58959e55f60af1b3b32a1476359ec88b02827"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/structures/__init__.py",
+        "size": 64,
+        "sha256": "8a77e0779774b6806618b0760c6b5d58b5954de52c990c5458fe3c9d260386ec"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/structures/store.py",
+        "size": 3223,
+        "sha256": "15b8b88d8f7e394fd25bee54ad3b6229d3203317d80aea8fe9a9c7f4fbe00057"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/__init__.py",
+        "size": 596,
+        "sha256": "5a0078f6ac61e073372b38971701d69283cc1ac7dd4646f6d816890ab7b81fe6"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/addresses.py",
+        "size": 1148,
+        "sha256": "1290cfb8a64432e7290e638ef4e9184c4f9ba0952599f3c32c1ae0c8eb7fc1c6"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/codec.py",
+        "size": 2940,
+        "sha256": "1c425c91ba3b2e1af75e33174182a2d2ebcca40c7be59128192a715d632095d4"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/domains.py",
+        "size": 10725,
+        "sha256": "320aa8d8d73ca2c1b84000c5a0dbbb71868418ddf3eadd150a84a81f7d14bf16"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenization/tokens.py",
+        "size": 11969,
+        "sha256": "78368d49fe6587f17f912fd888d73e64b9de8d90cafcd661ccde8221d40ea6e1"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/tokenizer.py",
+        "size": 27510,
+        "sha256": "4f84f8e1cfa1c8e70adfcaeeda47aad6ade12455463824cc7237bb7bba7912a5"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/validation/__init__.py",
+        "size": 78,
+        "sha256": "3cfd5b69c37cacdb1c4241f69862938c0dc73205db9a9ba15f6547d84d54fd35"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/src/rtf/validation/validator.py",
+        "size": 4160,
+        "sha256": "29a7f2dba5ac62135aedaa896ec0c2cc54e974d3e0ec89346ab4afaf15a317ee"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_exact_reconstruction.py",
+        "size": 5534,
+        "sha256": "57d6466044851d48aff0a353610e1b78f0910815f50e880b0d3759ec1d3c0bc2"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_guards.py",
+        "size": 3570,
+        "sha256": "4ec0c6d86415d4f6bdfc6ea07f2e2dfa085fd62703be9eca6630a8b6492c61b6"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_malformed.py",
+        "size": 5312,
+        "sha256": "16a42691317125d1cd22b17326cdbedaa941d4e22793f7535037e43b07ca769c"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_registries.py",
+        "size": 5682,
+        "sha256": "825c7b3e0e15a17e0792dc3e4ff1a5c8f8264e35c7c7fbeda8ebdcc59c1bc7c1"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_serialization.py",
+        "size": 3612,
+        "sha256": "bf6d68713e7a4abca0c99bef8bf12123815b842d0acf7e85bf9b93ec08415235"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_typed_atoms.py",
+        "size": 4134,
+        "sha256": "ebcedeefbaa9238a81525652c07d4b4e26cfcf0d136720219fb278ae39e739c2"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_acceptance_unicode.py",
+        "size": 3275,
+        "sha256": "07f9c2ec5e602c1b683a755c1e24a8777a8b1d1ef21fe5549e2df5a48c5278de"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_case_variant.py",
+        "size": 7442,
+        "sha256": "d1cac5297a38a415271d23d36cd5c2919f450b62bd13b329823c5cbdfb1d7040"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_cell_diag.py",
+        "size": 8523,
+        "sha256": "a615353a96a3d570b63d608c8a4ce194e4d92f2e55e9940d9171ffe9ab9d52b8"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_slot_diag.py",
+        "size": 9130,
+        "sha256": "fdf2927d7b4e89ae77f9afde4d938ba372306cd684b9d38603cd9b2ae7c0211d"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_v017.py",
+        "size": 10892,
+        "sha256": "a346d725d4978f94673a1daaa47c24e1d09dd1a3dc53f15d49e79d44801ecba0"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_canonical_value_diag.py",
+        "size": 9131,
+        "sha256": "5d07ba3543d0993d2b1bedbcccbd380e8b7ad08e90eb58ba95054b3b226980f7"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_controlled_remediation.py",
+        "size": 6600,
+        "sha256": "fa11d6ae88c7ba3611cb6d3d0dad6641e599d2a443bcbab1ab6bc85b0a03a016"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_dtk001_tool_call_encode_text.py",
+        "size": 1295,
+        "sha256": "24bfcaa39b87fe632a45e33878be2eb57c07b65bc37273b111ca715dce1b2473"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_package_independence.py",
+        "size": 1791,
+        "sha256": "c319c4cb7f8aca715075a98b78e44f2908354a4bf02fbe059ef377c190203952"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_rows_registry.py",
+        "size": 3798,
+        "sha256": "91834c74554e4e7a0b8d55120b66836ed484e2459075647298972fa69078f153"
+      },
+      {
+        "name": "relational_token_framework-0.2.2rc1/tests/test_tokenizer_v016.py",
+        "size": 12527,
+        "sha256": "75b4af0ad1006b7446f6b3c305dc4ebfdd80d401606bff023c596803e7a2d3b3"
+      }
+    ],
+    "PKG-INFO": "Metadata-Version: 2.4\r\nName: relational-token-framework\r\nVersion: 0.2.2rc1\r\nSummary: Relational Token Framework: TAG/ROW/VALUE/CELL representation, [T,R,V] and canonical typed-atom tokenizers, structural registries and the Copy-3 architecture\r\nLicense: MIT\r\nKeywords: tokenizer,relational,representation,language-model\r\nClassifier: Programming Language :: Python :: 3\r\nClassifier: License :: OSI Approved :: MIT License\r\nClassifier: Operating System :: OS Independent\r\nClassifier: Topic :: Scientific/Engineering :: Artificial Intelligence\r\nRequires-Python: >=3.10\r\nDescription-Content-Type: text/markdown\r\nLicense-File: LICENSE\r\nProvides-Extra: torch\r\nRequires-Dist: torch; extra == \"torch\"\r\nProvides-Extra: xlsx\r\nRequires-Dist: openpyxl; extra == \"xlsx\"\r\nProvides-Extra: dev\r\nRequires-Dist: pytest; extra == \"dev\"\r\nDynamic: license-file\r\n\r\n# relational-token-framework (RTF) 0.2.2-rc1 (candidate)\r\n\r\nThe **Relational Token Framework** as an installable package: the\r\ntokenizer, the TAG/ROW/VALUE/CELL representation, the method\r\n(TAG → parse → ROW → VALUE → CELL → occurrences → structures), and\r\nthe Copy-3 architecture.\r\n\r\n```bash\r\npip install relational-token-framework          # tokenizer + representation + method (stdlib only)\r\npip install \"relational-token-framework[torch]\" # + Copy-3 architecture\r\n```\r\n\r\n> **Candidate status:** `0.2.2-rc1` is an implementation candidate prepared under OA-12.\r\n> It is **not** validated, not release-approved, and not published. Published\r\n> `relational_token_framework==0.2.1` artifacts remain immutable.\r\n\r\nThe stdlib-only and torch-extra claims on the install lines above are\r\nbacked by package metadata intent (`Requires-Dist` for torch only under\r\n`[torch]` extra) and import-boundary cleanup in this candidate. Optional\r\npaths must be guarded; core import/install should not require optional\r\npackages. `rtf/cross_domain/validator.py:evaluate()` preserves its callable\r\nsignature and scorecard contract for 0.2.2-rc1 compatibility; optional\r\nruntime dependencies (e.g. torch/model context) must be supplied by the\r\ncaller. Internal experimental module imports are isolated (OA-11). OA-13\r\nvalidation must confirm clean-install/import behavior.\r\n\r\nThis is the tokenizer package of the two-package split (user decision\r\nU-NAME-A, 2026-11-15). The independent benchmark toolkit ships\r\nseparately as [`rtf-bench`](https://pypi.org/project/rtf-bench/) (local\r\nartifact until any registry release is separately authorized).\r\n\r\n## 30-second start\r\n\r\n```python\r\nfrom rtf import RTF\r\n\r\nm = RTF()  # runtime schema 5.3.0 (rtf.core.model.SCHEMA_VERSION), in-memory\r\nm.add_text(\"def add(a, b):\\n    return a + b\", language=\"python\")\r\nm.add_text(\"Photosynthesis converts sunlight into energy.\", language=\"text\")\r\nm.add_file(\"main.py\")   # language auto-detected\r\nm.add_dir(\"corpus/\")    # ingest a directory tree\r\n\r\ntok = m.fit_tokenizer(\"structured\")   # or \"combined\" / \"structural\" / \"char\"\r\nids = tok.encode_document(1)\r\nprint(tok.decode(ids)[:6])            # ['T:TAG_000001', 'R:ROW_000023', ...]\r\nprint(tok.decode_atoms(ids)[:2])      # [('TAG_000001', 'ROW_000023', 'def'), ...]\r\n\r\ntok.save(\"vocab.json\")\r\ntok2 = RTFTokenizer.load(\"vocab.json\")   # travels as plain JSON\r\n```\r\n\r\nDB-free text path (no corpus connection needed):\r\n\r\n```python\r\nfrom rtf import RTFTokenizer\r\n\r\ntok = RTFTokenizer(kind=\"atoms\").fit_texts(\r\n    [\"def add(a, b): return a + b\", \"The cat sat.\", \"10 + 32 = 42\"],\r\n    [\"python\", \"english\", \"math\"])\r\nids = tok.encode_text(\"a = 2 + 3\", \"python\")\r\ntok.decode_atoms(ids)   # [('PYTHON', 'VARIABLE_BINDING', 'a'), ...]\r\n```\r\n\r\nCanonical Copy-3 typed-atom grammar (0.1.7 lineage, DB-free):\r\n\r\n```python\r\nfrom rtf import CanonicalTokenizer\r\n\r\nct = CanonicalTokenizer().fit()\r\nstream = ct.serialize(\"What is 10 times 5?\", \"ARITHMETIC\", \"arithmetic\")\r\n# ['Q', ':', 'T:', 'ARITHMETIC', 'E', 'N:', '10', 'N:', '5',\r\n#  'R:', 'TIMES', 'ASK', 'ARITHMETIC']\r\nids = ct.encode(stream)                    # unknown symbols map to <unk> silently (no error, count, or report); <eos>-terminated\r\npair = ct.make_pair(problem, answer)       # problem + [SEP] + answer + [EOS]\r\n```\r\n\r\n## Tokenizer kinds\r\n\r\n| kind           | fit                | encode                 | notes                                   |\r\n| -------------- | ------------------ | ---------------------- | --------------------------------------- |\r\n| `char`         | `fit_texts(texts)` | `encode_text(text)`    | char-level; exact round-trip for fitted text |\r\n| `atoms`        | `fit_texts(...)`   | `encode_text` / `encode_tool_call` | [T,R,V] typed atoms, five domains |\r\n| `structured`   | `fit(conn)`        | `encode_document(id)`  | DB-backed registry symbols              |\r\n| `combined`     | `fit(conn)`        | `encode_document(id)`  | structured + value stream               |\r\n| `structural`   | `fit(conn)`        | `encode_document(id)`  | typed-atom triples from documents       |\r\n\r\nFive campaign domains for `atoms`: `python`, `java`, `math`, `tool`\r\n(function calling), `english`.\r\n\r\n### Explicit domain hints for raw text\r\n\r\nAutomatic domain detection is heuristic. When the source domain is known,\r\npass it explicitly; `language=` is authoritative and avoids detector side\r\neffects. This is the supported workaround for TeX and other material whose\r\nextension evidence is not otherwise reachable through the text-only call:\r\n\r\n```python\r\ntok = RTFTokenizer(kind=\"atoms\").fit_texts(\r\n    [tex_text], languages=[\"math\"])\r\nids = tok.encode_text(tex_text, language=\"math\")\r\n```\r\n\r\n`CanonicalTokenizer.encode_text(..., language=\"math\")` accepts the same\r\nexplicit hint. Uncovered symbols still map to `<unk>` silently; see\r\n\"Failure behavior\" below.\r\n\r\nBoth tokenizer pathways also accept optional keyword-only filename evidence.\r\nIt is used only when no explicit `language` is supplied:\r\n\r\n```python\r\ntok = RTFTokenizer(kind=\"atoms\").fit_texts(\r\n    [tex_text], filenames=[\"paper.tex\"])\r\nids = tok.encode_text(tex_text, filename=\"paper.tex\")\r\n\r\nct = CanonicalTokenizer().fit_texts([tex_text], filenames=[\"paper.tex\"])\r\nct_ids = ct.encode_text(tex_text, filename=\"paper.tex\")\r\n```\r\n\r\nAn explicit language always wins, for example\r\n`encode_text(tex_text, language=\"english\", filename=\"paper.tex\")`.\r\n\r\nTool calls are structured specs:\r\n\r\n```python\r\ntok.encode_tool_call({\"function\": \"get_weather\",\r\n                      \"arguments\": {\"city\": \"Chennai\"}})\r\n# T:TOOL_CALL R:FUNCTION_NAME V:get_weather\r\n# T:TOOL_CALL R:ARGUMENT_NAME  V:city\r\n# T:TOOL_CALL R:ARGUMENT_VALUE V:Chennai\r\n```\r\n\r\n## Unicode policy (normalization and preservation limits)\r\n\r\nNo Unicode normalization (NFC, NFKC, or any other scheme) happens\r\nanywhere in the tokenizer path: composed (`café`) and decomposed\r\n(`cafe + combining accent`) forms remain **distinct token sequences**.\r\nWhen the fitted vocabulary covers a symbol, every non-whitespace\r\ncharacter (including emoji, astral-plane and ZWJ sequences, CJK,\r\nArabic RTL text, and combining marks) survives as an atom value;\r\nuncovered symbols map to `<unk>` at the id level, and the original\r\nvalue is not recoverable from the ids (see Failure behavior below).\r\n`kind='char'` reconstructs fitted text exactly (whitespace included);\r\n`kind='atoms'` preserves the ordered token sequence (inter-token\r\nwhitespace is normalized to layout, not content; characters are never\r\nnormalized). Normalization can only ever appear as an explicit opt-in\r\nfeature in a future release (user decision U-UNI, 2026-11-15).\r\n\r\n## Failure behavior\r\n\r\n- Unfitted tokenizers fail closed (`ValueError`) on every entry point.\r\n- Unknown characters/symbols map to `<unk>` at the id level, and the\r\n  original value is not recoverable from the ids (audit finding B01;\r\n  remediation specified, not yet implemented). Nothing is dropped or\r\n  invented at the atom level.\r\n- Unknown language codes fall back deterministically to the `english`\r\n  domain (documented behavior; see CHANGELOG 0.2.0 findings).\r\n- Malformed tool specs (non-dict) render as a degenerate\r\n  `T:TOOL_CALL … <eos>` stream (documented behavior).\r\n- Empty/whitespace-only inputs produce the documented degenerate\r\n  stream (`T… <eos>`).\r\n- Truncated or corrupt `save()`/`load()` files fail closed only at\r\n  the JSON-parsing layer (`JSONDecodeError`). A file that parses as\r\n  JSON is loaded as-is: `load()` assigns the fields directly and\r\n  performs no integrity validation; schema fields and load-time\r\n  validation are specified remediation, not yet implemented. The\r\n  Registration monotonic guard never lets ids be reused after loading.\r\n\r\n## The registries and the permanent identity layer\r\n\r\nTwo identity concepts, never conflated:\r\n\r\n1. **Permanent registration** — global, monotonic, never restarted or\r\n   reused:\r\n\r\n   ```python\r\n   from rtf import Registration\r\n\r\n   reg = Registration()\r\n   reg.tag_id(\"PYTHON\")            # 1\r\n   reg.row_id(\"INTEGER_LITERAL\")   # 2  (one shared counter)\r\n   reg.value_id(\"x\")               # 3\r\n   reg.cell(\"PYTHON\", \"INTEGER_LITERAL\", \"x\")   # (1, 2, 3, cell_id)\r\n   reg.save(\"reg.json\"); reg2 = Registration.load(\"reg.json\")\r\n   ```\r\n\r\n   The permanence rule is the registry layer's design guarantee. The\r\n   `save()`/`load()` persistence path currently round-trips state\r\n   without schema fields or load-time integrity validation;\r\n   persistence integrity is the specified next-version remediation,\r\n   not yet implemented in this release.\r\n\r\n2. **The learned tokenizer vocabulary** — ephemeral, per-corpus,\r\n   unrelated to permanent ids.\r\n\r\nPer-kind canonical registries (TAG-/ROW-/COL-/CELL- prefixed labels):\r\n\r\n```python\r\nfrom rtf.canonical.registry import Registry\r\n\r\nrows = Registry(\"row\", \"ROW\")\r\nn = rows.register(\"INTEGER_LITERAL\", domain=\"PYTHON\")\r\nrows.label(n)          # 'ROW-000001' (idempotent by key)\r\n```\r\n\r\n### `RowRegistry.get_or_register(canonical_name)`\r\n\r\nThe canonical rows registry (0.1.8 lineage) additionally provides\r\n**find-or-create**: it returns the existing row id for\r\n`canonical_name`, or creates a new row with origin `AUTO` and an empty\r\ndefinition when none exists. Registered rows are never renumbered, so\r\nthe operation is safe to call from ingest paths (implementation:\r\n`rtf.registries.rows.RowRegistry.get_or_register`):\r\n\r\n```python\r\nfrom rtf.registries import RowRegistry\r\n\r\nrr = RowRegistry(conn)                       # conn from rtf.core.schema\r\nrow_id = rr.get_or_register(\"NEW_CONCEPT\")   # AUTO origin, \"\" definition\r\nassert rr.get_or_register(\"NEW_CONCEPT\") == row_id\r\n```\r\n\r\n## Validation\r\n\r\n`tok.validate()` runs the portable guards V01–V05 (specials present;\r\ncontiguous ids; stoi/itos bijective; typed-atom symbols parseable;\r\nreverse-map sample). `ct.validate()` runs the canonical guards C01–C07\r\n(specials incl. `<sep>`; contiguity; bijection; grammar round-trip;\r\nschema guard row length 6; input→answer collision audit;\r\nparameter-check hook: self-comparison; independent parity not\r\nestablished). Collisions abort (`SystemExit`) before any training.\r\n\r\n## The Copy-3 architecture\r\n\r\n`rtf.architecture` uses the optional torch extra. The tokenizer,\r\nregistries, method and validation modules can be imported without\r\nthird-party dependencies (wheel `METADATA`: `Requires-Dist`).\r\nHowever, `rtf/cross_domain/validator.py` (`evaluate()`) attempts a\r\nfunction-scoped torch import; that execution path requires torch.\r\n\r\n## Scope and no-claims statement\r\n\r\nRTF provides typed, structured tokenization for supported text and\r\ndomain representations, with reconstruction guarantees dependent on\r\ntokenizer kind, vocabulary coverage, input type and serialization\r\nbehavior (the approved external description wording). It preserves and\r\nexposes structure within those limits. It makes no claims of model\r\ndiscovery, reasoning, or superiority, and none may be derived from it.\r\nResearch claims about structural discovery are handled by the\r\nseparately preregistered R1/R2 programmes, not by this package.\r\n\r\n## Special tokens and per-kind contract (OA-09)\r\n\r\n| Kind | Specials | Encode EOS | Decode behavior | PAD/SEP notes |\r\n|---|---|---:|---|---|\r\n| `char` | `<pad>, <unk>, <eos>` | appended by char encoder | returns symbol list; no silent EOS/PAD stripping policy added | PAD reserved; SEP not used |\r\n| `atoms` | `<pad>, <unk>, <eos>` (vocab) | appended by `encode_text`/`encode_tool_call` | `decode()` returns symbols; `decode_atoms()` skips PAD/UNK/EOS as structural markers | PAD reserved; SEP not used |\r\n| `structured/combined/structural` | per tokenizer vocab; EOS used in encoders | DB-backed document encoders append EOS as implemented | decode behavior follows existing tokenizer contract; no new stripping | PAD/SEP only where tokenizer defines them |\r\n| `canonical` | `<pad>, <unk>, <sep>, <eos>` | `encode()` appends EOS | `decode()` preserves tokens by id; `decode_triples()` ignores PAD/EOS as stream markers while preserving content | SEP used in pairs (`problem + [SEP] + answer + [EOS]`); no silent EOS/PAD stripping in `decode()` |\r\n\r\nFrozen L06 behavior is preserved. Any ambiguity is recorded in `UNRESOLVED_ISSUES.md`, not resolved by silent contract change.\r\n\r\n## Serialization and DB-backed load contract (OA-04/OA-05)\r\n\r\n- `RTFTokenizer.save()` writes `format_version`, `kind`, `stoi`, `itos`, `domains`.\r\n- `RTFTokenizer.load()` / `from_dict()` validates payload and reconstructs supported state.\r\n- Legacy 0.2.1 payloads without `format_version` are treated as format 1 and loaded only when safely reconstructible.\r\n- `kind='char'` reconstructs internal char encoder state required for `encode_text()`.\r\n- `kind='atoms'` is DB-free; loaded vocab supports encode/decode.\r\n- `kind in {structured,combined,structural}`: vocab can be inspected/decoded; DB-dependent ops require `attach_connection(conn)` or refit with a live corpus connection. No credentials serialized; no DB invented.\r\n\r\n## Dependencies and import boundaries (OA-11)\r\n\r\n- Core runtime: Python stdlib (target).\r\n- Optional: `torch` extra for `rtf.architecture` and torch-dependent paths only.\r\n- Optional: `openpyxl` for XLSX export; guarded import with clear error.\r\n- Internal experimental modules (e.g. `experiments.cross_domain.run_value_diag`) are not runtime dependencies of core package.\r\n- OA-13 must validate minimal clean install/import and optional extras separately.\r\n\r\n## Version history\r\n\r\n- 0.2.0 — two-package split (tokenizer package; benchmark moves to the\r\n  independent `rtf-bench` distribution). Version module aligned with\r\n  distribution metadata. `get_or_register` documented. Unicode policy\r\n  frozen as preserve-exact (U-UNI). See `CHANGELOG.md`.\r\n- 0.1.7 — canonical Copy-3 tokenizer generation (`CanonicalTokenizer`,\r\n  per-kind registries, five diagnostic demos).\r\n- 0.1.6 — portable [T,R,V] tokenizer (`atoms` kind), tool-call\r\n  rendering, `Registration` identity layer, cross-domain graph,\r\n  guards V01–V05.\r\n- Earlier history (0.1.5 and prior) lives in the research programme\r\n  records.\r\n",
+    "PKG-INFO_sha256": "15816bc8a77ad33f69f9f54b92b29e35037487b2048eb7397df4ecda099cdd2d",
+    "pyproject.toml": "[build-system]\nrequires = [\"setuptools>=61\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"relational-token-framework\"\nversion = \"0.2.2-rc1\"\ndescription = \"Relational Token Framework: TAG/ROW/VALUE/CELL representation, [T,R,V] and canonical typed-atom tokenizers, structural registries and the Copy-3 architecture\"\nreadme = \"README.md\"\nrequires-python = \">=3.10\"\nlicense = { text = \"MIT\" }\nkeywords = [\"tokenizer\", \"relational\", \"representation\", \"language-model\"]\nclassifiers = [\n  \"Programming Language :: Python :: 3\",\n  \"License :: OSI Approved :: MIT License\",\n  \"Operating System :: OS Independent\",\n  \"Topic :: Scientific/Engineering :: Artificial Intelligence\",\n]\ndependencies = []\n\n[project.optional-dependencies]\ntorch = [\"torch\"]\nxlsx = [\"openpyxl\"]\ndev = [\"pytest\"]\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\n",
+    "pyproject.toml_sha256": "936b557c5c625344cd5622fe9f1f86030f3772d1f8f04fcbcc4c8e022f9ed33d",
+    "setup.cfg": "[egg_info]\r\ntag_build = \r\ntag_date = 0\r\n\r\n",
+    "setup.cfg_sha256": "a29823dd9fbb34b0b00c45fe5823d7c25a3133805e072cad4920cf76dee85bfa",
+    "setup.py": null,
+    "parsed": {
+      "Name": [
+        "relational-token-framework"
+      ],
+      "Version": [
+        "0.2.2rc1"
+      ],
+      "Summary": [
+        "Relational Token Framework: TAG/ROW/VALUE/CELL representation, [T,R,V] and canonical typed-atom tokenizers, structural registries and the Copy-3 architecture"
+      ],
+      "Requires-Python": [
+        ">=3.10"
+      ],
+      "Requires-Dist": [
+        "torch; extra == \"torch\"",
+        "openpyxl; extra == \"xlsx\"",
+        "pytest; extra == \"dev\""
+      ],
+      "Home-page": null,
+      "License": [
+        "MIT"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.finding_to_evidence_map.v1",
+  "items": [
+    {
+      "finding_id": "F-C38-IR-001",
+      "severity": "MAJOR",
+      "blocks_acceptance": true,
+      "evidence_refs": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/run002_analysis.py (pooled bootstrap/ci_halfwidth used for per_metric_pass)"
+      ],
+      "evidence_summary": "Code builds pooled pairs across SCHEDULE_A and SCHEDULE_B, computes one bootstrap CI/ci_halfwidth_pct from pooled data, and sets per_metric_pass=(ci_halfwidth_pct <= 10.0 and cv_ok). Per-schedule CI-excludes-1 and MME are checked independently, but no per-schedule halfwidth CI/pass exists. Amendment/spec/plan lock require A7 halfwidth PASS independently per schedule A and B; both must pass."
+    },
+    {
+      "finding_id": "F-C38-IR-002",
+      "severity": "MODERATE",
+      "blocks_acceptance": true,
+      "evidence_refs": [
+        "run002_config.py validates holm_alpha==0.05 and holm_family; run002_analysis.py emits holm_alpha/holm_family per comparison."
+      ],
+      "evidence_summary": "HOLM-C/C-R3.7-AMEND-01 states remove Holm procedure and do not leave alpha 0.05 as an active decision threshold. Logic does not use alpha/p-values for decisions (p_value_gate_used False, alpha_decision_threshold_used False), but config still requires holm_alpha==0.05 and analysis emits holm_alpha/holm_family fields."
+    },
+    {
+      "finding_id": "F-C38-IR-003",
+      "severity": "MINOR",
+      "blocks_acceptance": false,
+      "evidence_refs": [
+        "CV_A_SPECIFICATION.json/plan lock include CV_SCHEDULE_ERROR; run002_analysis.py emits CV_INVALID/CV_GT_10PCT and also computes pooled cv_rtf_pct/cv_nrtf_pct/cv_pct."
+      ],
+      "evidence_summary": "CV_SCHEDULE_ERROR declared but not emitted. Legacy pooled max-side CV is computed across schedules though gate uses per-side/per-schedule combos only."
+    },
+    {
+      "finding_id": "F-C38-IR-004",
+      "severity": "MINOR",
+      "blocks_acceptance": false,
+      "evidence_refs": [
+        "run002_stats.py paired_bootstrap_ratio_ci."
+      ],
+      "evidence_summary": "Function rejects n_resamples < 1000 but not values other than 10000; accepts alpha/seed overrides. Config/analysis path enforces locked values."
+    },
+    {
+      "finding_id": "F-C38-IR-005",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "evidence_refs": [
+        "run_002_impl/tests/test_c_r3_3.py, test_c_r3_4.py vs C-R3.4 originals."
+      ],
+      "evidence_summary": "Diffs only update HOLM-C/CV-A expectations and runner invocation path for copied impl dir; safety/execute-refusal/dry-run tests remain. C-R3.4 originals unchanged."
+    },
+    {
+      "finding_id": "F-C38-IR-006",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "evidence_refs": [
+        "run002_analysis.py/run002_config.py."
+      ],
+      "evidence_summary": "Known-path required-field validation exists and tested malformed cases fail closed; deep nested/adversarial schema fuzzing not evidenced."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.acceptance_test_verification.v1",
+  "review_id": "C-R2.2-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "total_tests": 16,
+  "author_passed_claimed": 0,
+  "at_15_passed": false,
+  "at_01_criterion_mentions_45": true,
+  "at_07_criterion_mentions_46_plus_6": true,
+  "tests": [
+    {
+      "test_id": "AT-01",
+      "finding_id": "F-01",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-02",
+      "finding_id": "F-02",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-03",
+      "finding_id": "F-03",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-04",
+      "finding_id": "F-04",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-05",
+      "finding_id": "F-05",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-06",
+      "finding_id": "F-06",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-07",
+      "finding_id": "F-07",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-08",
+      "finding_id": "F-08",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-09",
+      "finding_id": "F-09",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-10",
+      "finding_id": "F-10",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-11",
+      "finding_id": "F-11",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-12",
+      "finding_id": "F-12",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-13",
+      "finding_id": "F-13",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-14",
+      "finding_id": "F-14",
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_PASSED_BY_AUTHOR_DOCUMENTARY_REVIEW_ONLY"
+    },
+    {
+      "test_id": "AT-15",
+      "finding_id": "F-15",
+      "status": "DEFINED_PENDING_EXECUTION",
+      "requires_execution": true,
+      "requires_independent_review": true,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "NOT_EXECUTED_PENDING_AUTHORIZED_PILOT"
+    },
+    {
+      "test_id": "AT-16",
+      "finding_id": "F-16",
+      "status": "RECORDED_NO_TEST_REQUIRED",
+      "requires_execution": false,
+      "requires_independent_review": false,
+      "author_pass_claimed": false,
+      "reviewer_disposition": "RECORDED_NO_TEST_REQUIRED"
+    }
+  ],
+  "result": "PASS_DOCUMENTARY_REVIEW_ONLY"
+}

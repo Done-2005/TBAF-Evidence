@@ -1,0 +1,235 @@
+{
+  "artifact_class": "one_shot_windows_collector_smoke_test",
+  "timestamp_utc": "2026-12-10T02:39:36Z",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "results": [
+    {
+      "collector": "cpu_total_first_init",
+      "source": "GetSystemTimes(delta)",
+      "status": "OK",
+      "duration_ms": 12.135,
+      "error": null,
+      "metric": {
+        "status": "UNAVAILABLE",
+        "value": null,
+        "unit": "pct",
+        "error": "initializing_first_sample_delta_required"
+      }
+    },
+    {
+      "collector": "cpu_total_second_read",
+      "source": "GetSystemTimes(delta)",
+      "status": "OK",
+      "duration_ms": 0.19,
+      "error": null,
+      "metric": {
+        "status": "OK",
+        "value": 25.517241379310345,
+        "unit": "pct",
+        "error": null
+      }
+    },
+    {
+      "collector": "memory_system",
+      "source": "GlobalMemoryStatusEx",
+      "status": "OK",
+      "duration_ms": 0.086,
+      "error": null,
+      "metrics": {
+        "memory_total_bytes": {
+          "status": "OK",
+          "value": 16869146624.0,
+          "unit": "bytes",
+          "error": null
+        },
+        "memory_available_bytes": {
+          "status": "OK",
+          "value": 4030615552.0,
+          "unit": "bytes",
+          "error": null
+        },
+        "memory_used_bytes": {
+          "status": "OK",
+          "value": 12838531072.0,
+          "unit": "bytes",
+          "error": null
+        },
+        "memory_used_pct": {
+          "status": "OK",
+          "value": 76.10658297162715,
+          "unit": "pct",
+          "error": null
+        }
+      }
+    },
+    {
+      "collector": "process_memory_self",
+      "source": "OpenProcess+GetProcessMemoryInfo",
+      "status": "OK",
+      "duration_ms": 0.276,
+      "error": null,
+      "metric": {
+        "status": "OK",
+        "value": 21999616.0,
+        "unit": "bytes",
+        "error": null
+      },
+      "pid": 21908
+    },
+    {
+      "collector": "disk_counters",
+      "source": "PowerShell Get-Counter PhysicalDisk(_Total)",
+      "status": "OK",
+      "duration_ms": 2303.929,
+      "error": null,
+      "metrics": {
+        "disk_read_bytes_per_s": {
+          "status": "OK",
+          "value": 57209.546124697736,
+          "unit": "bytes_per_s",
+          "error": null
+        },
+        "disk_write_bytes_per_s": {
+          "status": "OK",
+          "value": 565455.0675003607,
+          "unit": "bytes_per_s",
+          "error": null
+        },
+        "disk_util_pct": {
+          "status": "OK",
+          "value": 1.120532958971637,
+          "unit": "pct",
+          "error": "source=PhysicalDisk_%IdleTime_derived;not_saturation;may_be_imprecise"
+        }
+      }
+    },
+    {
+      "collector": "gpu_nvidia_smi",
+      "source": "nvidia-smi --query-gpu",
+      "status": "OK",
+      "duration_ms": 93.39,
+      "error": null,
+      "detection": {
+        "nvidia_smi_found": true,
+        "nvidia_smi_path": "C:\\Windows\\system32\\nvidia-smi.EXE"
+      },
+      "metrics": {
+        "gpu_util_pct": {
+          "status": "OK",
+          "value": 0.0,
+          "unit": "pct",
+          "error": null
+        },
+        "gpu_memory_util_pct": {
+          "status": "OK",
+          "value": 0.0,
+          "unit": "pct",
+          "error": null
+        },
+        "gpu_memory_used_bytes": {
+          "status": "OK",
+          "value": 61865984.0,
+          "unit": "bytes",
+          "error": null
+        },
+        "gpu_memory_total_bytes": {
+          "status": "OK",
+          "value": 6442450944.0,
+          "unit": "bytes",
+          "error": null
+        }
+      }
+    },
+    {
+      "collector": "process_snapshot",
+      "source": "PowerShell CIM Win32_Process",
+      "status": "OK",
+      "duration_ms": 1172.901,
+      "error": null,
+      "summary": {
+        "collector_status": "OK",
+        "total_process_count": 298,
+        "top_cpu_sanitized": [
+          {
+            "pid": 3532,
+            "name": "Memory Compression",
+            "memory_bytes": 1110466560,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 3764,
+            "name": "opencode-cli.exe",
+            "memory_bytes": 1015570432,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 22520,
+            "name": "ChatGPT.exe",
+            "memory_bytes": 567160832,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 9484,
+            "name": "Discord.exe",
+            "memory_bytes": 341729280,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 5212,
+            "name": "MsMpEng.exe",
+            "memory_bytes": 297345024,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          }
+        ],
+        "top_memory_sanitized": [
+          {
+            "pid": 3532,
+            "name": "Memory Compression",
+            "memory_bytes": 1110466560,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 3764,
+            "name": "opencode-cli.exe",
+            "memory_bytes": 1015570432,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 22520,
+            "name": "ChatGPT.exe",
+            "memory_bytes": 567160832,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 9484,
+            "name": "Discord.exe",
+            "memory_bytes": 341729280,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          },
+          {
+            "pid": 5212,
+            "name": "MsMpEng.exe",
+            "memory_bytes": 297345024,
+            "memory_status": "OK",
+            "cpu_pct_status": "UNAVAILABLE"
+          }
+        ],
+        "limitation": "30s process snapshots cannot prove absence of short-lived activity between snapshots",
+        "error": null,
+        "command_line_fields_included": false
+      }
+    }
+  ]
+}

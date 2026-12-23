@@ -1,0 +1,73 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.finding_to_evidence_map.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "items": [
+    {
+      "finding_id": "C-R3.3-IR-F-001",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_MANIFEST.sha256 (25 entries) omits C_R3_3_LOCK_AND_MANIFEST_VERIFICATION.json which exists in package",
+        "C_R3_3_LOCK_AND_MANIFEST_VERIFICATION.json exists and is not in manifest",
+        "_pytest_tmp.txt is included in manifest/package as temp artifact"
+      ],
+      "verification": "Listed package files vs manifest entries; hash-verified all 25 manifest entries (all match). Found 1 missing-from-manifest file, 0 extra-in-manifest, 0 hash mismatches."
+    },
+    {
+      "finding_id": "C-R3.3-IR-F-002",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md A6: \"A metric may support a winner only if the A5 paired ratio CI excludes 1.0 in both schedules with the same sign\"",
+        "STATISTICAL_DESIGN_REVISION.md A10.4: \"the `SCHEDULE_A` and `SCHEDULE_B` results are same-sign and both exclude 1.0 under A6.2\"",
+        "run002_analysis.py computes combined pooled CI over all pairs from both schedules and sets ci_excludes_1 from combined favorable_ratio_ci_low; same_dir uses per-schedule all-differences-favorable sign, not per-schedule CI"
+      ],
+      "verification": "Code inspection of run002_analysis.py comparison construction and winner_candidate; compared to A6/A10 text."
+    },
+    {
+      "finding_id": "C-R3.3-IR-F-003",
+      "evidence": [
+        "AMENDMENT_CONDITIONS.json COND-07-04 exact_predicate requires adjusted-p sequence frozen in plan lock/STATISTICAL_SUMMARY; closure_test requires identical complete family list",
+        "A10 does not define p-value statistic/gate",
+        "C-R3.3 sets holm_adjusted_p_values_status=BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE and does not compute adjusted-p values"
+      ],
+      "verification": "Inspected COND-07-04 and A10/A5 source text; inspected analysis code and config/report fields."
+    },
+    {
+      "finding_id": "C-R3.3-IR-F-004",
+      "evidence": [
+        "A7/AC-07a-R specify block-level CV <=0.10 but not ddof, side aggregation, or cross-schedule pooling",
+        "run002_stats.cv_pct uses sample std ddof=1",
+        "run002_analysis.py pools per-side block medians across schedules and takes max(cv_rtf,cv_nrtf)"
+      ],
+      "verification": "Code inspection and A7 text inspection."
+    },
+    {
+      "finding_id": "C-R3.3-IR-F-005",
+      "evidence": [
+        "run002_analysis.py hard-fails invalid warm-cell meta, missing/invalid fallback, incomplete schedules",
+        "No enforcement for timer tick metadata absence, probe spacing==probe_interval_n, r_max consistency with config, unknown extra config fields, some nested type cases"
+      ],
+      "verification": "Code inspection."
+    },
+    {
+      "finding_id": "C-R3.3-IR-F-006",
+      "evidence": [
+        "20 tests pass; missing per-schedule CI-excludes-1.0 test, missing opposite CV semantic case, missing exact 10% CV boundary case, missing cold-metric-in-family exclusion test, missing config extra-field/timer-tick/probe-spacing tests"
+      ],
+      "verification": "Reviewed test_c_r3_3.py and compared to A10/A7/A6.2/COND-07-04 requirements."
+    },
+    {
+      "finding_id": "C-R3.3-IR-F-007",
+      "evidence": [
+        "_pytest_tmp.txt present in package and listed in manifest"
+      ],
+      "verification": "Package listing and manifest entries."
+    },
+    {
+      "finding_id": "C-R3.3-IR-F-008",
+      "evidence": [
+        "run002_runner.py refuses --execute and requires --dry-run-validate for --input",
+        "reports mark execution_performed false, RUN_002_AUTHORIZATION NONE, PILOT_AUTHORIZATION NOT_GRANTED",
+        "no --execute run; no real workloads"
+      ],
+      "verification": "Code inspection and test rerun."
+    }
+  ]
+}

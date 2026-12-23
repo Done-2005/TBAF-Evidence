@@ -1,0 +1,65 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.outstanding_blocker_register.v1",
+  "blockers": [
+    {
+      "id": "BLK-C38-001",
+      "status": "OPEN",
+      "blocks": "pilot/run_002 authorization",
+      "desc": "OD-05 numeric ceiling unresolved."
+    },
+    {
+      "id": "BLK-C38-002",
+      "status": "OPEN",
+      "blocks": "pilot/run_002 authorization",
+      "desc": "PILOT_VARIANCE_AND_BUDGET.json missing."
+    },
+    {
+      "id": "BLK-C38-003",
+      "status": "OPEN",
+      "blocks": "run_002 execution",
+      "desc": "Runtime environment hashes unresolved."
+    },
+    {
+      "id": "BLK-C38-004",
+      "status": "OPEN",
+      "blocks": "run_002 execution",
+      "desc": "Instrumentation calibration evidence missing."
+    },
+    {
+      "id": "BLK-C38-005",
+      "status": "OPEN",
+      "blocks": "run_002 execution",
+      "desc": "Quiet-window/background-load evidence missing."
+    },
+    {
+      "id": "BLK-C38-006",
+      "status": "OPEN",
+      "blocks": "run_002 execution",
+      "desc": "Corpus/workload readiness and license+manifest freeze unresolved."
+    },
+    {
+      "id": "BLK-C38-007",
+      "status": "OPEN",
+      "blocks": "safe analysis hardening",
+      "desc": "Nested malformed-input/schema hardening (C-R3.4-IR-F-003) unresolved."
+    },
+    {
+      "id": "BLK-C38-008",
+      "status": "OPEN",
+      "blocks": "authorization",
+      "desc": "Complete approved controlling prelaunch bindings not fully frozen."
+    },
+    {
+      "id": "BLK-C38-009",
+      "status": "OPEN",
+      "blocks": "pilot",
+      "desc": "Explicit pilot authorization not granted (PILOT_AUTHORIZATION=NOT_GRANTED)."
+    },
+    {
+      "id": "BLK-C38-010",
+      "status": "OPEN",
+      "blocks": "run_002",
+      "desc": "Separate RUN_002 authorization not granted (RUN_002_AUTHORIZATION=NONE)."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "07_cross_entropy",
+  "rc": 1,
+  "seconds": 0.09724187850952148,
+  "stdout": "",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\numerical\\07_cross_entropy.goose:9: error: unknown function: math::exp\n    for i in 0..3 { sum_exp += math::exp(logits[i]-m); }\n                               ^~~~~~~~~~~~~~~~~~~~~~\n  in fn main() instantiated from C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\numerical\\07_cross_entropy.goose:3"
+}

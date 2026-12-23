@@ -1,0 +1,12 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.authorization_boundary.v1",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "execution_authorized": false,
+  "this_addendum_grants_execution_authorization": false,
+  "this_addendum_grants_pilot_authorization": false,
+  "this_addendum_grants_run_002_authorization": false,
+  "acceptance_meaning": "C_R3_9_PLAN_LOCK_ADDENDUM_READY_FOR_INDEPENDENT_REVIEW means documentary patch is ready for independent review only.",
+  "workstream_d_started": false,
+  "workstream_e_started": false
+}

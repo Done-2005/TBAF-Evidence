@@ -1,0 +1,24 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.readiness_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "package_integrity": "FAIL (manifest incomplete)",
+  "implementation_correctness": "PARTIAL (F-002/F-003 core fixes present; A6.2/A10.4 gap remains)",
+  "protocol_conformity": "FAIL (A6.2/A10.4 not fully enforced; AMB-001/AMB-002 unresolved)",
+  "test_adequacy": "PARTIAL (20 synthetic tests pass; semantic coverage incomplete)",
+  "documentary_acceptance": "NOT_ACCEPTED",
+  "runtime_readiness": "BLOCKED",
+  "pilot_readiness": "BLOCKED",
+  "execution_authorization": "NONE",
+  "blocking_reasons": [
+    "C-R3.3 manifest incomplete (C_R3_3_LOCK_AND_MANIFEST_VERIFICATION.json missing from manifest; _pytest_tmp.txt temp artifact included)",
+    "A10/A6.2 per-schedule CI-excludes-1.0 not enforced",
+    "AMB-001 COND-07-04 adjusted-p sequence unresolved",
+    "AMB-002 A7 CV formula/aggregation unresolved",
+    "F-005 test adequacy insufficient for protocol conformance",
+    "OD-05/prelaunch/runtime/instrumentation/quiet-window/corpus evidence unresolved",
+    "No PILOT_VARIANCE_AND_BUDGET.json",
+    "Separate pilot and run_002 authorization required"
+  ],
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

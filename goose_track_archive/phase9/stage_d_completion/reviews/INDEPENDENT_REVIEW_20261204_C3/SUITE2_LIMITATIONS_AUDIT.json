@@ -1,0 +1,15 @@
+{
+  "generated": "2026-12-04T08:33:26.875425+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Recovered from supplied findings; C3 plan inspected read-only.",
+  "limitations_preserved": {
+    "nine_reps": true,
+    "cold_process_variance": true,
+    "synthetic_derived_scaling": true,
+    "process_wide_windows_memory": true,
+    "tokenizer_isolated_rss_unavailable": true,
+    "cpu_utilization_unavailable": true
+  },
+  "speed_winner_claimed": false,
+  "overall": "LIMITATIONS_PRESERVED"
+}

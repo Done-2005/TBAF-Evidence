@@ -1,0 +1,50 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a_independent_review.residual_risk_register.v1",
+  "items": [
+    {
+      "id": "RR-01",
+      "severity": "MEDIUM",
+      "blocks_closure": true,
+      "blocks_pilot": "NO_DIRECTLY_BUT_RELATED_BLOCKERS_REMAIN",
+      "blocks_run_002": "NO_DIRECTLY_BUT_RELATED_BLOCKERS_REMAIN",
+      "description": "No exhaustive adversarial fuzzing/property-based testing performed; bounded tests only.",
+      "required_action": "Do not claim exhaustive closure; optionally add property/fuzz tests in separate bounded scope."
+    },
+    {
+      "id": "RR-02",
+      "severity": "LOW",
+      "blocks_closure": true,
+      "blocks_pilot": "NO",
+      "blocks_run_002": "NO",
+      "description": "No authoritative numeric size/depth limits defined in A-01..A-07; none invented.",
+      "required_action": "Treat as bounded residual; define only with protocol-owner-approved authoritative limits if needed."
+    },
+    {
+      "id": "RR-03",
+      "severity": "MEDIUM",
+      "blocks_closure": true,
+      "blocks_pilot": "NO_DIRECTLY",
+      "blocks_run_002": "NO_DIRECTLY",
+      "description": "A-07 report validation accepts dicts missing canonical fields when those fields are absent (legacy compatibility), so some malformed incomplete analysis shapes are not rejected.",
+      "required_action": "Either document as accepted bounded residual/legacy-compat behavior or tighten in follow-up bounded patch with regression tests."
+    },
+    {
+      "id": "RR-04",
+      "severity": "LOW",
+      "blocks_closure": false,
+      "blocks_pilot": "NO",
+      "blocks_run_002": "NO",
+      "description": "A-03 allows internal injected 'schedule' key in cell meta; caller-supplied 'schedule' key is not rejected.",
+      "required_action": "Optional hardening: validate 'schedule' only when internally injected/expected or reject user-supplied unknown key via context flag."
+    },
+    {
+      "id": "RR-05",
+      "severity": "LOW",
+      "blocks_closure": false,
+      "blocks_pilot": "NO",
+      "blocks_run_002": "NO",
+      "description": "Regression output file captured in package reflects an earlier failed run (2 failed, 103 passed) while final recorded/verified result is 105 passed; evidence artifact inconsistency.",
+      "required_action": "Replace/annotate TEST_OUTPUTS/regression_pytest.txt with final passing output or add explicit note in package index; do not alter historical meaning without manifest update."
+    }
+  ]
+}

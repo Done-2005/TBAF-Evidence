@@ -1,0 +1,27 @@
+{
+  "schema": "phase10.c_r3_4.configuration_schema.v1",
+  "type": "object",
+  "required_top_level": [
+    "schema",
+    "run_id",
+    "status",
+    "execution_authorized",
+    "pilot_authorized",
+    "primary_warm_variant_rule",
+    "primary_mode_by_cell_class",
+    "schedules",
+    "warm_variants",
+    "cold_mode",
+    "winner_family_warm_only",
+    "cold_metrics_descriptive_only",
+    "statistical_rules",
+    "breach_classification",
+    "gates",
+    "provenance_bindings",
+    "fields",
+    "reject_run_001_config",
+    "alternate_variant_policy"
+  ],
+  "additionalProperties": false,
+  "notes": "C-R3.4 enforces unknown top-level field rejection. Pending prelaunch fields remain unresolved until final lock."
+}

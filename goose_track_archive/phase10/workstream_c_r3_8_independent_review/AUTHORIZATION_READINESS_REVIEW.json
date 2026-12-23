@@ -1,0 +1,58 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.authorization_readiness_review.v1",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "ready_for_execution": false,
+  "items": [
+    {
+      "item": "OD-05 numeric ceilings",
+      "status": "UNRESOLVED",
+      "evidence": "Plan lock/readiness/blocker register unresolved; no artifact."
+    },
+    {
+      "item": "PILOT_VARIANCE_AND_BUDGET.json",
+      "status": "MISSING",
+      "evidence": "No artifact in package."
+    },
+    {
+      "item": "Runtime environment hashes",
+      "status": "UNRESOLVED",
+      "evidence": "No artifact/binding."
+    },
+    {
+      "item": "Instrumentation calibration evidence",
+      "status": "MISSING",
+      "evidence": "No artifact."
+    },
+    {
+      "item": "Quiet-window/background-load evidence",
+      "status": "MISSING",
+      "evidence": "No artifact."
+    },
+    {
+      "item": "Corpus/workload readiness and license/manifest freeze",
+      "status": "UNRESOLVED",
+      "evidence": "No artifact."
+    },
+    {
+      "item": "Nested malformed-input/schema hardening (C-R3.4-IR-F-003 class)",
+      "status": "UNRESOLVED",
+      "evidence": "Residual risk documented; no hardening evidence."
+    },
+    {
+      "item": "Final prelaunch bindings",
+      "status": "INCOMPLETE",
+      "evidence": "Plan lock marks INCOMPLETE_PENDING_FINAL_PRELAUNCH_LOCK."
+    },
+    {
+      "item": "Separate pilot authorization",
+      "status": "NOT_GRANTED",
+      "evidence": "Consistent across artifacts."
+    },
+    {
+      "item": "Separate RUN_002 authorization",
+      "status": "NONE",
+      "evidence": "Consistent across artifacts."
+    }
+  ]
+}

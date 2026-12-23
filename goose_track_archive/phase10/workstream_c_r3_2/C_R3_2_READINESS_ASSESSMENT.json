@@ -1,0 +1,22 @@
+{
+  "schema": "phase10.c_r3_2.readiness_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "f001_provenance_binding": "REMEDIATED_FOR_C_R3_2_PACKAGE",
+  "f002_analysis_implementation": "REMEDIATED_FOR_STATIC_SYNTHETIC_SCOPE",
+  "f003_protocol_enforcement": "REMEDIATED_FOR_STATIC_SYNTHETIC_SCOPE",
+  "f004_test_coverage": "REMEDIATED_FOR_STATIC_SYNTHETIC_SCOPE",
+  "static_validation": "PASS_SYNTHETIC_ONLY",
+  "documentary_plan_lock_readiness": "READY_FOR_INDEPENDENT_REVIEW_AS_PREPARATION_PACKAGE",
+  "execution_readiness": "BLOCKED",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "blocked_by": [
+    "COND-02-02/AT-15 unresolved",
+    "No PILOT_VARIANCE_AND_BUDGET.json",
+    "Final numeric prelaunch fields unresolved",
+    "Runtime/env/tool/interpreter/package hashes unresolved",
+    "Instrumentation/quiet-window/corpus prelaunch evidence unresolved",
+    "Drift inferential p-value method pending validated method (not execution-usable)",
+    "Separate pilot and run_002 authorization required"
+  ]
+}

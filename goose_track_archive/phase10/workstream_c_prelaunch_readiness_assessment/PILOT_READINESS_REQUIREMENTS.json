@@ -1,0 +1,21 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.pilot_readiness_requirements.v1",
+  "pilot_authorization": "NOT_GRANTED",
+  "ready": false,
+  "mandatory_before_pilot_authorization": [
+    "BLK-OD05 resolved with frozen non-null numeric values after preflight",
+    "BLK-RUNTIME-HASHES resolved",
+    "BLK-INSTRUMENTATION-CAL resolved",
+    "BLK-QUIET-WINDOW resolved",
+    "BLK-CORPUS-LICENSE-MANIFEST resolved/frozen",
+    "BLK-SCHEMA-HARDENING-R39-IR-002 explicitly resolved or explicitly risk-accepted by protocol owner (no silent carry-forward)",
+    "BLK-FINAL-PRELAUNCH-BINDINGS complete for pilot scope",
+    "BLK-PILOT-AUTH explicit authorization record",
+    "Consolidated lock remains accepted (done; condition R39-IR-002 carried forward)"
+  ],
+  "not_mandatory_before_pilot_authorization": [
+    "BLK-PILOT-BUDGET artifact from executed pilot (but plan/template should exist)",
+    "BLK-RUN002-AUTH",
+    "Workstream D/E"
+  ]
+}

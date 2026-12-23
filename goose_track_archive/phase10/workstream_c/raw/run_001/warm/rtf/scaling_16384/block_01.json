@@ -1,0 +1,199 @@
+{
+  "mode": "warm",
+  "adapter": "rtf_canonical",
+  "kind": "canonical_typed_atom",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "provenance": {
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c",
+    "dist_name": "relational-token-framework",
+    "dist_version": "0.2.2rc1",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "hashes": {
+          "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+    }
+  },
+  "network_guard": "PROCESS_SOCKET_BLOCK",
+  "workload_id": "scaling_16384",
+  "workload_sha256": "a38fab7c2c42fd299668bfb242d7e05a546040e63a27e972e09956e4da860bff",
+  "snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+  "n_docs": 1,
+  "total_chars": 16384,
+  "total_utf8_bytes": 16384,
+  "import_ns": 165890700,
+  "load_ns": 1376500,
+  "warmup_reps": 5,
+  "measured_reps": 10,
+  "cell_cpu": {
+    "cpu_user_s": 0.140625,
+    "cpu_system_s": 0.0,
+    "wall_ns": 159402200,
+    "cpu_resolution_note": "Windows GetProcessTimes resolves to ~15.6 ms; cell-level CPU is the reliable aggregate"
+  },
+  "reps": [
+    {
+      "rep": 0,
+      "encode_ns": 10775000,
+      "decode_ns": 2013900,
+      "e2e_ns": 12788900,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25612288,
+      "working_set_end_bytes": 25690112,
+      "peak_rss_bytes": 25690112,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 1,
+      "encode_ns": 11228100,
+      "decode_ns": 1277800,
+      "e2e_ns": 12505900,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25694208,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 2,
+      "encode_ns": 16820600,
+      "decode_ns": 1392900,
+      "e2e_ns": 18213500,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 3,
+      "encode_ns": 11963000,
+      "decode_ns": 1139300,
+      "e2e_ns": 13102300,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 4,
+      "encode_ns": 6379400,
+      "decode_ns": 568400,
+      "e2e_ns": 6947800,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 5,
+      "encode_ns": 6182200,
+      "decode_ns": 806400,
+      "e2e_ns": 6988600,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 6,
+      "encode_ns": 8538900,
+      "decode_ns": 1081300,
+      "e2e_ns": 9620200,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 7,
+      "encode_ns": 7441200,
+      "decode_ns": 707800,
+      "e2e_ns": 8149000,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.0,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 8,
+      "encode_ns": 7632100,
+      "decode_ns": 757700,
+      "e2e_ns": 8389800,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 9,
+      "encode_ns": 5768700,
+      "decode_ns": 539400,
+      "e2e_ns": 6308100,
+      "token_count": 7870,
+      "decoded_chars": 20669,
+      "cpu_user_s": 0.015625,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 25743360,
+      "working_set_end_bytes": 25743360,
+      "peak_rss_bytes": 25743360,
+      "gc_enabled_during_rep": true
+    }
+  ],
+  "memory": {
+    "sampling_interval_seconds": 1.0,
+    "samples": [],
+    "final_working_set_bytes": 25743360,
+    "peak_rss_bytes": 25743360,
+    "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+    "cpu_source": "windows_GetProcessTimes_user_and_kernel",
+    "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+    "tokenizer_isolated_memory": "NOT_AVAILABLE"
+  },
+  "timer": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "worker_process_wall_ns": 508065600
+}

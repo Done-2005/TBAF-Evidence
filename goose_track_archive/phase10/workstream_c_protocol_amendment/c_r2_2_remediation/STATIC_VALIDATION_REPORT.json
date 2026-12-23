@@ -1,0 +1,110 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.static_validation_report.v1",
+  "remediation_id": "C-R2.2",
+  "generated": "2026-12-05T22:46:43+05:30",
+  "validator": "validate_c_r2_2.py",
+  "validation_type": "STATIC_DOCUMENTARY_ONLY",
+  "runtime_or_benchmark_evidence_claimed": false,
+  "overall_status": "PASS",
+  "checks_total": 14,
+  "checks_passed": 14,
+  "checks_failed": 0,
+  "failed_check_ids": [],
+  "check_results": [
+    {
+      "check_id": "C01",
+      "description": "All 15 content artifacts (excluding the self-referential validation report and the last-generated manifest) exist",
+      "status": "PASS",
+      "detail": "present"
+    },
+    {
+      "check_id": "C02",
+      "description": "Exactly 45 unique conditions (3 package + 42 amendment), 10 amendments, 8 conditional, 2 unconditional, all required fields present",
+      "status": "PASS",
+      "detail": "total=45 unique=45 pkg=3 amendments=10 cwc=8 accept=2 missing_fields=0"
+    },
+    {
+      "check_id": "C03",
+      "description": "Condition status split is 29/8/8, COND-02-02 is PENDING_EXECUTION, and no false-satisfied condition exists",
+      "status": "PASS",
+      "detail": "statuses={'SATISFIED_IN_REVISION_PENDING_REVIEW': 29, 'PENDING_LOCK_RESOLUTION': 8, 'PENDING_EXECUTION': 8} cond_02_02=PENDING_EXECUTION bad_status=[]"
+    },
+    {
+      "check_id": "C04",
+      "description": "AMENDMENT_CONDITIONS_BINDING.json records the raw-byte SHA-256 and binds all 45 IDs into the plan-lock field",
+      "status": "PASS",
+      "detail": "sha256=e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e bound=45"
+    },
+    {
+      "check_id": "C05",
+      "description": "16 acceptance tests; AT-01 says 45 conditions, AT-07 says 46 dash bullets + 6 table rows, AT-15 is unpassed and no author pass is claimed",
+      "status": "PASS",
+      "detail": "tests=16 at_01_mentions_45=True at_07_mentions_46_6=True at_15=DEFINED_PENDING_EXECUTION"
+    },
+    {
+      "check_id": "C06",
+      "description": "Preservation matrix is an exact 46+6=52 unit map: IDs, verbatim quotes, SHA-256, destinations and table cells all match the protocol",
+      "status": "PASS",
+      "detail": "dash=46 table=6 rows=52 quote_fail=0 text_mismatch=0 dest_empty=0"
+    },
+    {
+      "check_id": "C07",
+      "description": "All 16 finding IDs are traced once with their original severities, locations and acceptance tests; none renamed, merged or dropped",
+      "status": "PASS",
+      "detail": "traced=16 severity_mismatch=[] missing_locations=[]"
+    },
+    {
+      "check_id": "C08",
+      "description": "Gate chain has exactly four entries in order and the summary hash fields are named",
+      "status": "PASS",
+      "detail": "entries=['pre_launch', 'post_run', 'pre_analysis', 'post_analysis']"
+    },
+    {
+      "check_id": "C09",
+      "description": "OD-05/OD-08 remain PRE_LAUNCH_LOCK blockers with the conditions hash, execution blockers stay open, and readiness is READY/BLOCKED/BLOCKED",
+      "status": "PASS",
+      "detail": "OD05=PRE_LAUNCH_LOCK OD08=PRE_LAUNCH_LOCK BLK06=C_R2_1_REVISION_REQUIRED_C_R2_2_PENDING_REVIEW"
+    },
+    {
+      "check_id": "C10",
+      "description": "Summary states one allowed review-readiness verdict, no acceptance, preserved run_001/winner, and consistent 45-condition/16-test counts",
+      "status": "PASS",
+      "detail": "verdict=C_R2_2_READY_FOR_INDEPENDENT_REVIEW static_validation=PASS acceptance=False"
+    },
+    {
+      "check_id": "C11",
+      "description": "Changed-file register enumerates the package file set and no present file is unregistered",
+      "status": "PASS",
+      "detail": "registered=17 present=17 unregistered=[]"
+    },
+    {
+      "check_id": "C12",
+      "description": "All 10 historical manifests and all 37 source artifacts still match their recorded raw-byte SHA-256",
+      "status": "PASS",
+      "detail": "manifests=10 manifest_fail=[] sources=37 source_fail=[]"
+    },
+    {
+      "check_id": "C13",
+      "description": "All boundary flags are false, execution authorization is NONE, and no pilot/run_002 artifact exists",
+      "status": "PASS",
+      "detail": "forbidden_artifacts=[]"
+    },
+    {
+      "check_id": "C14",
+      "description": "Remediation report states the verdict, the four substantive corrections, the corrected counts and the boundary",
+      "status": "PASS",
+      "detail": "absent_snippets=[]"
+    }
+  ],
+  "manifest_note": "C_R2_2_MANIFEST.sha256 is generated last, excludes itself, and is verified by a separate after-manifest step. The validator does not rewrite the manifest.",
+  "boundary": {
+    "benchmark_executed": false,
+    "pilot_executed": false,
+    "run_002_executed": false,
+    "corpus_downloaded": false,
+    "environment_changed": false,
+    "historical_evidence_modified": false,
+    "execution_authorized": false
+  },
+  "execution_authorization": "NONE"
+}

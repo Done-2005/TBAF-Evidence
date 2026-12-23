@@ -1,0 +1,248 @@
+{
+  "schema": "phase10.independent_model_review.comparative_matrix.v1",
+  "generated_utc": "2026-12-11T02:57:43.809201Z",
+  "verdict": "COMPARATIVE_REVIEW_PARTIAL",
+  "reviewers": {
+    "nemotron": {
+      "model_id": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "provider": "openrouter",
+      "self_reported_identity": "Model ID: nvidia/nemotron-3.5-lightning:free | Provider: openrouter | Independent review: YES (self-reported)",
+      "session_id": "ses_d9d2b3103ffe6G80qlt1MEbyxF",
+      "invocation_status": "COMPLETED",
+      "questions_answered": 12,
+      "evidence_source": "Recovered from local OpenCode DB session record; prompt preserved; no pre-existing workspace package found."
+    },
+    "deepseek": {
+      "model_id": "opencode/deepseek-v4.1-flash-free",
+      "provider": "opencode (OpenCode API)",
+      "self_reported_identity": "Not included as a self-ID line in response; identity recorded in metadata/subagent invocation.",
+      "session_id": "ses_d9d0d9bd7ffer44y9kWMHwSUsj",
+      "invocation_status": "COMPLETED",
+      "questions_answered": 12,
+      "evidence_source": "Workspace evidence package directory with prompt/metadata/transcript/manifest."
+    }
+  },
+  "dimensions": [
+    {
+      "id": 1,
+      "dimension": "Overall project assessment",
+      "nemotron_position": "Project is early-stage and pre-approval; credible bounded smoke progress but no authorized execution/evidence of calibration/benchmark/pilot. Maturity = design/readiness engineering, not validated research. (Nemotron Q1/Q12).",
+      "deepseek_position": "High control discipline but low empirical maturity; no calibration/QW/OD-05/benchmark/pilot/confirmatory run; unproven and at risk of mistaking governance completeness for research progress. (DeepSeek Q1/Q12).",
+      "classification": "AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q1: 'execution remains entirely unauthorized and unexecuted' [SUPPLIED FACT]; 'maturity level is that of a design/readiness effort, not a validated research project' [OPINION/INFERENCE]",
+          "Q12: 'No part of the pipeline (pilot, RUN_002, calibration, QW, benchmark, training, inference) is authorized or executed'"
+        ],
+        "deepseek": [
+          "Q1: 'nothing has been executed' [VE]; 'maturity is therefore high in control discipline, low in empirical maturity' [AS/DS]",
+          "Q12: 'shift from proving readiness to producing one defensible measurement'"
+        ]
+      },
+      "sufficiency_note": "Both had sufficient supplied context for this high-level status claim; both grounded in supplied authorization/blocker facts.",
+      "risk_of_error": "Low for status assessment; moderate for maturity judgment (opinion)."
+    },
+    {
+      "id": 2,
+      "dimension": "Copy-3 architecture and technical coherence",
+      "nemotron_position": "Cannot evaluate coherence; architecture internals not supplied. Requests spec, layer definitions, versioning/compatibility, error-handling, artifact packaging. (Q2).",
+      "deepseek_position": "Cannot assess Copy-3 implementation/spec fidelity because architecture not in package; surrounding statistical/decision layer is coherent on paper. Notes real artifact-drift risk (two run002_drift.py versions, two calibration spec hashes). (Q2/Q11).",
+      "classification": "PARTIAL_AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q2: 'Cannot evaluate technical coherence from the supplied context because no architecture specification, module boundaries, data-flow diagrams, interface contracts...' [SUPPLIED FACT/ASSUMPTION gap]"
+        ],
+        "deepseek": [
+          "Q2: 'The Copy-3 architecture itself ... is not included in the supplied package. I cannot assess its implementation...' [ME]",
+          "Q2: 'surrounding methodology is technically coherent' [DS]; cites A7/CV-A/HOLM-C details from supplied lock extract [VE/DS]",
+          "Q11: verified two run002_drift.py versions and two calibration spec hashes [VE]"
+        ]
+      },
+      "sufficiency_note": "Both correctly flagged missing architecture evidence. DeepSeek had more concrete lock/artifact evidence and used it to assess adjacent methodology and artifact-binding risk; Nemotron focused on missing architecture docs.",
+      "risk_of_error": "DeepSeek's 'statistically coherent on paper' is supportable from supplied lock extract but remains documentation-based, not code-validated."
+    },
+    {
+      "id": 3,
+      "dimension": "Research contribution and novelty",
+      "nemotron_position": "No evidence demonstrates meaningful technical contribution yet; contribution would require comparative validated results, reproducibility, provenance/legal clarity. (Q10/Q11).",
+      "deepseek_position": "Potential contributions: paired log-ratio estimand with per-schedule CV gating, Copy-3 provenance/occurrence model if distinct (unverified), fail-closed benchmark harness, OOV/silent-unknown diagnostics; novelty unconfirmed without literature review/spec. (Q10).",
+      "classification": "PARTIAL_AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q10: 'None of these exist in the supplied context as executed/approved results.' [SUPPLIED FACT]; contribution requires comparative validation, correctness/robustness evidence, reproducibility, provenance/legal clarity"
+        ],
+        "deepseek": [
+          "Q10: 'novelty cannot be confirmed without literature review and the architecture spec' [DS/AS]; identifies plausible candidates but marks Copy-3 as unverified"
+        ]
+      },
+      "sufficiency_note": "Neither had literature review or architecture spec. DeepSeek was more specific about candidate contributions; Nemotron was more strictly evidentiary.",
+      "risk_of_error": "DeepSeek candidate contributions are plausible but may over-credit design artifacts absent novelty/implementation evidence."
+    },
+    {
+      "id": 4,
+      "dimension": "Benchmark methodology and statistical defensibility",
+      "nemotron_position": "Intent is defensible but incomplete: run002_drift.py unchanged (hash) but no spec/formulas/acceptance criteria provided; calibration-scope max_tick_delta ambiguous relative to lock; no statistical plan, baselines, multiple-comparison handling, sensitivity analyses, confidence intervals, effect sizes. (Q4).",
+      "deepseek_position": "Defensible on paper: paired block design, median paired log-ratio, bootstrap B=10000 seed 20261205, per-schedule gating, pooled A+B descriptive-only, Holm removed, fail-closed reason codes. Weaknesses: no power/pilot variance, CV n>=2 thin, threshold provenance unclear, multiplicity on per-metric claims, halfwidth scale ambiguity. (Q4/Q2).",
+      "classification": "DISAGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q4: 'No benchmark specification is provided (what run002_drift.py measures, units, drift model, acceptance thresholds, how drift is computed)' [SUPPLIED FACT gap]",
+          "Q4: flags 'max_tick_delta_s=0.100s is calibration-scope only...' as potential inconsistency risk"
+        ],
+        "deepseek": [
+          "Q4: cites 'median paired ratio with percentile bootstrap... fixed seed supports reproducibility' [DS]",
+          "Q4: 'Per-schedule independent gating avoids the common error of pooling across schedules' [DS]",
+          "Q2: gives A7/CV-A/HOLM-C mechanism details from lock extract [VE/DS]"
+        ]
+      },
+      "sufficiency_note": "Material evidence-exposure difference. DeepSeek saw lock extract containing A7/CV-A/HOLM-C normative rules; Nemotron prompt did not include those details and asked about 'run002_drift concepts as described'. Nemotron's 'no spec/formulas' claim is true for its supplied packet but not for the broader lock context DeepSeek saw.",
+      "risk_of_error": "High for Nemotron on this dimension due to limited supplied method detail; moderate for DeepSeek because lock-extract is documentary, not executed/validated code."
+    },
+    {
+      "id": 5,
+      "dimension": "Workstream C readiness",
+      "nemotron_position": "Not ready for execution: only bounded smokes passed; calibration not executed/authorized; draft spec unapproved; runtime not frozen/approved; missing independent QA, gate acceptance tests, rollback/abort criteria, resource/time budget, environment freeze artifacts. (Q5).",
+      "deepseek_position": "Design-complete and execution-blocked. Lists concrete missing requirements: OD-05 numeric ceiling, instrumentation calibration evidence, quiet-window evidence, runtime hash manifest + freeze/accepted-risk decision, pilot variance/budget, final prelaunch bindings/scope-limited binding, formal human approval at specific hash/version, corpus legal clearance, explicit written bounded live authorization. (Q5).",
+      "classification": "AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q5: 'no evidence of executed calibration, QW, OD-05 measurement, monitoring, benchmark, RUN_002, pilot, training, or inference' [SUPPLIED FACT]",
+          "Q5: 'CALIBRATION_EXECUTION_NOT_AUTHORIZED' [SUPPLIED FACT]"
+        ],
+        "deepseek": [
+          "Q5: 'Workstream C is design-complete and execution-blocked' [VE/DS]",
+          "Q5: enumerates 9 minimum requirements before any bounded calibration [ME/DS]"
+        ]
+      },
+      "sufficiency_note": "Both sufficient; DeepSeek had more blocker/register detail and was more specific.",
+      "risk_of_error": "Low. Both align with supplied status artifacts."
+    },
+    {
+      "id": 6,
+      "dimension": "Calibration and execution authorization boundaries",
+      "nemotron_position": "Strong boundary posture in statements, but draft spec/gate confusion risks blurring design from approval; technical reconciliation without formal approval creates decision limbo. Recommends explicit authorization artifact and single decision owner. (Q6/Q7/Q8).",
+      "deepseek_position": "Boundaries are explicit and coherent in artifacts (technical acceptance != formal approval != legal clearance != execution authorization). Warns against relabeling 'technically accepted' as 'ready' and notes terminology hazard where formal register labels legal items TECHNICALLY_ACCEPTED. (Q1/Q5/Q7/Q11).",
+      "classification": "PARTIAL_AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q6: 'The project is heavy on governance and documentation relative to actual research progress' [OPINION/INFERENCE]",
+          "Q8: 'Secure execution authorization before deepening documentation'"
+        ],
+        "deepseek": [
+          "Q1: 'explicit separation between technical acceptance, formal approval, legal clearance, and execution authorization... genuine strength' [DS]",
+          "Q11: 'formal register labels the same IDs TECHNICALLY_ACCEPTED... terminology hazard' [VE/DS]"
+        ]
+      },
+      "sufficiency_note": "Both saw boundary claims. DeepSeek inspected register semantics more directly; Nemotron focused on process effect.",
+      "risk_of_error": "Low-moderate; both infer process risk from documentation state."
+    },
+    {
+      "id": 7,
+      "dimension": "Corpus provenance and legal clearance",
+      "nemotron_position": "Critical blocker: legal/provenance/use/redistribution/freeze-owner clearance PENDING (NOT CLEARED); synthetic/local declaration not legal clearance. Must be resolved before any execution. (Q3/Q7/Q8).",
+      "deepseek_position": "Legal/publication gate required: authorship/provenance confirmation, license/permission-to-use, redistribution/publication decision, freeze/change-control owner. Hash identity is not legal clearance. Run legal clearance in parallel. (Q3/Q5/Q7/Q8/Q9).",
+      "classification": "AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q3: 'Legal/provenance/use/redistribution/freeze-owner clearance is PENDING (NOT CLEARED)... Synthetic/local declaration is not legal clearance' [SUPPLIED FACT]"
+        ],
+        "deepseek": [
+          "Q3: 'Legal/publication risk. Corpus authorship, license, research use, redistribution, and freeze ownership are all still pending legal review; hash identity is explicitly not legal clearance.' [DS]",
+          "Q8: 'Run legal clearance in parallel' [REC]"
+        ]
+      },
+      "sufficiency_note": "Both sufficient; same supplied fact.",
+      "risk_of_error": "Low on status; recommendations differ slightly (Nemotron implies prerequisite sequencing, DeepSeek suggests parallelism)."
+    },
+    {
+      "id": 8,
+      "dimension": "Runtime reproducibility",
+      "nemotron_position": "Runtime not frozen/approved and non-immutable; missing approved hashes/image digest/wheel-origin hashes/standalone CUDA toolkit/full thermal telemetry. Critical blocker for any calibration/benchmark. (Q3/Q5/Q7/Q8).",
+      "deepseek_position": "Environment non-reproducibility risk: bare-metal non-immutable, no approved RUN_002 lock, no wheel-origin hashes/image digest, limited thermal/perf telemetry. Recommends runtime hash manifest + image digest + accepted-risk/freeze decision bound to hashes. (Q3/Q5/Q8/Q9).",
+      "classification": "AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q3: 'No approved RUN_002 lock/image digest/wheel-origin hashes/standalone CUDA toolkit/full thermal telemetry' [SUPPLIED FACT]"
+        ],
+        "deepseek": [
+          "Q3: 'Environment non-reproducibility... bare-metal non-immutability, no approved RUN_002 lock, no wheel-origin hashes or image digest, and limited thermal/perf telemetry' [DS]",
+          "Q11: artifact drift / wrong-file risk [VE]"
+        ]
+      },
+      "sufficiency_note": "Both sufficient. DeepSeek added concrete artifact-drift observation from workspace.",
+      "risk_of_error": "Low."
+    },
+    {
+      "id": 9,
+      "dimension": "Documentation/process overhead",
+      "nemotron_position": "Over-invested in governance/documentation relative to actual research progress; documentation is useful but cannot substitute for executed evidence. Balance wrong. (Q6/Q11).",
+      "deepseek_position": "Clearly yes, at this point. Multiple overlapping governance layers with zero executed calibration/benchmark results. Recommends documentation cap, consolidate registers, no new governance doc until next empirical artifact. (Q6/Q7/Q8/Q12).",
+      "classification": "AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q6: 'The project is heavy on governance and documentation relative to actual research progress' [OPINION/INFERENCE]",
+          "Q11: 'continuing to produce more drafts/specs/hashes without authorization creates paper progress but not research progress'"
+        ],
+        "deepseek": [
+          "Q6: 'ratio of governance artifacts to empirical artifacts is inverted' [DS/AS]",
+          "Q6: lists overlapping layers (14-item register, 18-item register, lock, review, memo, manifests) [DS]"
+        ]
+      },
+      "sufficiency_note": "Both sufficient. DeepSeek quantified/documented overlap more concretely.",
+      "risk_of_error": "Low-moderate (normative judgment), but well supported by visible artifact counts/state."
+    },
+    {
+      "id": 10,
+      "dimension": "Main technical risks",
+      "nemotron_position": "Top risks: (1) authorization/provenance deadlock, (2) runtime non-reproducibility/traceability gap, (3) measurement/validity ambiguity in calibration. Also tokenizer correctness/provenance and statistical defensibility gaps. (Q3/Q4/Q11/end).",
+      "deepseek_position": "Top risks: measurement validity (uncalibrated clocks/jitter/overhead/quiet window), environment non-reproducibility, statistical fragility (CV n>=2, no power), under-specified estimand details, OOV/silent-unknown effects, robustness gap, legal/publication risk, governance bottleneck. Strongest criticisms include approval theater, artifact drift, spec/version ambiguity, register inconsistency. (Q3/Q4/Q11).",
+      "classification": "PARTIAL_AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "End: 'Top 3 risks: (1) Authorization & provenance deadlock ... (2) Runtime non-reproducibility ... (3) Measurement/validity ambiguity'"
+        ],
+        "deepseek": [
+          "Q3: 'Measurement validity (highest technical risk)...' [DS/ME]",
+          "Q11: 'Approval theater' failure mode; verified spec/version ambiguity and artifact drift [VE]"
+        ]
+      },
+      "sufficiency_note": "Overlap on runtime/reproducibility and measurement validity. Nemotron emphasizes authorization/legal deadlock more; DeepSeek emphasizes measurement/statistical validity and artifact-binding defects, and uniquely reports verified artifact-drift/spec-ambiguity findings.",
+      "risk_of_error": "Medium. Some DeepSeek criticisms (artifact drift/spec ambiguity) are directly evidenced by file inspection; Nemotron's are mostly inferential from supplied context."
+    },
+    {
+      "id": 11,
+      "dimension": "Recommended next steps",
+      "nemotron_position": "Secure formal approvals; resolve legal/provenance clearance; freeze runtime with approved hashes/full telemetry; then bounded calibration with pre-registered gates and immutable evidence; then only decide on benchmark/pilot/RUN_002. (Q8/Q9/Q12/end).",
+      "deepseek_position": "Pivot to bounded measurement after required approvals; run smallest defensible calibration to get variance estimates; freeze runtime/artifacts bound to hashes; dry-run estimator on synthetic known-ground-truth; resolve OD-05 and halfwidth scale; raise CV min n or justify; run legal clearance in parallel; one confirmatory benchmark; descope to methods paper if approvals time out. (Q8/Q9/Q12).",
+      "classification": "PARTIAL_AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q9 milestones: M1 formal authorization & legal clearance; M2 runtime freeze & calibration readiness; M3 bounded calibration execution (only if authorized)"
+        ],
+        "deepseek": [
+          "Q12: 'Complete the minimum scientific gate... Run one bounded calibration, then one confirmatory benchmark' [REC]",
+          "Q8: 'Dry-run the estimator end-to-end on synthetic data with known ground truth' [REC]"
+        ]
+      },
+      "sufficiency_note": "Both recommend approvals/legal/runtime freeze before execution and bounded calibration first. They differ on sequencing/legal parallelism and on DeepSeek's added synthetic estimator dry-run, OD-05/halfwidth clarification, CV-n concern, and timebox/descope fallback.",
+      "risk_of_error": "Recommendations are opinion; both are appropriately conditional."
+    },
+    {
+      "id": 12,
+      "dimension": "Continue, pause, or change direction",
+      "nemotron_position": "Recommend continue, but only conditionally (pause research execution, not project) until formal approvals, legal/provenance clearance, and runtime freeze are resolved. (Q12).",
+      "deepseek_position": "Continue, but change emphasis with hard conditions: timebox approvals/legal, complete minimum scientific gates, run one bounded calibration then one confirmatory benchmark, freeze doc set, no Workstream D/E until C result, fix version ambiguity; fallback to methods paper if approvals cannot be obtained. (Q12).",
+      "classification": "AGREEMENT",
+      "evidence_support": {
+        "nemotron": [
+          "Q12: 'Recommendation: Continue, but only conditionally...' [OPINION/INFERENCE]"
+        ],
+        "deepseek": [
+          "Q12: 'Continue — but change emphasis, with hard conditions.' [DS/REC]"
+        ]
+      },
+      "sufficiency_note": "Both conditional-continue. DeepSeek gives a stronger descope/timebox and artifact-binding condition.",
+      "risk_of_error": "Low for directionality; moderate for specific conditions (opinions)."
+    }
+  ]
+}

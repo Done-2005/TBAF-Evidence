@@ -1,0 +1,29 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.implementation_malformed_input_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "PARTIAL",
+  "f005_scope": "PARTIALLY_REMEDIATED_SCOPE_LIMITED",
+  "hard_fail_paths": [
+    "Invalid/missing warm-cell metadata raises AnalysisError",
+    "Missing/malformed fresh-process fallback after drift raises AnalysisError",
+    "Incomplete/malformed per-schedule evidence raises AnalysisError (also triggers on schedule analysis error)",
+    "Missing SCHEDULE_A/B raises AnalysisError",
+    "Config invalid/missing required fields raises ConfigError",
+    "Unknown top-level config fields rejected fail-closed (new in C-R3.4)",
+    "run_001 contamination rejected",
+    "unresolved prelaunch rejects for execution (for_execution=True)",
+    "--execute refused; --input without --dry-run-validate refused",
+    "probe spacing inconsistent with probe_interval_n raises AnalysisError (new in C-R3.4)",
+    "timer_ticks_required true but missing timer_ticks raises issue/fail path (new in C-R3.4)"
+  ],
+  "not_hard_failed_or_weak": [
+    "Nested/unknown config fields below top-level not fully schema-closed.",
+    "r_max semantic cross-checks not fully enforced beyond presence/type in probes; probe_interval_n/r_max relationship not fully proven.",
+    "Timer tick metadata only enforced when timer_ticks_required is declared true; protocol may require it more broadly.",
+    "cv_pct zero-mean raises StatsError (fail-closed) which is safe; constant-zero case returns 0.0 (degenerate).",
+    "Per-schedule CI/MME gates now correct, but pooled descriptive fields still exposed at top level.",
+    "Duplicate-pair and malformed-observation cases covered by existing validation paths but not all adversarially tested in C-R3.4 suite."
+  ],
+  "candidate_decision_blocked_by_malformed": "For tested malformed cases yes; for untested/weak cases not fully proven.",
+  "execution_boundary": "PASS - no real execution path; --execute refused; synthetic analysis requires --dry-run-validate; reports mark no execution/authorizations."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.cv_a_validation_and_error_handling.v1",
+  "amendment_id": "C-R3.7-AMEND-01",
+  "status": "IMPLEMENTED_UNCHANGED_WITH_MINOR_HARDENING",
+  "cv_formula": "(sample_std(ddof=1)/abs(mean))*100",
+  "required_combinations": [
+    [
+      "SCHEDULE_A",
+      "RTF"
+    ],
+    [
+      "SCHEDULE_A",
+      "NRTF"
+    ],
+    [
+      "SCHEDULE_B",
+      "RTF"
+    ],
+    [
+      "SCHEDULE_B",
+      "NRTF"
+    ]
+  ],
+  "gate_rule": "ALL_FOUR_MUST_PASS",
+  "threshold_pct_max": 10.0,
+  "boundary_inclusive": true,
+  "fail_closed_reason_codes": [
+    "CV_INVALID",
+    "CV_GT_10PCT",
+    "CV_SCHEDULE_ERROR"
+  ],
+  "reason_code_behavior": {
+    "CV_INVALID": "non-finite/zero-mean/insufficient/numeric CV computation errors",
+    "CV_GT_10PCT": "computed CV above threshold",
+    "CV_SCHEDULE_ERROR": "missing/malformed schedule median structure preventing CV evaluation"
+  },
+  "legacy_pooled_cv_fields": {
+    "present": true,
+    "gating": false,
+    "label": "descriptive_legacy_non_gating_only"
+  }
+}

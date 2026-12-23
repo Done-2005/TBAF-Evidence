@@ -1,0 +1,1 @@
+goose runtime error: index 2 out of bounds (length 2) (C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/smoke/08_matrix_flat.goose:3)

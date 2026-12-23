@@ -1,0 +1,102 @@
+{
+  "schema": "phase10.d_pilot_readiness_closure.harness_artifact_consistency.v1",
+  "stage_d_results": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\reports\\STAGE_D_RESULTS.json",
+    "sha256": "e54060c3dfffc1acafff8d4057a32370aa4e9fb1bbe5f5036812a2086f309bd0"
+  },
+  "pipelines": {
+    "nrtf": {
+      "stdout": {
+        "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_nrtf\\stdout.txt",
+        "sha256": "948694664c5f227a87390c53c05bbb981ef39612fc8e84cd7266ab92b0cd7501",
+        "lines": 4263,
+        "ckpt_lines": 4251
+      },
+      "checkpoint": {
+        "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\nrtf_ckpt.json",
+        "sha256": "3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513",
+        "n": 4245
+      },
+      "header_match": true,
+      "params_match_exactly": true,
+      "first_param_diff": null,
+      "init_line_matches_results": true,
+      "final_lines_match_results": true,
+      "history_lines_match_results": true,
+      "history_detail": [
+        {
+          "step": 1,
+          "match": true
+        },
+        {
+          "step": 50,
+          "match": true
+        },
+        {
+          "step": 100,
+          "match": true
+        },
+        {
+          "step": 150,
+          "match": true
+        },
+        {
+          "step": 200,
+          "match": true
+        },
+        {
+          "step": 300,
+          "match": true
+        }
+      ],
+      "all_consistent": true
+    },
+    "rtf": {
+      "stdout": {
+        "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_rtf\\stdout.txt",
+        "sha256": "7bbd9aad19ff08192c21c7904337814a8920484c66d6ee5f7302e27df8f75224",
+        "lines": 4263,
+        "ckpt_lines": 4251
+      },
+      "checkpoint": {
+        "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\rtf_ckpt.json",
+        "sha256": "352c24e6179214ad632f7256cef7232389fea2444cc096b89f2cdb8fc5486fa9",
+        "n": 4245
+      },
+      "header_match": true,
+      "params_match_exactly": true,
+      "first_param_diff": null,
+      "init_line_matches_results": true,
+      "final_lines_match_results": true,
+      "history_lines_match_results": true,
+      "history_detail": [
+        {
+          "step": 1,
+          "match": true
+        },
+        {
+          "step": 50,
+          "match": true
+        },
+        {
+          "step": 100,
+          "match": true
+        },
+        {
+          "step": 150,
+          "match": true
+        },
+        {
+          "step": 200,
+          "match": true
+        },
+        {
+          "step": 300,
+          "match": true
+        }
+      ],
+      "all_consistent": true
+    }
+  },
+  "all_consistent": true
+}

@@ -1,0 +1,14 @@
+{
+  "artifact_class": "privacy_and_scope_validation",
+  "read_only_telemetry_only": true,
+  "no_system_settings_changed": true,
+  "no_packages_drivers_cuda_installed": true,
+  "no_periodic_scheduler_or_daemon": true,
+  "no_continuous_time_series": true,
+  "no_file_contents_browser_data_credentials_collected": true,
+  "process_command_line_arguments_excluded": true,
+  "process_metadata_minimized_to_pid_name_memory_status": true,
+  "no_external_transmission": true,
+  "sustained_workload_created": false,
+  "status": "PASS"
+}

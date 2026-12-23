@@ -1,0 +1,10 @@
+{
+  "case_id": "B07_contract_oov",
+  "category": "B-07",
+  "op": "roundtrip",
+  "input": {
+    "kind": "literal",
+    "text": "zzzqqq unmistakableword unrepresentedterm"
+  },
+  "note": "OOV behavior must be documented, not silent"
+}

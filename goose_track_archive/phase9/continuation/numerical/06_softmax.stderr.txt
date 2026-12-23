@@ -1,0 +1,4 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\numerical\06_softmax.goose:9: error: unknown function: math::exp
+    for i in 0..4 { e[i] = math::exp(x[i]-m); sum += e[i]; }
+                           ^~~~~~~~~~~~~~~~~
+  in fn main() instantiated from C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\numerical\06_softmax.goose:3

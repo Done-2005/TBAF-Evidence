@@ -1,0 +1,4 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\10_file_io_ok.goose:4: error: unknown function: os::write_file
+    let ok = os::write_file(path, "abc123");
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  in fn main() instantiated from C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\10_file_io_ok.goose:2

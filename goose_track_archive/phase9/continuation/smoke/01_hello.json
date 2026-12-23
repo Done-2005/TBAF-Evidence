@@ -1,0 +1,13 @@
+{
+  "name": "01_hello",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\01_hello.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\01_hello.goose"
+  ],
+  "rc": 0,
+  "expect_rc": 0,
+  "seconds": 0.033635854721069336,
+  "stdout": "hello goose\n",
+  "stderr": ""
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.amb_001_holm_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "ambiguity_id": "AMB-001",
+  "status": "UNRESOLVED_PROTOCOL_AMBIGUITY_CORRECTLY_ISOLATED_BUT_BLOCKING",
+  "sources_inspected": [
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json (COND-07-04, sha e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md (A10/A5, sha df1e3ec1eb4305d05916b527bd6b33f5e76c9680fef36e33df340cc06831f91cc)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json (sha 6e3cd6ac086a04d7c5e9c02dba34a2ab49851e7f501d3948c2b5c87e892f3e2d)"
+  ],
+  "cond_07_04_exact_predicate": "The Holm family is the enumerated set of directly comparable cell-metric comparisons in the combined analysis; the exact list, alpha 0.05 and the adjusted-p sequence are frozen in the plan lock; tokenizer-native metrics are excluded.",
+  "assessment": {
+    "defines_family": true,
+    "defines_alpha": true,
+    "defines_adjusted_p_sequence_required": true,
+    "defines_specific_p_value_statistic": false,
+    "defines_reporting_only_vs_decision": false,
+    "a10_mentions_holm_or_p_value": false
+  },
+  "c_r3_3_treatment": "Retains family name/alpha as reporting metadata; sets holm_adjusted_p_values_status=BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE; does not compute/fabricate adjusted-p sequence; does not use Holm as winner gate.",
+  "faithful_to_accepted_requirements": "PARTIALLY. Correctly avoids inventing p-value source and removes unfrozen winner gate. But COND-07-04 requires adjusted-p sequence frozen in plan lock/STATISTICAL_SUMMARY (future) — unresolved prelaunch-lock obligation, not permission to omit silently. C-R3.3 exposes block explicitly, which is safer than fabrication.",
+  "required_formal_clarification": [
+    "Protocol amendment/lock decision specifying the exact p-value/statistic to be Holm-adjusted for the frozen family (if any), or explicit statement that Holm adjusted-p is reporting-only and which statistic yields p-values.",
+    "If no p-value statistic is frozen, amend COND-07-04/A10 to remove adjusted-p sequence requirement or define alternative multiplicity reporting."
+  ],
+  "impact": "Blocks execution/pilot and blocks any claim of full COND-07-04 closure. Does not invalidate A10 winner logic because A10 has no p-value gate; adjusted-p sequence remains open lock/reporting obligation."
+}

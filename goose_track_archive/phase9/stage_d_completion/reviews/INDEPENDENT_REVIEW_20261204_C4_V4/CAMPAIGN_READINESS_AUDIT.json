@@ -1,0 +1,16 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V4",
+  "generated": "2026-12-04T21:02:50.356961+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "campaign_authorization": "NOT_AUTHORIZED",
+  "blockers": {
+    "primary_endpoint_estimand": "UNRESOLVED_BLOCKING",
+    "rtf_interchange_authority": "PROPOSED_REQUIRES_APPROVAL",
+    "semantic_equivalence_historical_regenerated": "NOT_VERIFIED",
+    "cycle2_benchmark_limitations": "REMAIN",
+    "BDC_006": "BLOCKING",
+    "IR_C2_013": "BLOCKING",
+    "IR_C3_008": "BLOCKING"
+  },
+  "note": "Manifest acceptance does not constitute tokenizer validation, benchmark approval, or model training authorization."
+}

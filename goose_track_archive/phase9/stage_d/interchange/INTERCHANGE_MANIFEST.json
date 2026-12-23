@@ -1,0 +1,49 @@
+{
+  "schema_version": "stage_d_interchange_v1",
+  "generated": "2026-12-04T06:07:09.205637+05:30",
+  "corpus": {
+    "id": "stage_d_synth_research_corpus_v1",
+    "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "n_docs": 360,
+    "split_hashes": {
+      "train": "91619bc00ebaaea443130c4be3cebe415c5e4f92c95a76d25471508cbf4c29a7",
+      "val": "614bed1deabc8f04f5d9900b1a05f463ed8ff2f36551a82d46bb6e882e0a33d8",
+      "test": "81acaabbfdb99a454fb452a02e0959bf3502220562d546e172f5f09e050aaeea"
+    },
+    "leakage": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "pipelines": {
+    "nrtf_cleanroom": {
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "package": "nrtf-aww-cleanroom-prototype==0.1.0",
+      "import": "nrtf_aww_cleanroom",
+      "vocab_size": 37,
+      "special_ids": {
+        "PAD": 0,
+        "UNK": 1,
+        "EOS": 2
+      },
+      "oov_tokens": 0,
+      "total_tokens": 3301,
+      "oov_rate": 0.0,
+      "interchange_sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1"
+    },
+    "rtf_frozen": {
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "package": "relational_token_framework==0.2.2rc1",
+      "import": "rtf",
+      "adapter": "CanonicalTokenizer.fit_texts/encode_text/decode",
+      "vocab_size": 37,
+      "unk_id_in_sample": 1,
+      "oov_tokens": 0,
+      "total_tokens": 9646,
+      "oov_rate": 0.0,
+      "interchange_sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "note": "RTF decode returns token strings; roundtrip to original raw text not equivalent to NRTF. OOV computed only if <unk> id observed in vocab sample."
+    }
+  }
+}

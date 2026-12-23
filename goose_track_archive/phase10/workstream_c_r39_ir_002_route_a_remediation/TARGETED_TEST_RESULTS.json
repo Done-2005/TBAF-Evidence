@@ -1,0 +1,24 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a.targeted_test_results.v1",
+  "command": "$env:PYTHONPATH=\"NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r39_ir_002_route_a_remediation\\run_002_impl\"; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r39_ir_002_route_a_remediation\\run_002_impl\\tests\\test_c_r3_9_route_a.py",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pytest": "9.2.0",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5"
+  },
+  "exit_code": 0,
+  "passed": 25,
+  "failed": 0,
+  "summary": "25 passed in 0.57s",
+  "covered": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04",
+    "A-05",
+    "A-06",
+    "A-07",
+    "regression valid input"
+  ]
+}

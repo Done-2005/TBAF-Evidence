@@ -1,0 +1,87 @@
+{
+  "schema": "phase10.c_r3_1.independent_review.implementation_review.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "overall": "REVISION_REQUIRED",
+  "checks": [
+    {
+      "area": "SCHEDULE_A/SCHEDULE_B",
+      "status": "PARTIAL",
+      "evidence": "Config requires schedules [SCHEDULE_A,SCHEDULE_B]. No analysis/runner code loads or enforces per-schedule execution/results or computes per-schedule favorable direction; analyze_paired_metric accepts schedule_signs list supplied by caller."
+    },
+    {
+      "area": "CELL_CLASS_AND_DRIFT_RULE_V1",
+      "status": "PARTIAL",
+      "evidence": "classify_warm_primary enforces rule name and steady-state->fresh fallback when STATE_DRIFT detected. Missing enforcement of micro/meso->STEADY_STATE_WARM, large->FRESH_PROCESS_WARM from config; missing alternate SECONDARY_CONTEXT_ONLY handling; missing integration into run/report path."
+    },
+    {
+      "area": "STATE_DRIFT detection/fallback",
+      "status": "PARTIAL",
+      "evidence": "detect_state_drift implements slope p-value approx OR fitted first-to-last pct change > threshold. Fallback to FRESH_PROCESS_WARM exists. Missing probe_interval_n/r_max use, missing handling of missing probes/ticks, p-value is normal approximation (not frozen stats lib) though documented in code comment."
+    },
+    {
+      "area": "SECONDARY_CONTEXT_ONLY",
+      "status": "MISSING",
+      "evidence": "Named in spec only; no code path validates/excludes alternates from pooling/winner."
+    },
+    {
+      "area": "Warm winner family only",
+      "status": "PARTIAL",
+      "evidence": "WINNER_FAMILY constant correct (4 encode metrics). analyze_paired_metric rejects unknown metrics; cold metrics marked DESCRIPTIVE_ONLY_COLD and winner_eligible false. Config enforces family names. No enforcement preventing decode/e2e/tokens_per_second from being supplied as a non-cold metric except unknown-metric error."
+    },
+    {
+      "area": "Cold descriptive-only",
+      "status": "PASS",
+      "evidence": "COLD_DESCRIPTIVE_METRICS used; cold path returns DESCRIPTIVE_ONLY_COLD and NOT_EVALUATED_DESCRIPTIVE_ONLY_COLD."
+    },
+    {
+      "area": "favorable_ratio directionality",
+      "status": "PASS",
+      "evidence": "Throughput returns ratio_hat; latency/cold returns 1/ratio_hat. Unit tests confirm throughput 1.2 and latency 1.25 cases."
+    },
+    {
+      "area": "MME >=1.10 and CI excludes 1.0",
+      "status": "PARTIAL",
+      "evidence": "analyze_paired_metric checks fr>=1.10 and fr_low>=1.10 and fr_low>1.0 (redundant but safe). No tests for boundary/failure."
+    },
+    {
+      "area": "Same favorable direction both schedules",
+      "status": "PARTIAL",
+      "evidence": "Checks schedule_signs length==2 and all >0. No code computes schedule signs from actual A/B results; no test for negative/mixed case."
+    },
+    {
+      "area": "Per-metric PASS (CI half-width <=10% and CV <=10%)",
+      "status": "PARTIAL",
+      "evidence": "Implemented. CV is caller-supplied (cell cv_pct) not computed from blocks; CI half-width computed as ((hi-lo)/2)/point*100 which matches spec wording but should be tied to block-level median denominator explicitly. No tests for failure boundaries."
+    },
+    {
+      "area": "Holm correction/family",
+      "status": "FAIL",
+      "evidence": "holm_adjust exists in stats but never called in analysis/report; no p-values computed/recorded; no family assembly for all directly comparable warm cell-metric comparisons."
+    },
+    {
+      "area": "Breach classification",
+      "status": "PASS",
+      "evidence": "classify_breach_sequence matches C-R2.2 table for tested cases including N=0,1,2 consecutive,2 non-consecutive,3 total. classify_breach applies mean/p95/max thresholds from C-R2.2."
+    },
+    {
+      "area": "Missing samples/timer ticks",
+      "status": "PARTIAL",
+      "evidence": "sustained_above_threshold breaks run on missing or abs(actual-scheduled)>0.1s. No equivalent handling in drift/probe analysis; no test for tick-delta boundary exactly 0.1s."
+    },
+    {
+      "area": "Config validation / no hidden defaults / reject run_001",
+      "status": "PARTIAL",
+      "evidence": "Rejects missing top-level fields, wrong run_id/schedules/family/rule constants, null prelaunch fields, non-REQUIRED_/PENDING_ string markers. Rejects run_001 run_id. Has allow_run_001_reference escape hatch and only checks \"run_001\" string when allow flag false; defaults not universally prevented (bootstrap_resamples/seed/ci_level default inside analyze_paired_metric)."
+    },
+    {
+      "area": "Runner refusal / no execution",
+      "status": "PASS",
+      "evidence": "--execute returns exit 3 with EXECUTION_REFUSED and RUN_002_AUTHORIZATION = NONE. Dry-run reports unresolved REQUIRED_/PENDING_ fields and execution_performed false."
+    },
+    {
+      "area": "Report/provenance schema",
+      "status": "PARTIAL",
+      "evidence": "Report builder outputs required top-level fields and run_002_authorization NONE; hardcodes winner NOT_DECLARED and does not include full manifest/provenance binding verification or gate statuses."
+    }
+  ]
+}

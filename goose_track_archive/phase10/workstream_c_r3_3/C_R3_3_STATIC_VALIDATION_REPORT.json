@@ -1,0 +1,24 @@
+{
+  "schema": "phase10.c_r3_3.static_validation_report.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "command": "python -m pytest -q run_002_impl/tests",
+  "isolated_copy": "C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\c_r3_3_static_validation_run4",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "pytest": "9.2.0"
+  },
+  "result": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "summary": "20 passed in 1.09s"
+  },
+  "limitations": [
+    "Synthetic/static only",
+    "No real workload/runtime/benchmark/pilot/training/inference",
+    "No --execute",
+    "Does not resolve AMB-001/AMB-002 or prelaunch blockers"
+  ]
+}

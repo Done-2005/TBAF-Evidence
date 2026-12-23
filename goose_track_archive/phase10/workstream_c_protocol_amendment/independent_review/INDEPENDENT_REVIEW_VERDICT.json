@@ -1,0 +1,191 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.independent_review_verdict.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "INDEPENDENT_REVIEW_VERDICT.json",
+  "review_type": "INDEPENDENT_READ_ONLY_TECHNICAL_AND_STATISTICAL_REVIEW",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "reviewed_package_manifest": "evidence/phase10/workstream_c_protocol_amendment/SHA256SUMS.txt",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "reviewed_package_manifest_entries": 12,
+  "reviewed_package_manifest_verified_ok": 12,
+  "reviewed_verdict": "C_R2_AMENDMENT_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R2_REVISION_REQUIRED",
+  "verdict_vocabulary": [
+    "C_R2_INDEPENDENTLY_ACCEPTED",
+    "C_R2_ACCEPTED_WITH_CONDITIONS",
+    "C_R2_REVISION_REQUIRED",
+    "C_R2_REJECTED",
+    "C_R2_REVIEW_BLOCKED"
+  ],
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "verdict_scope": "Technical and statistical acceptance of the C-R2 amendment package for eventual pre-launch locking. This verdict does NOT authorize run_002, does not declare a winner, does not reclassify run_001 and does not approve execution.",
+  "decision_basis": {
+    "summary": "The amendment direction is sound and preserves the historical evidence, but the package is not yet lock-ready. Thirteen findings require correction before acceptance: nine MAJOR and four MODERATE. The defects are concentrated in the statistical acceptance rule, the minimum observation budget, the cross-tokenizer ratio estimand, the winner replication unit, the classification of open decisions, traceability completeness, environment enforceability, instrumentation separation and analysis-script provenance. The package is not rejected: the approach is correct and repairable, and two amendments are accepted outright.",
+    "verified_facts": [
+      "The C-R2 package manifest verifies 12/12 with zero missing and zero mismatched entries; the manifest is self-excluding.",
+      "All six historical manifests are intact: Workstream C 830/830, Workstream A 11/11, Workstream B 326/326, pre-execution locks 6/6, planning independent review 5/5, C-R1 review 12/12.",
+      "WORKSTREAM_C_INCONCLUSIVE remains authoritative and the winner remains NOT_DECLARED.",
+      "run_001 has not been replaced, re-batched, re-scaled or retrospectively reinterpreted.",
+      "C-R1-PF-01 is correctly described and prospectively addressed by AMD-10.",
+      "No benchmark, smoke test, download, package change, environment change, Git operation or publication was performed by the reviewed package or by this review."
+    ]
+  },
+  "amendment_disposition_summary": {
+    "total_amendments": 10,
+    "accept": 2,
+    "accept_with_conditions": 8,
+    "reject": 0,
+    "insufficient_evidence": 0,
+    "accepted": ["AMD-08", "AMD-09"],
+    "accepted_with_conditions": ["AMD-01", "AMD-02", "AMD-03", "AMD-04", "AMD-05", "AMD-06", "AMD-07", "AMD-10"],
+    "rejected": [],
+    "insufficient_evidence": []
+  },
+  "findings_summary": {
+    "total": 16,
+    "major": 9,
+    "moderate": 4,
+    "minor": 2,
+    "info": 1,
+    "required_before_acceptance": 13,
+    "major_ids": ["F-01", "F-02", "F-03", "F-04", "F-05", "F-06", "F-07", "F-08", "F-15"],
+    "moderate_ids": ["F-09", "F-10", "F-11", "F-12"],
+    "minor_ids": ["F-13", "F-14"],
+    "info_ids": ["F-16"],
+    "details_artifact": "FINDINGS_REGISTER.json"
+  },
+  "mandatory_corrections": [
+    {
+      "finding_id": "F-01",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-03", "AMD-04", "AMD-05", "AMD-06"],
+      "correction": "Add an explicit, structured conditions array with unique condition IDs, exact predicates, required evidence, owner and failure consequence to each ACCEPT_WITH_CONDITIONS amendment; keep acceptance criteria separate; freeze the conditions in the plan lock."
+    },
+    {
+      "finding_id": "F-02",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-01", "AMD-07"],
+      "correction": "Remove AC-01e as an acceptance gate. Apply the 10% CV / 10% CI half-width target to each key directly comparable metric. The 80% figure may be descriptive only. The winner rule must consume only per-metric PASS classifications."
+    },
+    {
+      "finding_id": "F-03",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-01", "AMD-02"],
+      "correction": "Add a frozen minimum measured timed-unit count per block and per cell, or a pilot-based rule that guarantees a within-block variance estimate. A cell below the minimum is UNDERPOWERED and excluded from the winner family."
+    },
+    {
+      "finding_id": "F-04",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-02", "AMD-07"],
+      "correction": "Specify the cross-tokenizer ratio estimand (ratio of block-level medians or means), the AB/BA or other block pairing, the paired block-bootstrap resampling scheme, the confidence level and the seed. Freeze it in the plan lock; report any unpaired result only as sensitivity."
+    },
+    {
+      "finding_id": "F-05",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-02", "AMD-07"],
+      "correction": "Define the winner replication unit: two pre-registered independent schedules within run_002, or a separate authorized run_003 with run_002 declared provisional. Remove post-hoc discretion."
+    },
+    {
+      "finding_id": "F-06",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-01", "AMD-02", "AMD-03"],
+      "correction": "Reclassify OD-05 (primary warm mode) and OD-08 (block/unit budget and wall-time cap) as blocking for plan-lock readiness; resolve and freeze them before the amended plan lock."
+    },
+    {
+      "finding_id": "F-07",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-01", "AMD-02", "AMD-05", "AMD-07", "AMD-09", "AMD-10"],
+      "correction": "Correct unmapped_requirements and add explicit preservation rows for clean venv/process separation, fixed seed and identical corpus order, interleaved/randomized schedule, repetition equality, timeout policy, environment capture fields, error/timeout reporting and the required evidence outputs; or state the inheritance rule with exact citations."
+    },
+    {
+      "finding_id": "F-08",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-04"],
+      "correction": "Require a genuinely fixed-frequency plan, or record effective clock, turbo/boost state and throttle events with a preregistered stability tolerance. A High Performance plan alone must not yield a PASS."
+    },
+    {
+      "finding_id": "F-15",
+      "severity": "MAJOR",
+      "affected_amendments": ["AMD-01", "AMD-02"],
+      "correction": "Add a preflight pilot that estimates tau-squared and sigma-squared and computes B per cell class; freeze B, the cap and the stopping rule; treat the 5/8 floors as absolute minima only."
+    },
+    {
+      "finding_id": "F-09",
+      "severity": "MODERATE",
+      "affected_amendments": ["AMD-04"],
+      "correction": "Align the during-run CPU ceiling with the pre-launch mean (<= 5.0%), or preregister and justify a band and label the run DESCRIPTIVE_ONLY if exceeded."
+    },
+    {
+      "finding_id": "F-10",
+      "severity": "MODERATE",
+      "affected_amendments": ["AMD-04"],
+      "correction": "Define the harness/AV/sync detection method and the numeric activity thresholds that fail the gate; require a timestamped activity series and a recomputable binary result."
+    },
+    {
+      "finding_id": "F-11",
+      "severity": "MODERATE",
+      "affected_amendments": ["AMD-06"],
+      "correction": "Require secondary instrumentation in a separate diagnostic pass or separate process; if interleaving is unavoidable, set overhead tolerance to <= 1% and demonstrate it on the exact cell."
+    },
+    {
+      "finding_id": "F-12",
+      "severity": "MODERATE",
+      "affected_amendments": ["AMD-10"],
+      "correction": "Add a pre-analysis hash gate or freeze the analysis environment; preserve the exact executed analysis script with the statistical outputs and verify its hash after the summary is produced."
+    }
+  ],
+  "non_blocking_corrections": [
+    {
+      "finding_id": "F-13",
+      "severity": "MINOR",
+      "correction": "Make the NL-longform size and document-regime predicates mathematically consistent (for example >= 100 docs each >= 10 KB, total >= 10 MB, with a stated document-length distribution)."
+    },
+    {
+      "finding_id": "F-14",
+      "severity": "MINOR",
+      "correction": "Make the permitted cold-import ranges exactly consistent with the preserved cold table (RTF 122.4-194.8 ms, NRTF 29.6-45.7 ms) or use rounded ranges that contain them."
+    },
+    {
+      "finding_id": "F-16",
+      "severity": "INFO",
+      "correction": "No change to C-R2. Record the C-R1 register CV discrepancy in a future maintenance note without editing frozen C-R1 evidence."
+    }
+  ],
+  "blocker_summary": {
+    "amendment_acceptance_blockers": "The 13 required package corrections above.",
+    "execution_readiness_blockers": ["BLK-01", "BLK-02", "BLK-03", "BLK-05"],
+    "lock_readiness_blockers": ["BLK-07", "OD-05 (reclassified)", "OD-08 (reclassified)"],
+    "non_blocking_items": ["BLK-04", "OD-07", "OD-06 (if NOT_DECLARED retained)"],
+    "blk_06_status": "REVIEW_PERFORMED_REVISION_REQUIRED",
+    "details_artifact": "BLOCKER_DISPOSITION.json"
+  },
+  "re_review_requirements": [
+    "Produce a corrected C-R2 package with all 13 required corrections addressed and a new self-excluding manifest.",
+    "Re-verify the corrected package manifest and the six historical manifests.",
+    "Re-review the corrected amendments against the conditions in AMENDMENT_BY_AMENDMENT_VERDICT.json.",
+    "Only after a clean re-review may the phase owner consider approval and a separate execution authorization."
+  ],
+  "authoritative_historical_status": {
+    "run_001_verdict": "WORKSTREAM_C_INCONCLUSIVE",
+    "winner": "NOT_DECLARED",
+    "run_001_modified": false
+  },
+  "execution_authorization": "NONE",
+  "explicit_non_authorization": [
+    "This verdict does not authorize run_002.",
+    "This verdict does not authorize a benchmark smoke test.",
+    "This verdict does not authorize any corpus download or substitution.",
+    "This verdict does not modify the reviewed package or historical evidence.",
+    "This verdict does not change packages, source code or environments.",
+    "This verdict does not start Workstream D or E.",
+    "This verdict does not train or run Goose.",
+    "This verdict does not perform Git operations or publication."
+  ],
+  "review_manifest": {
+    "path": "evidence/phase10/workstream_c_protocol_amendment/independent_review/SHA256SUMS.txt",
+    "self_excluding": true,
+    "artifact_count": 11,
+    "note": "Generated after all review artifacts are final; the manifest does not list itself."
+  }
+}

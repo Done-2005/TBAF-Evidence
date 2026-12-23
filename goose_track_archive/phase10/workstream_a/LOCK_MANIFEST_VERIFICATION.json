@@ -1,0 +1,42 @@
+{
+  "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\planning\\pre_execution_locks\\PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+  "entries": [
+    {
+      "path": "BENCHMARK_PROTOCOL_LOCK.json",
+      "expected": "d64254495253ddbe4444aadc2638e15c7acbd1879219bb91be2493b39935908d",
+      "actual": "d64254495253ddbe4444aadc2638e15c7acbd1879219bb91be2493b39935908d",
+      "ok": true
+    },
+    {
+      "path": "FINDING_CLOSURE.json",
+      "expected": "f6504bca722fb988624c629cb79efa2b8497604c54ddc7878922ab058bc88b38",
+      "actual": "f6504bca722fb988624c629cb79efa2b8497604c54ddc7878922ab058bc88b38",
+      "ok": true
+    },
+    {
+      "path": "FINDING_CLOSURE_REPORT.md",
+      "expected": "aaeabf220f877c062650227b61c6381ecde6e3d2976292bf6d0394641b5edeb8",
+      "actual": "aaeabf220f877c062650227b61c6381ecde6e3d2976292bf6d0394641b5edeb8",
+      "ok": true
+    },
+    {
+      "path": "FUNCTIONAL_TEST_PLAN_LOCK.json",
+      "expected": "acecabc93322c2c52750416b00ce35db05aa6b53b002e3ff0e000471580ea0b8",
+      "actual": "acecabc93322c2c52750416b00ce35db05aa6b53b002e3ff0e000471580ea0b8",
+      "ok": true
+    },
+    {
+      "path": "PACKAGE_PROVENANCE_LOCK.json",
+      "expected": "3da1e12340ed7cd797384c5c4306ecb42bfeac21141816536329c2e021d973ba",
+      "actual": "3da1e12340ed7cd797384c5c4306ecb42bfeac21141816536329c2e021d973ba",
+      "ok": true
+    },
+    {
+      "path": "REAL_MODEL_VALIDATION_GATE_LOCK.json",
+      "expected": "8980041eae6269d3cb28bfec46b2e43011c4de2eb71719f9e540fc7168d7e657",
+      "actual": "8980041eae6269d3cb28bfec46b2e43011c4de2eb71719f9e540fc7168d7e657",
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

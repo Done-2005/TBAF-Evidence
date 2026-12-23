@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phase10.workstream_c.preflight.runtime_freeze_record.schema.v1",
+  "title": "Runtime Freeze Record (schema only; not a completed record)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "controlling_lock",
+    "authorization_boundary",
+    "captured_runtime_identity",
+    "package_inventory",
+    "dependency_lockfile",
+    "python_runtime",
+    "configuration_hashes",
+    "hardware_driver_identity",
+    "environment_identity",
+    "capture_metadata",
+    "missing_or_unverifiable",
+    "review_and_freeze"
+  ],
+  "properties": {
+    "schema": {
+      "const": "phase10.workstream_c.preflight.runtime_freeze_record.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT_NOT_CAPTURED",
+        "CAPTURED_PENDING_REVIEW",
+        "FROZEN_APPROVED"
+      ]
+    },
+    "controlling_lock": {
+      "type": "object"
+    },
+    "authorization_boundary": {
+      "type": "object"
+    },
+    "captured_runtime_identity": {
+      "type": "object"
+    },
+    "package_inventory": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "artifact_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "dependency_lockfile": {
+      "type": "object",
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "python_runtime": {
+      "type": "object"
+    },
+    "configuration_hashes": {
+      "type": "array"
+    },
+    "hardware_driver_identity": {
+      "type": "object"
+    },
+    "environment_identity": {
+      "type": "object"
+    },
+    "capture_metadata": {
+      "type": "object"
+    },
+    "missing_or_unverifiable": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_and_freeze": {
+      "type": "object"
+    }
+  }
+}

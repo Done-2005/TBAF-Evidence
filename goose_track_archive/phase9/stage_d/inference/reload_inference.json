@@ -1,0 +1,28 @@
+{
+  "nrtf": {
+    "rc": 0,
+    "seconds": 0.5437865257263184,
+    "stdout": [
+      "ok=true",
+      "pred=3",
+      "gen.0=3",
+      "gen.1=14",
+      "gen.2=24",
+      "gen.3=3",
+      "GEN_DONE"
+    ]
+  },
+  "rtf": {
+    "rc": 0,
+    "seconds": 0.7160913944244385,
+    "stdout": [
+      "ok=true",
+      "pred=13",
+      "gen.0=13",
+      "gen.1=12",
+      "gen.2=22",
+      "gen.3=12",
+      "GEN_DONE"
+    ]
+  }
+}

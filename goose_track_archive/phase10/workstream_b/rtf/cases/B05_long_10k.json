@@ -1,0 +1,11 @@
+{
+  "case_id": "B05_long_10k",
+  "category": "B-05",
+  "op": "encode_decode",
+  "input": {
+    "kind": "repeat_to_chars",
+    "base": "the cat sees the map because the dog finds the key. ",
+    "chars": 12000
+  },
+  "note": ""
+}

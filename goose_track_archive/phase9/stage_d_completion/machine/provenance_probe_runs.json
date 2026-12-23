@@ -1,0 +1,379 @@
+{
+  "generated": "2026-12-04T07:47:18.895348+05:30",
+  "rtf_runs": [
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5",
+      "rc": 0,
+      "stdout": "{\"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\", \"executable\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Scripts\\\\python.exe\", \"sys_path_first5\": [\"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\\\\tools\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"], \"rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"rtf_version_attr\": \"0.2.2-rc1\", \"rtf_package\": \"rtf\", \"dist_version\": \"0.2.2rc1\", \"dist_name\": \"relational-token-framework\", \"dist_version_meta\": \"0.2.2rc1\", \"dist_files_count\": 162, \"direct_url\": {\"archive_info\": {\"hash\": \"sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\", \"hashes\": {\"sha256\": \"e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\"}}, \"url\": \"file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl\"}, \"dist_locate_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"site_packages\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"resolved_rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"is_in_site_packages\": true, \"is_in_workspace_rtf\": false}",
+      "stderr": "",
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "rtf_version_attr": "0.2.2-rc1",
+        "rtf_package": "rtf",
+        "dist_version": "0.2.2rc1",
+        "dist_name": "relational-token-framework",
+        "dist_version_meta": "0.2.2rc1",
+        "dist_files_count": 162,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+            "hashes": {
+              "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001",
+      "rc": 0,
+      "stdout": "{\"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\", \"executable\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Scripts\\\\python.exe\", \"sys_path_first5\": [\"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\\\\tools\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"], \"rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"rtf_version_attr\": \"0.2.2-rc1\", \"rtf_package\": \"rtf\", \"dist_version\": \"0.2.2rc1\", \"dist_name\": \"relational-token-framework\", \"dist_version_meta\": \"0.2.2rc1\", \"dist_files_count\": 162, \"direct_url\": {\"archive_info\": {\"hash\": \"sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\", \"hashes\": {\"sha256\": \"e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\"}}, \"url\": \"file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl\"}, \"dist_locate_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"site_packages\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"resolved_rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"is_in_site_packages\": true, \"is_in_workspace_rtf\": false}",
+      "stderr": "",
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "rtf_version_attr": "0.2.2-rc1",
+        "rtf_package": "rtf",
+        "dist_version": "0.2.2rc1",
+        "dist_name": "relational-token-framework",
+        "dist_version_meta": "0.2.2rc1",
+        "dist_files_count": 162,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+            "hashes": {
+              "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+      "rc": 0,
+      "stdout": "{\"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\", \"executable\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Scripts\\\\python.exe\", \"sys_path_first5\": [\"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\\\\tools\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"], \"rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"rtf_version_attr\": \"0.2.2-rc1\", \"rtf_package\": \"rtf\", \"dist_version\": \"0.2.2rc1\", \"dist_name\": \"relational-token-framework\", \"dist_version_meta\": \"0.2.2rc1\", \"dist_files_count\": 162, \"direct_url\": {\"archive_info\": {\"hash\": \"sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\", \"hashes\": {\"sha256\": \"e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\"}}, \"url\": \"file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl\"}, \"dist_locate_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"site_packages\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"resolved_rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"is_in_site_packages\": true, \"is_in_workspace_rtf\": false}",
+      "stderr": "",
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "rtf_version_attr": "0.2.2-rc1",
+        "rtf_package": "rtf",
+        "dist_version": "0.2.2rc1",
+        "dist_name": "relational-token-framework",
+        "dist_version_meta": "0.2.2rc1",
+        "dist_files_count": 162,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+            "hashes": {
+              "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion",
+      "rc": 0,
+      "stdout": "{\"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\", \"executable\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Scripts\\\\python.exe\", \"sys_path_first5\": [\"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\\\\tools\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"], \"rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"rtf_version_attr\": \"0.2.2-rc1\", \"rtf_package\": \"rtf\", \"dist_version\": \"0.2.2rc1\", \"dist_name\": \"relational-token-framework\", \"dist_version_meta\": \"0.2.2rc1\", \"dist_files_count\": 162, \"direct_url\": {\"archive_info\": {\"hash\": \"sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\", \"hashes\": {\"sha256\": \"e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\"}}, \"url\": \"file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl\"}, \"dist_locate_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"site_packages\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"resolved_rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"is_in_site_packages\": true, \"is_in_workspace_rtf\": false}",
+      "stderr": "",
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "rtf_version_attr": "0.2.2-rc1",
+        "rtf_package": "rtf",
+        "dist_version": "0.2.2rc1",
+        "dist_name": "relational-token-framework",
+        "dist_version_meta": "0.2.2rc1",
+        "dist_files_count": 162,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+            "hashes": {
+              "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+      "rc": 0,
+      "stdout": "{\"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\\\\tools\", \"executable\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Scripts\\\\python.exe\", \"sys_path_first5\": [\"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\\\\tools\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"], \"rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"rtf_version_attr\": \"0.2.2-rc1\", \"rtf_package\": \"rtf\", \"dist_version\": \"0.2.2rc1\", \"dist_name\": \"relational-token-framework\", \"dist_version_meta\": \"0.2.2rc1\", \"dist_files_count\": 162, \"direct_url\": {\"archive_info\": {\"hash\": \"sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\", \"hashes\": {\"sha256\": \"e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\"}}, \"url\": \"file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl\"}, \"dist_locate_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"site_packages\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"resolved_rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"is_in_site_packages\": true, \"is_in_workspace_rtf\": false}",
+      "stderr": "",
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "rtf_version_attr": "0.2.2-rc1",
+        "rtf_package": "rtf",
+        "dist_version": "0.2.2rc1",
+        "dist_name": "relational-token-framework",
+        "dist_version_meta": "0.2.2rc1",
+        "dist_files_count": 162,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+            "hashes": {
+              "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\rtf",
+      "rc": 0,
+      "stdout": "{\"cwd\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\rtf\", \"executable\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Scripts\\\\python.exe\", \"sys_path_first5\": [\"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d_completion\\\\tools\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python312.zip\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\DLLs\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\", \"C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\"], \"rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"rtf_version_attr\": \"0.2.2-rc1\", \"rtf_package\": \"rtf\", \"dist_version\": \"0.2.2rc1\", \"dist_name\": \"relational-token-framework\", \"dist_version_meta\": \"0.2.2rc1\", \"dist_files_count\": 162, \"direct_url\": {\"archive_info\": {\"hash\": \"sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\", \"hashes\": {\"sha256\": \"e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64\"}}, \"url\": \"file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl\"}, \"dist_locate_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"site_packages\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\", \"resolved_rtf_file\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase9\\\\stage_d\\\\envs\\\\rtf_frozen\\\\Lib\\\\site-packages\\\\rtf\\\\__init__.py\", \"is_in_site_packages\": true, \"is_in_workspace_rtf\": false}",
+      "stderr": "",
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\rtf",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "rtf_version_attr": "0.2.2-rc1",
+        "rtf_package": "rtf",
+        "dist_version": "0.2.2rc1",
+        "dist_name": "relational-token-framework",
+        "dist_version_meta": "0.2.2rc1",
+        "dist_files_count": 162,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+            "hashes": {
+              "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    }
+  ],
+  "nrtf_runs": [
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5",
+      "rc": 0,
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "rtf_version_attr": "0.1.0",
+        "rtf_package": "nrtf_aww_cleanroom",
+        "dist_version": "0.1.0",
+        "dist_name": "nrtf-aww-cleanroom-prototype",
+        "dist_version_meta": "0.1.0",
+        "dist_files_count": 11,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+            "hashes": {
+              "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001",
+      "rc": 0,
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "rtf_version_attr": "0.1.0",
+        "rtf_package": "nrtf_aww_cleanroom",
+        "dist_version": "0.1.0",
+        "dist_name": "nrtf-aww-cleanroom-prototype",
+        "dist_version_meta": "0.1.0",
+        "dist_files_count": 11,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+            "hashes": {
+              "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+      "rc": 0,
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "rtf_version_attr": "0.1.0",
+        "rtf_package": "nrtf_aww_cleanroom",
+        "dist_version": "0.1.0",
+        "dist_name": "nrtf-aww-cleanroom-prototype",
+        "dist_version_meta": "0.1.0",
+        "dist_files_count": 11,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+            "hashes": {
+              "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    },
+    {
+      "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion",
+      "rc": 0,
+      "parsed": {
+        "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion",
+        "executable": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Scripts\\python.exe",
+        "sys_path_first5": [
+          "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+          "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312"
+        ],
+        "rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "rtf_version_attr": "0.1.0",
+        "rtf_package": "nrtf_aww_cleanroom",
+        "dist_version": "0.1.0",
+        "dist_name": "nrtf-aww-cleanroom-prototype",
+        "dist_version_meta": "0.1.0",
+        "dist_files_count": 11,
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+            "hashes": {
+              "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+            }
+          },
+          "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+        },
+        "dist_locate_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "site_packages": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages",
+        "resolved_rtf_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+        "is_in_site_packages": true,
+        "is_in_workspace_rtf": false
+      }
+    }
+  ]
+}

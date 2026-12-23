@@ -1,0 +1,127 @@
+{
+  "schema": "phase10.workstream_b.nonpassing_register.v1",
+  "skipped": [],
+  "unavailable": [],
+  "unresolved": [],
+  "contract_not_applicable": [
+    {
+      "adapter": "rtf",
+      "case_id": "B04_invalid_utf8_bytes",
+      "category": "B-04",
+      "observed_status": "CONTRACT_NOT_APPLICABLE",
+      "exception_type": "TypeError",
+      "exception_message_redacted": "cannot use a string pattern on a bytes-like object",
+      "details": {
+        "note": "bytes case: API accepts str only; bounded rejection is expected"
+      },
+      "classification": "CONTRACT_NOT_APPLICABLE",
+      "is_tokenizer_defect": false
+    },
+    {
+      "adapter": "rtf",
+      "case_id": "B11_invalid_config",
+      "category": "B-11",
+      "observed_status": "CONTRACT_NOT_APPLICABLE",
+      "exception_type": null,
+      "exception_message_redacted": null,
+      "details": {
+        "note": "CanonicalTokenizer has no equivalent user config object"
+      },
+      "classification": "CONTRACT_NOT_APPLICABLE",
+      "is_tokenizer_defect": false
+    },
+    {
+      "adapter": "nrtf",
+      "case_id": "B04_invalid_utf8_bytes",
+      "category": "B-04",
+      "observed_status": "CONTRACT_NOT_APPLICABLE",
+      "exception_type": "TokenizerError",
+      "exception_message_redacted": "text must be str",
+      "details": {
+        "note": "bytes case: API accepts str only; bounded rejection is expected"
+      },
+      "classification": "CONTRACT_NOT_APPLICABLE",
+      "is_tokenizer_defect": false
+    }
+  ],
+  "attributed_nonpassing": [
+    {
+      "adapter": "nrtf",
+      "case_id": "B08_idempotence_unicode",
+      "category": "B-08",
+      "observed_status": "FAIL",
+      "exception_type": null,
+      "exception_message_redacted": null,
+      "details": {
+        "ids_idempotent": false,
+        "n_ids_first": 4,
+        "n_ids_second": 1
+      },
+      "classification": "CONTRACT_LIMITED_LOSSY_OOV_ROUNDTRIP",
+      "is_tokenizer_defect": false,
+      "attribution_evidence": "nrtf/NRTF_B08_IDEMPOTENCE_ATTRIBUTION.json"
+    }
+  ],
+  "rtf_fit_error_attribution": {
+    "classification": "PROBE_MISUSE",
+    "is_tokenizer_defect": false,
+    "evidence": "rtf_failure/RTF_FIT_ERROR_ATTRIBUTION.json"
+  },
+  "all_entries": [
+    {
+      "adapter": "rtf",
+      "case_id": "B04_invalid_utf8_bytes",
+      "category": "B-04",
+      "observed_status": "CONTRACT_NOT_APPLICABLE",
+      "exception_type": "TypeError",
+      "exception_message_redacted": "cannot use a string pattern on a bytes-like object",
+      "details": {
+        "note": "bytes case: API accepts str only; bounded rejection is expected"
+      },
+      "classification": "CONTRACT_NOT_APPLICABLE",
+      "is_tokenizer_defect": false
+    },
+    {
+      "adapter": "rtf",
+      "case_id": "B11_invalid_config",
+      "category": "B-11",
+      "observed_status": "CONTRACT_NOT_APPLICABLE",
+      "exception_type": null,
+      "exception_message_redacted": null,
+      "details": {
+        "note": "CanonicalTokenizer has no equivalent user config object"
+      },
+      "classification": "CONTRACT_NOT_APPLICABLE",
+      "is_tokenizer_defect": false
+    },
+    {
+      "adapter": "nrtf",
+      "case_id": "B04_invalid_utf8_bytes",
+      "category": "B-04",
+      "observed_status": "CONTRACT_NOT_APPLICABLE",
+      "exception_type": "TokenizerError",
+      "exception_message_redacted": "text must be str",
+      "details": {
+        "note": "bytes case: API accepts str only; bounded rejection is expected"
+      },
+      "classification": "CONTRACT_NOT_APPLICABLE",
+      "is_tokenizer_defect": false
+    },
+    {
+      "adapter": "nrtf",
+      "case_id": "B08_idempotence_unicode",
+      "category": "B-08",
+      "observed_status": "FAIL",
+      "exception_type": null,
+      "exception_message_redacted": null,
+      "details": {
+        "ids_idempotent": false,
+        "n_ids_first": 4,
+        "n_ids_second": 1
+      },
+      "classification": "CONTRACT_LIMITED_LOSSY_OOV_ROUNDTRIP",
+      "is_tokenizer_defect": false,
+      "attribution_evidence": "nrtf/NRTF_B08_IDEMPOTENCE_ATTRIBUTION.json"
+    }
+  ]
+}

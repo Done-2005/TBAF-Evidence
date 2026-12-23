@@ -1,0 +1,271 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.findings.v1",
+  "review_id": "C-R2.2-IR-01",
+  "verdict": "C_R2_2_ACCEPTED_WITH_CONDITIONS",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "findings": [
+    {
+      "finding_id": "F-01",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "RESOLVED_WITH_MINOR_GAP",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "45 unique conditions present (3 package + 42 amendment). AT-01 corrected to 45. AMENDMENT_CONDITIONS_BINDING.json binds raw-byte SHA-256 to plan-lock field amendment_conditions_file_sha256; hash independently verified.",
+      "evidence": [
+        "AMENDMENT_CONDITIONS.json",
+        "AMENDMENT_CONDITIONS_BINDING.json",
+        "REMEDIATION_ACCEPTANCE_TESTS.json (AT-01)",
+        "C_R2_2_REMEDIATION_REPORT.md"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-02",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "RESOLVED_IN_C_R2_1",
+      "c_r2_2_disposition": "REMAINS_RESOLVED",
+      "summary": "AC-01e withdrawn; AC-01e-R per-metric warm gate preserved. Cold metrics excluded from winner path. No aggregate percentage is gating.",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §2.5/§7/§10",
+        "AMENDMENT_CONDITIONS.json COND-01-01",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-02"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-03",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "NOT_RESOLVED",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "Contradiction removed without fabricating df. Warm inferential winner family is exactly 4 warm encode metrics. Cold metrics (cold_import_time, cold_snapshot_load_time) are DIRECTLY_COMPARABLE_DESCRIPTIVE_ONLY/DESCRIPTIVE_ONLY_COLD: one fresh-process timed unit per block, 10 blocks, no within-cell df claim, no hierarchical model, never UNDERPOWERED, absent from every winner predicate. df_within_cell>=20 and UNDERPOWERED apply only to warm cells. Consistent across statistical/comparability/conditions/preservation rows.",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §1.1-1.3,§2.2-2.5,§10",
+        "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §1.1-1.2,§2,§7",
+        "AMENDMENT_CONDITIONS.json COND-01-02",
+        "PRESERVATION_MATRIX_REVISION.json BP-B10/BP-B16/BP-B19"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-04",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "NOT_RESOLVED",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "Ratio defined as ratio_hat=exp(median_p(d_p)), d_p=log(median_RTF,p)-log(median_NRTF,p) (RTF relative to NRTF). Throughput >1 means RTF higher throughput/faster; latency/cold-time >1 means RTF slower/higher. favorable_ratio=ratio_hat for throughput, 1/ratio_hat for latency/cold-time; favorable_ratio>1 means RTF faster. Winner rule uses favorable_ratio only. MME frozen at favorable_ratio>=1.10 (point estimate and CI lower bound). Pilot simulates paired-ratio statistic. Numerical fixtures pass including RTF-faster/NRTF-faster for throughput and latency; no inversion found.",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §4.2,§5.2-5.3,§5.6,§10",
+        "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §4.2-4.4,§7",
+        "AMENDMENT_CONDITIONS.json COND-02-01",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-04"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-05",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "RESOLVED_IN_C_R2_1",
+      "c_r2_2_disposition": "REMAINS_RESOLVED",
+      "summary": "Two disjoint schedules SCHEDULE_A (AB) and SCHEDULE_B (BA) with disjoint blocks/processes, independent seeds, preregistered washout; winner requires same-sign CI-excludes-1.0 in both; single schedule is PROVISIONAL_DIRECTIONAL only.",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §6,§10",
+        "AMENDMENT_CONDITIONS.json COND-02-04/05/06"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-06",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "RESOLVED_IN_C_R2_1",
+      "c_r2_2_disposition": "REMAINS_RESOLVED",
+      "summary": "OD-05 and OD-08 remain blocking PRE_LAUNCH_LOCK decisions with required plan-lock fields including amendment_conditions_file_sha256 and amendment_conditions_binding_sha256. Readiness split remains READY/BLOCKED/BLOCKED. BLK-06 remains open pending independent review acceptance.",
+      "evidence": [
+        "OPEN_CONDITIONS_AND_BLOCKERS.json",
+        "C_R2_2_REMEDIATION_SUMMARY.json",
+        "AMENDMENT_CONDITIONS_BINDING.json"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-07",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "NOT_RESOLVED",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "Independently reproduced: 46 dash bullets (BP-B01..BP-B46) + 6 corpus-table rows (BP-T01..BP-T06) = 52 source units. Set equality holds; 0 missing, 0 duplicate, 0 phantom, 0 multi-mapped, 0 unresolved destinations. All rows exact-quoted with matching SHA-256 and source lines. Corpus rows represented individually with 4 cells each.",
+      "evidence": [
+        "PRESERVATION_MATRIX_REVISION.json",
+        "BENCHMARK_PROTOCOL.md (recounted)",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-07",
+        "AMENDMENT_CONDITIONS.json COND-PKG-02"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-08",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "RESOLVED_IN_C_R2_1",
+      "c_r2_2_disposition": "REMAINS_RESOLVED",
+      "summary": "ENV-05R requires verified fixed-frequency plan or measured stability evidence (CV<=2%, max-min<=5% median, turbo/throttle state, raw samples). High Performance alone is explicitly not PASS.",
+      "evidence": [
+        "ENVIRONMENT_CONTROL_REVISION.md §2,§5",
+        "AMENDMENT_CONDITIONS.json COND-04-01"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-09",
+      "original_severity": "MODERATE",
+      "c_r2_1_review": "NOT_RESOLVED",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "Total deterministic N/C classification covers every case: 0 ELIGIBLE; 1 AFFECTED_CELLS_DESCRIPTIVE_ONLY; 2 consecutive INVALID_BACKGROUND_LOAD; 2 non-consecutive RERUN_REQUIRED; exactly 3 any arrangement INVALID_BACKGROUND_LOAD; >3 INVALID_BACKGROUND_LOAD. Exhaustive, mutually exclusive, deterministic; unreachable guard present. Ceiling equals pre-launch gate (mean<=5.0%, p95<=8.0%, max<=10.0%).",
+      "evidence": [
+        "ENVIRONMENT_CONTROL_REVISION.md §3.2-3.3",
+        "AMENDMENT_CONDITIONS.json COND-04-02",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-09"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-10",
+      "original_severity": "MODERATE",
+      "c_r2_1_review": "RESOLVED_WITH_MINOR_GAP",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "Sustain operationalized as >=5 consecutive scheduled 1 Hz samples above threshold from same process; nominal 1.0s; sample >0.1s from tick is missing; missing breaks run; no interpolation/carry-forward; new run needs 5 new consecutive samples. ACTIVITY_DETECTED predicate and audit schema are recomputable.",
+      "evidence": [
+        "ENVIRONMENT_CONTROL_REVISION.md §4.2-4.4",
+        "AMENDMENT_CONDITIONS.json COND-04-03",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-10"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-11",
+      "original_severity": "MODERATE",
+      "c_r2_1_review": "RESOLVED_IN_C_R2_1",
+      "c_r2_2_disposition": "REMAINS_RESOLVED",
+      "summary": "Instrumentation isolation preserved as C-R2.1 revision (no C-R2.2 change needed); secondary instrumentation separated, <=1% interleaving bound, primary path clean. Evidence remains in preserved C-R2.1 artifact.",
+      "evidence": [
+        "c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md (preserved, unchanged hash)",
+        "AMENDMENT_CONDITIONS.json COND-06-01..05",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-11"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-12",
+      "original_severity": "MODERATE",
+      "c_r2_1_review": "RESOLVED_WITH_MINOR_GAP",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "Gate chain fixed to exactly 4 entries (pre_launch, post_run, pre_analysis, post_analysis). STATISTICAL_SUMMARY hash fields named: analysis_provenance.executed_source_sha256, analysis_provenance.analysis_manifest_sha256, analysis_provenance.summary_payload_sha256 (plus interpreter/wheel hashes). Schema is documentary only; no executed gate evidence exists.",
+      "evidence": [
+        "GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json",
+        "AMENDMENT_CONDITIONS.json COND-10-01/02/06",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-12"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-13",
+      "original_severity": "MINOR",
+      "c_r2_1_review": "RESOLVED_IN_C_R2_1",
+      "c_r2_2_disposition": "REMAINS_RESOLVED",
+      "summary": "NL_LONGFORM_V2 conjunction restated: >=100 docs AND each >=10KB AND total >=10MB AND mean 50-500KB. Worked examples pass/fail as stated.",
+      "evidence": [
+        "C_R2_2_REMEDIATION_REPORT.md §9",
+        "AMENDMENT_CONDITIONS.json COND-05-03",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-13"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-14",
+      "original_severity": "MINOR",
+      "c_r2_1_review": "EDITORIAL_RESIDUAL",
+      "c_r2_2_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "summary": "Full observed sample ranges and per-cell median ranges reported separately and match COLD_WARM.json exactly (RTF full 115.0929-416.1945, per-cell median 122.3509-194.7999; NRTF full 27.8905-85.9859, per-cell median 29.6261-45.6792). Rounded containing ranges labeled correctly. Order-of-magnitude/directionally-comparable-only label present.",
+      "evidence": [
+        "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §6.1-6.3",
+        "workstream_c/aggregates/run_001/COLD_WARM.json",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-14"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-15",
+      "original_severity": "MAJOR",
+      "c_r2_1_review": "PARTIALLY_RESOLVED",
+      "c_r2_2_disposition": "PARTIALLY_RESOLVED_PENDING_AUTHORIZED_PILOT",
+      "summary": "Design rule encoded and improved: pilot simulates paired-ratio statistic (not per-tokenizer median), 2000 datasets, >=90% meeting 10% CI half-width target, 5/8 minima only, no data-dependent stopping. But pilot is not authorized/executed and PILOT_VARIANCE_AND_BUDGET.json does not exist. COND-02-02 remains PENDING_EXECUTION. AT-15 remains unpassed.",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §4",
+        "AMENDMENT_CONDITIONS.json COND-02-02",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-15",
+        "OPEN_CONDITIONS_AND_BLOCKERS.json"
+      ],
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-16",
+      "original_severity": "INFO",
+      "c_r2_1_review": "RECORDED_NO_CHANGE",
+      "c_r2_2_disposition": "RECORDED_NO_CHANGE",
+      "summary": "C-R1 CV discrepancy (5.2%/2.3% vs 3.761%) recorded; frozen evidence unchanged; controlling file named.",
+      "evidence": [
+        "C_R2_2_REMEDIATION_REPORT.md §5.2",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-16"
+      ],
+      "new_blocking_defect": false
+    }
+  ],
+  "new_observations": [
+    {
+      "id": "OBS-01",
+      "severity": "MINOR",
+      "blocking": false,
+      "title": "Pilot block-count floor is weaker than run floor for large cells",
+      "detail": "Statistical design §4.1 requires \"at least 5 blocks per warm cell class (micro/meso, large)\" for the pilot, while the real large-cell minimum is 8 blocks (§2.2) and df floor applies. Not a contradiction (pilot estimates variance; run enforces minimums) but pilot should ideally include enough large-class blocks to represent large-cell regime. Not a protocol-acceptance blocker; plan lock/pilot design can confirm.",
+      "affected": [
+        "STATISTICAL_DESIGN_REVISION.md §4.1",
+        "COND-02-02"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "severity": "MINOR",
+      "blocking": false,
+      "title": "CHANGED_FILE_REGISTER.json does not list itself; manifest does",
+      "detail": "Register lists 17 artifacts but omits itself (18th file present). C_R2_2_MANIFEST.sha256 includes CHANGED_FILE_REGISTER.json and is self-excluding only for itself. Small packaging inconsistency; integrity unaffected because manifest covers the file.",
+      "affected": [
+        "CHANGED_FILE_REGISTER.json",
+        "C_R2_2_MANIFEST.sha256"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "severity": "INFO",
+      "blocking": false,
+      "title": "Historical manifest coverage anomalies remain (recorded)",
+      "detail": "Prior known coverage anomalies remain unchanged (C-R2 subtree 38 files uncovered by its manifest; Workstream B 1 file uncovered). Historical manifest hashes match. Not a C-R2.2 defect.",
+      "affected": [
+        "SOURCE_ARTIFACT_INVENTORY.json note"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "severity": "MINOR",
+      "blocking": false,
+      "title": "Preservation-matrix destinations contain section symbol encoding that may render inconsistently",
+      "detail": "Some BP-B destination strings contain U+00A7 section sign in UTF-8; valid UTF-8 but rendered as replacement character in one console view. Not a semantic mapping defect.",
+      "affected": [
+        "PRESERVATION_MATRIX_REVISION.json BP-B10/BP-B16/BP-B19 etc."
+      ]
+    }
+  ],
+  "summary": {
+    "total_findings_reviewed": 16,
+    "resolved_or_remains_resolved": 14,
+    "partially_resolved_pending_execution": 1,
+    "recorded_no_change": 1,
+    "new_blocking_defects": 0,
+    "new_minor_observations": 3,
+    "new_info_observations": 1
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.holm_removal_and_metric_scope.v1",
+  "decision": "DEC-C-R3.7-AMB001-HOLM",
+  "status": "APPROVED_BY_PROTOCOL_OWNER",
+  "option": "HOLM-C",
+  "correction": "HOLM_REMOVAL_CLEANUP",
+  "removed": [
+    "raw_p_values",
+    "holm_adjusted_p_values",
+    "holm_adjustment_sequence",
+    "holm_based_winner_decision",
+    "alpha_0_05_active_decision_threshold",
+    "p_value_gate_fields_as_active_controls"
+  ],
+  "retained_transparency_scope_only": [
+    "encode_chars_per_s",
+    "encode_bytes_per_s",
+    "encode_docs_per_s",
+    "encode_latency_ms_per_input"
+  ],
+  "governing_rules_only": [
+    "A5",
+    "A6.2",
+    "A7",
+    "CV_A",
+    "A10_existing_non_pvalue_rules",
+    "validity/gate rules"
+  ],
+  "explicit_non_outputs": [
+    "p_value",
+    "adjusted_p_value",
+    "significance_label",
+    "holm_decision",
+    "alpha_gate_result"
+  ],
+  "winner_criterion_change": "NONE_ADDED",
+  "tokenizer_native_cold": "EXCLUDED_PER_FROZEN_PROTOCOL",
+  "cond_07_04": {
+    "original_status": "ACTIVE_HISTORICAL",
+    "amended_status": "AMENDED_BY_C_R3_7_AMEND_01_HOLM_C_TRANSPARENCY_SCOPE_RETAINED",
+    "original_text_preserved_in": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json"
+  }
+}

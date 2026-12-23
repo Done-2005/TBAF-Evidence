@@ -1,0 +1,26 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_OPTIMIZATION_INDEPENDENT_REVIEW_001",
+  "date": "2026-12-10",
+  "verdict": "INDEPENDENT_REVIEW_ACCEPTED_WITH_CONDITIONS",
+  "package_manifest_sha256": "66fad07b05358eb7da2b268a8a8fe8a0fe5f70915f442fcae1be54b12476d267",
+  "confirmed_defects": [],
+  "conditions": [
+    "F-001 Real persistent PowerShell JSONL/session backend must be implemented (not stub) before live use.",
+    "F-002 Real persistent disk/process/GPU backend wiring required; interface-only contract does not remove smoke overhead risk.",
+    "F-003 Slow optional collectors must be non-blocking/bounded for 1s path; current synchronous collect() can block.",
+    "F-004 Add bounded restart limits/backoff and enforced read/stop timeouts.",
+    "F-005 Complete overhead accounting and obtain authorized live smoke/calibration evidence for CAL-005/CAL-007."
+  ],
+  "suitable_for_separately_authorized_bounded_live_backend_wiring_and_smoke_test_consideration": "YES_WITH_CONDITIONS",
+  "not_authorized": [
+    "live calibration",
+    "live quiet-window capture",
+    "periodic real monitoring",
+    "benchmark/pilot",
+    "RUN_002",
+    "training/inference",
+    "OD-05 value setting",
+    "Workstream D/E start",
+    "authorization changes"
+  ]
+}

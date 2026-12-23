@@ -1,0 +1,43 @@
+{
+  "case_id": "B07_contract_doc_2",
+  "category": "B-07",
+  "op": "roundtrip",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "e8f535a4a58ee808a6f0a77af1b65e07fbda693b53b502721689fac84dbfff3a",
+  "input_len_bytes": 53,
+  "input_len_chars": 53,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 12,
+  "output_sha256": "f74de11dddfd02a93e4b8cab06f49abec6a761d9ea0168d961475a8512c69c52",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.158,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": true,
+      "coverage_complete": true,
+      "oov_terms_preview": [],
+      "oov_term_count": 0,
+      "expected_decode_preview": "the cat finds the book because the robot holds a map.",
+      "decoded_preview": "the cat finds the book because the robot holds a map."
+    },
+    "oov": {
+      "oov_term_count": 0,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.010353,
+  "peak_rss_bytes": 26042368,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

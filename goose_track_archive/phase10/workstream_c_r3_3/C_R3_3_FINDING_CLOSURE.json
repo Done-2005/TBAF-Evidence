@@ -1,0 +1,76 @@
+{
+  "schema": "phase10.c_r3_3.finding_closure.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "source_review": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/FINDINGS.json",
+  "items": [
+    {
+      "finding_id": "C-R3.2-IR-F-001",
+      "status": "REMEDIATED_IN_C_R3_3_PACKAGE",
+      "notes": "C-R3.2 historical files remain unchanged. C-R3.3 plan lock binds actual C-R3.3 artifacts by raw SHA-256 and was verified before manifest generation; manifest generated last and verified.",
+      "evidence": [
+        "C_R3_3_PLAN_LOCK.json",
+        "C_R3_3_MANIFEST.sha256",
+        "C_R3_3_REMEDIATION_REPORT.md"
+      ]
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-002",
+      "status": "REMEDIATED_IN_CODE_WITH_PROTOCOL_AMBIGUITY_BLOCKED",
+      "notes": "Sign-test/Holm p-value winner gate removed; no unapproved replacement. COND-07-04 adjusted-p source remains ambiguous (AMB-001) and execution-blocking.",
+      "evidence": [
+        "C_R3_3_PROTOCOL_REQUIREMENT_MAP.json",
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/run002_stats.py",
+        "run_002_impl/run002_config.py",
+        "run_002_impl/tests/test_c_r3_3.py"
+      ]
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-003",
+      "status": "REMEDIATED_IN_CODE_WITH_PROTOCOL_CONFIRMATION_BLOCKED",
+      "notes": "CV now computed from block-level medians per tokenizer side; inputs/method recorded. A7 formula/aggregation detail ambiguity recorded as AMB-002.",
+      "evidence": [
+        "C_R3_3_PROTOCOL_REQUIREMENT_MAP.json",
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/tests/test_c_r3_3.py"
+      ]
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-004",
+      "status": "REMEDIATED_IN_CODE_SCOPE_LIMITED",
+      "notes": "Invalid warm-cell inputs and missing/malformed drift fallback hard-fail. Secondary-context exclusion remains explicit non-winner behavior.",
+      "evidence": [
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/tests/test_c_r3_3.py"
+      ]
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-005",
+      "status": "PARTIALLY_REMEDIATED",
+      "notes": "Semantic tests added for F-002/F-003/F-004/F-007; synthetic-only and not a full protocol/runtime matrix.",
+      "evidence": [
+        "run_002_impl/tests/test_c_r3_3.py",
+        "C_R3_3_STATIC_VALIDATION_REPORT.json"
+      ]
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-006",
+      "status": "REMEDIATED_IN_C_R3_3_PACKAGE_PROCESS",
+      "notes": "Deterministic order used: finalize docs/code/tests -> plan lock -> verify bindings -> manifest last (self-excluding) -> verify manifest. Plan lock does not self-hash.",
+      "evidence": [
+        "C_R3_3_REMEDIATION_REPORT.md",
+        "C_R3_3_PLAN_LOCK.json",
+        "C_R3_3_MANIFEST.sha256"
+      ]
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-007",
+      "status": "PRESERVED_TIGHTENED",
+      "notes": "--execute refused; --input requires --dry-run-validate; no real execution path.",
+      "evidence": [
+        "run_002_impl/run002_runner.py",
+        "run_002_impl/tests/test_c_r3_3.py"
+      ]
+    }
+  ]
+}

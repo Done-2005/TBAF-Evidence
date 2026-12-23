@@ -1,0 +1,38 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.amb_002_cv_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "ambiguity_id": "AMB-002",
+  "status": "UNRESOLVED_PROTOCOL_AMBIGUITY_PARTIALLY_ISOLATED",
+  "sources_inspected": [
+    "STATISTICAL_DESIGN_REVISION.md A7/AC-07a-R (sha df1e3ec1eb4305d05916b527bd6b33f5e76c9680fef36e33df340cc06831f91cc)"
+  ],
+  "a7_frozen_text": "CI95_halfwidth(block-level median) / block-level median <= 0.10 AND block-level CV <= 0.10. Each key directly comparable warm cell-metric is PASS only if its own block-level 95% CI half-width <= 10% of its block-level median AND its block-level CV <= 10%.",
+  "implementation_inspection": {
+    "observation_unit": "per-block median (rtf_medians/nrtf_medians) per tokenizer side, across both schedules (run002_analysis.py)",
+    "std_formula": "sample standard deviation ddof=1 (run002_stats.cv_pct: var=sum((v-m)^2)/(n-1))",
+    "denominator": "mean of block-level medians",
+    "zero_mean_behavior": "raises StatsError when mean==0 (fail-closed)",
+    "per_tokenizer_side": true,
+    "cross_schedule_aggregation": "pooled per side across SCHEDULE_A and SCHEDULE_B",
+    "max_side_selection": true,
+    "per_metric_pass_uses_cv_pct": true,
+    "method_recorded": "block_level_median_cv_per_tokenizer_side_max;inputs=per_block_medians_per_side_across_schedules;ddof=1;AMB_002_UNRESOLVED"
+  },
+  "explicitly_frozen": [
+    "CV is block-level (not per-pair favorable ratios) - YES",
+    "threshold <=10% - YES",
+    "applies per warm cell-metric - YES"
+  ],
+  "not_explicitly_frozen": [
+    "sample vs population std (ddof) - NOT FROZEN",
+    "aggregation across schedules/sides (max side vs pooled vs per-side pass) - NOT FROZEN",
+    "handling of zero/near-zero mean - NOT FROZEN (helper fail-closed by raising)",
+    "whether block-level medians are per tokenizer side separately or combined - NOT FROZEN"
+  ],
+  "c_r3_4_treatment": "Uses sample ddof=1, per-side medians pooled across schedules, max(side CV) for gate; records inputs/method and AMB_002_UNRESOLVED. Transparent but makes un-frozen choices.",
+  "faithful": "PARTIALLY. Correctly fixes per-pair-ratio CV defect. Remaining choices are plausible/conservative but not protocol-frozen.",
+  "required_formal_clarification": [
+    "A7 should specify CV formula (sample/population), denominator, zero-mean handling, and whether CV is evaluated per tokenizer-side and/or combined, and how schedules aggregate."
+  ],
+  "impact": "Blocks strict protocol-conformance closure for CV gate; does not reintroduce F-003 per-pair-ratio defect."
+}

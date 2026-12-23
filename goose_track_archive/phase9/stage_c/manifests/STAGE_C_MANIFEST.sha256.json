@@ -1,0 +1,283 @@
+{
+  "generated": "2026-12-03T20:53:05.810353+05:30",
+  "excluded": [
+    "manifests/STAGE_C_MANIFEST.sha256.json (self)"
+  ],
+  "files": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/checkpoints/model_ckpt.json",
+      "bytes": 77811,
+      "sha256": "1595fb2e53e1d8e5b55f99d2752589b237ac818dff329eb121bb63e02d71d335"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/datasets/dataset.json",
+      "bytes": 32550,
+      "sha256": "74f139931b2eb6a2d32839ee6fe409aae2830b3b84366d94f4e011c26b0f2667"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/datasets/dataset.sha256",
+      "bytes": 64,
+      "sha256": "7330b734934070ea1b1b8658ae38fdfebefbeb7b34c26691d9d11fba9c5920fd"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/inference/inference_result.json",
+      "bytes": 72,
+      "sha256": "683c3b6664fe78c7506c8a528e0fdbe31fa3b4e3017ac2a1f83ce1a02f790b69"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/attn_smoke/attn_smoke.goose",
+      "bytes": 24146,
+      "sha256": "c84de57b0c7fbf2a0d80d162dde5a651e78131c3d40b076d3bb4ead0b86509ea"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/attn_smoke/attn_smoke.out.json",
+      "bytes": 659,
+      "sha256": "bc36803532724196d0e41561bc838cb422ef22a0330c3f619395a3f84b6d8d02"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/causality/causality.goose",
+      "bytes": 43711,
+      "sha256": "5ff975d58427c9ebfdd91cbedc78c4c3a2915feb1f8ab856cc3bcb20c1da876f"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/causality/causality.out.json",
+      "bytes": 1187,
+      "sha256": "8d5f5accf301266bafb45c10a1aa0cb2cdf8c8b1fe21b245334d898916de4c6e"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/defects.json",
+      "bytes": 1825,
+      "sha256": "efe40cfbc2e3a0dd6c9fa9526dad4f6e81ee1d1e109feb849b5dde52967ba0e0"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/grad_check/grad_check.goose",
+      "bytes": 45936,
+      "sha256": "916b8b26d503bdf63916c10d95c5bef712dddb2e8ef12c561bd0602637b2d397"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/grad_check/grad_check.out.json",
+      "bytes": 1977,
+      "sha256": "a1858aba40d9ad8e324c6fa110fd775588528ae6f495a7d5f59eaa91513c287a"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/infer_reload/infer.goose",
+      "bytes": 188391,
+      "sha256": "5324d6500a0dc8cc6de2d28967a684e64d12bf7e64c8a3b31aad982ea6adb971"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/infer_reload/infer.out.json",
+      "bytes": 47,
+      "sha256": "77b6a58ffed1d23835fa14bf186e3fa410788f117af3bb804e17d364373c0af4"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/infer_reload/infer.stderr.txt",
+      "bytes": 1545,
+      "sha256": "83a640130624b78d2ed4acb049d61541741f5f5d30b5db11e95bf398084dae34"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/infer_reload/infer.stdout.txt",
+      "bytes": 962,
+      "sha256": "0b4806aa69806fd3df0c6999684e0da6dacb1005046c7ddb2f659ead7bf2fc34"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/probes/probe_io.goose",
+      "bytes": 223,
+      "sha256": "e40344aae19e2c36e8e395ea68a0cf3d694d488624a539598be090f4780d8cf0"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/probes/probe_io2.goose",
+      "bytes": 70,
+      "sha256": "de205ad197f3fa0dfd5ec748cde886d7d6f59176ec0324a6db8e0791dbb0e129"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/tf_smoke/tf_smoke.goose",
+      "bytes": 39848,
+      "sha256": "0158be6c6f07c219df8e77b3cc0206f29a633e1154da066b3d7e7d0ecf2d1187"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/tf_smoke/tf_smoke.out.json",
+      "bytes": 348,
+      "sha256": "b012ca525084e28e38dc35187be1ccf959fc73c17db752d9fa032372d773240f"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/tf_smoke2/tf_smoke.goose",
+      "bytes": 42495,
+      "sha256": "f84a0e6a7e811021e378d6513e635d58cdb9984a16b8ed2913d9a4613143bf3d"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/tf_smoke2/tf_smoke.out.json",
+      "bytes": 1130,
+      "sha256": "ddbd348f41e884d6d9dfee30f220662abac83022beb42a48bc68cd92a0ba048e"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/train/metrics.json",
+      "bytes": 1509,
+      "sha256": "45bc6015242acd4c40fc50899bb2f38143612728e0dc023d636e033a24c5f39b"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/train/train.goose",
+      "bytes": 80569,
+      "sha256": "0bb3b4ce7a7851d6ea34ed3cd2abbe2ad5c80a71b2e974b3da229b517f53146c"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/train/train.out.json",
+      "bytes": 104411,
+      "sha256": "bff55f9c75f550ab6e2cad904b833e15b72e1a43bf343c8ff8102984780db6df"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/train/train.stderr.txt",
+      "bytes": 1649,
+      "sha256": "b4ace05901ba8c47e6cc0958f757b8547a67fcaa292e7f0051523484167ff1f9"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/logs/train/train.stdout.txt",
+      "bytes": 99020,
+      "sha256": "02babd729f3823be3ae690f713a5bbaca696079576a0bf9bae957356ab384909"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/machine/environment.json",
+      "bytes": 287,
+      "sha256": "e30993c0572a324136e4fca350a1fb0d1375b32ec58fb55383f72946a35c28fa"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/machine/protected_hashes_post.json",
+      "bytes": 243,
+      "sha256": "97cf2a883784df22b082ca304bee9481b74e0d16cee5628bf69daec6679d90c5"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/machine/protected_hashes_pre.json",
+      "bytes": 243,
+      "sha256": "c5e27018a418ab1af4b5a06c217eb25ec32bdd35a5e94fcdbec1aee656d4a575"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_ARCHITECTURE_REPORT.md",
+      "bytes": 963,
+      "sha256": "4334042390ff482299c7ed04a9bb84fe6d653dc8f9d4f635b8dd63f78a57261c"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_ATTENTION_AND_CAUSALITY_REPORT.md",
+      "bytes": 488,
+      "sha256": "4dff58147a8b53909dc2ae778d827211f4cae33101a64e589b5d0041873f0459"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_CHECKPOINT_REPORT.md",
+      "bytes": 791,
+      "sha256": "4cdc52da0c04db5beb9ee806ecb42e7332130b4feb81f9348a5ad89d778f5be1"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_COMPLETION_REPORT.md",
+      "bytes": 66,
+      "sha256": "f069c647b8fd537fa7c41e3de6f0a564b09ec3a611aa60a357db0240b307c634"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_DATASET_REPORT.md",
+      "bytes": 484,
+      "sha256": "0801bfbc22bdfdc66e9667d2cbb8ad4ac642af61c5b92bc4ef86aa5261194e47"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_DEFECT_REGISTER.md",
+      "bytes": 1500,
+      "sha256": "6244618943583ab31abfd37141a7ba6a417afdaa9d704c5f622ff20f9b48bcb2"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_GRADIENT_VERIFICATION_REPORT.md",
+      "bytes": 1114,
+      "sha256": "1a249e5449ae4f59c03a9866ea8c06c254d247263d1d83a450dab6ea76c53cb4"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_INFERENCE_REPORT.md",
+      "bytes": 499,
+      "sha256": "30d19152d15853b3be1ff21cd931f2e7c38e1131c8bce7baca14c459b1ad68a5"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_PERFORMANCE_REPORT.md",
+      "bytes": 489,
+      "sha256": "fc64d5481d36d7a11262ec1fd6fb2b38eaa3792bdfcdb9376a74ddf891fd8e3c"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_TENSOR_INTEGRATION_REPORT.md",
+      "bytes": 622,
+      "sha256": "c77dd53200b070de092b088e0e02329c64d3b0db6d6e3de608385299b075ba41"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_TRAINING_REPORT.md",
+      "bytes": 2082,
+      "sha256": "4180c5057fde65f38f95cec925ec2d00a454678f9c616d9e11f11412b2b7f645"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/attention.goose",
+      "bytes": 7277,
+      "sha256": "0837805047830a4ad2a40332f84d8e07a3d90c55270f202f2c80837a458842ae"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/embedding.goose",
+      "bytes": 1654,
+      "sha256": "119a1691b50b46c6015cdf8ec9d317cdb72b653f0b9d385d1d0a4b651ce3151d"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/linear.goose",
+      "bytes": 2070,
+      "sha256": "843119515febd0f4e802e7ff92ede71e63dbfe07e2baf6a11fcf80dc5de2fd61"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/model_helpers.goose",
+      "bytes": 553,
+      "sha256": "c855c2cdf34d68862d38e343bb8ba0af058205927daac5ea141c7a65fdb452b3"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/optim_flat.goose",
+      "bytes": 884,
+      "sha256": "968274e479ca601b0a695264b691a2a27cc4abd9728b08d7835d3ae5b0bb9fb0"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/transformer.goose",
+      "bytes": 3817,
+      "sha256": "04db88b3590aa8462c5b88aecec5f4de8936e7e3722beae0fa2734fb233ff373"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/transformer_backward.goose",
+      "bytes": 8653,
+      "sha256": "c75cff3f02bcbdd968152c55e0e4e7421741af3cf5bc7c1fff88c2e4711f7560"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/model/transformer_forward.goose",
+      "bytes": 5701,
+      "sha256": "d54810a681a9704f2eb007c8be78df08568621aca0704bace775f20aad3fa7cf"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/nn/activations.goose",
+      "bytes": 1843,
+      "sha256": "96f5c13cc0cf6b70883f41109c97ccd96f532b98d07b094c8b9aa81154fee84f"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/nn/layernorm.goose",
+      "bytes": 2022,
+      "sha256": "67b21115436cf35665d0e739ab9c515195850a5db13649939f87b44ee2796d15"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/nn/loss.goose",
+      "bytes": 1779,
+      "sha256": "e0ccc15be411e17459db92e1ff343e2f29e6596f31a0d9b1e5f67ab1790d79b2"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/ops/backward.goose",
+      "bytes": 1675,
+      "sha256": "789dddfe2ee9aa4d38d147174e03a3335f49b65aad6a6010a6e3850ce014f817"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/ops/ops.goose",
+      "bytes": 2759,
+      "sha256": "5be5edd0158b590c0df237e78d0cb09f7c1c39cf031c41a2102c971f1f5c5b98"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/optim/sgd.goose",
+      "bytes": 1160,
+      "sha256": "24b4082528336a34bfe9c9d352a423a054b8357e56bb83a4f49cad72654ab0b9"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/source_snapshots/src/tensor/tensor.goose",
+      "bytes": 4250,
+      "sha256": "3a04248ba40d0fa61a8d75df65a22f6e6f1b03ecb96ec7d41b2fef92d29f160a"
+    }
+  ]
+}

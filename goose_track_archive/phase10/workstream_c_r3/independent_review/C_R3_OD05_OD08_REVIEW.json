@@ -1,0 +1,47 @@
+{
+  "schema": "phase10.c_r3.independent_review.od05_od08_review.v1",
+  "review_id": "C-R3-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "od05": {
+    "status_in_package": "RESOLVED_BY_C_R3_POLICY_DECISION_PENDING_INDEPENDENT_REVIEW",
+    "checks": {
+      "micro_meso_primary_steady_state": true,
+      "large_primary_fresh_process": true,
+      "drift_override_present": true,
+      "alternate_secondary_context_only": true,
+      "no_pooling": true,
+      "winner_criteria_unchanged_c_r2_2": true,
+      "config_fields_present": true,
+      "probe_interval_numeric_frozen": false,
+      "r_max_numeric_frozen": false,
+      "wall_time_cap_numeric_frozen": false,
+      "placeholder_labels_consistent": false
+    },
+    "acceptable_as_policy": true,
+    "acceptable_as_final_numeric_lock": false,
+    "issues": [
+      "probe_interval_n/r_max/wall_time_cap_s are placeholders, not numerically frozen",
+      "placeholder label inconsistency between OD05 doc/config fields and warm_variant_lock/timing_and_budget",
+      "OD05/OD08 artifact hashes not bound inside C_R3_PLAN_LOCK.json"
+    ]
+  },
+  "od08": {
+    "status_in_package": "RESOLVED_BY_C_R3_POLICY_DECISION_PENDING_INDEPENDENT_REVIEW",
+    "checks": {
+      "windows_only_supported": true,
+      "linux_not_supported": true,
+      "macos_not_supported": true,
+      "cross_platform_prohibited": true,
+      "windows_gate_mandatory": true,
+      "missing_linux_macos_external_validity_only": true,
+      "required_platform_unavailable_blocked": true,
+      "reporting_fields_explicit": true
+    },
+    "acceptable": true,
+    "issues": [
+      "No numeric/host-instance identity is frozen yet (expected at prelaunch), but policy is sufficiently explicit for documentary lock."
+    ]
+  },
+  "winner_criteria_unchanged": true,
+  "post_result_variant_selection_risk": "Low for policy; residual risk remains until numeric probe_interval_n/r_max/wall_time_cap_s and final prelaunch fields are frozen in versioned lock."
+}

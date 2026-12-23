@@ -1,0 +1,404 @@
+{
+  "schema": "phase10.c_r3.independent_review.condition_verification.v1",
+  "review_id": "C-R3-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "source_conditions_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+  "source_conditions_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+  "total_conditions": 45,
+  "all_present": true,
+  "all_ids_preserved": true,
+  "field_preservation_mismatches": [],
+  "counts": {
+    "PENDING_LOCK_RESOLUTION_in_c_r2_2": 8,
+    "PENDING_EXECUTION_in_c_r2_2": 8,
+    "SATISFIED_IN_REVISION_PENDING_REVIEW_in_c_r2_2": 29,
+    "closed_by_plan_lock_structure_or_policy_pending_review": 8,
+    "remains_pending_execution": 8
+  },
+  "pending_lock_resolution_ids": [
+    "COND-01-03",
+    "COND-02-03",
+    "COND-03-03",
+    "COND-06-04",
+    "COND-07-04",
+    "COND-07-06",
+    "COND-10-03",
+    "COND-10-05"
+  ],
+  "pending_execution_ids": [
+    "COND-02-02",
+    "COND-02-06",
+    "COND-04-05",
+    "COND-05-04",
+    "COND-05-05",
+    "COND-05-06",
+    "COND-10-02",
+    "COND-10-06"
+  ],
+  "cond_02_02_preserved_pending_execution": true,
+  "at_15_unpassed_confirmed": true,
+  "pilot_artifact_created": false,
+  "rows": [
+    {
+      "condition_id": "COND-PKG-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-PKG-02",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-PKG-03",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-01-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-01-02",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-01-03",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-02-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-02-02",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-02-03",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_STRUCTURE_PENDING_PILOT_AND_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-02-04",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-02-05",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-02-06",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-03-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-03-02",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-03-03",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-03-04",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-03-05",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-04-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-04-02",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-04-03",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-04-04",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-04-05",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-05-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-05-02",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-05-03",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-05-04",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-05-05",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-05-06",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-06-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-06-02",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-06-03",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-06-04",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-06-05",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-07-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-07-02",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-07-03",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-07-04",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-07-05",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-07-06",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-10-01",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-10-02",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-10-03",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_POLICY_PENDING_EXECUTION_ARTIFACTS",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-10-04",
+      "original_status_after_c_r2_2": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "c_r3_disposition": "PRESERVED_SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-10-05",
+      "original_status_after_c_r2_2": "PENDING_LOCK_RESOLUTION",
+      "c_r3_disposition": "CLOSED_BY_PLAN_LOCK_POLICY_PENDING_EXECUTION_ARTIFACTS",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    },
+    {
+      "condition_id": "COND-10-06",
+      "original_status_after_c_r2_2": "PENDING_EXECUTION",
+      "c_r3_disposition": "REMAINS_PENDING_EXECUTION",
+      "satisfied": false,
+      "present_in_closure": true,
+      "fields_preserved": true
+    }
+  ],
+  "assessment": "All 45 condition IDs present with preserved fields. The 8 PENDING_LOCK_RESOLUTION conditions are represented as plan-lock structure/policy dispositions pending review/final prelaunch values; all have satisfied=false and NOT_SATISFIED_BY_AUTHOR_ASSERTION. The 8 PENDING_EXECUTION conditions remain REMAINS_PENDING_EXECUTION, including COND-02-02. AT-15 remains unpassed and no PILOT_VARIANCE_AND_BUDGET.json exists. The 29 SATISFIED_IN_REVISION_PENDING_REVIEW conditions are preserved and not promoted to execution-satisfied."
+}

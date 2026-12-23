@@ -1,0 +1,13 @@
+{
+  "name": "10_file_io",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose"
+  ],
+  "rc": 1,
+  "expect_rc": 0,
+  "seconds": 0.08015203475952148,
+  "stdout": "",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose:3: error: unknown function: write_file\n    let ok = write_file(path, \"abc123\");\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn main() instantiated from C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose:1"
+}

@@ -1,0 +1,73 @@
+{
+  "generated": "2026-12-04T08:32:47.341538+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Not previously persisted; recovered from supplied findings and read-only checks.",
+  "checks": [
+    {
+      "name": "historical_manifests_unchanged",
+      "class": "Independently recalculated evidence",
+      "result": {
+        "reports/UPDATED_EVIDENCE_MANIFEST.sha256": "bc0a83e882ce77d20373f6ed6a9f97d1e6d7d794f3932562387a88b6e4454641",
+        "manifests/stage_d_completion_manifest.sha256": "bc0a83e882ce77d20373f6ed6a9f97d1e6d7d794f3932562387a88b6e4454641",
+        "expected": "bc0a83e882ce77d20373f6ed6a9f97d1e6d7d794f3932562387a88b6e4454641",
+        "ok": true
+      }
+    },
+    {
+      "name": "c3_corrected_manifest_verify",
+      "class": "Independently recalculated evidence",
+      "result": {
+        "manifest": "cycle3/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE3_V1.sha256",
+        "entries": 107,
+        "ordering_ok": true,
+        "duplicate_ok": true,
+        "path_style_ok": true,
+        "hash_format_ok": true,
+        "self_excluded": true,
+        "missing": [],
+        "mismatches": [],
+        "lf_only": true
+      }
+    },
+    {
+      "name": "c3_manifest_verify",
+      "class": "Independently recalculated evidence",
+      "result": {
+        "manifest": "cycle3/manifests/CYCLE3_EVIDENCE_MANIFEST.sha256",
+        "entries": 21,
+        "ordering_ok": true,
+        "duplicate_ok": true,
+        "path_style_ok": true,
+        "hash_format_ok": true,
+        "self_excluded": true,
+        "missing": [],
+        "mismatches": [],
+        "lf_only": true
+      }
+    },
+    {
+      "name": "campaign_design_manifest_verify",
+      "class": "Independently recalculated evidence",
+      "result": {
+        "manifest": "cycle3/campaign_design/CAMPAIGN_DESIGN_MANIFEST.sha256",
+        "entries": 10,
+        "ordering_ok": true,
+        "duplicate_ok": true,
+        "path_style_ok": true,
+        "hash_format_ok": true,
+        "self_excluded": true,
+        "missing": [],
+        "mismatches": [],
+        "lf_only": true
+      }
+    },
+    {
+      "name": "c3_manifest_coverage_defect",
+      "class": "Findings carried forward / Independently recalculated evidence",
+      "result": {
+        "finding": "IR-C3-001",
+        "detail": "C3 corrected manifest internally consistent but stale vs later tree; C4 remediation generated V1 snapshot with 130 entries covering documented scope."
+      }
+    }
+  ]
+}

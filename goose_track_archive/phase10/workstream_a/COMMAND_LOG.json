@@ -1,0 +1,71 @@
+{
+  "generated": "2026-12-04T21:42:05.814330+05:30",
+  "commands": [
+    {
+      "id": "A-001",
+      "command": "Get-ChildItem planning/locks/review dirs",
+      "purpose": "Read controlling specs/locks/review presence",
+      "result": "ok"
+    },
+    {
+      "id": "A-002",
+      "command": "python -X utf8 verify PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+      "purpose": "Verify pre-execution lock manifest before use",
+      "result": "6 entries all_ok=true"
+    },
+    {
+      "id": "A-003",
+      "command": "PowerShell: check artifact paths exist (5 artifacts)",
+      "purpose": "Inventory existence of RTF/NRTF/AWW/control artifacts",
+      "result": "all exist"
+    },
+    {
+      "id": "A-004",
+      "command": "python: sha256 raw bytes + metadata extraction (zip/tar) for artifacts",
+      "purpose": "A1 artifact identity/hash/metadata capture (no install)",
+      "result": "all hashes match protected baseline; metadata extracted"
+    },
+    {
+      "id": "A-005",
+      "command": "python venv create venv_rtf_022rc1 and venv_nrtf_cleanroom in %TEMP%\\opencode\\phase10_a",
+      "purpose": "A2 clean isolated envs",
+      "result": "ok"
+    },
+    {
+      "id": "A-006",
+      "command": "venv_rtf_022rc1\\Scripts\\python.exe -m pip install --disable-pip-version-check --no-input <local rtf wheel>",
+      "purpose": "Install RTF wheel into isolated venv (local file only)",
+      "result": "exit 0; installed relational-token-framework-0.2.2rc1"
+    },
+    {
+      "id": "A-007",
+      "command": "venv_nrtf_cleanroom\\Scripts\\python.exe -m pip install --disable-pip-version-check --no-input <local nrtf wheel>",
+      "purpose": "Install NRTF wheel into isolated venv (local file only)",
+      "result": "exit 0; installed nrtf-aww-cleanroom-prototype-0.1.0"
+    },
+    {
+      "id": "A-008",
+      "command": "pip freeze/show -f for both venvs",
+      "purpose": "Capture installed distributions and files",
+      "result": "ok"
+    },
+    {
+      "id": "A-009",
+      "command": "RTF import/provenance/smoke probe (python script in temp, cwd=temp)",
+      "purpose": "A2/A3 verify module path, dist metadata, direct_url, sys.path, cwd; minimal smoke",
+      "result": "import resolves to venv site-packages; canonical encode_text/encode on unfitted tokenizer raised ValueError (not fitted) - usage/smoke limitation recorded; no debug/fix attempted"
+    },
+    {
+      "id": "A-010",
+      "command": "NRTF import/provenance/smoke probe",
+      "purpose": "A2/A3 verify module path, dist metadata, direct_url, sys.path, cwd; minimal smoke",
+      "result": "import resolves to venv site-packages; AwwCleanroomTokenizer fit/encode/decode smoke ok; deterministic same-process true"
+    },
+    {
+      "id": "A-011",
+      "command": "RTF additional identity probe (CanonicalTokenizer/RTFTokenizer methods)",
+      "purpose": "A4 interface identity",
+      "result": "CanonicalTokenizer has encode/encode_text/decode; RTFTokenizer has encode_text but no encode; canonical fit signature mismatch observed on minimal probe (recorded)"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.findings.v1",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8",
+  "findings": [
+    {
+      "id": "F-C38-IR-001",
+      "severity": "MAJOR",
+      "blocks_acceptance": true,
+      "title": "A7 CI half-width is evaluated on pooled cross-schedule bootstrap, not independently per schedule A and B",
+      "location": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/run002_analysis.py (pooled bootstrap/ci_halfwidth used for per_metric_pass)",
+      "evidence": "Code builds pooled pairs across SCHEDULE_A and SCHEDULE_B, computes one bootstrap CI/ci_halfwidth_pct from pooled data, and sets per_metric_pass=(ci_halfwidth_pct <= 10.0 and cv_ok). Per-schedule CI-excludes-1 and MME are checked independently, but no per-schedule halfwidth CI/pass exists. Amendment/spec/plan lock require A7 halfwidth PASS independently per schedule A and B; both must pass.",
+      "technical_explanation": "Pooled CI can be narrower than a single-schedule CI; pooled-halfwidth pass can admit a schedule whose own halfwidth exceeds 10%.",
+      "reproducibility": "Static inspection; construct Schedule B with wider spread so pooled halfwidth <=10% but schedule-B-only halfwidth >10%.",
+      "impact": "A7 precision gate may pass contrary to approved amendment/spec/plan lock.",
+      "required_remediation": "Compute paired-bootstrap CI/halfwidth per schedule A and B using approved estimand/params; require both <=10% and fail closed. Keep pooled halfwidth descriptive only if retained. Add synthetic regression test."
+    },
+    {
+      "id": "F-C38-IR-002",
+      "severity": "MODERATE",
+      "blocks_acceptance": true,
+      "title": "Residual holm_alpha/holm_family metadata remains required/emitted despite HOLM-C alpha-removal rule",
+      "location": "run002_config.py validates holm_alpha==0.05 and holm_family; run002_analysis.py emits holm_alpha/holm_family per comparison.",
+      "evidence": "HOLM-C/C-R3.7-AMEND-01 states remove Holm procedure and do not leave alpha 0.05 as an active decision threshold. Logic does not use alpha/p-values for decisions (p_value_gate_used False, alpha_decision_threshold_used False), but config still requires holm_alpha==0.05 and analysis emits holm_alpha/holm_family fields.",
+      "technical_explanation": "No current decision-path use observed, but required/emitted alpha/family fields are ambiguous residual control-surface and conflict with literal HOLM-C cleanup.",
+      "reproducibility": "Static inspection.",
+      "impact": "Protocol ambiguity; future misuse/reintroduction risk.",
+      "required_remediation": "Remove or rename holm_alpha/holm_family as inert historical metadata not required for decisions; align config validation/spec/plan lock/report fields accordingly."
+    },
+    {
+      "id": "F-C38-IR-003",
+      "severity": "MINOR",
+      "blocks_acceptance": false,
+      "title": "CV reason-code/spec mismatch and legacy pooled CV descriptive fields retained",
+      "location": "CV_A_SPECIFICATION.json/plan lock include CV_SCHEDULE_ERROR; run002_analysis.py emits CV_INVALID/CV_GT_10PCT and also computes pooled cv_rtf_pct/cv_nrtf_pct/cv_pct.",
+      "evidence": "CV_SCHEDULE_ERROR declared but not emitted. Legacy pooled max-side CV is computed across schedules though gate uses per-side/per-schedule combos only.",
+      "technical_explanation": "Descriptive legacy fields and reason-code vocabulary drift can confuse reviewers; no gate bypass seen.",
+      "reproducibility": "Static inspection.",
+      "impact": "Low.",
+      "required_remediation": "Emit CV_SCHEDULE_ERROR where applicable or remove from spec; mark legacy pooled CV fields explicitly descriptive_non_gating."
+    },
+    {
+      "id": "F-C38-IR-004",
+      "severity": "MINOR",
+      "blocks_acceptance": false,
+      "title": "Stats API accepts weaker bootstrap params than locked config",
+      "location": "run002_stats.py paired_bootstrap_ratio_ci.",
+      "evidence": "Function rejects n_resamples < 1000 but not values other than 10000; accepts alpha/seed overrides. Config/analysis path enforces locked values.",
+      "technical_explanation": "Low-level API is less strict than protocol; safe under config-controlled use.",
+      "reproducibility": "Static inspection.",
+      "impact": "Low.",
+      "required_remediation": "Add strict mode/assertions or document config as sole authoritative caller."
+    },
+    {
+      "id": "F-C38-IR-005",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "title": "Historical test semantic-alignment edits were narrow and documented",
+      "location": "run_002_impl/tests/test_c_r3_3.py, test_c_r3_4.py vs C-R3.4 originals.",
+      "evidence": "Diffs only update HOLM-C/CV-A expectations and runner invocation path for copied impl dir; safety/execute-refusal/dry-run tests remain. C-R3.4 originals unchanged.",
+      "technical_explanation": "Aligns tests to approved amendment semantics.",
+      "reproducibility": "Diff + passing 51-test run.",
+      "impact": "No blocking impact.",
+      "required_remediation": "None; keep documented."
+    },
+    {
+      "id": "F-C38-IR-006",
+      "severity": "OBSERVATION",
+      "blocks_acceptance": false,
+      "title": "Nested malformed-input/schema hardening remains limited (C-R3.4-IR-F-003 class)",
+      "location": "run002_analysis.py/run002_config.py.",
+      "evidence": "Known-path required-field validation exists and tested malformed cases fail closed; deep nested/adversarial schema fuzzing not evidenced.",
+      "technical_explanation": "Residual hardening gap.",
+      "reproducibility": "Static inspection.",
+      "impact": "Prelaunch hardening risk; no bypass observed.",
+      "required_remediation": "Add schema/fuzz hardening before execution authorization."
+    }
+  ]
+}

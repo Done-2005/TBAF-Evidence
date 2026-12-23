@@ -1,0 +1,64 @@
+{
+  "schema": "phase10.c_r3_1.finding_closure.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "source_review": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/independent_review/C_R3_FINDINGS.json",
+  "verdict": "C_R3_ACCEPTED_WITH_CONDITIONS",
+  "findings": [
+    {
+      "finding_id": "C-R3-F-001",
+      "severity": "MAJOR",
+      "disposition": "REMEDIATED_WITH_CONSISTENT_PENDING_STATUS",
+      "summary": "Standardized probe_interval_n/r_max/wall_time_cap_s to REQUIRED_AT_FINAL_PRELAUNCH_LOCK across C-R3.1 lock/report/spec; documented why each is not frozen/derivable/invented and must be set at final prelaunch lock; post-result mutation prohibited. Numeric values NOT invented.",
+      "execution_satisfied": false
+    },
+    {
+      "finding_id": "C-R3-F-002",
+      "severity": "MAJOR",
+      "disposition": "IMPLEMENTATION_PREPARED_EXECUTION_STILL_BLOCKED",
+      "summary": "Prepared C-R2.2-compliant run_002 implementation/analysis/report/config/schema and static synthetic tests in versioned package; no run_001 overwrite. Pilot/budget/runtime manifests/C-R2.2-compliant execution evidence remain unresolved.",
+      "execution_satisfied": false
+    },
+    {
+      "finding_id": "C-R3-F-003",
+      "severity": "MODERATE",
+      "disposition": "REMEDIATED",
+      "summary": "New inventories mark run_001 scripts/artifacts NONCOMPLIANT_FOR_RUN_002 with required_for_execution=false for run_002; historical files unchanged.",
+      "execution_satisfied": false
+    },
+    {
+      "finding_id": "C-R3-F-004",
+      "severity": "MODERATE",
+      "disposition": "REMEDIATED_FOR_EXISTING_ARTIFACTS",
+      "summary": "C_R3_1_PLAN_LOCK.json binds raw-byte SHA-256 for OD05/OD08/BLK07/LOCK_CONDITION_CLOSURE, accepted C-R2.2 conditions/binding/manifest/review/readiness, C-R3 lock/review verdict/findings, corpus manifests, and new C-R3.1 implementation/config/schema/test/report files. Runtime/pilot/prelaunch-generated artifacts explicitly REQUIRED_AT_PRELAUNCH/PENDING with no fake hashes.",
+      "execution_satisfied": false
+    },
+    {
+      "finding_id": "C-R3-F-005",
+      "severity": "MINOR",
+      "disposition": "REMEDIATED_IN_NEW_VERSION",
+      "summary": "Replaced misleading plan-lock-closure wording with STRUCTURALLY_PREPARED_PENDING_* / DOCUMENTARY_RESOLVED_PENDING_* terminology in C-R3.1 lock; historical C-R3 closure unchanged.",
+      "execution_satisfied": false
+    },
+    {
+      "finding_id": "C-R3-F-006",
+      "severity": "MINOR",
+      "disposition": "REMEDIATED",
+      "summary": "Exact RUN_002_AUTHORIZATION = NONE line included in remediation report and readiness assessment.",
+      "execution_satisfied": false
+    },
+    {
+      "finding_id": "C-R3-F-007",
+      "severity": "OBSERVATION",
+      "disposition": "ACKNOWLEDGED_STILL_BLOCKING_EXECUTION",
+      "summary": "Runtime tool/env hashes/interpreter/package identities remain unresolved (REQUIRED_AT_PRELAUNCH). No invented values.",
+      "execution_satisfied": false
+    },
+    {
+      "finding_id": "C-R3-F-008",
+      "severity": "OBSERVATION",
+      "disposition": "ACKNOWLEDGED_STILL_BLOCKING_EXECUTION",
+      "summary": "Final numeric prelaunch fields, pilot values/evidence, COND-02-02, AT-15, quiet-window evidence, corpus availability/hashes finalization, and prelaunch-generated manifest verification remain unresolved.",
+      "execution_satisfied": false
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "phase10.c_r3.independent_review.findings.v1",
+  "review_id": "C-R3-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "verdict": "C_R3_ACCEPTED_WITH_CONDITIONS",
+  "finding_count": 8,
+  "counts": {
+    "CRITICAL": 0,
+    "MAJOR": 2,
+    "MODERATE": 2,
+    "MINOR": 2,
+    "OBSERVATION": 2
+  },
+  "findings": [
+    {
+      "finding_id": "C-R3-F-001",
+      "severity": "MAJOR",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/C_R3_PLAN_LOCK.json; OD05_PRIMARY_WARM_VARIANT_DECISION.md",
+      "location": "od05_primary_warm_variant.configuration_identity_fields.probe_interval_n / r_max / wall_time_cap_s; warm_variant_lock; timing_and_budget.wall_time_cap_s",
+      "evidence": "probe_interval_n/r_max/wall_time_cap_s are placeholders (\"REQUIRED_NON_NULL_AT_PLAN_LOCK\" in OD05/config fields; \"REQUIRED_NON_NULL_AT_FINAL_PRELAUNCH_LOCK\" in warm_variant_lock/timing_and_budget). None are numeric.",
+      "why_it_matters": "OD-05 policy is selected, but run-identity/config fields needed to reproduce the warm measurement are not numerically frozen. Label inconsistency creates ambiguity about when values become binding and leaves post-selection degrees of freedom without a versioned lock revision.",
+      "required_remediation": "Issue versioned lock revision freezing numeric probe_interval_n (int>=1), r_max, wall_time_cap_s consistently across OD05 doc, od05_primary_warm_variant, warm_variant_lock, and timing_and_budget; re-manifest and review.",
+      "blocks_plan_lock_acceptance": true,
+      "blocks_future_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-002",
+      "severity": "MAJOR",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/C_R3_PLAN_LOCK.json; BLK07_PROVENANCE_LOCK.json; ANALYSIS_SCRIPT_INVENTORY.json",
+      "location": "pilot_budget_block; BLK07 entries for run_benchmarks.py/bench_worker.py/analyze.py/build_report.py; provenance_bindings analysis/tool/env manifest hashes",
+      "evidence": "Pilot numeric fields REQUIRED_FROM_AUTHORIZED_PILOT and COND-02-02 REMAINS_PENDING_EXECUTION (no PILOT_VARIANCE_AND_BUDGET.json). Existing run_001 runner/worker/analysis/report scripts are hash-identified but explicitly RUN_001/NOT C-R2.2-aligned (analyze.py lacks SCHEDULE_A/B, STATE_DRIFT, favorable_ratio, Holm, CELL_CLASS_AND_DRIFT_RULE_V1, DESCRIPTIVE_ONLY_COLD markers; run_benchmarks.py is run_001-era/Windows temp-path specific). No revised C-R2.2-compliant analysis/runner artifacts or analysis manifest frozen.",
+      "why_it_matters": "C-R3 transparently documents gaps, but package is not an execution-ready plan lock: statistical budget inputs and C-R2.2-compliant measurement/analysis implementation are not frozen.",
+      "required_remediation": "Keep blocked. Before any future run: execute authorized pilot and freeze PILOT_VARIANCE_AND_BUDGET.json; revise/freeze C-R2.2-compliant runner/worker/analysis/report and manifests; independent review. Do not promote to execution-ready.",
+      "blocks_plan_lock_acceptance": false,
+      "blocks_future_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-003",
+      "severity": "MODERATE",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/BLK07_PROVENANCE_LOCK.json",
+      "location": "required_artifacts entries for bench_worker.py, run_benchmarks.py, analyze.py, build_report.py",
+      "evidence": "Entries have required_for_execution=true but notes state RUN_001 / NOT C-R2.2-aligned / revision required before run_002. No structured compliance status field.",
+      "why_it_matters": "Structured fields can be misread as authorizing run_001 scripts for run_002 despite prose warnings.",
+      "required_remediation": "Add structured field (e.g. run_002_compliance_status=NONCOMPLIANT_RUN_001_REFERENCE_ONLY) and/or set required_for_execution appropriately; separate reference vs run_002-required artifacts.",
+      "blocks_plan_lock_acceptance": false,
+      "blocks_future_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-004",
+      "severity": "MODERATE",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/C_R3_PLAN_LOCK.json",
+      "location": "provenance_bindings / od05_primary_warm_variant / od08_platform_policy",
+      "evidence": "Lock binds amendment conditions/binding/review verdict/C-R2.2 manifest hashes and corpus manifest hash, but not SHA-256 hashes for OD05_PRIMARY_WARM_VARIANT_DECISION.md, OD08_PLATFORM_POLICY.md, BLK07_PROVENANCE_LOCK.json, or LOCK_CONDITION_CLOSURE.json.",
+      "why_it_matters": "A consumer of C_R3_PLAN_LOCK.json alone cannot fully verify the bound decision/provenance artifacts without also trusting package manifest context.",
+      "required_remediation": "Bind OD05/OD08/BLK07/LOCK_CONDITION_CLOSURE SHA-256 values in lock provenance_bindings in a versioned revision.",
+      "blocks_plan_lock_acceptance": false,
+      "blocks_future_execution": false
+    },
+    {
+      "finding_id": "C-R3-F-005",
+      "severity": "MINOR",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/LOCK_CONDITION_CLOSURE.json",
+      "location": "COND-02-03, COND-10-03, COND-10-05 dispositions",
+      "evidence": "Dispositions use \"CLOSED_BY_PLAN_LOCK_*\" while also stating required values/artifacts remain unresolved; satisfied=false and NOT_SATISFIED_BY_AUTHOR_ASSERTION are present.",
+      "why_it_matters": "Wording can be misquoted as closure/satisfaction if read without full disposition.",
+      "required_remediation": "Use non-closed wording such as STRUCTURALLY_PREPARED_PENDING_*; keep satisfied=false.",
+      "blocks_plan_lock_acceptance": false,
+      "blocks_future_execution": false
+    },
+    {
+      "finding_id": "C-R3-F-006",
+      "severity": "MINOR",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/C_R3_PLAN_LOCK_CLOSURE_REPORT.md",
+      "location": "Boundary/verdict section",
+      "evidence": "Report states \"Execution authorization: NONE\" but does not include exact normalized token `RUN_002_AUTHORIZATION = NONE`.",
+      "why_it_matters": "Minor reporting inconsistency with explicit required token.",
+      "required_remediation": "Include exact `RUN_002_AUTHORIZATION = NONE` token in report/summary outputs.",
+      "blocks_plan_lock_acceptance": false,
+      "blocks_future_execution": false
+    },
+    {
+      "finding_id": "C-R3-F-007",
+      "severity": "OBSERVATION",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/BLK07_PROVENANCE_LOCK.json",
+      "location": "runtime_tool entries",
+      "evidence": "Python interpreter and psutil/windows counters are TBD_AT_LOCK_FREEZE / REQUIRED_AT_PRELAUNCH (UNRESOLVED_PENDING_ENVIRONMENT_LOCK).",
+      "why_it_matters": "Correctly transparent; still blocks execution/reproduction until frozen in env manifests.",
+      "required_remediation": "Freeze actual runtime/tool identities and hashes in execution-environment manifests before any authorized run.",
+      "blocks_plan_lock_acceptance": false,
+      "blocks_future_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-008",
+      "severity": "OBSERVATION",
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/C_R3_PLAN_LOCK.json",
+      "location": "timing_and_budget / warm_variant_lock / schedule_lock / pilot_budget_block / statistical_decision_rules / provenance_bindings",
+      "evidence": "Final prelaunch fields intentionally left REQUIRED_* (K_values, unit_budget, seeds, washout, pilot numerics, Holm exact list, instrumentation validation hash, tool/env/analysis manifest hashes).",
+      "why_it_matters": "Honest boundary; prevents overclaiming readiness.",
+      "required_remediation": "Populate only in a final prelaunch lock revision backed by real artifacts/hashes.",
+      "blocks_plan_lock_acceptance": false,
+      "blocks_future_execution": true
+    }
+  ]
+}

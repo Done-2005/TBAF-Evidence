@@ -1,0 +1,31 @@
+{
+  "record_utc": "2026-12-11T01:09:17.021212Z",
+  "commands": [
+    {
+      "name": "new_focused_integration_test_file",
+      "cmd": "python -m pytest -q tests/test_c_r3_9_persistent_disk_gpu_integration.py",
+      "cwd": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl",
+      "result": "8 passed in 0.07s"
+    },
+    {
+      "name": "targeted_windows_and_integration",
+      "cmd": "python -m pytest -q tests/test_c_r3_9_persistent_disk_gpu_integration.py tests/test_c_r3_9_windows_collectors_capture.py",
+      "cwd": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl",
+      "result": "21 passed in 0.08s"
+    },
+    {
+      "name": "complete_workstream_c_run002_impl_suite",
+      "cmd": "python -m pytest -q tests",
+      "cwd": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl",
+      "result": "134 passed in 11.45s"
+    }
+  ],
+  "summary": {
+    "focused_passed": 8,
+    "targeted_passed": 21,
+    "full_suite_passed": 134,
+    "failed": 0,
+    "errors": 0
+  },
+  "notes": "Full suite executed from run002_impl directory (consistent with package test layout)."
+}

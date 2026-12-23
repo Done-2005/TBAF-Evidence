@@ -1,0 +1,22 @@
+{
+  "status": "PHASE9_STAGE_D_PARTIAL",
+  "generated": "2026-12-04T06:13:15.445860+05:30",
+  "reason": "Core D1-D3 pipeline executed (actual wheels, deterministic interchange, Goose training/eval, fresh-process reload inference) and protected hashes preserved, but D4/D5 comparability/statistical rigor is incomplete: synthetic small corpus, RTF semantic mismatch prevents fair bpb/bpc, single-run only, Stage C regression not rerun, harness-mediated I/O boundary remains.",
+  "passed": [
+    "D1: actual NRTF clean-room wheel conformance 15/15 pass in isolated env",
+    "D1: actual RTF 0.2.2rc1 wheel probed in isolated env; CanonicalTokenizer adapter selected; semantic differences documented",
+    "D2: deterministic corpus/splits/no-leakage verified; actual-wheel interchange generated with hashes/manifest",
+    "D3: two independent Goose Stage C-family pipelines trained on actual token-ID interchange; checkpoints emitted; fresh-process reload inference ran",
+    "D5: partial reports/charts/manifest/verdict generated",
+    "Protected core hashes verified post-execution"
+  ],
+  "incomplete_or_failed": [
+    "Fair cross-tokenizer bpb/bpc comparison unavailable/invalid for this run",
+    "Single-run exploratory only; no multi-seed repeated runs or statistical CI/significance",
+    "Stage C regression smoke not rerun in this pass",
+    "D4 memory/runtime rigor incomplete (no isolated RSS/peak memory measurement)",
+    "RTF OOV/roundtrip semantics not equivalent to NRTF; comparability limited"
+  ],
+  "protected_hashes_post_ok": true,
+  "evidence_dir": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d"
+}

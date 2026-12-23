@@ -1,0 +1,37 @@
+{
+  "schema": "phase10.workstream_c.protocol_owner_decisions_refined.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REQUIRED_FILES",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "ORIGINAL_PRESERVED",
+      "pass": true,
+      "detail": "original decision package not modified"
+    },
+    {
+      "id": "NO_EXECUTION",
+      "pass": true,
+      "detail": "documentation/static validation only"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE",
+        "workstream_d_e": "NOT_STARTED"
+      }
+    }
+  ],
+  "overall": "PASS"
+}

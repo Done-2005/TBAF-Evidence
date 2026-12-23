@@ -1,0 +1,170 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.blocker_disposition.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "BLOCKER_DISPOSITION.json",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "review_verdict": "C_R2_REVISION_REQUIRED",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "classification_definitions": {
+    "AMENDMENT_ACCEPTANCE_BLOCKER": "A defect in the amendment package itself that prevents accepting the amendment for pre-launch locking. These are the findings in FINDINGS_REGISTER.json, not the operational blockers below.",
+    "LOCK_READINESS_BLOCKER": "A decision or artifact required before the amended plan lock can be frozen.",
+    "EXECUTION_READINESS_BLOCKER": "An operational prerequisite (corpus, environment, authorization) that prevents running run_002 but does not by itself invalidate the amendment specification.",
+    "HARD_SCOPE_BLOCKER": "A scope-level prohibition that always prevents execution regardless of amendment quality."
+  },
+  "explicit_blockers": [
+    {
+      "id": "BLK-01",
+      "title": "Natural-language NL-small and NL-medium corpora are not available",
+      "package_severity": "EXECUTION_BLOCKER",
+      "reviewer_classification": "EXECUTION_READINESS_BLOCKER",
+      "amendment_acceptance_blocker": false,
+      "execution_blocker": true,
+      "assessment": "run_001 used 13,191 characters of synthetic LATIN text, which is not natural language. Downloads are prohibited during C-R2 and no licence-reviewed NL corpus is staged. This blocks any natural-language performance claim and any decision-grade NL run. It does not invalidate AMD-05, which correctly requires NOT_AVAILABLE and prohibits substitution. Resolution requires OD-02/OD-03, explicit download authorization, staging, per-file SHA-256 and CORPUS_MANIFEST v2.",
+      "finding_ids": [],
+      "residual_effect_on_verdict": "None. The verdict is driven by package findings, not by this blocker."
+    },
+    {
+      "id": "BLK-02",
+      "title": "Independent multilingual corpus is not available",
+      "package_severity": "EXECUTION_BLOCKER",
+      "reviewer_classification": "EXECUTION_READINESS_BLOCKER",
+      "amendment_acceptance_blocker": false,
+      "execution_blocker": true,
+      "assessment": "Only a 305-character authored synthetic multilingual sample exists; it is not independently sourced and NRTF OOV-drops most of it. Multilingual and Unicode-cost claims are therefore unsupported. This blocks execution of the multilingual slice but does not invalidate the corpus specification, which correctly requires an independent source with at least 5 languages and 6 scripts.",
+      "finding_ids": [],
+      "residual_effect_on_verdict": "None. This is an availability blocker, not an amendment defect."
+    },
+    {
+      "id": "BLK-03",
+      "title": "Quiet-window environment gate has not been demonstrated",
+      "package_severity": "EXECUTION_BLOCKER",
+      "reviewer_classification": "EXECUTION_READINESS_BLOCKER",
+      "amendment_acceptance_blocker": false,
+      "execution_blocker": true,
+      "assessment": "No 120 s quiet-window record under a fixed-frequency plan exists. run_001 recorded a 23.004% mean idle baseline on 12 logical CPUs with a Balanced plan. Execution must remain blocked until ENV-01..ENV-11 pass on the chosen host, or the run is explicitly labelled DESCRIPTIVE_ONLY. Separately, the gate specification needs corrections F-08, F-09 and F-10 before it is fully enforceable; those are amendment findings, distinct from BLK-03.",
+      "finding_ids": ["F-08", "F-09", "F-10"],
+      "residual_effect_on_verdict": "The gate-specification findings contribute to C_R2_REVISION_REQUIRED; the absence of a demonstrated quiet window is an execution blocker only."
+    },
+    {
+      "id": "BLK-04",
+      "title": "Tokenizer-isolated instrumentation is not validated",
+      "package_severity": "NON_BLOCKING",
+      "reviewer_classification": "NON_BLOCKING_EXECUTION_ITEM",
+      "amendment_acceptance_blocker": false,
+      "execution_blocker": false,
+      "assessment": "Secondary CPU/memory instrumentation is optional and failure maps to NOT_AVAILABLE. The primary process-wide metrics are unaffected. BLK-04 therefore does not block amendment acceptance and does not block execution of the primary metrics. It remains an execution-time validation task under AMD-06.",
+      "finding_ids": ["F-11"],
+      "residual_effect_on_verdict": "F-11 (contamination risk) is a moderate amendment finding; BLK-04 itself is correctly non-blocking."
+    },
+    {
+      "id": "BLK-05",
+      "title": "No execution authorization for run_002",
+      "package_severity": "HARD_BLOCKER_BY_SCOPE",
+      "reviewer_classification": "HARD_SCOPE_BLOCKER",
+      "amendment_acceptance_blocker": false,
+      "execution_blocker": true,
+      "assessment": "C-R2 is an amendment package only. No benchmark, smoke test, download, install or environment change is authorized. This review does not authorize execution and must not be read as doing so. A separate explicit execution authorization is required after the package is revised, re-reviewed and accepted, and after the plan lock is frozen.",
+      "finding_ids": [],
+      "residual_effect_on_verdict": "None. BLK-05 is a permanent scope boundary."
+    },
+    {
+      "id": "BLK-06",
+      "title": "Independent review has not yet been performed",
+      "package_severity": "APPROVAL_BLOCKER",
+      "reviewer_classification": "APPROVAL_BLOCKER",
+      "amendment_acceptance_blocker": true,
+      "execution_blocker": true,
+      "assessment": "This review satisfies the 'not yet performed' condition: a fresh read-only independent review has now been performed. However, the review outcome is C_R2_REVISION_REQUIRED. The approval function of BLK-06 is therefore not closed: the package must be corrected and re-reviewed before approval. The blocker status changes from NOT_PERFORMED to REVIEW_PERFORMED_REVISION_REQUIRED.",
+      "status_update": "REVIEW_PERFORMED_REVISION_REQUIRED",
+      "finding_ids": ["F-01", "F-02", "F-03", "F-04", "F-05", "F-06", "F-07", "F-08", "F-09", "F-10", "F-11", "F-12", "F-15"],
+      "residual_effect_on_verdict": "Directly supports C_R2_REVISION_REQUIRED: review is complete, approval is withheld pending correction and re-review."
+    },
+    {
+      "id": "BLK-07",
+      "title": "New tool manifest and plan lock do not yet exist",
+      "package_severity": "PROCEDURAL",
+      "reviewer_classification": "LOCK_READINESS_BLOCKER",
+      "amendment_acceptance_blocker": false,
+      "execution_blocker": true,
+      "assessment": "The amended tools have not been written or frozen; C-R2 only specifies the re-freeze procedure. This is expected and correctly classified. It becomes actionable after acceptance, when the tools are frozen, TOOL_MANIFEST.sha256 is generated, its hash is embedded in the new plan lock, and both gates are run.",
+      "finding_ids": ["F-12"],
+      "residual_effect_on_verdict": "None by itself; AMD-10 remains ACCEPT_WITH_CONDITIONS due to F-12."
+    }
+  ],
+  "open_decisions_review": [
+    {
+      "id": "OD-01",
+      "title": "Approve or reject AMD-01 through AMD-10",
+      "package_blocking": true,
+      "reviewer_assessment": "This review supplies amendment-level dispositions (2 ACCEPT, 8 ACCEPT_WITH_CONDITIONS, 0 REJECT, 0 INSUFFICIENT_EVIDENCE) but the phase owner retains the approval decision. Approval cannot occur until the mandatory package corrections are made and re-reviewed.",
+      "reclassified": false
+    },
+    {
+      "id": "OD-02",
+      "title": "Select and license-review NL and multilingual corpus sources",
+      "package_blocking": true,
+      "reviewer_assessment": "Correctly blocking for execution. This is a corpus-availability decision (BLK-01/BLK-02), not an amendment-acceptance defect.",
+      "reclassified": false
+    },
+    {
+      "id": "OD-03",
+      "title": "Decide whether a missing corpus slice blocks the run or only removes the claim",
+      "package_blocking": true,
+      "reviewer_assessment": "Correctly blocking for execution. The recommended scope-reduction-with-NOT_AVAILABLE policy is sound and consistent with AMD-05.",
+      "reclassified": false
+    },
+    {
+      "id": "OD-04",
+      "title": "Choose the measured host and quiet-window strategy",
+      "package_blocking": true,
+      "reviewer_assessment": "Correctly blocking for execution (BLK-03). Not an amendment defect.",
+      "reclassified": false
+    },
+    {
+      "id": "OD-05",
+      "title": "Select the primary warm-state variant",
+      "package_blocking": false,
+      "reviewer_assessment": "MISCLASSIFIED. The primary warm mode determines the reported warm number and the acceptance classification. It is a plan-lock input and must be resolved before the amended plan lock is frozen. It should be a LOCK_READINESS_BLOCKER. This is finding F-06.",
+      "reclassified": true,
+      "reviewer_classification": "LOCK_READINESS_BLOCKER",
+      "finding_ids": ["F-06"]
+    },
+    {
+      "id": "OD-06",
+      "title": "Decide whether run_002 should pursue a winner or retain NOT_DECLARED",
+      "package_blocking": false,
+      "reviewer_assessment": "Non-blocking if the default NOT_DECLARED is retained. If the owner activates the winner rule, OD-06 must be resolved together with the replication-unit correction in F-05 before the lock is frozen.",
+      "reclassified": false
+    },
+    {
+      "id": "OD-07",
+      "title": "Set the secondary instrumentation validation thresholds",
+      "package_blocking": false,
+      "reviewer_assessment": "Correctly non-blocking because the secondary layer is optional and failure maps to NOT_AVAILABLE. F-11 still requires a stricter separation rule.",
+      "reclassified": false
+    },
+    {
+      "id": "OD-08",
+      "title": "Set the block and repetition budget, and the wall-time cap",
+      "package_blocking": false,
+      "reviewer_assessment": "MISCLASSIFIED. B, the unit budget and the wall-time cap determine the precision and whether cells are underpowered; they are required plan-lock fields. They should be a LOCK_READINESS_BLOCKER. This is finding F-06. The floors should also be pilot-derived (F-15).",
+      "reclassified": true,
+      "reviewer_classification": "LOCK_READINESS_BLOCKER",
+      "finding_ids": ["F-06", "F-15"]
+    }
+  ],
+  "summary": {
+    "amendment_acceptance_blockers": [
+      "The package findings F-01..F-12 and F-15 constitute the amendment-acceptance blockers.",
+      "BLK-06 is an approval blocker that is now in REVIEW_PERFORMED_REVISION_REQUIRED state."
+    ],
+    "execution_readiness_blockers": ["BLK-01", "BLK-02", "BLK-03", "BLK-05"],
+    "lock_readiness_blockers": ["BLK-07", "OD-05 (reclassified)", "OD-08 (reclassified)"],
+    "non_blocking_items": ["BLK-04", "OD-07", "OD-06 (if NOT_DECLARED retained)"],
+    "key_distinction": "A technically acceptable protocol amendment is not permission to execute it. The missing corpora (BLK-01/BLK-02), undemonstrated quiet window (BLK-03) and absent execution authorization (BLK-05) do not by themselves prevent amendment acceptance; they prevent execution. Conversely, the revision-required verdict is driven by package specification defects, not by these operational blockers.",
+    "verdict_consequence": "C_R2_REVISION_REQUIRED. No amendment is rejected. AMD-08 and AMD-09 are accepted; the other eight require the stated corrections and a re-review before the package can be approved for pre-launch locking."
+  },
+  "execution_authorization": "NONE. BLK-05 remains in force and no execution is authorized by this review."
+}

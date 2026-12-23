@@ -1,0 +1,13 @@
+{
+  "name": "08_matrix_index",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose"
+  ],
+  "rc": 1,
+  "expect_rc": 0,
+  "seconds": 0.03728818893432617,
+  "stdout": "",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose:2: error: 3 element(s) do not fill i64[2]\n    var m:i64[2][3] = [[1,2,3],[4,5,6]];\n                       ^~~~~~~\n  in fn main() instantiated from C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index.goose:1\n"
+}

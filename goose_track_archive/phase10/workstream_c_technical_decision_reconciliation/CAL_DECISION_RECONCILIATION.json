@@ -1,0 +1,86 @@
+{
+  "record_utc": "2026-12-11T01:39:54.444745Z",
+  "schema": "phase10.workstream_c.technical_decision_reconciliation.cal_decision_reconciliation.v1",
+  "status": "TECHNICALLY_RECONCILED_PENDING_FORMAL_APPROVAL",
+  "authority_note": "No CAL decision approved. No execution authorized. Original protocol-owner register unchanged.",
+  "original_register": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+    "manifest_sha256": "76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4",
+    "status": "PROPOSALS_ONLY_NOT_APPROVED_NOT_EXECUTION_AUTHORIZATION"
+  },
+  "reconciled_decisions": [
+    {
+      "id": "DEC-CAL-001",
+      "original_proposal": "3 independent calibration runs x 120 tick samples per run (360 total) at approved 1.0s interval; each run as separate raw JSONL with manifest. Minimum acceptable if constrained: 2 runs x 60 samples marked REDUCED_CONFIDENCE.",
+      "reconciled_disposition": "STANDARD=3x120x1.0s (360). 2x60 only REDUCED_CONFIDENCE, NEVER standard PASS; only if explicitly authorized/recorded as reduced-confidence.",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    },
+    {
+      "id": "DEC-CAL-002",
+      "original_proposal": "Sampling interval = 1.0s (monotonic). Per-run duration = 120s. Total ~6-8 minutes including 3 runs and brief pauses.",
+      "reconciled_disposition": "Adopt as proposed: 1.0s monotonic, 120s/run, ~6-8 min total including 3 runs and brief pauses.",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    },
+    {
+      "id": "DEC-CAL-003",
+      "original_proposal": "Report monotonic/perf_counter resolution; require <= 0.001s. Consistency check: monotonic-vs-perf_counter elapsed delta over 60s agrees within 0.5% or 250ms (whichever larger); else BLOCKED.",
+      "reconciled_disposition": "Adopt as proposed.",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    },
+    {
+      "id": "DEC-CAL-004",
+      "original_proposal": "Per sample tick_delta_s = actual_t_s - scheduled_t_s (monotonic). Report n, missing, min, max, mean, median, p95, p99, max_abs, stddev; plus inter-sample interval stats. Retain raw per-sample values.",
+      "reconciled_disposition": "Adopt as proposed (full raw tick and interval statistics).",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    },
+    {
+      "id": "DEC-CAL-005",
+      "original_proposal": "Measure per-sample overhead as actual_end_t_s - actual_start_t_s. Report min/max/mean/p95/max. Proposed pass: p95 <= 200ms, max <= 500ms at 1s interval (BLOCKED if exceeded).",
+      "reconciled_disposition": "Adopt as proposed.",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    },
+    {
+      "id": "DEC-CAL-006",
+      "original_proposal": "Missing = collector failure or timestamp unavailable. Timing gap = abs(tick_delta_s) > approved max_tick_delta_s. Allow 0 missing clock timestamps; allow <=1 timing-gap sample per run only if max_abs <= 2x approved max_tick_delta_s and cause recorded; else FAIL/BLOCKED.",
+      "reconciled_disposition": "0 missing clock timestamps. Timing gap if abs(tick_delta_s) > 0.100s (calibration-scope max_tick_delta_s). Allow <=1 timing-gap sample/run only if abs(tick_delta_s) <= 0.250s and cause recorded; else FAIL/BLOCKED.",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    },
+    {
+      "id": "DEC-CAL-007",
+      "original_proposal": "PROPOSED (approval required): PASS only if (a) clock resolution <=1ms monotonic+perf_counter; (b) consistency within DEC-CAL-003; (c) missing clock timestamps=0; (d) p95 abs tick_delta_s <=0.100s and max abs <=0.250s; (e) p95 overhead <=200ms max <=500ms; (f) >=3 runs completed with >=120 samples each; (g) runtime freeze ref present and env unchanged. Else BLOCKED/FAIL.",
+      "reconciled_disposition": "Adopt with explicit clarification: (f) requires >=3 runs x >=120 samples each; 2x60 is REDUCED_CONFIDENCE only, never standard PASS. max_tick_delta_s calibration-scope binding = 0.100s conditional on formal approval.",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    },
+    {
+      "id": "DEC-CAL-008",
+      "original_proposal": "Invalidate when: required raw artifact missing/hash mismatch; runtime freeze ref missing or env changed (package/driver/OS/Python/power-plan/hardware/collector impl change); wrong machine; clock-domain mismatch; missing timestamps; criteria fail; stale (>30 days or any env change, whichever first).",
+      "reconciled_disposition": "Adopt as proposed.",
+      "technical_disposition": "RECONCILED_PENDING_FORMAL_APPROVAL",
+      "formal_approval_status": "PENDING"
+    }
+  ],
+  "max_tick_delta_s_binding": {
+    "value_seconds": 0.1,
+    "scope": "CALIBRATION_SCOPE_ONLY_CONDITIONAL",
+    "status": "PENDING_FORMAL_APPROVAL",
+    "notes": "Does not amend C-R3.9 controlling lock or silently promote run002_drift.py default. Used by CAL-006/CAL-007 only after formal approval."
+  },
+  "conflicts_resolved": [
+    "CAL-001/CAL-007: 2x60 is REDUCED_CONFIDENCE only, never standard PASS; 3x120 required for standard PASS.",
+    "CAL-006/CAL-007: timing gap threshold fixed to >0.100s; single allowed gap requires abs <=0.250s and documented cause (removes 2x ambiguity).",
+    "max_tick_delta_s approval dependency made explicit and conditional (calibration-scope only)."
+  ],
+  "conflicts_flagged_not_silently_changed": [
+    "STOP-006 STOP/DEFER wording ambiguous (recommend: STOP live calibration; DEFER legal/admin clearance record) - historical file not modified.",
+    "Missing approved specification hash - no approved spec exists.",
+    "Delegated approval scope limitation preserved.",
+    "Corpus manifest transcription note ambiguity in historical closure record - not rewritten."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "generated": "2026-12-04T08:33:47.067357+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Recovered from supplied Cycle 3 review findings; not previously persisted; not a fresh re-execution.",
+  "findings": [
+    {
+      "finding_id": "IR-C3-001",
+      "severity": "HIGH",
+      "status": "PARTIALLY_REMEDIATED",
+      "class": "Findings carried forward",
+      "evidence": "C3 corrected manifest, C4 V1 manifest",
+      "impact": "Coverage closure incomplete until C4 final snapshot includes all remaining deliverables",
+      "action": "Generate final C4 snapshot manifest including recovered review/C4 outputs; keep V1 unchanged"
+    },
+    {
+      "finding_id": "IR-C3-004",
+      "severity": "MEDIUM",
+      "status": "PARTIALLY_REMEDIATED",
+      "class": "Findings carried forward / Directly inspected evidence",
+      "evidence": "C3 campaign design, C4 amendment V1",
+      "impact": "Execution readiness blocked by unresolved/unapproved fields",
+      "action": "Resolve/approve blocking fields; re-review"
+    },
+    {
+      "finding_id": "IR-C3-005",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "class": "Findings carried forward / Directly inspected evidence",
+      "evidence": "Stat plan V1/V2",
+      "impact": "Primary endpoint/estimand unresolved; analysis not final",
+      "action": "Approve primary endpoint, CI/multiplicity/practical threshold before execution"
+    },
+    {
+      "finding_id": "IR-C3-008",
+      "severity": "HIGH",
+      "status": "BLOCKING",
+      "class": "Findings carried forward",
+      "evidence": "Goose smoke only; no campaign",
+      "impact": "No campaign evidence/claims",
+      "action": "Do not execute without authorization/readiness gate"
+    },
+    {
+      "finding_id": "IR-C3-009",
+      "severity": "MEDIUM",
+      "status": "NOT_VERIFIED",
+      "class": "Findings carried forward / Directly inspected evidence",
+      "evidence": "C4 RTF interchange authority decision",
+      "impact": "RTF interchange authority not approved; semantic equivalence not verified",
+      "action": "Approve authority; perform read-only semantic diff if needed"
+    }
+  ]
+}

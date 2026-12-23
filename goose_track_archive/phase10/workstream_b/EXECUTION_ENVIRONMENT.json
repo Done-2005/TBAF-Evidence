@@ -1,0 +1,62 @@
+{
+  "schema": "phase10.workstream_b.environment.v1",
+  "generated": "2026-12-05T05:22:34+0530",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "host_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "host_python_executable": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+  },
+  "fixtures": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\fixtures\\FIXTURES.json",
+    "sha256": "020c7bff919262c6e2954a3d72b8683a48fa73144026b219becd358161c399f0",
+    "case_count": 70,
+    "categories": [
+      "B-01",
+      "B-02",
+      "B-03",
+      "B-04",
+      "B-05",
+      "B-06",
+      "B-07",
+      "B-08",
+      "B-09",
+      "B-11",
+      "B-12"
+    ],
+    "corpus_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+    "corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "train_doc_count": 251
+  },
+  "venvs": {
+    "rtf": {
+      "adapter": "rtf",
+      "python_executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+      "package": "relational-token-framework",
+      "package_version": "0.2.2rc1",
+      "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+      "dist_name": "relational-token-framework",
+      "dist_version": "0.2.2rc1",
+      "direct_url_sha256": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "vocab_size": 37,
+      "snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5"
+    },
+    "nrtf": {
+      "adapter": "nrtf",
+      "python_executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+      "package": "nrtf-aww-cleanroom-prototype",
+      "package_version": "0.1.0",
+      "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+      "dist_name": "nrtf-aww-cleanroom-prototype",
+      "dist_version": "0.1.0",
+      "direct_url_sha256": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "vocab_size": 37,
+      "snapshot_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2"
+    }
+  },
+  "memory_measurement": "Windows GetProcessMemoryInfo PeakWorkingSetSize (worker self-sample); peak_rss_bytes"
+}

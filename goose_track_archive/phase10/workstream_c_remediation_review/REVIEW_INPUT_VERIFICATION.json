@@ -1,0 +1,166 @@
+{
+  "schema": "phase10.workstream_c_remediation_review.input_verification.v1",
+  "review_id": "C-R1",
+  "verified_at": "2026-12-05T06:27:22+05:30",
+  "read_only": true,
+  "manifests": {
+    "workstream_c": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\SHA256SUMS.txt",
+      "manifest_sha256": "15142e5b1065f7904e50d3cfd9b2c3285665087fc0fc4b691541187be3af9e16",
+      "entries": 830,
+      "ok": 830,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    },
+    "workstream_a": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_a\\WORKSTREAM_A_MANIFEST.sha256",
+      "manifest_sha256": "a2eb139b34292ee9ea94b67151a4786da054e5fa0288160a2f6fed9f7d7fbb05",
+      "entries": 11,
+      "ok": 11,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    },
+    "workstream_b": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\WORKSTREAM_B_MANIFEST.sha256",
+      "manifest_sha256": "c40aa91330c5f3176aad9d1821486dec43baaded983b7053737fa35204aa7473",
+      "entries": 326,
+      "ok": 326,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    },
+    "pre_execution_locks": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\planning\\pre_execution_locks\\PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+      "manifest_sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0",
+      "entries": 6,
+      "ok": 6,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    },
+    "planning_independent_review": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\reviews\\PHASE10_PLANNING_INDEPENDENT_REVIEW\\PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "manifest_sha256": "e6d1ff6406525488532761899409bceb747c6ff274bd8139b4d40af2473615b4",
+      "entries": 5,
+      "ok": 5,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    }
+  },
+  "all_manifests_intact": true,
+  "direct_controls": {
+    "benchmark_protocol_lock": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\planning\\pre_execution_locks\\BENCHMARK_PROTOCOL_LOCK.json",
+      "exists": true,
+      "sha256": "d64254495253ddbe4444aadc2638e15c7acbd1879219bb91be2493b39935908d",
+      "declared_sha256": null,
+      "match": true
+    },
+    "benchmark_plan_lock": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\BENCHMARK_PLAN_LOCK.json",
+      "exists": true,
+      "sha256": "11f380ec777a258f00bc624dbbbb09b16a5a7ecca076bb85942cdc0012927d17",
+      "declared_sha256": null,
+      "match": true
+    },
+    "corpus_manifest": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\CORPUS_MANIFEST.json",
+      "exists": true,
+      "sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+      "declared_sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+      "match": true
+    },
+    "environment_lock": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\ENVIRONMENT_LOCK.json",
+      "exists": true,
+      "sha256": "0675230297763ccd51642b8ef6e95dd11047bf0e5998e18d7eb225858727aef4",
+      "declared_sha256": null,
+      "match": true
+    },
+    "idle_observation": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\IDLE_OBSERVATION.json",
+      "exists": true,
+      "sha256": "b78b8907305c395c051782d9f442b568a24d53a361e464da68f775ce492310f4",
+      "declared_sha256": null,
+      "match": true
+    },
+    "approved_corpus": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+      "exists": true,
+      "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "declared_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "match": true
+    },
+    "rtf_snapshot": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\models\\snapshot_rtf.json",
+      "exists": true,
+      "sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+      "declared_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+      "match": true
+    },
+    "nrtf_snapshot": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\models\\snapshot_nrtf.json",
+      "exists": true,
+      "sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+      "declared_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+      "match": true
+    },
+    "rtf_wheel": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "exists": true,
+      "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "declared_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "match": true
+    },
+    "nrtf_wheel": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001\\dist\\nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+      "exists": true,
+      "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "declared_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "match": true
+    }
+  },
+  "all_direct_controls_match": true,
+  "plan_tool_hashes": {
+    "build_workloads.py": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\tools\\build_workloads.py",
+      "declared_sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "actual_sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "match": true
+    },
+    "bench_worker.py": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\tools\\bench_worker.py",
+      "declared_sha256": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+      "actual_sha256": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+      "match": true
+    },
+    "run_benchmarks.py": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\tools\\run_benchmarks.py",
+      "declared_sha256": "3997b139685cdb00a04aeea049431ef1b3627c11f1a944fe7fe709338e8f9ba1",
+      "actual_sha256": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd",
+      "match": false
+    }
+  },
+  "all_plan_tool_hashes_match": false,
+  "evidence_integrity_ok": true,
+  "provenance_findings": [
+    {
+      "id": "C-R1-PF-01",
+      "severity": "PROVENANCE_FINDING_NOT_BLOCKING",
+      "artifact": "workstream_c/tools/run_benchmarks.py",
+      "declared_in_plan_lock": "3997b139685cdb00a04aeea049431ef1b3627c11f1a944fe7fe709338e8f9ba1",
+      "actual_preserved_executed_file": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd",
+      "explanation": "The pre-execution BENCHMARK_PLAN_LOCK.json (frozen 05:33:29) recorded a hash for run_benchmarks.py that differs from the file preserved in the frozen Workstream C manifest (mtime 05:33:39). The preserved file is the one that executed (all 256 raw worker artifacts carry its provenance), so run_001 remains interpretable; however the lock was not re-frozen after the final tool edit.",
+      "impact": "Does not invalidate run_001 measurements. Weakens the claim that the locked plan is an exact hash-lock on the executed orchestrator; a rerun must re-freeze tool hashes after the final edit."
+    }
+  ],
+  "verdict": "INPUTS_VERIFIED_WITH_TOOL_HASH_FINDING"
+}

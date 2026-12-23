@@ -1,0 +1,34 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.holm_configuration_removal.v1",
+  "amendment_id": "C-R3.7-AMEND-01",
+  "status": "IMPLEMENTED_IN_C_R3_9_REMEDIATION",
+  "removed_active_controls": [
+    "holm_alpha",
+    "holm_family"
+  ],
+  "config_behavior": {
+    "holm_alpha": "REJECTED_IF_PRESENT",
+    "holm_family": "REJECTED_IF_PRESENT"
+  },
+  "emitted_metadata": {
+    "holm_alpha": "NOT_EMITTED",
+    "holm_family": "NOT_EMITTED",
+    "holm_adjusted_p_values": "NOT_EMITTED_AS_DECISION_INPUT (null/removed status only)",
+    "p_values": "NOT_COMPUTED_NOT_EMITTED"
+  },
+  "winner_decision": {
+    "uses_p_values": false,
+    "uses_holm": false,
+    "uses_alpha_threshold": false,
+    "new_winner_criterion_added": false
+  },
+  "transparency_scope_retained": [
+    "encode_chars_per_s",
+    "encode_bytes_per_s",
+    "encode_docs_per_s",
+    "encode_latency_ms_per_input"
+  ],
+  "notes": [
+    "Deprecated non-authoritative helper functions holm_adjust/sign_test_pvalue_greater remain in stats module for traceability only; not imported/used by analysis/config/report/runner."
+  ]
+}

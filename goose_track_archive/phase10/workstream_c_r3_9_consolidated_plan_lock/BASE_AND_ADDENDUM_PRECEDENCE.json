@@ -1,0 +1,36 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.precedence.v1",
+  "successor_plan_lock_id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+  "precedence_order": [
+    {
+      "priority": 1,
+      "artifact": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+      "role": "CONSOLIDATED_CONTROLLING_SUCCESSOR (this artifact) — ready for independent review, not accepted/execution-authorizing"
+    },
+    {
+      "priority": 2,
+      "artifact": "C-R3.9-PLAN-LOCK-ADDENDUM-v1",
+      "role": "Accepted documentary addendum binding accepted C-R3.9 semantics; preserved unchanged; controls over C-R3.8 text for expressly amended bindings only"
+    },
+    {
+      "priority": 3,
+      "artifact": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+      "role": "Authoritative base lock; preserved unchanged; controls all non-amended requirements"
+    },
+    {
+      "priority": 4,
+      "artifact": "C-R3.4-PLAN-LOCK (historical)",
+      "role": "HISTORICAL_PRESERVED_NOT_MODIFIED only; no controlling authority"
+    }
+  ],
+  "conflict_resolution": {
+    "A7": "C-R3.9 accepted per-schedule A7 gate semantics (BIND-A7-001) control over C-R3.8 A7 text where C-R3.8 was ambiguous/insufficient and remediated by accepted C-R3.9. Pooled A+B is descriptive-only.",
+    "HOLM_C": "C-R3.9 HOLM-C removal binding (BIND-HOLM-001) controls: holm_alpha/holm_family forbidden/absent; no p/Holm/alpha decision path.",
+    "CV_A": "No conflict; preserved unchanged (CV-A).",
+    "ALL_OTHER_REQUIREMENTS": "C-R3.8 base lock controls unchanged."
+  },
+  "no_silent_revision": true,
+  "no_unrelated_semantic_change": true,
+  "base_preserved_unchanged": true,
+  "addendum_preserved_unchanged": true
+}

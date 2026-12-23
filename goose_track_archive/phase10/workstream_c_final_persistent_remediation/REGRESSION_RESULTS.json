@@ -1,0 +1,20 @@
+{
+  "artifact_class": "regression_results",
+  "full_selected_regression": {
+    "passed": 126,
+    "failed": 0,
+    "errors": 0
+  },
+  "suites": [
+    "tests/test_c_r3_9_final_persistent_remediation.py",
+    "tests/test_c_r3_9_persistent_remediation.py",
+    "tests/test_c_r3_9_persistent_optimization.py",
+    "tests/test_c_r3_9_windows_collectors_capture.py",
+    "tests/test_c_r3_9_monitoring_calibration.py",
+    "tests/test_c_r3_9.py",
+    "tests/test_c_r3_8.py",
+    "tests/test_c_r3_4.py",
+    "tests/test_c_r3_3.py"
+  ],
+  "note": "Two existing synthetic tests were adapted for the async process-snapshot coordinator contract (non-blocking cache). No protocol semantics changed."
+}

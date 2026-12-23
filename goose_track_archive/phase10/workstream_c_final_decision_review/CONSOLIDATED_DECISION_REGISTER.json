@@ -1,0 +1,134 @@
+{
+  "record_utc": "2026-12-11T01:47:59.800915Z",
+  "schema": "phase10.workstream_c.final_decision_review.consolidated_decision_register.v1",
+  "status": "TECHNICAL_REVIEW_COMPLETE_FORMAL_APPROVALS_PENDING",
+  "authority_boundary": {
+    "technical_delegation_to_chatgpt": true,
+    "delegation_scope": "technical recommendations/technical acceptance supported by evidence only",
+    "not_legal_clearance": true,
+    "not_human_legal_signature": true,
+    "not_corpus_ownership_proof": true,
+    "not_formal_external_protocol_owner_approval": true,
+    "not_execution_authorization": true,
+    "no_approver_signature_date_invented": true
+  },
+  "original_registers_unchanged": [
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD.json"
+  ],
+  "items": [
+    {
+      "id": "CAL-001",
+      "name": "Calibration repetitions/sample count",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-002",
+      "name": "Sampling interval/calibration duration",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-003",
+      "name": "Clock resolution/monotonic consistency",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-004",
+      "name": "Scheduling jitter measurements/statistics",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-005",
+      "name": "Sampling overhead measurement",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-006",
+      "name": "Missing sample/timing gap handling",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-007",
+      "name": "Calibration pass/fail criteria",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-008",
+      "name": "Calibration invalidation conditions",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-SPEC",
+      "name": "Bounded calibration execution specification",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)"
+    },
+    {
+      "id": "RUNTIME-FREEZE-CHOICE-A",
+      "name": "Runtime freeze (Choice A: complete evidence then freeze review)",
+      "status": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Project owner / human reviewer"
+    },
+    {
+      "id": "CORPUS-PROVENANCE-LEGAL",
+      "name": "Corpus authorship/provenance/legal/use/redistribution/freeze ownership",
+      "status": "LEGAL_CLEARANCE_REQUIRED",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Legal reviewer + project owner (human)"
+    },
+    {
+      "id": "CAL-BUDGET",
+      "name": "Bounded calibration resource budget",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)"
+    },
+    {
+      "id": "FINAL-PRELAUNCH-BINDINGS",
+      "name": "Final prelaunch binding approval (or scope-limited calibration binding)",
+      "status": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)"
+    },
+    {
+      "id": "CAL-LIVE-AUTH",
+      "name": "Separate bounded live-calibration authorization",
+      "status": "NOT_AUTHORIZED",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)",
+      "note": "BLOCKED until G1-G6 approvals/clearances are explicitly recorded."
+    }
+  ]
+}

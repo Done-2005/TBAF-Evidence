@@ -1,0 +1,56 @@
+{
+  "generated": "2026-12-03",
+  "corpus": "stage_d_synth_research_corpus_v1",
+  "nrtf": {
+    "tokenizer": "nrtf_aww_cleanroom",
+    "vocab_size": 37,
+    "n_sequences": 360,
+    "total_tokens": 3301,
+    "total_words": 2941,
+    "total_chars": 13191,
+    "total_bytes": 13191,
+    "fertility_tokens_per_word": 1.1224073444406664,
+    "avg_seq_len": 9.169444444444444,
+    "median_seq_len": 7.0,
+    "max_seq_len": 12,
+    "min_seq_len": 6,
+    "seq_len_hist": {
+      "6": 99,
+      "7": 85,
+      "12": 176
+    },
+    "bytes_per_token": 3.9960617994547105,
+    "chars_per_token": 3.9960617994547105,
+    "encode_seconds": 0.0021193999564275146,
+    "decode_seconds": 0.003791600000113249,
+    "encode_tokens_per_sec": 1557516.3102127286,
+    "decode_tokens_per_sec": 870608.7139733634
+  },
+  "rtf": {
+    "tokenizer": "relational_token_framework_canonical",
+    "vocab_size": 37,
+    "n_sequences": 360,
+    "total_tokens": 9646,
+    "total_words": 2941,
+    "total_chars": 13191,
+    "total_bytes": 13191,
+    "fertility_tokens_per_word": 3.2798367902074124,
+    "avg_seq_len": 26.794444444444444,
+    "median_seq_len": 22.0,
+    "max_seq_len": 34,
+    "min_seq_len": 20,
+    "seq_len_hist": {
+      "20": 99,
+      "22": 85,
+      "32": 94,
+      "34": 82
+    },
+    "bytes_per_token": 1.3675098486419242,
+    "chars_per_token": 1.3675098486419242,
+    "encode_seconds": 0.013716500019654632,
+    "decode_seconds": 0.0034025999484583735,
+    "encode_tokens_per_sec": 703240.6216001214,
+    "decode_tokens_per_sec": 2834891.008674218
+  },
+  "notes": "RTF canonical decode returns token-strings (atom/stream form); roundtrip to original raw text is not expected. NRTF roundtrip is normalized-whitespace exact in this adapter. Metrics are not apples-to-apples across tokenization semantics."
+}

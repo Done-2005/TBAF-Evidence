@@ -1,0 +1,10 @@
+{
+  "case_id": "B07_contract_ascii_covered",
+  "category": "B-07",
+  "op": "roundtrip",
+  "input": {
+    "kind": "literal",
+    "text": "the dog sees the key."
+  },
+  "note": ""
+}

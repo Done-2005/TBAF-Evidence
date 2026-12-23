@@ -1,0 +1,29 @@
+{
+  "case_id": "B11_invalid_config",
+  "category": "B-11",
+  "op": "invalid_config",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "input_len_bytes": 0,
+  "input_len_chars": 0,
+  "encode_ok": null,
+  "decode_ok": null,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "no_config_validation_surface",
+  "token_count": null,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.004,
+  "repeat_index": null,
+  "details": {
+    "note": "CanonicalTokenizer has no equivalent user config object"
+  },
+  "status": "CONTRACT_NOT_APPLICABLE",
+  "worker_wall_seconds": 0.152095,
+  "peak_rss_bytes": 29089792,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

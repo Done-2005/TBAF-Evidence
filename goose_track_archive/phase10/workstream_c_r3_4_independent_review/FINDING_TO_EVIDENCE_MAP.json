@@ -1,0 +1,55 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.finding_to_evidence_map.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "items": [
+    {
+      "finding_id": "C-R3.4-IR-F-001",
+      "evidence": [
+        "AMENDMENT_CONDITIONS.json COND-07-04 requires adjusted-p sequence frozen in plan lock; no p-value statistic defined in A10/frozen sources",
+        "C-R3.4 sets holm_adjusted_p_values_status=BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE; no fabrication; no p-value gate"
+      ],
+      "verification": "Inspected COND-07-04/A10 sources and C-R3.4 analysis/config/proposal."
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-002",
+      "evidence": [
+        "A7 specifies block-level CV<=0.10 but not ddof, side aggregation, cross-schedule pooling, zero-mean handling",
+        "C-R3.4 uses ddof=1, per-side pooled across schedules, max(side CV), zero-mean raises; records AMB_002_UNRESOLVED"
+      ],
+      "verification": "Inspected A7 source and run002_stats.py/run002_analysis.py."
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-003",
+      "evidence": [
+        "run002_config.py rejects unknown top-level fields only; nested unknown fields not fully schema-closed",
+        "probe_interval_n spacing checked but r_max/semantic cross-checks incomplete",
+        "timer_ticks enforced only when timer_ticks_required true"
+      ],
+      "verification": "Code inspection of run002_config.py/run002_analysis.py and test coverage review."
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-004",
+      "evidence": [
+        "run002_analysis.py emits pooled_descriptive_only but also top-level ratio_hat/favorable_ratio/ci fields from pooled combined bootstrap"
+      ],
+      "verification": "Code inspection."
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-005",
+      "evidence": [
+        "Per-schedule bootstrap CI/MME computed independently; per_schedule_ci_ok/per_schedule_mme_ok_all required; pooled_descriptive_only not used as gate",
+        "Adversarial tests include pooled-pass/one-schedule-fail case and pass."
+      ],
+      "verification": "Code inspection and isolated pytest rerun (42 passed)."
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-006",
+      "evidence": [
+        "Manifest 28 entries, all hashes match, missing=0 extra=0, self-excluding, includes packaging verification",
+        "Plan lock 36 bound entries all match raw SHA-256+size; no self/manifest refs; pending markers preserved",
+        "No temp/cache artifacts found."
+      ],
+      "verification": "Independent raw-byte hash verification."
+    }
+  ]
+}

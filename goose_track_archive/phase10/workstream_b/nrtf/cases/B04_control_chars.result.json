@@ -1,0 +1,46 @@
+{
+  "case_id": "B04_control_chars",
+  "category": "B-04",
+  "op": "encode_decode",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+  "input_len_bytes": 32,
+  "input_len_chars": 32,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 3,
+  "output_sha256": "c4063629d1673a17806337ae5aa73d345ce0b909a22cc4aa393e8b42c695ac4a",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.082,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": false,
+      "coverage_complete": false,
+      "oov_terms_preview": [
+        "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b",
+        "\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b"
+      ],
+      "oov_term_count": 2,
+      "expected_decode_preview": "",
+      "decoded_preview": ""
+    },
+    "oov": {
+      "oov_term_count": 2,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.009385,
+  "peak_rss_bytes": 26066944,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

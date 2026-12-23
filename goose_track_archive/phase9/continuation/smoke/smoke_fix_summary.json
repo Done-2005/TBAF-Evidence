@@ -1,0 +1,93 @@
+[
+  {
+    "name": "07_vector_ops_v2",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops_v2.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops_v2.goose"
+    ],
+    "rc": 1,
+    "expect_rc": 0,
+    "seconds": 0.02759718894958496,
+    "stdout": "",
+    "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops_v2.goose:2: error: expected ';' in variable declaration, found '<'\n    let v: f32<4> = {1.0, 2.0, 3.0, 4.0};\n              ^\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\07_vector_ops_v2.goose:3: error: expected ';' in variable declaration, found '<'\n    let w: f32<4> = {2.0, 0.5, 1.0, 2.0};\n              ^"
+  },
+  {
+    "name": "08_matrix_index_v2",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index_v2.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index_v2.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.05908489227294922,
+    "stdout": "75,60",
+    "stderr": ""
+  },
+  {
+    "name": "08_matrix_flat",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_flat.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_flat.goose"
+    ],
+    "rc": 1,
+    "expect_rc": 0,
+    "seconds": 0.09475135803222656,
+    "stdout": "",
+    "stderr": "goose runtime error: index 2 out of bounds (length 2) (C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/smoke/08_matrix_flat.goose:3)"
+  },
+  {
+    "name": "10_file_io",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose"
+    ],
+    "rc": 1,
+    "expect_rc": 0,
+    "seconds": 0.08015203475952148,
+    "stdout": "",
+    "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose:3: error: unknown function: write_file\n    let ok = write_file(path, \"abc123\");\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn main() instantiated from C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\10_file_io.goose:1"
+  },
+  {
+    "name": "11_determinism",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\11_determinism.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\11_determinism.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.08289670944213867,
+    "stdout": "765949312786246614",
+    "stderr": ""
+  },
+  {
+    "name": "12_ref_growth",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\12_ref_growth.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\12_ref_growth.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.059778451919555664,
+    "stdout": "99.5,1000",
+    "stderr": ""
+  },
+  {
+    "name": "13_guard",
+    "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\13_guard.goose",
+    "cmd": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\13_guard.goose"
+    ],
+    "rc": 0,
+    "expect_rc": 0,
+    "seconds": 0.051625967025756836,
+    "stdout": "6,true,0,false",
+    "stderr": ""
+  }
+]

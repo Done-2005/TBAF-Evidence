@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phase10.workstream_c.preflight.quiet_window_capture_record.schema.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "controlling_lock",
+    "runtime_freeze_ref",
+    "observations",
+    "background_process_policy",
+    "sampling_interval",
+    "thresholds",
+    "missing_sample_handling",
+    "exclusion_invalidation",
+    "evidence",
+    "result"
+  ],
+  "properties": {
+    "schema": {
+      "const": "phase10.workstream_c.preflight.quiet_window_capture_record.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TEMPLATE_NOT_CAPTURED",
+        "CAPTURED_PENDING_REVIEW",
+        "APPROVED",
+        "INVALIDATED"
+      ]
+    },
+    "controlling_lock": {
+      "type": "object"
+    },
+    "runtime_freeze_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observations": {
+      "type": "array"
+    },
+    "background_process_policy": {
+      "type": "object"
+    },
+    "sampling_interval": {
+      "type": "object"
+    },
+    "thresholds": {
+      "type": "object"
+    },
+    "missing_sample_handling": {
+      "type": "string"
+    },
+    "exclusion_invalidation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "NOT_CAPTURED",
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    }
+  }
+}

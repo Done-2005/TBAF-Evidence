@@ -1,0 +1,139 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a.traceability.v1",
+  "decision": "ROUTE_A_BOUNDED_TECHNICAL_HARDENING",
+  "items": [
+    {
+      "id": "A-01",
+      "requirement": "Reject wrong-typed nested config objects / unknown nested keys for fixed-schema config objects (stats/drift/breach).",
+      "code": [
+        "run_002_impl/run002_config.py::validate_config (nested type checks for statistical_rules/drift/breach_classification/provenance_bindings/fields/gates; allowlist unknown-key rejection for statistical_rules, drift, breach_classification)."
+      ],
+      "tests": [
+        "tests/test_c_r3_9_route_a.py::test_a01_config_rejects_statistical_rules_wrong_type",
+        "test_a01_config_rejects_drift_wrong_type",
+        "test_a01_config_rejects_breach_classification_wrong_type",
+        "test_a01_config_rejects_unknown_nested_stats_key",
+        "test_a01_config_rejects_unknown_nested_drift_key",
+        "test_a01_config_rejects_unknown_nested_breach_key",
+        "test_a01_config_rejects_gates_wrong_type"
+      ],
+      "notes": "Allowlist includes known historical C-R3.8 descriptive/metadata stats keys (a7_ci_object,a7_estimand,cv_ddof,cv_pooling_forbidden,cv_rule,cv_scope) to preserve existing valid fixture behavior; unknown keys still rejected."
+    },
+    {
+      "id": "A-02",
+      "requirement": "Harden timer_ticks/block shape: reject negative scheduled/actual times, unknown tick keys, unknown block keys; enforce string block_id/pair_id.",
+      "code": [
+        "run_002_impl/run002_analysis.py::_validate_block"
+      ],
+      "tests": [
+        "tests/test_c_r3_9_route_a.py::test_a02_rejects_negative_timer_tick",
+        "test_a02_rejects_unknown_timer_tick_key",
+        "test_a02_rejects_unknown_block_key"
+      ],
+      "notes": "No drift math changed."
+    },
+    {
+      "id": "A-03",
+      "requirement": "Reject unknown nested keys in fixed-shape cell/probe objects; reject negative probe indices; validate basic field types.",
+      "code": [
+        "run_002_impl/run002_analysis.py::_validate_warm_cell_meta"
+      ],
+      "tests": [
+        "tests/test_c_r3_9_route_a.py::test_a03_rejects_unknown_cell_key_typo",
+        "test_a03_rejects_unknown_probe_key",
+        "test_a03_rejects_negative_probe_index"
+      ],
+      "notes": "Allowed cell key set includes internal \"schedule\" (injected by analyze_run) to preserve valid behavior; unknown user keys still rejected. No A7/CV-A/A10 math changes."
+    },
+    {
+      "id": "A-04",
+      "requirement": "Reject unknown gate names and unknown gate-record keys; require gate record object.",
+      "code": [
+        "run_002_impl/run002_analysis.py::_validate_gates"
+      ],
+      "tests": [
+        "tests/test_c_r3_9_route_a.py::test_a04_rejects_unknown_gate_key",
+        "test_a04_rejects_unknown_gate_record_key",
+        "test_a04_rejects_gate_record_wrong_type"
+      ],
+      "notes": "Gate names/order unchanged."
+    },
+    {
+      "id": "A-05",
+      "requirement": "Reject unknown top-level input keys and unknown per-schedule keys; validate string pair_id/block_id types.",
+      "code": [
+        "run_002_impl/run002_analysis.py::analyze_run",
+        "run_002_impl/run002_analysis.py::_collect_pairs"
+      ],
+      "tests": [
+        "tests/test_c_r3_9_route_a.py::test_a05_rejects_unknown_input_top_level_key",
+        "test_a05_rejects_unknown_schedule_key",
+        "test_a05_rejects_non_string_pair_id"
+      ],
+      "notes": "No statistical formula changes."
+    },
+    {
+      "id": "A-06",
+      "requirement": "Lock bool-as-number rejection for numeric inputs.",
+      "code": [
+        "run_002_impl/run002_stats.py::_finite (explicit bool/type guard)"
+      ],
+      "tests": [
+        "tests/test_c_r3_9_route_a.py::test_a06_stats_reject_bool_observations",
+        "test_a06_config_rejects_bool_numeric_field",
+        "existing test_c_r3_9::test_stats_api_rejects_unlocked_params_by_default (regression)"
+      ],
+      "notes": "Behavior already mostly present; guard made explicit and test-locked."
+    },
+    {
+      "id": "A-07",
+      "requirement": "Fail closed on malformed analysis/provenance shape passed to report builder.",
+      "code": [
+        "run_002_impl/run002_report.py::build_report"
+      ],
+      "tests": [
+        "tests/test_c_r3_9_route_a.py::test_a07_report_rejects_malformed_comparisons_type",
+        "test_a07_report_rejects_malformed_comparison_shape",
+        "existing test_c_r3_8::test_report_contains_amendment_and_no_execution_no_pvalues (regression)"
+      ],
+      "notes": "Validation is bounded to known canonical fields when present; preserves existing legacy-shaped report usage while rejecting malformed known structures. No formatting redesign."
+    }
+  ],
+  "files_changed": [
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_analysis.py",
+      "before_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "before_sha256": "dd7a2b7b4b4033fcf34cf3f591a58c4acf5d923204baa1dd55be8266f8ea9656",
+      "after_sha256": "e53b047a9defea5ae39c0cdb829b7c1046efe3944eda7a811ec955e60c53aa7c",
+      "after_bytes": 39726
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_config.py",
+      "before_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py",
+      "before_sha256": "5b109bec117e1fe9a894ac8a4c1383d27d920481fba9ed9e9530af53f2f811c7",
+      "after_sha256": "5ccb66264148cc9ff3178a7107bb85dd5e0651042b9ab09485ade66e3fe52d34",
+      "after_bytes": 11153
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_stats.py",
+      "before_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py",
+      "before_sha256": "9741034ab0eb49ea22ba72ad9ffb7121f0a7ae8b060c38f7d16b0176a4cf26c5",
+      "after_sha256": "89faab3e7252edb6f62170944fced2f1a72c81eb7967ba845108734f2922f734",
+      "after_bytes": 7325
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_report.py",
+      "before_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py",
+      "before_sha256": "0225efdca18ac800a27715cb47275ef4477872fbee341fc6ab17526772d73c4a",
+      "after_sha256": "95650b3c921f569214784c3b0a54ba68ea865a3958338bb6296dda4877f731a2",
+      "after_bytes": 3803
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/tests/test_c_r3_9_route_a.py",
+      "before_source": null,
+      "before_sha256": null,
+      "after_sha256": "d2e108956f31cbdeb9058ea665a0936bafd51239f6fdec4a7a79979282785fb2",
+      "after_bytes": 8035
+    }
+  ]
+}

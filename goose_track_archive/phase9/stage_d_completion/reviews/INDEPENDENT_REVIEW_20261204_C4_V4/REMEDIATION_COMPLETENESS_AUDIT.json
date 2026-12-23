@@ -1,0 +1,94 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V4",
+  "generated": "2026-12-04T21:02:50.356961+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "required_artifacts": [
+    {
+      "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8",
+      "current_hash": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8",
+      "current_matches_v4": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1",
+      "current_hash": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1",
+      "current_matches_v4": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_REMEDIATION_REPORT.md",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "655ca439d8e40ea4fe5d0dff4b496317d48d461460d1bf1e5503b2a1c1bab188",
+      "current_hash": "655ca439d8e40ea4fe5d0dff4b496317d48d461460d1bf1e5503b2a1c1bab188",
+      "current_matches_v4": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V4_REMEDIATION.md",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "97d6e8189d0bdcdd94d433ad400463e2800225ab665203b1c0f1f19306ad8369",
+      "current_hash": "97d6e8189d0bdcdd94d433ad400463e2800225ab665203b1c0f1f19306ad8369",
+      "current_matches_v4": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V4_REMEDIATION.json",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "0218c7610e3d57fe3aaa26802d02261d3381326d64d39bba30862ffcc4454ac9",
+      "current_hash": "0218c7610e3d57fe3aaa26802d02261d3381326d64d39bba30862ffcc4454ac9",
+      "current_matches_v4": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V4_PRE_MANIFEST_READINESS.json",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "43c0a8bcac9b1d9969cc835bbfa1f4101cd92da0dbec269416d3b5d3ea0f9fa6",
+      "current_hash": "43c0a8bcac9b1d9969cc835bbfa1f4101cd92da0dbec269416d3b5d3ea0f9fa6",
+      "current_matches_v4": true
+    },
+    {
+      "path": "cycle4/reports/CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V2.json",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "45f7004714559f3145da19fd37eb34bc638ff6705fcd136bd0647a69a97af47f",
+      "current_hash": "45f7004714559f3145da19fd37eb34bc638ff6705fcd136bd0647a69a97af47f",
+      "current_matches_v4": true
+    },
+    {
+      "path": "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+      "exists": true,
+      "in_v4": true,
+      "v4_hash": "78f13168b53a0e2ec8836bf172ed1d995d5a22aaf8f32cf9bd08ad11bc20710b",
+      "current_hash": "78f13168b53a0e2ec8836bf172ed1d995d5a22aaf8f32cf9bd08ad11bc20710b",
+      "current_matches_v4": true
+    }
+  ],
+  "all_required_present_in_v4_and_matching": true,
+  "v3_mismatch_files_now_in_v4_with_current_hash": [
+    {
+      "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+      "v3_hash": "d0103c752daa8799f8384377bb2029aea48f43c87ea69b9533a63d1d8dd659cb",
+      "v4_hash": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8",
+      "current_hash": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8",
+      "v4_matches_current": true
+    },
+    {
+      "path": "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json",
+      "v3_hash": "e6900562e963fae3e0cab90e1511e8252503cb5b2af4d80fbdbc537f7bff34af",
+      "v4_hash": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1",
+      "current_hash": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1",
+      "v4_matches_current": true
+    }
+  ],
+  "v3_missing_report_included": true,
+  "defect_amendment_status": "REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+  "defect_amendment_pending_not_closed": true,
+  "historical_defect_register_preserved": true,
+  "v3_discrepancies_documented": true,
+  "v3_discrepancy_cause_supported_by_evidence": "Cause stated as post-V3 updates/creation; consistent with V3 hash mismatches and missing remediation report; chronology not independently timestamp-proven beyond file mtimes, but evidence is consistent."
+}

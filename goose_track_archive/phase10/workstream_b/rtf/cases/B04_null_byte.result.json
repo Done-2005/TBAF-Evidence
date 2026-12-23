@@ -1,0 +1,42 @@
+{
+  "case_id": "B04_null_byte",
+  "category": "B-04",
+  "op": "encode_decode",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "b206899bc103669c8e7b36de29d73f95b46795b508aa87d612b2ce84bfb29df2",
+  "input_len_bytes": 11,
+  "input_len_chars": 11,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "canonical_token_stream_ids_idempotent",
+  "token_count": 14,
+  "output_sha256": "83b4ef610f066222ba1bb2a98061531d9462cc7376f99dd4568102c2b1dc905b",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 2.957,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "canonical_token_stream_ids_idempotent",
+      "ok": true,
+      "ids_idempotent": true,
+      "decode_stable": true,
+      "raw_text_recovered": false,
+      "raw_text_recovery_note": "RTF decode yields typed token strings, not raw text; raw-text equality is not part of the canonical contract",
+      "decoded_token_string_preview": "Q : T: ENGLISH E V: <unk> V: <unk> V: <unk> ASK ENGLISH <eos>"
+    },
+    "oov": {
+      "oov_ids_count_incl_eos": 3,
+      "unknown_policy": "silent_unk_map (documented L04/L06)"
+    },
+    "decoded_type": "list"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.262689,
+  "peak_rss_bytes": 29179904,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

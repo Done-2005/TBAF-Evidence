@@ -1,0 +1,191 @@
+{
+  "record_utc": "2026-12-11T00:52:29.743163Z",
+  "test_type": "bounded_integration_scheduler_nonblocking_smoke",
+  "purpose": "Verify persistent Windows disk/GPU handlers integrate with scheduler/nonblocking/cleanup path without blocking, overlap, or unbounded queue growth. Bounded synthetic scheduling only; no real periodic monitoring.",
+  "config": {
+    "n_schedule_ticks": 4,
+    "tick_interval_s": 1.0,
+    "process_snapshot_every_n_samples": 2,
+    "max_cached_result_age_s": 10.0,
+    "max_read_duration_s_disk_gpu_process": [
+      5.0,
+      10.0,
+      2.0
+    ],
+    "disk_gpu_launcher": "run002_windows_persistent_responder.py --enable-windows-telemetry",
+    "process_snapshot_launcher": "temp launcher C:/Users/Done m s/AppData/Local/Temp/opencode/live_responder_launcher.py (reused from first smoke; process snapshot plumbing only, not a disk/GPU handler claim)",
+    "cpu_memory_collectors": "explicitly unavailable (not requested)"
+  },
+  "results": {
+    "n_records": 4,
+    "elapsed_ms": 3003.22,
+    "summary": {
+      "n_scheduled": 4,
+      "n_missing": 0,
+      "n_collected": 4,
+      "n_evaluator_reset_events": 4,
+      "n_tick_exceedances_gt_max_tick_delta_s": 0,
+      "tick_abs_delta_s": {
+        "n": 4,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max_abs": 0.0,
+        "stddev": 0.0
+      },
+      "overhead_s": {
+        "n": 4,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max_abs": 0.0,
+        "stddev": 0.0
+      },
+      "collector_error_count": 0
+    },
+    "disk_worker_observation": "Disk worker reached ERROR after live PDH AddCounter failure (explicit error preserved: read:RuntimeError:disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648). Disk metrics remained UNAVAILABLE with stale/unavailable reason; no zero substitution.",
+    "gpu_worker_observation": "GPU worker produced OK cached values (gpu_util_pct=0.0, gpu_memory_util_pct=0.0) from live nvidia-smi-backed persistent responder; nonblocking cached reads observed (worker_last_duration_ms 812 then 625, scheduler sample read reported as cached/nonblocking).",
+    "process_snapshot_observation": "Async process snapshot remained nonblocking; due/sample behavior observed (due true on selected samples, cache produced OK snapshots on later samples).",
+    "scheduler_nonblocking": "All 4 scheduled samples completed in ~3003ms for 4x1s schedule; no tick exceedances (max tick abs delta 0.0s in this bounded run); no overlap/unbounded queue indicated.",
+    "explicit_unavailable_error_preserved": true,
+    "zero_substitution_observed": false,
+    "restart_shutdown_cleanup": "Post-stop all session proc handles cleared (disk_none/gpu_none/process_none true); async cache thread not alive.",
+    "cleanup_pids": {
+      "disk": 24836,
+      "gpu": 4928,
+      "process": 11964
+    },
+    "post_stop": {
+      "disk_none": true,
+      "gpu_none": true,
+      "process_none": true,
+      "cache_thread_alive": false
+    }
+  },
+  "record_extract": [
+    {
+      "i": 0,
+      "disk_worker_status": "STALE_OR_UNAVAILABLE",
+      "disk_worker_error": null,
+      "gpu_worker_status": "STALE_OR_UNAVAILABLE",
+      "gpu_worker_age_s": null,
+      "gpu_util_pct": {
+        "status": "UNAVAILABLE",
+        "value": null,
+        "unit": "pct",
+        "error": "stale_or_unavailable_gpu_data_age_s=None"
+      },
+      "gpu_memory_util_pct": {
+        "status": "UNAVAILABLE",
+        "value": null,
+        "unit": "pct",
+        "error": "stale_or_unavailable_gpu_data_age_s=None"
+      },
+      "disk_util_pct": {
+        "status": "UNAVAILABLE",
+        "value": null,
+        "unit": "pct",
+        "error": "stale_or_unavailable_disk_data_age_s=None"
+      },
+      "process_snapshot_meta_status": "NO_RESULT_YET",
+      "process_snapshot_due": false,
+      "process_snapshot_in_progress": false
+    },
+    {
+      "i": 1,
+      "disk_worker_status": "STALE_OR_UNAVAILABLE",
+      "disk_worker_error": "read:RuntimeError:disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+      "gpu_worker_status": "OK",
+      "gpu_worker_age_s": 0.23499999998603016,
+      "gpu_util_pct": {
+        "status": "OK",
+        "value": 0.0,
+        "unit": "pct",
+        "error": null
+      },
+      "gpu_memory_util_pct": {
+        "status": "OK",
+        "value": 0.0,
+        "unit": "pct",
+        "error": null
+      },
+      "disk_util_pct": {
+        "status": "UNAVAILABLE",
+        "value": null,
+        "unit": "pct",
+        "error": "stale_or_unavailable_disk_data_age_s=None"
+      },
+      "process_snapshot_meta_status": "NO_RESULT_YET",
+      "process_snapshot_due": true,
+      "process_snapshot_in_progress": false
+    },
+    {
+      "i": 2,
+      "disk_worker_status": "STALE_OR_UNAVAILABLE",
+      "disk_worker_error": "read:RuntimeError:disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+      "gpu_worker_status": "OK",
+      "gpu_worker_age_s": 1.2349999999860302,
+      "gpu_util_pct": {
+        "status": "OK",
+        "value": 0.0,
+        "unit": "pct",
+        "error": null
+      },
+      "gpu_memory_util_pct": {
+        "status": "OK",
+        "value": 0.0,
+        "unit": "pct",
+        "error": null
+      },
+      "disk_util_pct": {
+        "status": "UNAVAILABLE",
+        "value": null,
+        "unit": "pct",
+        "error": "stale_or_unavailable_disk_data_age_s=None"
+      },
+      "process_snapshot_meta_status": "OK",
+      "process_snapshot_due": false,
+      "process_snapshot_in_progress": false
+    },
+    {
+      "i": 3,
+      "disk_worker_status": "STALE_OR_UNAVAILABLE",
+      "disk_worker_error": "read:RuntimeError:disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+      "gpu_worker_status": "OK",
+      "gpu_worker_age_s": 0.6099999999860302,
+      "gpu_util_pct": {
+        "status": "OK",
+        "value": 0.0,
+        "unit": "pct",
+        "error": null
+      },
+      "gpu_memory_util_pct": {
+        "status": "OK",
+        "value": 0.0,
+        "unit": "pct",
+        "error": null
+      },
+      "disk_util_pct": {
+        "status": "UNAVAILABLE",
+        "value": null,
+        "unit": "pct",
+        "error": "stale_or_unavailable_disk_data_age_s=None"
+      },
+      "process_snapshot_meta_status": "OK",
+      "process_snapshot_due": true,
+      "process_snapshot_in_progress": false
+    }
+  ],
+  "limitations": [
+    "Disk worker could not produce live PDH values because PDH AddCounter failed on this machine; integration therefore proves explicit-error/no-zero/stale-unavailable handling under that failure, not successful live disk metric flow.",
+    "GPU integration proved live nvidia-smi-backed persistent handler values flow through worker/cache/scheduler mapping in bounded smoke.",
+    "Process snapshot used the existing temp launcher from first smoke for plumbing only; no new process-snapshot handler was added/claimed.",
+    "No calibration, no quiet-window, no periodic real monitoring, no benchmark, no pilot."
+  ]
+}

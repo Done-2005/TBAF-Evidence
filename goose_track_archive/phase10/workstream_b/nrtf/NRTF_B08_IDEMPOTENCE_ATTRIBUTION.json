@@ -1,0 +1,59 @@
+{
+  "diagnostic": "nrtf_b08_idempotence_unicode_attribution",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "package_version_attr": "0.1.0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "input_text": "café naïve résumé",
+  "normalized": "café naïve résumé",
+  "fitted_train_doc_count": 251,
+  "words": [
+    {
+      "word": "café",
+      "in_vocab": false,
+      "unk_id_if_oov": 1
+    },
+    {
+      "word": "naïve",
+      "in_vocab": false,
+      "unk_id_if_oov": 1
+    },
+    {
+      "word": "résumé",
+      "in_vocab": false,
+      "unk_id_if_oov": 1
+    }
+  ],
+  "all_words_out_of_vocab": true,
+  "encode1_ids": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "decode1": "",
+  "encode2_ids": [
+    2
+  ],
+  "ids_idempotent": false,
+  "n_ids_first": 4,
+  "n_ids_second": 1,
+  "covered_control": {
+    "text_preview": "the robot finds a cup because the dog sees a cup.",
+    "all_words_in_vocab": true,
+    "ids_idempotent": true,
+    "n_ids": 12
+  },
+  "error_policy": {
+    "raised": true,
+    "exception_type": "TokenizerError",
+    "exception_message": "unknown token under error policy: 'café'"
+  },
+  "classification": {
+    "category": "CONTRACT_LIMITED_LOSSY_OOV_ROUNDTRIP",
+    "is_tokenizer_defect": false,
+    "silent_corruption": false,
+    "summary": "Under unknown_policy='unk', encode() maps out-of-vocabulary words to <unk> and decode(skip_special=True) drops specials including <unk>. For text whose words are all out of vocabulary, decode(encode(x)) is empty, so encode(decode(encode(x))) differs from encode(x). This is the documented lossy UNK behavior, not an unexplained mismatch. Covered-text idempotence holds in the control, and unknown_policy='error' raises explicitly on OOV.",
+    "b08_interpretation": "B08_idempotence_unicode is a probe-expectation limitation: the fixture text was not covered by the fitted corpus. It is retained as a non-passing observation (no silent corruption), not counted as a contract-defined idempotence pass.",
+    "remediation": "None required for package correctness. For strict ids idempotence, use covered text or unknown_policy='error'. No package change authorized or made."
+  }
+}

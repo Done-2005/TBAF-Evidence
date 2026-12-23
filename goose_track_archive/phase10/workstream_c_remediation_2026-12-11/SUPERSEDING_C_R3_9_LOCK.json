@@ -1,0 +1,394 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_1.superseding_controlling_benchmark_plan_lock.v1",
+  "plan_lock_id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+  "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_ACCEPTED_NOT_EXECUTION_AUTHORIZATION",
+  "created_utc_note": "created in workspace; no external timestamp authority claimed",
+  "supersedes_plan_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "plan_lock_id": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "status": "AUTHORITATIVE_BASE_PRESERVED_UNCHANGED_SUPERSEDED_FOR_INTERPRETATION_BY_THIS_CONSOLIDATED_SUCCESSOR_ONCE_ACCEPTED"
+  },
+  "historical_plan_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+    "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+    "status": "HISTORICAL_PRESERVED_NOT_MODIFIED"
+  },
+  "accepted_addendum": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum/PLAN_LOCK_ADDENDUM.json",
+    "addendum_id": "C-R3.9-PLAN-LOCK-ADDENDUM-v1",
+    "version": "v1",
+    "manifest_sha256": "2be89a98d5207e07b99578d0fccb93c24b629f1d41828ad1fe390df0955b5aa6",
+    "review_verdict": "C_R3_9_PLAN_LOCK_ADDENDUM_ACCEPTED_WITH_CONDITIONS",
+    "review_manifest_sha256": "809319ae7c420a2d3087c888a02e4ddda0d599d69f7974d0cff45ab0428c97a2",
+    "preserved_unchanged": true
+  },
+  "c_r3_9_acceptance_context": {
+    "verdict": "C_R3_9_ACCEPTED_WITH_CONDITIONS",
+    "review_manifest_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+    "implementation_manifest_sha256": "1c760a457d90f145164e1690959981ff184af344d3ce967eb659915146954976"
+  },
+  "controlling_scope": {
+    "in_scope": [
+      "protocol/implementation remediation",
+      "synthetic/unit/static validation",
+      "documentary evidence packaging"
+    ],
+    "out_of_scope": [
+      "run_002 --execute",
+      "pilot execution",
+      "real workloads/benchmarks/training/inference",
+      "environment changes",
+      "dependency changes",
+      "tokenizer/package rebuilds",
+      "git/publish/upload",
+      "Workstream D/E"
+    ]
+  },
+  "decision_bindings": [
+    {
+      "decision_id": "DEC-C-R3.7-A7-CI-OBJECT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "OBJ-A7-2",
+      "correction_applied": "A7_CI_ESTIMAND_CORRECTION",
+      "normative_rule": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p))); paired bootstrap resamples matched block pairs jointly (B=10000, seed=20261205, 95% percentile), computes log-ratio median per resample, exponentiates CI endpoints; ci_halfwidth_pct=((CI_upper-CI_lower)/2)/ratio_hat*100; PASS iff <=10.0 per warm directly comparable cell-metric and per schedule independently (both A and B). Fail-closed on invalid/non-positive/non-finite/missing/malformed input; no silent drops.",
+      "supersedes": "Any interpretation using ratio of independent block-level medians for A7 CI point estimate."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB002-CV",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "CV-A",
+      "normative_rule": "Per schedule s in {A,B} and side t in {RTF,NRTF}, CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians for that side/schedule. PASS requires >=2 valid finite observations, abs(mean)>0, finite CV, CV<=10.0. All four combos (A/RTF,A/NRTF,B/RTF,B/NRTF) must pass. No pooling across schedules. No CV on paired ratios. No max-side aggregate substitute as the rule. Missing/malformed/non-finite/zero-mean/insufficient observations fail closed with explicit reason codes. A7 acceptance requires CI_HALF_WIDTH_PASS AND CV_PASS per eligible warm cell-metric and schedule."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB001-HOLM",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "HOLM-C",
+      "correction_applied": "HOLM_REMOVAL_CLEANUP",
+      "normative_rule": "Remove raw p-values, Holm-adjusted p-values/sequences, Holm-based winner decisions, and alpha 0.05 as an active decision threshold from C-R3.8 logic/protocol. Retain 4-metric transparency/reporting scope only (encode_chars_per_s, encode_bytes_per_s, encode_docs_per_s, encode_latency_ms_per_input) governed by approved A5/A6.2/A7/A10 only. No p-value/adjusted-p/significance/Holm decision produced. No new winner criterion. Tokenizer-native/cold excluded per frozen protocol."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-COND0704-FAMILY",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "AMEND_COND_07_04",
+      "normative_rule": "COND-07-04 is formally amended/superseded by C-R3.7-AMEND-01: Holm procedure removed; transparency/reporting scope of 4 warm throughput/latency metrics retained only; no p-values/adjusted p-values/Holm decision/alpha winner gate. Original COND-07-04 text preserved as history."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-FORMAL-AMENDMENT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "C-R3.7-AMEND-01_FORMALIZE",
+      "normative_rule": "C-R3.7-AMEND-01 is approved as the consolidated formal protocol amendment controlling C-R3.8 implementation/test/protocol artifacts."
+    }
+  ],
+  "a7_normative": {
+    "estimand": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+    "point_definition": "exponentiated median of matched log-ratios",
+    "forbidden_point_definition": "ratio of two independent block-level medians",
+    "bootstrap": {
+      "paired_joint_resample": true,
+      "B": 10000,
+      "seed": 20261205,
+      "ci": "percentile_95",
+      "statistic_per_resample": "median(log_ratio_p_resample)",
+      "endpoint_transform": "exp",
+      "resampling_scope": "independently within Schedule A and Schedule B (no cross-schedule pair mixing)"
+    },
+    "halfwidth": "((CI_upper-CI_lower)/2)/ratio_hat*100",
+    "pass_threshold_pct": 10.0,
+    "boundary_inclusive": true,
+    "evaluation": "per warm directly comparable cell-metric independently per Schedule A and Schedule B; both must pass (a7_halfwidth_gate_pass == SCHEDULE_A pass AND SCHEDULE_B pass)",
+    "per_metric_pass_rule": "per_metric_pass = (a7_halfwidth_gate_pass AND cv_ok)",
+    "pooled_ab_policy": "DESCRIPTIVE_ONLY_NOT_A_GATE_DO_NOT_USE_FOR_PASS_FAIL. Pooled A+B A7 CI/halfwidth (including legacy top-level mirrors) MUST NOT influence per-metric pass/fail, winner candidacy, winner selection, or execution authorization.",
+    "fail_closed": [
+      "invalid",
+      "non-positive",
+      "non-finite",
+      "missing",
+      "malformed",
+      "length_mismatch",
+      "insufficient_pairs",
+      "n_resamples_lt_1000",
+      "missing_schedule_evidence",
+      "schedule_level_failure"
+    ],
+    "implementation_binding": {
+      "authoritative_fields": [
+        "a7_halfwidth_by_schedule.SCHEDULE_A",
+        "a7_halfwidth_by_schedule.SCHEDULE_B",
+        "a7_halfwidth_gate_pass",
+        "per_schedule_ci_halfwidth_pass",
+        "a7_halfwidth_fail_reasons"
+      ],
+      "per_metric_pass_requires": [
+        "a7_halfwidth_gate_pass",
+        "cv_ok"
+      ],
+      "descriptive_only_fields_ref": "DESCRIPTIVE_ONLY_FIELD_REGISTER.json"
+    }
+  },
+  "cv_a_normative": {
+    "rule": "per_side_per_schedule_block_level_median_cv_ddof1_all_four_required",
+    "schedules": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "sides": [
+      "RTF",
+      "NRTF"
+    ],
+    "required_combos": [
+      "A/RTF",
+      "A/NRTF",
+      "B/RTF",
+      "B/NRTF"
+    ],
+    "ddof": 1,
+    "formula": "CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians",
+    "pass_conditions": [
+      "n>=2 valid finite observations",
+      "abs(mean)>0",
+      "finite CV",
+      "CV_percent<=10.0"
+    ],
+    "forbidden": [
+      "pooling_across_schedules",
+      "cv_on_paired_ratios",
+      "max_side_aggregate_substitute_as_rule"
+    ],
+    "fail_closed_reason_codes": [
+      "CV_INVALID",
+      "CV_GT_10PCT",
+      "CV_SCHEDULE_ERROR",
+      "CV_INSUFFICIENT_OBSERVATIONS"
+    ],
+    "legacy_pooled_cv_fields": "DESCRIPTIVE_ONLY_NOT_A_GATE (see DESCRIPTIVE_ONLY_FIELD_REGISTER.json)"
+  },
+  "holm_c_normative": {
+    "raw_p_values": "REMOVED_AS_DECISION_INPUT",
+    "holm_adjusted_p_values": "REMOVED_AS_DECISION_INPUT",
+    "holm_sequence_decision": "REMOVED",
+    "alpha_decision_threshold": "REMOVED_AS_ACTIVE_DECISION_THRESHOLD",
+    "p_value_gate_used": false,
+    "holm_alpha_config": "FORBIDDEN_MUST_BE_ABSENT",
+    "holm_family_config": "FORBIDDEN_MUST_BE_ABSENT",
+    "deprecated_helpers": {
+      "holm_adjust": "NON_AUTHORITATIVE_NOT_DECISION_PATH (retained only in run002_stats.py; no decision-path import/use)",
+      "sign_test_pvalue_greater": "NON_AUTHORITATIVE_NOT_DECISION_PATH (retained only in run002_stats.py; no decision-path import/use)"
+    },
+    "transparency_metric_scope_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "transparency_scope_not_winner_criterion": true,
+    "winner_gate_inputs": [
+      "A10_directional_MME_CI_same_sign_both_schedules",
+      "A7_CI_halfwidth_per_schedule_both_required",
+      "CV_A",
+      "existing_gates_validity"
+    ],
+    "new_winner_criterion_added": false
+  },
+  "descriptive_only_fields": {
+    "register_ref": "DESCRIPTIVE_ONLY_FIELD_REGISTER.json",
+    "rule": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+    "prohibited_uses": [
+      "per_metric_pass_fail",
+      "winner_candidacy",
+      "winner_selection",
+      "execution_authorization",
+      "pilot_authorization",
+      "run_002_authorization"
+    ],
+    "includes": [
+      "pooled_descriptive_only.*",
+      "legacy_top_level_pooled_ci_mirrors",
+      "legacy_pooled_cv_fields_cv_rtf_pct_cv_nrtf_pct_cv_pct"
+    ]
+  },
+  "preserved_controls": {
+    "a5_a6_2_a10_preserved": true,
+    "warm_cold_separation_preserved": true,
+    "tokenizer_native_cold_non_winner_preserved": true,
+    "cond_07_04_status": "AMENDED_BY_C_R3_7_AMEND_01_HOLM_C_TRANSPARENCY_SCOPE_RETAINED",
+    "A5_preserved": true,
+    "A6_2_preserved": true,
+    "A10_non_pvalue_rules_preserved": true,
+    "CV_A_preserved": true,
+    "family_level_non_holm_gates_preserved": true,
+    "execution_refusal_default_deny_preserved": true,
+    "existing_workload_measurement_reporting_requirements_preserved": true,
+    "no_new_statistical_tests": true,
+    "no_new_winner_criteria": true,
+    "no_new_thresholds": true
+  },
+  "review_conditions": {
+    "R39-IR-001": "CARRIED_FORWARD_DOCUMENTARILY_RESOLVED_IN_REGISTER (no new impl verification claim)",
+    "R39-IR-002": "OPEN_PARTIAL - bounded hardening exists; exhaustive adversarial nested-schema fuzzing NOT performed; complete schema-hardening closure NOT claimed",
+    "F-ADDREV-001": "RESOLVED_DOCUMENTARILY_BY_EXPLICIT_ENUMERATION",
+    "F-ADDREV-002": "ADDRESSED_BY_SUCCESSOR_CREATION_PENDING_INDEPENDENT_REVIEW"
+  },
+  "unresolved_prelaunch_fields": {
+    "OD-05_numeric_ceiling": "UNRESOLVED",
+    "PILOT_VARIANCE_AND_BUDGET": "MISSING",
+    "runtime_environment_hashes": "UNRESOLVED",
+    "instrumentation_calibration_evidence": "MISSING",
+    "quiet_window_background_load_evidence": "MISSING",
+    "corpus_workload_readiness_license_manifest_freeze": "UNRESOLVED",
+    "nested_malformed_input_schema_hardening_C_R3_4_IR_F003": "UNRESOLVED",
+    "complete_approved_controlling_prelaunch_bindings": "INCOMPLETE_PENDING_FINAL_PRELAUNCH_LOCK"
+  },
+  "outstanding_blockers": [
+    {
+      "id": "BLK-OD05",
+      "status": "OPEN",
+      "item": "OD-05 numeric ceiling unresolved."
+    },
+    {
+      "id": "BLK-PILOT-BUDGET",
+      "status": "OPEN",
+      "item": "PILOT_VARIANCE_AND_BUDGET.json missing."
+    },
+    {
+      "id": "BLK-RUNTIME-HASHES",
+      "status": "OPEN",
+      "item": "Runtime environment hashes unresolved."
+    },
+    {
+      "id": "BLK-INSTRUMENTATION-CAL",
+      "status": "OPEN",
+      "item": "Instrumentation calibration evidence missing."
+    },
+    {
+      "id": "BLK-QUIET-WINDOW",
+      "status": "OPEN",
+      "item": "Quiet-window/background-load evidence missing."
+    },
+    {
+      "id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "status": "OPEN",
+      "item": "Corpus/workload readiness and license/manifest freeze unresolved."
+    },
+    {
+      "id": "BLK-SCHEMA-HARDENING-R39-IR-002",
+      "status": "OPEN_PARTIAL",
+      "item": "Nested malformed-input/schema hardening partial (R39-IR-002 / C-R3.4-IR-F-003 class); bounded hardening exists; exhaustive adversarial fuzzing not performed; complete closure NOT claimed."
+    },
+    {
+      "id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "status": "OPEN",
+      "item": "Final approved prelaunch bindings / complete approved controlling prelaunch lock for execution incomplete."
+    },
+    {
+      "id": "BLK-PILOT-AUTH",
+      "status": "OPEN",
+      "item": "Separate explicit pilot authorization required (PILOT_AUTHORIZATION=NOT_GRANTED)."
+    },
+    {
+      "id": "BLK-RUN002-AUTH",
+      "status": "OPEN",
+      "item": "Separate explicit RUN_002 authorization required (RUN_002_AUTHORIZATION=NONE)."
+    },
+    {
+      "id": "BLK-WORKSTREAM-D-E",
+      "status": "OPEN",
+      "item": "Workstream D/E not started and remain blocked."
+    },
+    {
+      "id": "BLK-SUCCESSOR-INDEPENDENT-REVIEW",
+      "status": "OPEN",
+      "item": "This consolidated successor lock requires its own independent review before any execution-authorization review."
+    }
+  ],
+  "execution_gates": {
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE",
+    "execution_authorized": false,
+    "workstream_d_started": false,
+    "workstream_e_started": false
+  },
+  "authorization_boundary": "PROTOCOL_CONTROL_ARTIFACT_ONLY_NOT_EXECUTION_AUTHORIZATION",
+  "lock_id": "C-R3.9.1-SUPERSEDING-CALIBRATION-SPEC-BINDING-AND-TRACEABILITY-CLARIFICATION",
+  "record_utc": "2026-12-11T00:00:00Z",
+  "supersession": {
+    "supersedes": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "supersedes_lock_id": null,
+    "supersedes_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "supersession_scope": "Documentary/additive only. Binds calibration specification identity and run002_drift traceability; clarifies approval-state terminology separation. Does NOT change benchmark methodology, gates, thresholds, statistical assumptions, code, datasets, or authorization states.",
+    "original_preserved_unchanged": true
+  },
+  "canonical_calibration_specification_binding": {
+    "selected_technical_baseline_pending_formal_approval": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+      "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+      "bytes": 16259,
+      "status": "SELECTED_TECHNICAL_BASELINE_PENDING_FORMAL_APPROVAL",
+      "decision_authority": "Delegated technical decision-making authority (project owner) - technical selection only",
+      "not_formal_protocol_approval": true,
+      "not_legal_clearance": true,
+      "not_human_approval_from_other_required_authority": true,
+      "not_calibration_execution_authorization": true,
+      "formal_approval_still_required_before_calibration": true,
+      "material_difference_report": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/CALIBRATION_SPEC_MATERIAL_DIFFERENCE_2026-12-11/SPECIFICATION_MATERIAL_DIFFERENCE_REPORT.md",
+      "material_difference_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/CALIBRATION_SPEC_MATERIAL_DIFFERENCE_2026-12-11/MANIFEST.sha256"
+    },
+    "historical_preserved_specification": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md",
+      "sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe",
+      "bytes": 7053,
+      "status": "HISTORICAL_EVIDENCE_PRESERVED_NOT_SELECTED",
+      "preserved_unchanged": true
+    },
+    "decision_rationale_summary": "Spec B selected as technical baseline because it is the artifact already referenced by current pending formal-approval records (SPEC_RUNTIME_BUDGET_BINDING_DECISIONS.json, BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json, CAL001_CAL008 formal decision refs) and provides explicit run structure/threshold/schema/authorization-gate detail needed for review. Material differences vs Spec A are documented and require owner awareness; selection does not grant approval or execution authorization. Spec A remains historical evidence."
+  },
+  "run002_drift_implementation_identity_binding": {
+    "selected_controlling_implementation": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "status": "SELECTED_CONTROLLING_IMPLEMENTATION_TRACEABILITY_BINDING",
+      "bound_by_existing_manifests": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_MANIFEST.sha256",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/C_R3_9_MANIFEST.sha256",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/_SOURCE_REFS.json"
+      ],
+      "identical_copies": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_drift.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_drift.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_drift.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/run002_drift.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/run_002_impl/run002_drift.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_drift.py"
+      ]
+    },
+    "historical_non_selected_implementation": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/run_002_impl/run002_drift.py",
+      "sha256": "6520e32cd5033ed4d4101c6dd6140538ae152593c6f7545e95a92921d9f5bc35",
+      "bytes": 4036,
+      "status": "HISTORICAL_NON_CONTROLLING_PRESERVED_NOT_SELECTED",
+      "preserved_unchanged": true
+    }
+  },
+  "approval_state_clarification_reference": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/APPROVAL_STATE_CLARIFICATION.md",
+    "mandatory_rule": "TECHNICALLY_ACCEPTED MUST NOT imply legal clearance, formal approval, or execution authorization.",
+    "original_registers_preserved_unchanged": [
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_STATUS_REGISTER.json",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/CONSOLIDATED_DECISION_REGISTER.json"
+    ]
+  },
+  "post_remediation_authorization_boundary": {
+    "calibration_execution_authorized": false,
+    "qw_execution_authorized": false,
+    "od05_execution_authorized": false,
+    "benchmark_execution_authorized": false,
+    "run_002_execution_authorized": false,
+    "pilot_execution_authorized": false,
+    "training_inference_authorized": false,
+    "workstream_d_e_authorized": false,
+    "publication_claim_change_authorized": false,
+    "note": "Remediation is documentary only. All execution gates remain closed unless explicitly authorized by separate authentic record."
+  }
+}

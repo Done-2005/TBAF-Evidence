@@ -1,0 +1,146 @@
+{
+  "schema": "phase10.calibration_spec_material_difference.downstream_dependency_map.v1",
+  "generated_utc": "2026-12-11T00:00:00Z",
+  "spec_a": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md",
+    "sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe"
+  },
+  "spec_b": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+    "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570"
+  },
+  "dependencies": [
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/IMPLEMENTATION_MANIFEST.sha256",
+      "depends_on": "A",
+      "reference_type": "explicit_hash",
+      "note": "Manifest lists Spec A filename + SHA-256 7834...",
+      "current_or_historical": "historical package manifest (still valid for that package)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/AUTHORIZATION_DECISION_RECORD.json",
+      "depends_on": "A",
+      "reference_type": "filename_only",
+      "note": "References BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md (no hash).",
+      "current_or_historical": "historical draft decision record (DRAFT_FOR_REVIEW_NO_APPROVALS_GRANTED)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/NEXT_STAGE_RECOMMENDATION.md",
+      "depends_on": "A",
+      "reference_type": "filename_only",
+      "note": "Lists Spec A as draft.",
+      "current_or_historical": "historical"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_precalibration_blocker_closure/FINAL_PRELAUNCH_BINDING_REGISTER.json",
+      "depends_on": "A",
+      "reference_type": "filename_only (path)",
+      "note": "Evidence mentions workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md (DRAFT).",
+      "current_or_historical": "historical/precalibration closure record"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_precalibration_blocker_closure/NEXT_ACTIONS.md",
+      "depends_on": "A",
+      "reference_type": "filename_only",
+      "note": "Owner review instruction names Spec A.",
+      "current_or_historical": "historical"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_project_owner_decision_review/CONSOLIDATED_OWNER_DECISION_MATRIX.json",
+      "depends_on": "A",
+      "reference_type": "filename_only",
+      "note": "Evidence required names BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md.",
+      "current_or_historical": "historical decision-review package"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/IMPLEMENTATION_MANIFEST.sha256",
+      "depends_on": "B",
+      "reference_type": "explicit_hash",
+      "note": "Manifest lists Spec B filename + SHA-256 4561...",
+      "current_or_historical": "historical package manifest (valid for that package)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/SPEC_RUNTIME_BUDGET_BINDING_DECISIONS.json",
+      "depends_on": "B",
+      "reference_type": "explicit_hash_and_path",
+      "note": "CAL-SPEC-APPROVAL exact_subject points to Spec B path with sha256 4561...",
+      "current_or_historical": "current formal-approval decision record (PENDING, no approval granted)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/CAL001_CAL008_FORMAL_DECISION_RECORDS.json",
+      "depends_on": "B",
+      "reference_type": "filename_only (path)",
+      "note": "All CAL-001..008 evidence_references include Spec B path; no hash field.",
+      "current_or_historical": "current formal-approval decision records (PENDING)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json",
+      "depends_on": "B",
+      "reference_type": "explicit_hash_and_path",
+      "note": "specification.path points to Spec B with sha256 4561...; status NOT_AUTHORIZED.",
+      "current_or_historical": "current authorization template (NOT_AUTHORIZED)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_PACKAGE.json",
+      "depends_on": "B",
+      "reference_type": "implicit_via_package_members (no direct hash field shown in grep)",
+      "note": "Package includes/relates to formal approval files that reference Spec B; package itself not a spec-hash binding.",
+      "current_or_historical": "current formal-approval package (PENDING/NOT AUTHORIZED)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md",
+      "depends_on": "B",
+      "reference_type": "filename_only",
+      "note": "Mentions BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md as DRAFT_NOT_APPROVED / technically accepted for formal review; references recon package manifest e9eab48b...",
+      "current_or_historical": "current decision-review record"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/REMAINING_APPROVALS_AND_BLOCKERS.md",
+      "depends_on": "B (indirect)",
+      "reference_type": "generic_spec_reference",
+      "note": "References calibration spec approval/blocker; no explicit filename/hash in grep snippet but aligned to same pending spec.",
+      "current_or_historical": "current decision-review blocker record"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "depends_on": "NEITHER",
+      "reference_type": "missing_binding",
+      "note": "No calibration spec filename/hash reference found.",
+      "current_or_historical": "controlling benchmark plan lock (current)"
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json",
+      "depends_on": "NEITHER",
+      "reference_type": "missing_binding",
+      "note": "No calibration spec filename/hash reference found.",
+      "current_or_historical": "controlling lock package traceability (current)"
+    }
+  ],
+  "summary": {
+    "explicit_hash_references_A": [
+      "workstream_c_calibration_decision_package/IMPLEMENTATION_MANIFEST.sha256"
+    ],
+    "explicit_hash_references_B": [
+      "workstream_c_technical_decision_reconciliation/IMPLEMENTATION_MANIFEST.sha256",
+      "workstream_c_formal_approval/SPEC_RUNTIME_BUDGET_BINDING_DECISIONS.json",
+      "workstream_c_formal_approval/BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json"
+    ],
+    "filename_only_or_indirect_A": [
+      "workstream_c_calibration_decision_package/AUTHORIZATION_DECISION_RECORD.json",
+      "workstream_c_calibration_decision_package/NEXT_STAGE_RECOMMENDATION.md",
+      "workstream_c_precalibration_blocker_closure/FINAL_PRELAUNCH_BINDING_REGISTER.json",
+      "workstream_c_precalibration_blocker_closure/NEXT_ACTIONS.md",
+      "workstream_c_project_owner_decision_review/CONSOLIDATED_OWNER_DECISION_MATRIX.json"
+    ],
+    "filename_only_or_indirect_B": [
+      "workstream_c_formal_approval/CAL001_CAL008_FORMAL_DECISION_RECORDS.json",
+      "workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md",
+      "workstream_c_final_decision_review/REMAINING_APPROVALS_AND_BLOCKERS.md (generic)",
+      "workstream_c_formal_approval/FORMAL_APPROVAL_PACKAGE.json (indirect)"
+    ],
+    "missing_bindings": [
+      "workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.v1",
+  "addendum_id": "C-R3.9-PLAN-LOCK-ADDENDUM-v1",
+  "version": "v1",
+  "status": "DRAFT_READY_FOR_INDEPENDENT_REVIEW_NOT_EXECUTION_AUTHORIZATION",
+  "created_utc": "2026-12-10T00:00:00Z",
+  "base_plan_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "version": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "schema": "phase10.workstream_c.c_r3_8.controlling_benchmark_plan_lock.v1",
+    "status_in_base": "CONTROLLING_FOR_C_R3_8_REMEDIATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "bytes": 7861,
+    "preserved_unchanged": true
+  },
+  "supersession_relationship": {
+    "type": "VERSIONED_PATCH_ADDENDUM",
+    "base_preserved_unchanged": true,
+    "effect": "This addendum binds C-R3.9-accepted implementation semantics to the C-R3.8 controlling plan lock for future independent review/authorization consideration only. It does not overwrite C-R3.8. Where this addendum specifies a binding, downstream consumers must apply it together with the unchanged C-R3.8 base lock. Conflicts: C-R3.9-accepted A7 per-schedule gate and HOLM config/metadata removal semantics control over C-R3.8 text where C-R3.8 was found ambiguous/insufficient by C-R3.8 independent review and remediated by accepted C-R3.9; all non-remediated gates/blocks remain as in C-R3.8.",
+    "no_silent_revision": true
+  },
+  "authorizations": {
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE",
+    "execution_authorized": false,
+    "workstream_d_started": false,
+    "workstream_e_started": false
+  },
+  "c_r3_9_acceptance_context": {
+    "verdict": "C_R3_9_ACCEPTED_WITH_CONDITIONS",
+    "review_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review",
+    "review_manifest_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+    "closed_findings": [
+      "F-C38-IR-001",
+      "F-C38-IR-002"
+    ],
+    "conditions": [
+      "R39-IR-001 descriptive-only pooled top-level CI fields remain (no gate bypass observed)",
+      "R39-IR-002 nested malformed-input/schema hardening partial; no exhaustive adversarial schema-fuzzing closure claimed"
+    ],
+    "acceptance_not_execution_authorization": true
+  },
+  "bindings": [
+    {
+      "binding_id": "BIND-A7-001",
+      "area": "A7_per_schedule_ci_halfwidth_gate",
+      "change_type": "BIND_AND_CLARIFY",
+      "reason": "Close C-R3.8 IR-001 by making per-schedule A7 halfwidth gating explicit and machine-binding; prevent pooled A+B halfwidth from acting as gate.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/A7_PER_SCHEDULE_CI_SPECIFICATION.json",
+      "supporting_sources": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/A7_SCHEDULE_ISOLATION_REVIEW.json"
+      ],
+      "normative": true
+    },
+    {
+      "binding_id": "BIND-HOLM-001",
+      "area": "HOLM_C_configuration_metadata_removal",
+      "change_type": "BIND_AND_CLARIFY",
+      "reason": "Close C-R3.8 IR-002 by explicitly removing holm_alpha/holm_family config/metadata requirements and prohibiting any active Holm/p-value/alpha decision path.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/HOLM_CONFIGURATION_REMOVAL.json",
+      "supporting_sources": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/HOLM_REMOVAL_REVIEW.json"
+      ],
+      "normative": true
+    },
+    {
+      "binding_id": "BIND-CVA-001",
+      "area": "CV_A_preserved",
+      "change_type": "PRESERVE_NO_CHANGE",
+      "reason": "Preserve approved CV-A gate exactly; C-R3.9 only hardened CV_SCHEDULE_ERROR emission and descriptive-only pooled CV labeling.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/CV_A_SPECIFICATION.json",
+      "supporting_sources": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/CV_A_VALIDATION_AND_ERROR_HANDLING.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/CV_A_AND_BOOTSTRAP_REVIEW.json"
+      ],
+      "normative": true
+    },
+    {
+      "binding_id": "BIND-DESC-001",
+      "area": "descriptive_only_fields",
+      "change_type": "BIND_CONSTRAINT",
+      "reason": "Make descriptive-only status explicit for pooled A+B A7 fields and legacy pooled CV fields; prohibit acceptance/winner/authorization use.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/A7_PER_SCHEDULE_CI_SPECIFICATION.json",
+      "supporting_sources": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/FINDINGS.json"
+      ],
+      "normative": true
+    },
+    {
+      "binding_id": "BIND-EXEC-001",
+      "area": "execution_boundary_default_deny",
+      "change_type": "PRESERVE_NO_CHANGE",
+      "reason": "Preserve default-deny/no-execution boundary; C-R3.9 review acceptance does not authorize execution.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/EXECUTION_BOUNDARY_VALIDATION.json",
+      "supporting_sources": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/EXECUTION_BOUNDARY_REVIEW.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/PLAN_LOCK_AND_AUTHORIZATION_ASSESSMENT.json"
+      ],
+      "normative": true
+    }
+  ],
+  "preserved_existing_gates": {
+    "A5": "PRESERVED_UNCHANGED",
+    "A6_2": "PRESERVED_UNCHANGED",
+    "A7_estimator_and_method": "PRESERVED_WITH_PER_SCHEDULE_GATE_BINDING_CLARIFIED",
+    "A10": "PRESERVED_UNCHANGED_NON_PVALUE_RULES",
+    "CV_A": "PRESERVED_UNCHANGED",
+    "family_level_and_other_non_holm_gates": "PRESERVED_UNCHANGED_AS_APPLICABLE",
+    "warm_cold_separation": "PRESERVED_UNCHANGED",
+    "tokenizer_native_cold_non_winner": "PRESERVED_UNCHANGED",
+    "no_new_acceptance_criterion_added": true
+  },
+  "outstanding_blockers_carried_forward": [
+    "OD-05 numeric ceiling unresolved",
+    "PILOT_VARIANCE_AND_BUDGET.json missing",
+    "Runtime environment hashes unresolved",
+    "Instrumentation calibration evidence missing",
+    "Quiet-window/background-load evidence missing",
+    "Corpus/workload readiness and license/manifest freeze unresolved",
+    "Nested malformed-input/schema hardening partial (R39-IR-002 / C-R3.4-IR-F-003 class); no exhaustive adversarial schema-fuzzing closure claimed",
+    "Complete approved controlling prelaunch bindings/final prelaunch lock incomplete",
+    "Separate explicit pilot authorization required (NOT_GRANTED)",
+    "Separate explicit RUN_002 authorization required (NONE)",
+    "This addendum requires independent review before any execution-authorization review"
+  ]
+}

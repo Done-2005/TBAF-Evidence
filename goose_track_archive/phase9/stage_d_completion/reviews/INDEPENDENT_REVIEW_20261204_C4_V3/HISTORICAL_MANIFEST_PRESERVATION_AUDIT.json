@@ -1,0 +1,17 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V3",
+  "generated": "2026-12-04T10:14:23.572583+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "v1": {
+    "path": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+    "actual_sha256": "ac34a7f7c9091254cc903bb35f805576b464e75c4257050a9d6705e68e520243",
+    "expected_sha256": "ac34a7f7c9091254cc903bb35f805576b464e75c4257050a9d6705e68e520243",
+    "unchanged": true
+  },
+  "v2": {
+    "path": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+    "actual_sha256": "679ba085f8748e622110d788b7753417c6933ea88a69d4564b4f89e9481b72ea",
+    "expected_sha256": "679ba085f8748e622110d788b7753417c6933ea88a69d4564b4f89e9481b72ea",
+    "unchanged": true
+  }
+}

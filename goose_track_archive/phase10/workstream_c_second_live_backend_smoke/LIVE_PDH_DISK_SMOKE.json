@@ -1,0 +1,204 @@
+{
+  "record_utc": "2026-12-11T00:49:33.126710Z",
+  "test_type": "bounded_live_persistent_pdh_disk_smoke",
+  "launcher": "run002_windows_persistent_responder.py --enable-windows-telemetry (explicit opt-in)",
+  "commands_executed": [
+    {
+      "name": "launch_persistent_responder_windows_telemetry",
+      "cmd": [
+        "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r3_9\\run_002_impl\\run002_windows_persistent_responder.py",
+        "--enable-windows-telemetry"
+      ]
+    }
+  ],
+  "sample_count_requested": 4,
+  "bounded_timeout_s": 5.0,
+  "artificial_disk_load": "NONE",
+  "samples": [
+    {
+      "sample_index": 0,
+      "elapsed_ms": 103.133,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+      "payload": {
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+        "disk_read_bytes_per_s": null,
+        "disk_write_bytes_per_s": null,
+        "disk_util_pct": null
+      },
+      "fields": null
+    },
+    {
+      "sample_index": 1,
+      "elapsed_ms": 0.417,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+      "payload": {
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+        "disk_read_bytes_per_s": null,
+        "disk_write_bytes_per_s": null,
+        "disk_util_pct": null
+      },
+      "fields": null
+    },
+    {
+      "sample_index": 2,
+      "elapsed_ms": 0.621,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+      "payload": {
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+        "disk_read_bytes_per_s": null,
+        "disk_write_bytes_per_s": null,
+        "disk_util_pct": null
+      },
+      "fields": null
+    },
+    {
+      "sample_index": 3,
+      "elapsed_ms": 1.043,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+      "payload": {
+        "status": "ERROR",
+        "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648",
+        "disk_read_bytes_per_s": null,
+        "disk_write_bytes_per_s": null,
+        "disk_util_pct": null
+      },
+      "fields": null
+    }
+  ],
+  "status_observed": "ERROR",
+  "actual_counter_values_obtained": false,
+  "unavailable_or_error_reason": "PdhAddCounter failed for \\\\PhysicalDisk(_Total)\\\\Disk Read Bytes/sec with PDH status -2147481648 (0x800007D0 / PDH_CSTATUS_NO_COUNTER). Same error reported by responder for collect_disk; disk throughput/utilization fields not produced.",
+  "zero_substitution_observed": false,
+  "scheduler_impact_observation": "In bounded integration scheduler smoke, disk worker remained STALE_OR_UNAVAILABLE with explicit error preserved; no zero substituted; scheduler completed 4 samples with no tick exceedance.",
+  "responder_events_relevant": [
+    {
+      "utc": "2026-12-11T00:47:32.494212Z",
+      "local": "2026-12-11T06:17:32.494212+05:30",
+      "event": "start",
+      "pid": 11128,
+      "startup_ms": 8.285899995826185,
+      "cmd": [
+        "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r3_9\\run_002_impl\\run002_windows_persistent_responder.py",
+        "--enable-windows-telemetry"
+      ]
+    },
+    {
+      "utc": "2026-12-11T00:47:32.597541Z",
+      "local": "2026-12-11T06:17:32.597541+05:30",
+      "event": "collect_disk",
+      "i": 0,
+      "elapsed_ms": 103.13299996778369,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+    },
+    {
+      "utc": "2026-12-11T00:47:32.797818Z",
+      "local": "2026-12-11T06:17:32.797818+05:30",
+      "event": "collect_disk",
+      "i": 1,
+      "elapsed_ms": 0.4170999163761735,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+    },
+    {
+      "utc": "2026-12-11T00:47:32.999224Z",
+      "local": "2026-12-11T06:17:32.999224+05:30",
+      "event": "collect_disk",
+      "i": 2,
+      "elapsed_ms": 0.6209999555721879,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+    },
+    {
+      "utc": "2026-12-11T00:47:33.200552Z",
+      "local": "2026-12-11T06:17:33.200552+05:30",
+      "event": "collect_disk",
+      "i": 3,
+      "elapsed_ms": 1.043400028720498,
+      "status": "ERROR",
+      "error": "disk:RuntimeError:PdhAddCounter_failed_read_bytes_per_s_-2147481648"
+    },
+    {
+      "utc": "2026-12-11T00:47:34.620123Z",
+      "local": "2026-12-11T06:17:34.620123+05:30",
+      "event": "ping_after_malformed_raw_line",
+      "elapsed_ms": 0.8589000208303332,
+      "response": {
+        "id": "f6a4587d-7a59-469a-ae0c-9175fbea58a4",
+        "status": "OK",
+        "payload": {
+          "pong": true
+        }
+      }
+    },
+    {
+      "utc": "2026-12-11T00:47:34.620123Z",
+      "local": "2026-12-11T06:17:34.620123+05:30",
+      "event": "request_timeout_zero",
+      "elapsed_ms": 0.1962999813258648,
+      "raised": true,
+      "type": "TimeoutError",
+      "message": "read_timeout:0.0s"
+    },
+    {
+      "utc": "2026-12-11T00:47:34.667942Z",
+      "local": "2026-12-11T06:17:34.667942+05:30",
+      "event": "restart",
+      "old_pid": 11128,
+      "new_pid": 22472,
+      "restart_count": 1,
+      "restart_ms": 47.42349998559803
+    },
+    {
+      "utc": "2026-12-11T00:47:34.796651Z",
+      "local": "2026-12-11T06:17:34.796651+05:30",
+      "event": "post_restart_ping",
+      "elapsed_ms": 129.56260005012155,
+      "response": {
+        "id": "a7c548e5-0c06-4151-a30f-5526083cc88b",
+        "status": "OK",
+        "payload": {
+          "pong": true
+        }
+      }
+    },
+    {
+      "utc": "2026-12-11T00:47:34.797646Z",
+      "local": "2026-12-11T06:17:34.797646+05:30",
+      "event": "shutdown_response",
+      "elapsed_ms": 0.23010000586509705,
+      "pid": 22472,
+      "response": {
+        "id": "8bc55146-d977-4814-8213-45df3c57f2dd",
+        "status": "OK",
+        "payload": {
+          "shutdown": true
+        }
+      }
+    },
+    {
+      "utc": "2026-12-11T00:47:34.898771Z",
+      "local": "2026-12-11T06:17:34.898771+05:30",
+      "event": "stop",
+      "elapsed_ms": 1.1205000337213278,
+      "returncode_before_stop": 0,
+      "session_started": false,
+      "final_proc": null
+    }
+  ],
+  "limitations": [
+    "Live PDH AddCounter failed on this machine for the requested PhysicalDisk(_Total) read/write bytes counters (PDH_CSTATUS_NO_COUNTER / -2147481648). No valid disk throughput or derived % Idle Time values were obtained.",
+    "Because AddCounter failed during handler initialization, this smoke does not validate successful PDH collect/query/close on a live counter path; it validates bounded explicit ERROR surfacing and no zero substitution.",
+    "No artificial disk load/stress was applied; idle behavior was not a test target.",
+    "No persistent-monitoring performance claim is made."
+  ]
+}

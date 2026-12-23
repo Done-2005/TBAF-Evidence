@@ -1,0 +1,11 @@
+{
+  "case_id": "B04_repeated_punct_50k",
+  "category": "B-04",
+  "op": "encode_decode",
+  "input": {
+    "kind": "repeat_char",
+    "char": "!",
+    "count": 50000
+  },
+  "note": ""
+}

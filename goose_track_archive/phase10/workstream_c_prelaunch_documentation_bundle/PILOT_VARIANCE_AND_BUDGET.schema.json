@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phase10.workstream_c.prelaunch.pilot_variance_and_budget.schema.v1",
+  "title": "PILOT_VARIANCE_AND_BUDGET (schema/template - do not fabricate completed values)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "controlling_lock_ref",
+    "authorization_boundary",
+    "variance_assumptions",
+    "measurement_basis",
+    "resource_time_budget",
+    "limits_and_ceilings",
+    "measurement_provenance",
+    "uncertainty_and_limitations",
+    "relationship_to_final_prelaunch_lock"
+  ],
+  "properties": {
+    "schema": {
+      "const": "phase10.workstream_c.prelaunch.pilot_variance_and_budget.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT_TEMPLATE_NOT_MEASURED",
+        "MEASURED_PENDING_REVIEW",
+        "FINAL_FROZEN"
+      ]
+    },
+    "controlling_lock_ref": {
+      "type": "string"
+    },
+    "assessment_ref": {
+      "type": "string"
+    },
+    "authorization_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "PILOT_AUTHORIZATION",
+        "RUN_002_AUTHORIZATION"
+      ],
+      "properties": {
+        "PILOT_AUTHORIZATION": {
+          "const": "NOT_GRANTED"
+        },
+        "RUN_002_AUTHORIZATION": {
+          "const": "NONE"
+        }
+      }
+    },
+    "variance_assumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis_type",
+        "assumptions",
+        "estimated_or_observed",
+        "evidence_refs"
+      ],
+      "properties": {
+        "basis_type": {
+          "type": "string",
+          "enum": [
+            "ESTIMATED_PRE_PILOT",
+            "OBSERVED_FROM_AUTHORIZED_PILOT",
+            "MIXED_EXPLICITLY_LABELED"
+          ]
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric_or_component",
+              "assumed_variance_or_cv",
+              "unit",
+              "basis",
+              "estimated_or_observed"
+            ],
+            "properties": {
+              "metric_or_component": {
+                "type": "string"
+              },
+              "assumed_variance_or_cv": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "basis": {
+                "type": "string"
+              },
+              "estimated_or_observed": {
+                "type": "string",
+                "enum": [
+                  "ESTIMATED",
+                  "OBSERVED"
+                ]
+              },
+              "evidence_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "estimated_or_observed": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "measurement_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pilot_required",
+        "pilot_authorized",
+        "pilot_artifact_refs",
+        "measurement_method",
+        "sample_size_basis"
+      ],
+      "properties": {
+        "pilot_required": {
+          "type": "boolean"
+        },
+        "pilot_authorized": {
+          "type": "boolean"
+        },
+        "pilot_artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "measurement_method": {
+          "type": "string"
+        },
+        "sample_size_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "resource_time_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compute_budget",
+        "wall_clock_budget",
+        "storage_budget",
+        "operator_time_budget",
+        "budget_basis"
+      ],
+      "properties": {
+        "compute_budget": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "wall_clock_budget": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "storage_budget": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "operator_time_budget": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "budget_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "limits_and_ceilings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_runtime_seconds",
+        "max_cost_or_resource_units",
+        "abort_conditions",
+        "od05_cross_ref"
+      ],
+      "properties": {
+        "max_runtime_seconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_cost_or_resource_units": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "abort_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "od05_cross_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "measurement_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment_hash_ref",
+        "calibration_ref",
+        "quiet_window_ref",
+        "corpus_manifest_ref",
+        "captured_by",
+        "capture_date"
+      ],
+      "properties": {
+        "environment_hash_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quiet_window_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "corpus_manifest_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captured_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capture_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "uncertainty_and_limitations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "known_uncertainties",
+        "limitations",
+        "residual_risks"
+      ],
+      "properties": {
+        "known_uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "residual_risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relationship_to_final_prelaunch_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "binding_target",
+        "must_be_frozen_before_run_002_authorization",
+        "pilot_only_or_run_002_scope"
+      ],
+      "properties": {
+        "binding_target": {
+          "type": "string"
+        },
+        "must_be_frozen_before_run_002_authorization": {
+          "const": true
+        },
+        "pilot_only_or_run_002_scope": {
+          "type": "string",
+          "enum": [
+            "PILOT_ONLY",
+            "RUN_002_ONLY",
+            "BOTH_EXPLICITLY_SEPARATED"
+          ]
+        }
+      }
+    }
+  }
+}

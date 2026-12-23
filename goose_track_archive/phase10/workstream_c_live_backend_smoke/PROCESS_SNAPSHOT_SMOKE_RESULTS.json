@@ -1,0 +1,309 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "persistent_session_start_ms": 2.837600070051849,
+  "first_snapshot_elapsed_ms": 91.84940007980913,
+  "second_snapshot_elapsed_ms": 2.0237999269738793,
+  "first_snapshot": {
+    "timestamp_utc": "2026-12-11T00:09:04.157478Z",
+    "monotonic_s": 600398.375,
+    "limitation": "30s process snapshots cannot prove absence of short-lived activity between snapshots",
+    "worker_health": {
+      "name": "process_snapshot_worker",
+      "status": "OK",
+      "restarts": 0,
+      "last_success_monotonic_s": 600398.468,
+      "last_error": null,
+      "last_duration_ms": 92.99999999348074,
+      "last_lateness_s": null,
+      "notes": []
+    },
+    "collector_status": "OK",
+    "error": null,
+    "total_process_count": 246,
+    "top_cpu": [
+      {
+        "pid": 20996,
+        "name": "opencode-cli.exe",
+        "memory_bytes": 624627712,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 19244,
+        "name": "Discord.exe",
+        "memory_bytes": 445358080,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 17068,
+        "name": "OpenCode.exe",
+        "memory_bytes": 424280064,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 24364,
+        "name": "WhatsApp.Root.exe",
+        "memory_bytes": 330268672,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 25492,
+        "name": "OpenCode.exe",
+        "memory_bytes": 266059776,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      }
+    ],
+    "top_memory": [
+      {
+        "pid": 20996,
+        "name": "opencode-cli.exe",
+        "memory_bytes": 624627712,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 19244,
+        "name": "Discord.exe",
+        "memory_bytes": 445358080,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 17068,
+        "name": "OpenCode.exe",
+        "memory_bytes": 424280064,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 24364,
+        "name": "WhatsApp.Root.exe",
+        "memory_bytes": 330268672,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 25492,
+        "name": "OpenCode.exe",
+        "memory_bytes": 266059776,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      }
+    ],
+    "collection_duration_ms": 92.99999999348074
+  },
+  "second_snapshot": {
+    "timestamp_utc": "2026-12-11T00:09:04.249663Z",
+    "monotonic_s": 600398.468,
+    "limitation": "30s process snapshots cannot prove absence of short-lived activity between snapshots",
+    "worker_health": {
+      "name": "process_snapshot_worker",
+      "status": "OK",
+      "restarts": 0,
+      "last_success_monotonic_s": 600398.468,
+      "last_error": null,
+      "last_duration_ms": 0.0,
+      "last_lateness_s": null,
+      "notes": []
+    },
+    "collector_status": "OK",
+    "error": null,
+    "total_process_count": 246,
+    "top_cpu": [
+      {
+        "pid": 20996,
+        "name": "opencode-cli.exe",
+        "memory_bytes": 624627712,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 19244,
+        "name": "Discord.exe",
+        "memory_bytes": 445358080,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 17068,
+        "name": "OpenCode.exe",
+        "memory_bytes": 424280064,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 24364,
+        "name": "WhatsApp.Root.exe",
+        "memory_bytes": 330268672,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 25492,
+        "name": "OpenCode.exe",
+        "memory_bytes": 266059776,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      }
+    ],
+    "top_memory": [
+      {
+        "pid": 20996,
+        "name": "opencode-cli.exe",
+        "memory_bytes": 624627712,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 19244,
+        "name": "Discord.exe",
+        "memory_bytes": 445358080,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 17068,
+        "name": "OpenCode.exe",
+        "memory_bytes": 424280064,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 24364,
+        "name": "WhatsApp.Root.exe",
+        "memory_bytes": 330268672,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      },
+      {
+        "pid": 25492,
+        "name": "OpenCode.exe",
+        "memory_bytes": 266059776,
+        "memory_status": "OK",
+        "cpu_pct": null,
+        "cpu_pct_status": "UNAVAILABLE"
+      }
+    ],
+    "collection_duration_ms": 0.0
+  },
+  "async_cache": {
+    "request": {
+      "accepted": true,
+      "reason": "scheduled",
+      "request_count": 1
+    },
+    "request_elapsed_ms": 0.02289994154125452,
+    "completed_count": 1,
+    "latest": {
+      "timestamp_utc": "2026-12-11T00:09:04.265785Z",
+      "monotonic_s": 600398.484,
+      "limitation": "30s process snapshots cannot prove absence of short-lived activity between snapshots",
+      "worker_health": {
+        "name": "process_snapshot_worker",
+        "status": "OK",
+        "restarts": 0,
+        "last_success_monotonic_s": 600398.546,
+        "last_error": null,
+        "last_duration_ms": 61.99999991804361,
+        "last_lateness_s": null,
+        "notes": []
+      },
+      "collector_status": "OK",
+      "error": null,
+      "total_process_count": 246,
+      "top_cpu": [
+        {
+          "pid": 20996,
+          "name": "opencode-cli.exe",
+          "memory_bytes": 624635904,
+          "memory_status": "OK",
+          "cpu_pct": null,
+          "cpu_pct_status": "UNAVAILABLE"
+        },
+        {
+          "pid": 19244,
+          "name": "Discord.exe",
+          "memory_bytes": 445358080,
+          "memory_status": "OK",
+          "cpu_pct": null,
+          "cpu_pct_status": "UNAVAILABLE"
+        },
+        {
+          "pid": 17068,
+          "name": "OpenCode.exe",
+          "memory_bytes": 424280064,
+          "memory_status": "OK",
+          "cpu_pct": null,
+          "cpu_pct_status": "UNAVAILABLE"
+        }
+      ],
+      "top_memory": [
+        {
+          "pid": 20996,
+          "name": "opencode-cli.exe",
+          "memory_bytes": 624635904,
+          "memory_status": "OK",
+          "cpu_pct": null,
+          "cpu_pct_status": "UNAVAILABLE"
+        },
+        {
+          "pid": 19244,
+          "name": "Discord.exe",
+          "memory_bytes": 445358080,
+          "memory_status": "OK",
+          "cpu_pct": null,
+          "cpu_pct_status": "UNAVAILABLE"
+        },
+        {
+          "pid": 17068,
+          "name": "OpenCode.exe",
+          "memory_bytes": 424280064,
+          "memory_status": "OK",
+          "cpu_pct": null,
+          "cpu_pct_status": "UNAVAILABLE"
+        }
+      ],
+      "collection_duration_ms": 61.99999991804361,
+      "produced_monotonic_s": 600398.546,
+      "requested_monotonic_s": 600398.484
+    },
+    "nonblocking_request_lt_100ms": true,
+    "post_stop_status": "STOPPED",
+    "post_stop_thread_alive": false
+  },
+  "fields_verified": [
+    "pid",
+    "name",
+    "memory_bytes",
+    "memory_status",
+    "cpu_pct",
+    "cpu_pct_status"
+  ],
+  "command_line_emitted": false,
+  "process_snapshot_cadence": "Design remains 30 seconds; this smoke used two direct controlled requests and did not run a prolonged campaign.",
+  "slow_snapshot_scheduler_test": "Not repeated live; synthetic blocking test remains the evidence for blocked-call scheduler behavior.",
+  "cleanup_verified": true
+}

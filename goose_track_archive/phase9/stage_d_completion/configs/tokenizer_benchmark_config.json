@@ -1,0 +1,102 @@
+{
+  "generated": "2026-12-04T07:38:50.611972+05:30",
+  "phase": "C",
+  "objective": "Complete Stage D benchmark suites with defensible measurements; preserve Stage D evidence and protected artifacts.",
+  "suites": {
+    "suite1": {
+      "name": "TOKENIZER_CORRECTNESS_AND_ROBUSTNESS",
+      "status": "planned",
+      "pipelines": [
+        "nrtf_cleanroom",
+        "rtf_frozen"
+      ],
+      "case_groups": [
+        "functional",
+        "unicode_multilingual",
+        "oov_vocab",
+        "reliability",
+        "robustness_stress",
+        "property_adversarial"
+      ]
+    },
+    "suite2": {
+      "name": "TOKENIZER_EFFICIENCY_AND_REPRESENTATION",
+      "status": "planned",
+      "repetitions": 7,
+      "warmup": 2,
+      "scaling_tiers_chars": [
+        64,
+        256,
+        1024,
+        4096,
+        16384
+      ],
+      "metrics": [
+        "tokens_per_doc",
+        "tokens_per_word",
+        "tokens_per_char",
+        "tokens_per_utf8_byte",
+        "char_to_token",
+        "byte_to_token",
+        "seq_len_mean_median_p50_p90_p95_p99_max",
+        "vocab_size",
+        "vocab_utilization",
+        "encode_decode_throughput_docs_chars_bytes_per_sec",
+        "latency_p50_p95_p99",
+        "cold_warm_latency",
+        "peak_rss_or_unavailable",
+        "serialization_size",
+        "storage_size"
+      ]
+    },
+    "suite3": {
+      "name": "DOWNSTREAM_MODEL_BEHAVIOUR_AND_LEARNING_QUALITY",
+      "status": "planned",
+      "independent_runs_per_tokenizer_target": 5,
+      "seed_set": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "training": {
+        "steps": 300,
+        "batch": "1 sequence/step deterministic cycling",
+        "optimizer": "sgd_momentum",
+        "lr": 0.03,
+        "momentum": 0.9,
+        "grad_clip": 1.0,
+        "d_model": 16,
+        "n_heads": 2,
+        "d_ff": 32,
+        "seq": 48,
+        "block": 1,
+        "dtype": "f64"
+      },
+      "comparability": {
+        "token_level_metrics": "reported separately, not cross-tokenizer comparable",
+        "normalized_bpb_bpc": "only if mathematically valid; otherwise unavailable"
+      }
+    }
+  },
+  "dataset_policy": {
+    "preserve_original": true,
+    "original_corpus": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus.json",
+    "external_download": false,
+    "derived_local_inputs_allowed": true
+  },
+  "protected_artifacts": {
+    "aww_original": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+    "rtf_022rc1_wheel": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+    "rtf_022rc1_sdist": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+    "nrtf_cleanroom": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+  },
+  "boundaries": [
+    "No protected package/spec/receipt modification",
+    "No PyPI/GitHub/public release",
+    "No Python ML framework for model training",
+    "No GPU/multithreading/autograd/native compilation claims unless demonstrated",
+    "No external/restricted data download without approval"
+  ]
+}

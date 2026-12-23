@@ -1,0 +1,10 @@
+{
+  "case_id": "B08_snapshot_reload_encode_equal",
+  "category": "B-08",
+  "op": "snapshot",
+  "input": {
+    "kind": "literal",
+    "text": "the robot finds a cup."
+  },
+  "note": ""
+}

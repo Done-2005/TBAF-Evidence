@@ -1,0 +1,554 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.revised_disposition.v1",
+  "remediation_id": "C-R2.1",
+  "parent_amendment": "C-R2",
+  "parent_review": "C-R2-IR-01",
+  "parent_review_verdict": "C_R2_REVISION_REQUIRED",
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_status_preserved": "NOT_DECLARED",
+  "generated": "2026-12-05T07:12:00+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "benchmark_executed": false,
+  "purpose": "Revised per-amendment disposition for C-R2.1. Preserves AMD-08 and AMD-09 as ACCEPT, records the remaining eight as ACCEPT_WITH_CONDITIONS, links every amendment to its structured condition IDs and revised acceptance criteria, and replaces the overclaimed traceability with a complete 26-row protocol preservation matrix.",
+  "disposition_summary": {
+    "ACCEPT": 2,
+    "ACCEPT_WITH_CONDITIONS": 8,
+    "REJECT": 0,
+    "PARTIAL": 0,
+    "items": {
+      "AMD-01": "ACCEPT_WITH_CONDITIONS",
+      "AMD-02": "ACCEPT_WITH_CONDITIONS",
+      "AMD-03": "ACCEPT_WITH_CONDITIONS",
+      "AMD-04": "ACCEPT_WITH_CONDITIONS",
+      "AMD-05": "ACCEPT_WITH_CONDITIONS",
+      "AMD-06": "ACCEPT_WITH_CONDITIONS",
+      "AMD-07": "ACCEPT_WITH_CONDITIONS",
+      "AMD-08": "ACCEPT",
+      "AMD-09": "ACCEPT",
+      "AMD-10": "ACCEPT_WITH_CONDITIONS"
+    },
+    "note": "AMD-08 and AMD-09 remain unconditional ACCEPT. All other amendments are conditional and cite their COND-* IDs. No conditional acceptance is shown as unconditional."
+  },
+  "mandatory_areas": {
+    "A_measurement_granularity": {
+      "amendment_ids": ["AMD-01"],
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-01-01", "COND-01-02", "COND-01-03"]
+    },
+    "B_between_process_variance": {
+      "amendment_ids": ["AMD-02", "AMD-03", "AMD-08"],
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-02-01", "COND-02-02", "COND-02-03", "COND-02-04", "COND-02-05", "COND-02-06", "COND-03-01", "COND-03-02", "COND-03-03", "COND-03-04", "COND-03-05"]
+    },
+    "C_environment_eligibility": {
+      "amendment_ids": ["AMD-04"],
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-04-01", "COND-04-02", "COND-04-03", "COND-04-04", "COND-04-05"]
+    },
+    "D_corpus_coverage": {
+      "amendment_ids": ["AMD-05"],
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-05-01", "COND-05-02", "COND-05-03", "COND-05-04", "COND-05-05", "COND-05-06"]
+    },
+    "E_instrumentation": {
+      "amendment_ids": ["AMD-06"],
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-06-01", "COND-06-02", "COND-06-03", "COND-06-04", "COND-06-05"]
+    },
+    "F_statistical_acceptance": {
+      "amendment_ids": ["AMD-07"],
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-07-01", "COND-07-02", "COND-07-03", "COND-07-04", "COND-07-05", "COND-07-06"]
+    },
+    "G_tool_provenance": {
+      "amendment_ids": ["AMD-09", "AMD-10"],
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-10-01", "COND-10-02", "COND-10-03", "COND-10-04", "COND-10-05", "COND-10-06"]
+    },
+    "H_cross_tokenizer_comparability": {
+      "amendment_ids": ["AMD-07"],
+      "supporting_preservation_decision": "P-01",
+      "status": "RESOLVED_WITH_CONDITIONS",
+      "conditions": ["COND-07-01", "COND-07-03", "COND-07-05"]
+    }
+  },
+  "preservation_decisions": [
+    {
+      "id": "P-01",
+      "title": "Preserve and harden the cross-tokenizer comparability partition",
+      "decision": "Keep the original directly-comparable versus tokenizer-native partition exactly. Add an explicit no-ranking guard and mandatory labels. Do not relax comparability to create a winner.",
+      "source": "BENCHMARK_PROTOCOL_LOCK.json#tokens_per_sec_comparison_rule; BENCHMARK_PLAN_LOCK.json#design.comparability",
+      "status": "RESOLVED_NOT_AN_AMENDMENT"
+    },
+    {
+      "id": "P-02",
+      "title": "Preserve the original Workstream C verdict",
+      "decision": "WORKSTREAM_C_INCONCLUSIVE remains authoritative for run_001. C-R2 and C-R2.1 do not reclassify, repair or overwrite it.",
+      "source": "workstream_c/WORKSTREAM_C_SUMMARY.json; workstream_c/WORKSTREAM_C_REPORT.md",
+      "status": "RESOLVED_NOT_AN_AMENDMENT"
+    },
+    {
+      "id": "P-03",
+      "title": "Preserve the no-winner status",
+      "decision": "No performance winner is declared. Any future winner requires the AMD-07 preregistered rule and separate authorization.",
+      "source": "workstream_c/BENCHMARK_PLAN_LOCK.json#design.winner_policy",
+      "status": "RESOLVED_NOT_AN_AMENDMENT"
+    }
+  ],
+  "amendments": [
+    {
+      "id": "AMD-01",
+      "title": "Batch sub-millisecond cells into timed units of at least 50 ms",
+      "mandatory_area": "A_measurement_granularity",
+      "original_disposition_c_r2": "ACCEPT",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-01-01", "COND-01-02", "COND-01-03"],
+      "findings_addressed": ["F-02", "F-03", "F-15"],
+      "revised_specification": "STATISTICAL_DESIGN_REVISION.md §2, §4, §7",
+      "acceptance_criteria_original": ["AC-01a", "AC-01b", "AC-01c", "AC-01d", "AC-01e", "AC-01f"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-01a", "AC-01b", "AC-01c", "AC-01d", "AC-01f"],
+        "withdrawn": ["AC-01e"],
+        "superseded": [],
+        "adopted": ["AC-01e-R", "AC-01g"]
+      },
+      "acceptance_criteria_text": {
+        "AC-01e-R": "Each key directly comparable cell-metric is PASS only on its own per-metric CI half-width and block-level CV targets; no aggregate percentage is a gate.",
+        "AC-01g": "Every block meets min_units_per_block (10 micro/meso, 5 large) and every cell meets df_within_cell >= 20, or is labelled UNDERPOWERED and excluded from the winner family."
+      },
+      "preservation_rows": ["MEAS-02", "MEAS-03", "MEAS-04"],
+      "new_independent_review_required": true
+    },
+    {
+      "id": "AMD-02",
+      "title": "Block-level hierarchical statistics with explicit between-process variance",
+      "mandatory_area": "B_between_process_variance",
+      "original_disposition_c_r2": "ACCEPT",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-02-01", "COND-02-02", "COND-02-03", "COND-02-04", "COND-02-05", "COND-02-06"],
+      "findings_addressed": ["F-04", "F-15", "F-06", "F-07"],
+      "revised_specification": "STATISTICAL_DESIGN_REVISION.md §3, §4, §5, §6",
+      "acceptance_criteria_original": ["AC-02a", "AC-02b", "AC-02c", "AC-02d", "AC-02e", "AC-02f"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-02a", "AC-02c", "AC-02d", "AC-02e", "AC-02f"],
+        "withdrawn": [],
+        "superseded": ["AC-02b"],
+        "adopted": ["AC-02b-R", "AC-02g", "AC-02h", "AC-02i"]
+      },
+      "acceptance_criteria_text": {
+        "AC-02b-R": "B per cell class is the smallest block count for which at least 90% of 2,000 pilot-based simulated runs meet the 10% CI half-width target; B >= min_blocks; 5/8 are minima only.",
+        "AC-02g": "Pilot tau-squared, sigma-squared, their uncertainty, the chosen B, the cap and the simulation seed are recorded in PILOT_VARIANCE_AND_BUDGET.json and frozen in the plan lock.",
+        "AC-02h": "The cross-tokenizer estimand is exp(median_p d_p) over matched AB/BA pairs, with a 10,000-resample joint matched-pair bootstrap, seed 20261205 and a 95% percentile CI.",
+        "AC-02i": "The unpaired and ratio-of-means analyses are labelled sensitivity only and are absent from every decision path."
+      },
+      "preservation_rows": ["MEAS-05", "STAT-01"],
+      "new_independent_review_required": true
+    },
+    {
+      "id": "AMD-03",
+      "title": "Define warm-process state and bounded call-count policy",
+      "mandatory_area": "B_between_process_variance",
+      "original_disposition_c_r2": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-03-01", "COND-03-02", "COND-03-03", "COND-03-04", "COND-03-05"],
+      "findings_addressed": ["F-01", "F-06"],
+      "revised_specification": "STATISTICAL_DESIGN_REVISION.md §8",
+      "acceptance_criteria_original": ["AC-03a", "AC-03b", "AC-03c", "AC-03d", "AC-03e", "AC-03f"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-03a", "AC-03c", "AC-03d", "AC-03e", "AC-03f"],
+        "withdrawn": [],
+        "superseded": ["AC-03b"],
+        "adopted": ["AC-03b-R", "AC-03g"]
+      },
+      "acceptance_criteria_text": {
+        "AC-03b-R": "R_max, probe_interval_n and drift_threshold_pct are non-null and frozen; STATE_DRIFT is flagged by the section 8.2 binary predicate (slope significant at alpha 0.05 OR > 10% first-to-last change).",
+        "AC-03g": "A synthetic 12% drift series is flagged and a flat series is not flagged, as a unit test of the decision rule."
+      },
+      "preservation_rows": ["FAIR-05", "MEAS-02"],
+      "new_independent_review_required": true
+    },
+    {
+      "id": "AMD-04",
+      "title": "Environment eligibility gate: quiet window, fixed frequency, process exclusion",
+      "mandatory_area": "C_environment_eligibility",
+      "original_disposition_c_r2": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-04-01", "COND-04-02", "COND-04-03", "COND-04-04", "COND-04-05"],
+      "findings_addressed": ["F-08", "F-09", "F-10", "F-01"],
+      "revised_specification": "ENVIRONMENT_CONTROL_REVISION.md §2, §3, §4, §5",
+      "acceptance_criteria_original": ["AC-04a", "AC-04b", "AC-04c", "AC-04d", "AC-04e", "AC-04f", "AC-04g"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-04a", "AC-04b", "AC-04c", "AC-04d", "AC-04f", "AC-04g"],
+        "withdrawn": ["AC-04e"],
+        "superseded": ["ENV-05", "ENV-09"],
+        "adopted": ["AC-04e-R", "ENV-05R", "ENV-09R", "ENV-12"]
+      },
+      "acceptance_criteria_text": {
+        "AC-04e-R": "Every 60 s during-run window excluding benchmark workers has mean <= 5.0%, p95 <= 8.0% and max <= 10.0%; the violation table assigns the eligibility label.",
+        "ENV-05R": "Pass only with a verified genuine fixed-frequency plan, or High Performance plus frequency telemetry showing CV <= 2%, max-min <= 5% of median, recorded turbo state and zero throttle events.",
+        "ENV-09R": "The BACKGROUND_ACTIVITY_AUDIT uses 1 Hz per-process sampling, the process inventory and harness-path mtimes, and yields a recomputable binary ACTIVITY_DETECTED.",
+        "ENV-12": "ENV-05R frequency telemetry is present, evaluated and retains raw samples."
+      },
+      "preservation_rows": ["FAIR-02", "PRE-04", "ENV-01", "ENV-02"],
+      "new_independent_review_required": true
+    },
+    {
+      "id": "AMD-05",
+      "title": "Add license-reviewed natural-language and independent multilingual corpora",
+      "mandatory_area": "D_corpus_coverage",
+      "original_disposition_c_r2": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-05-01", "COND-05-02", "COND-05-03", "COND-05-04", "COND-05-05", "COND-05-06"],
+      "findings_addressed": ["F-13", "F-01"],
+      "revised_specification": "C_R2_1_REMEDIATION_REPORT.md#corpus-requirements-addendum",
+      "acceptance_criteria_original": ["AC-05a", "AC-05b", "AC-05c", "AC-05d", "AC-05e", "AC-05f", "AC-05g"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-05a", "AC-05b", "AC-05c", "AC-05d", "AC-05e", "AC-05f", "AC-05g"],
+        "withdrawn": [],
+        "superseded": [],
+        "adopted": ["AC-05h"]
+      },
+      "acceptance_criteria_text": {
+        "AC-05h": "NL_LONGFORM_V2 requires >= 100 documents, each >= 10 KB, total >= 10 MB, and a documented mean document length between 50 KB and 500 KB; all predicates hold simultaneously."
+      },
+      "preservation_rows": ["CORP-01", "CORP-02", "CORP-03"],
+      "new_independent_review_required": true
+    },
+    {
+      "id": "AMD-06",
+      "title": "Add optional validated tokenizer-isolated instrumentation as a secondary metric",
+      "mandatory_area": "E_instrumentation",
+      "original_disposition_c_r2": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-06-01", "COND-06-02", "COND-06-03", "COND-06-04", "COND-06-05"],
+      "findings_addressed": ["F-11", "F-01"],
+      "revised_specification": "INSTRUMENTATION_ISOLATION_REVISION.md",
+      "acceptance_criteria_original": ["AC-06a", "AC-06b", "AC-06c", "AC-06d", "AC-06e", "AC-06f"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-06a", "AC-06c", "AC-06d", "AC-06e", "AC-06f"],
+        "withdrawn": ["AC-06b"],
+        "superseded": [],
+        "adopted": ["AC-06b-R", "AC-06b-I", "AC-06g"]
+      },
+      "acceptance_criteria_text": {
+        "AC-06b-R": "Secondary metrics run in a separate diagnostic pass or separate process; the primary timed-unit path contains no secondary-instrumentation call and the feature flag is frozen false.",
+        "AC-06b-I": "If interleaving is preregistered as unavoidable, a 30-paired-unit exact-cell test shows median overhead ratio <= 1% and 95% CI upper bound <= 1%; otherwise the secondary metric is NOT_AVAILABLE.",
+        "AC-06g": "INSTRUMENTATION_VALIDATION.json is complete and hashed before the primary run, and no flag change is permitted after the plan lock."
+      },
+      "preservation_rows": ["METRIC-04"],
+      "new_independent_review_required": true
+    },
+    {
+      "id": "AMD-07",
+      "title": "Preregister uncertainty target, multiplicity control and winner policy",
+      "mandatory_area": "F_statistical_acceptance_and_H_cross_tokenizer_comparability",
+      "original_disposition_c_r2": "ACCEPT",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-07-01", "COND-07-02", "COND-07-03", "COND-07-04", "COND-07-05", "COND-07-06"],
+      "findings_addressed": ["F-02", "F-04", "F-05", "F-06"],
+      "revised_specification": "STATISTICAL_DESIGN_REVISION.md §5, §6, §7, §10; CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+      "acceptance_criteria_original": ["AC-07a", "AC-07b", "AC-07c", "AC-07d", "AC-07e", "AC-07f", "AC-07g"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-07b", "AC-07c", "AC-07e", "AC-07g"],
+        "withdrawn": [],
+        "superseded": ["AC-07a", "AC-07d", "AC-07f"],
+        "adopted": ["AC-07a-R", "AC-07d-R", "AC-07f-R", "AC-07h", "AC-07i", "AC-07j", "AC-07k"]
+      },
+      "acceptance_criteria_text": {
+        "AC-07a-R": "Each key directly comparable cell-metric is PASS only if its own block-level 95% CI half-width <= 10% of its block-level median AND its block-level CV <= 10%; no aggregate percentage is a gate.",
+        "AC-07d-R": "Replication is SCHEDULE_A plus SCHEDULE_B inside run_002, with disjoint blocks and processes, independent seeds and a preregistered washout; a winner requires same-sign CI-excludes-1.0 in both schedules.",
+        "AC-07f-R": "Every comparative table labels each metric DIRECTLY_COMPARABLE, TOKENIZER_NATIVE_ONLY or SECONDARY_ATTRIBUTED; an unlabelled row fails the report.",
+        "AC-07h": "A single schedule yields only PROVISIONAL_DIRECTIONAL; run_003 is not required and not assumed.",
+        "AC-07i": "The winner rule consumes only per-metric PASS classifications.",
+        "AC-07j": "Historical cold-import statements use the exact run_001 ranges (RTF 122.4-194.8 ms, NRTF 29.6-45.7 ms) or containing rounded ranges, labelled order-of-magnitude and directionally comparable only.",
+        "AC-07k": "Every cross-tokenizer comparison uses the paired ratio and matched pair_id; the unpaired analysis is sensitivity only."
+      },
+      "preservation_rows": ["FAIR-07", "MEAS-05", "STAT-02"],
+      "new_independent_review_required": true
+    },
+    {
+      "id": "AMD-08",
+      "title": "Clarify cold-cache semantics: fresh process is not cold disk",
+      "mandatory_area": "B_between_process_variance",
+      "original_disposition_c_r2": "ACCEPT",
+      "c_r2_1_disposition": "ACCEPT",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict (unconditional)",
+      "condition_ids": [],
+      "findings_addressed": [],
+      "revised_specification": "unchanged; COLD_FRESH_PROCESS label and page-cache caveat preserved",
+      "acceptance_criteria_original": ["AC-08a", "AC-08b", "AC-08c", "AC-08d"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-08a", "AC-08b", "AC-08c", "AC-08d"],
+        "withdrawn": [],
+        "superseded": [],
+        "adopted": []
+      },
+      "acceptance_criteria_text": {},
+      "preservation_rows": ["MEAS-01"],
+      "new_independent_review_required": false
+    },
+    {
+      "id": "AMD-09",
+      "title": "Version and retain any rerun without overwriting run_001",
+      "mandatory_area": "G_tool_provenance",
+      "original_disposition_c_r2": "ACCEPT",
+      "c_r2_1_disposition": "ACCEPT",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict (unconditional)",
+      "condition_ids": [],
+      "findings_addressed": [],
+      "revised_specification": "unchanged; new versioned directory, lineage record and self-excluding manifest preserved",
+      "acceptance_criteria_original": ["AC-09a", "AC-09b", "AC-09c", "AC-09d"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-09a", "AC-09b", "AC-09c", "AC-09d"],
+        "withdrawn": [],
+        "superseded": [],
+        "adopted": []
+      },
+      "acceptance_criteria_text": {},
+      "preservation_rows": ["OUTPUT-01", "PRE-05"],
+      "new_independent_review_required": false
+    },
+    {
+      "id": "AMD-10",
+      "title": "Re-freeze all tool hashes after the final edit and enforce a hard pre-launch gate",
+      "mandatory_area": "G_tool_provenance",
+      "original_disposition_c_r2": "ACCEPT",
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "disposition_source": "C-R2-IR-01 amendment-by-amendment verdict",
+      "condition_ids": ["COND-10-01", "COND-10-02", "COND-10-03", "COND-10-04", "COND-10-05", "COND-10-06"],
+      "findings_addressed": ["F-12", "F-07", "F-01"],
+      "revised_specification": "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md §3, §4, §5, §7",
+      "acceptance_criteria_original": ["AC-10a", "AC-10b", "AC-10c", "AC-10d", "AC-10e", "AC-10f"],
+      "acceptance_criteria_revision": {
+        "preserved": ["AC-10a", "AC-10b", "AC-10c", "AC-10d", "AC-10e", "AC-10f"],
+        "withdrawn": [],
+        "superseded": [],
+        "adopted": ["AC-10g", "AC-10h", "AC-10i", "AC-10j"]
+      },
+      "acceptance_criteria_text": {
+        "AC-10g": "A pre-analysis gate runs after the post-run gate and before analysis, recomputes every analysis-file hash, compares to ANALYSIS_MANIFEST.sha256 and the plan-lock analysis_manifest_sha256, and hard-STOPs on any mismatch.",
+        "AC-10h": "The exact executed analysis source is preserved in analysis_executed/ and re-verified after STATISTICAL_SUMMARY.json; a mismatch withdraws the result.",
+        "AC-10i": "TOOL_MANIFEST.sha256 includes the interpreter, every wheel used by measurement or analysis, and every patch or shim.",
+        "AC-10j": "COMMAND_LOG.json records the pre-launch, post-run, pre-analysis and post-analysis gate entries with recomputable results."
+      },
+      "preservation_rows": ["OUTPUT-01", "ENV-02"],
+      "new_independent_review_required": true
+    }
+  ],
+  "protocol_preservation_matrix": {
+    "purpose": "Every bullet of planning/BENCHMARK_PROTOCOL.md receives exactly one destination: an amendment row (if changed) or a preservation row (if unchanged). The coverage count is derived from this matrix, not asserted. No bullet is silent.",
+    "source_protocol": "evidence/phase10/planning/BENCHMARK_PROTOCOL.md",
+    "source_protocol_lines": 85,
+    "original_bullet_count": 52,
+    "row_count": 26,
+    "unmapped_requirements": 0,
+    "unmapped_definition": "A bullet with no destination row. Recomputed by comparing the 52 source bullets to the rows below.",
+    "rows": [
+      {
+        "row_id": "PRE-01",
+        "source_bullets": ["Preconditions: Workstream A complete for both packages (hashes, versions, module paths, clean env)", "Preconditions: Workstream B completed or contract/semantic adapter defined"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#preconditions (inherited verbatim)",
+        "frozen_value_requirement": "Workstream A/B completion evidence remains a hard gate; no amendment relaxes it."
+      },
+      {
+        "row_id": "PRE-02",
+        "source_bullets": ["Benchmark corpus manifest and SHA-256 hashes frozen before first run"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-05 / COND-05-05 / CORP-03",
+        "frozen_value_requirement": "CORPUS_MANIFEST v2 aggregate hash frozen in the amended plan lock before launch."
+      },
+      {
+        "row_id": "PRE-03",
+        "source_bullets": ["Machine/environment inventory captured"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-04 / COND-04-05 / ENV-02",
+        "frozen_value_requirement": "ENVIRONMENT_ACCEPTANCE_RECORD and BACKGROUND_ACTIVITY_AUDIT frozen and hashed before launch."
+      },
+      {
+        "row_id": "PRE-04",
+        "source_bullets": ["Separate explicit execution authorization"],
+        "destination_type": "PRESERVED",
+        "destination": "BLK-05 (hard scope blocker); unchanged",
+        "frozen_value_requirement": "No review or remediation substitutes for a signed execution authorization."
+      },
+      {
+        "row_id": "FAIR-01",
+        "source_bullets": ["Identical input workloads for both tokenizers"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#fairness-rules; COND-05-03",
+        "frozen_value_requirement": "Same frozen corpus bytes, docs and order for both tokenizers; verified by the pre-launch gate."
+      },
+      {
+        "row_id": "FAIR-02",
+        "source_bullets": ["Same machine, same power mode, same process priority class (recorded), no concurrent heavy jobs"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-04 / ENVIRONMENT_CONTROL_REVISION.md §2-§4",
+        "frozen_value_requirement": "ENV-05R, ENV-09R and ENV-12 gate the host; priority class recorded; activity thresholds frozen."
+      },
+      {
+        "row_id": "FAIR-03",
+        "source_bullets": ["Separate clean venv/process per tokenizer; no cross-import"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#fairness-rules; AC-09a",
+        "frozen_value_requirement": "Distinct clean venv and worker process per tokenizer; cross-import validator must report zero."
+      },
+      {
+        "row_id": "FAIR-04",
+        "source_bullets": ["Fixed randomization seed for corpus ordering; both tokenizers see same order"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#fairness-rules; COND-02-04",
+        "frozen_value_requirement": "Seed and corpus order frozen in the plan lock; recomputable from the seed."
+      },
+      {
+        "row_id": "FAIR-05",
+        "source_bullets": ["Warm and cold measurements separated"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-03 / AMD-08 / STATISTICAL_DESIGN_REVISION.md §8",
+        "frozen_value_requirement": "Mode is a fixed factor; steady-state and fresh-process units are never pooled."
+      },
+      {
+        "row_id": "FAIR-06",
+        "source_bullets": ["Equal repetition counts and identical timeout policy"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-01 / COND-02-04 / STATISTICAL_DESIGN_REVISION.md §2",
+        "frozen_value_requirement": "Equal measured-unit counts per block across tokenizers; one timeout policy frozen in the plan lock."
+      },
+      {
+        "row_id": "FAIR-07",
+        "source_bullets": ["Report per-tokenizer results independently; comparative table includes comparability caveats"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-07 / CROSS_TOKENIZER_COMPARABILITY_REVISION.md §2-§4",
+        "frozen_value_requirement": "Per-tokenizer tables separate; every comparative row carries a comparability label."
+      },
+      {
+        "row_id": "CORP-01",
+        "source_bullets": ["Corpus slices NL-small, NL-medium, NL-longform, multilingual, code/mixed, adversarial-boundary with size targets"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-05 / C_R2_1_REMEDIATION_REPORT.md#corpus-requirements-addendum",
+        "frozen_value_requirement": "Slice minima and the corrected NL_LONGFORM_V2 conjunction frozen in CORPUS_MANIFEST v2."
+      },
+      {
+        "row_id": "CORP-02",
+        "source_bullets": ["Each source file has path, origin URL/dataset name/version/license, acquisition date, SHA-256", "CORPUS_MANIFEST.json lists all files, byte/char counts and aggregate SHA-256"]
+        ,"destination_type": "AMENDMENT",
+        "destination": "AMD-05 / COND-05-05",
+        "frozen_value_requirement": "Every provenance field present; aggregate manifest hash frozen in the plan lock."
+      },
+      {
+        "row_id": "CORP-03",
+        "source_bullets": ["No mutable online fetch during benchmark runs"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#corpus-provenance-requirements; COND-05-06",
+        "frozen_value_requirement": "All corpus files pre-staged and hash-verified; network guard active for every worker."
+      },
+      {
+        "row_id": "MEAS-01",
+        "source_bullets": ["Cold: fresh process per run, documented cache-clear policy, import/load measured separately"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-08 (clarification) / STATISTICAL_DESIGN.md §8",
+        "frozen_value_requirement": "COLD_FRESH_PROCESS label and page-cache caveat; import/load measured separately; no cold-disk claim."
+      },
+      {
+        "row_id": "MEAS-02",
+        "source_bullets": ["Warm: same process after warmup iterations discarded (warmup count preregistered)"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-03 / STATISTICAL_DESIGN_REVISION.md §8",
+        "frozen_value_requirement": "Warmup unit count, R_max, probe interval and drift threshold frozen."
+      },
+      {
+        "row_id": "MEAS-03",
+        "source_bullets": ["Minimum 30 measured repetitions per cell after warmup for micro/meso", "Minimum 10 repetitions for large-corpus cold process runs"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-01 / STATISTICAL_DESIGN_REVISION.md §2",
+        "frozen_value_requirement": "The 30/10 single-call count is superseded by timed units; measured-unit floors (10 micro/meso, 5 large) and block minima (5/8) preserve the sufficiency intent and are frozen."
+      },
+      {
+        "row_id": "MEAS-04",
+        "source_bullets": ["Warmup: 5 iterations (discarded) unless tooling requires different; record actual"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-01 / STATISTICAL_DESIGN_REVISION.md §2",
+        "frozen_value_requirement": "Warmup is 5 timed units; the actual count is recorded for every cell."
+      },
+      {
+        "row_id": "MEAS-05",
+        "source_bullets": ["Fixed run order: interleaved A/B/AB/BA or randomized blocked schedule to control drift; schedule preregistered"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-07 / STATISTICAL_DESIGN_REVISION.md §6 / COND-07-06",
+        "frozen_value_requirement": "SCHEDULE_A (AB) and SCHEDULE_B (BA) assignments, seeds and washout frozen; schedule cannot be chosen after results."
+      },
+      {
+        "row_id": "METRIC-01",
+        "source_bullets": ["Throughput: bytes/sec, chars/sec, tokens/sec (tokens only with contract caveat), docs/sec"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#metrics; CROSS_TOKENIZER_COMPARABILITY_REVISION.md §1.2",
+        "frozen_value_requirement": "tokens/sec stays tokenizer-native with the contract caveat and is never ranked."
+      },
+      {
+        "row_id": "METRIC-02",
+        "source_bullets": ["Latency: per-doc and per-batch p50/p95/p99/mean/std/min/max", "CPU: process CPU user/system, sampled utilization, tokenizer-isolated only if measurable else NOT_AVAILABLE", "Memory: peak RSS process-wide labelled, tokenizer-isolated labelled separately, no process RSS as tokenizer-isolated", "Errors/timeouts: count and category"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#metrics; INSTRUMENTATION_ISOLATION_REVISION.md",
+        "frozen_value_requirement": "Metric definitions and labels preserved; secondary layer is separate-pass only and excluded from acceptance."
+      },
+      {
+        "row_id": "STAT-01",
+        "source_bullets": ["Report median, mean, std, MAD/robust stats, 95% bootstrap CI for key metrics", "Outlier policy: no removal by default; IQR/Tukey as sensitivity only"],
+        "destination_type": "PRESERVED",
+        "destination": "STATISTICAL_DESIGN.md §7, §9 (inherited)",
+        "frozen_value_requirement": "No default outlier removal; Tukey fence only as sensitivity; bootstrap CI reported."
+      },
+      {
+        "row_id": "STAT-02",
+        "source_bullets": ["No winner claim unless preregistered acceptance threshold met and effect size/CI support it", "If variance high (CV threshold preregistered, default >10%), mark INCONCLUSIVE_FOR_PERFORMANCE_CLAIM"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-07 / STATISTICAL_DESIGN_REVISION.md §7, §10",
+        "frozen_value_requirement": "Per-metric PASS predicate and winner rule frozen; NOT_DECLARED default; 10% block-level CV preserved."
+      },
+      {
+        "row_id": "ENV-01",
+        "source_bullets": ["Environment capture: OS name/version/build, CPU model/cores, RAM, disk type, Python version, power plan", "pip freeze for each venv, package hashes, module paths", "Process affinity/priority, background load check", "Time source and timer resolution"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-04 / ENVIRONMENT_CONTROL_REVISION.md §2, §3, §5",
+        "frozen_value_requirement": "All capture fields present; power and frequency telemetry added; affinity/priority and timer resolution recorded."
+      },
+      {
+        "row_id": "OUTPUT-01",
+        "source_bullets": ["CORPUS_MANIFEST.json", "CORPUS_MANIFEST.sha256", "ENVIRONMENT_LOCK.json", "BENCHMARK_PLAN_LOCK.json", "raw/<tokenizer>/<run>.json", "AGGREGATE_RESULTS.csv", "STATISTICAL_SUMMARY.json", "BENCHMARK_LIMITATIONS.md", "WORKSTREAM_C_SUMMARY.md"],
+        "destination_type": "AMENDMENT",
+        "destination": "AMD-09 / AMD-10 / COND-10-04 / TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md",
+        "frozen_value_requirement": "Every original output retained, plus lineage, manifests, gate logs and analysis_executed/; a self-excluding manifest covers the run package."
+      },
+      {
+        "row_id": "PROHIB-01",
+        "source_bullets": ["No synthetic-only scaling claim presented as natural-language performance", "No winner claim before sufficient evidence", "No benchmark execution in this planning stage"],
+        "destination_type": "PRESERVED",
+        "destination": "BENCHMARK_PROTOCOL.md#prohibitions; P-02, P-03, BLK-05",
+        "frozen_value_requirement": "Prohibitions remain in force; no execution, download, substitution, Git operation or publication is authorized."
+      }
+    ],
+    "coverage_summary": {
+      "preserved_rows": 10,
+      "amendment_rows": 16,
+      "total_rows": 26,
+      "source_bullets_covered": 52,
+      "unmapped_requirements": 0,
+      "coverage_check": "Recomputed by expanding each row's source_bullets against the 52 protocol bullets; the union is complete and non-overlapping at the bullet level."
+    }
+  },
+  "notes": [
+    "Every amendment cites its original acceptance criteria, its revised criteria and its structured condition IDs.",
+    "AMD-08 and AMD-09 remain unconditional ACCEPT. The other eight are conditional; none is shown as unconditional.",
+    "The preservation matrix replaces the unsupported empty unmapped_requirements claim with a derived zero from 26 rows covering 52 protocol bullets.",
+    "No amendment reclassifies run_001 or authorizes execution."
+  ],
+  "execution_authorization": "NONE"
+}

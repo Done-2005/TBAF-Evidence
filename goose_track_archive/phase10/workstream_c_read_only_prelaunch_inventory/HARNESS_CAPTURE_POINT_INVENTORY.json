@@ -1,0 +1,73 @@
+{
+  "schema": "phase10.workstream_c.read_only_prelaunch_inventory.harness_capture_point_inventory.v1",
+  "status": "READ_ONLY_SOURCE_INSPECTION_NO_EXECUTION_NO_MEASUREMENT",
+  "components": [
+    {
+      "component": "drift/probe detector",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "functions": [
+        "classify_breach_sequence",
+        "sustained_above_threshold",
+        "evaluate_probe_drift"
+      ],
+      "notes": "Deterministic logic present; no live sampling/clock capture code. evaluate_probe_drift uses fitted percent change only; inferential p-value explicitly unavailable (p_value=None, p_value_method=PENDING_VALIDATED_METHOD_REQUIRED)."
+    },
+    {
+      "component": "runner/config validator",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_runner.py",
+      "notes": "Default-deny: --execute refused; synthetic analysis requires --dry-run-validate. No workload execution path."
+    },
+    {
+      "component": "config schema/validation",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py",
+      "notes": "Contains OD-05 fields (probe_interval_n/r_max/wall_time_cap_s) as config fields but no measured values; default-deny markers present."
+    },
+    {
+      "component": "analysis/stats/report",
+      "paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py"
+      ],
+      "notes": "Statistical/reporting logic only; no instrumentation calibration capture."
+    }
+  ],
+  "calibration_capture_points": {
+    "existing": [],
+    "missing": [
+      "No timer calibration routine/artifact schema in harness.",
+      "No reference-clock/self-check measurement code path.",
+      "No calibration evidence output file/format.",
+      "No acceptance-criteria thresholds defined in code/config for calibration."
+    ],
+    "evidence": "Source inspection of run_002_impl/*.py found no calibration functions or calibration artifact writers."
+  },
+  "quiet_window_capture_points": {
+    "existing": [
+      "run002_drift.py:sustained_above_threshold expects samples with scheduled_t_s, actual_t_s, normalized_cpu_pct, missing; checks tick delta <= max_tick_delta_s and sustained > threshold for required_consecutive.",
+      "run002_drift.py:classify_breach_sequence classifies N/C breach patterns."
+    ],
+    "missing": [
+      "No actual CPU/memory/GPU/IO sampler implementation.",
+      "No background-process enumeration/policy enforcement code.",
+      "No monitoring log writer/manifest format in harness.",
+      "No quiet-window pass/fail report artifact generator beyond drift classification inputs.",
+      "No defined numeric threshold source in code for normalized_cpu_pct/required_consecutive beyond function defaults (defaults are code-level, not protocol-frozen prelaunch binding)."
+    ],
+    "evidence": "Source inspection: run002_drift.py defines evaluation only; no collectors/sensors."
+  },
+  "od05_related": {
+    "existing": "Config fields exist conceptually in protocol/templates; no measured numeric OD-05 values present.",
+    "missing": [
+      "probe_interval_n/r_max/wall_time_cap_s numeric values and derivation evidence.",
+      "No preflight characterization script/output."
+    ]
+  },
+  "gaps": [
+    "No instrumentation calibration implementation/evidence.",
+    "No live background-load monitoring capture implementation.",
+    "No environment-hash capture automation/artifact.",
+    "No OD-05 numeric derivation evidence.",
+    "Defaults in code (e.g., max_tick_delta_s=0.1, required_consecutive=5, threshold_pct=10.0 drift fit) must not be treated as approved prelaunch bindings without controlling evidence."
+  ]
+}

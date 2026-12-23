@@ -1,0 +1,32 @@
+{
+  "status": "UNAVAILABLE",
+  "persistent_request_exercised": true,
+  "responses": {
+    "op": "collect_disk",
+    "response": {
+      "id": "f8116937-e4b9-450e-a964-e8a7caed015f",
+      "status": "UNAVAILABLE",
+      "error": "persistent_disk_counter_handler_not_configured",
+      "payload": {
+        "status": "UNAVAILABLE",
+        "error": "persistent_disk_counter_handler_not_configured"
+      }
+    },
+    "elapsed_ms": 0.19779999274760485
+  },
+  "read_throughput": {
+    "status": "UNAVAILABLE",
+    "reason": "persistent_disk_counter_handler_not_configured"
+  },
+  "write_throughput": {
+    "status": "UNAVAILABLE",
+    "reason": "persistent_disk_counter_handler_not_configured"
+  },
+  "counter_initialization": "NOT_MEASURED",
+  "consecutive_readings": "NOT_MEASURED",
+  "raw_monotonic_delta": "NOT_MEASURED",
+  "reset_invalid_interval": "NOT_MEASURED",
+  "utilization": "NOT_MEASURED",
+  "saturation_claim": "NOT_MADE",
+  "reason": "No authorized persistent Windows disk-counter handler was present; no per-request PowerShell fallback was used."
+}

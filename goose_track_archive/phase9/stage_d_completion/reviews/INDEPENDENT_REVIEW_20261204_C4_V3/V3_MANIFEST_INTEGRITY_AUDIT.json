@@ -1,0 +1,35 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V3",
+  "generated": "2026-12-04T10:13:55.616221+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "v3": {
+    "manifest": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256",
+    "manifest_sha256": "bfeac418e6c10bb130c922ac47c021a7d808586dfb0c8f99f8c670286deac340",
+    "entries": 168,
+    "ordering_ok": true,
+    "duplicate_ok": true,
+    "duplicates": [],
+    "posix_ok": true,
+    "hash_format_ok": true,
+    "lf_only": true,
+    "final_lf": true,
+    "self_excluded": true,
+    "missing_files": [],
+    "hash_mismatches": [
+      {
+        "path": "cycle4/reports/IR_C4_001_MANIFEST_REMEDIATION.json",
+        "manifest": "d0103c752daa8799f8384377bb2029aea48f43c87ea69b9533a63d1d8dd659cb",
+        "actual": "1a9da6893cbcab588dd164141650d0eb7d5056e5f3bce7bc69db721de4febce8"
+      },
+      {
+        "path": "cycle4/reports/IR_C4_001_V3_STATIC_VALIDATION.json",
+        "manifest": "e6900562e963fae3e0cab90e1511e8252503cb5b2af4d80fbdbc537f7bff34af",
+        "actual": "bc5a386294a990a9461ba1797ba044dce7c8bb6ac6879cc5489f0bf3c2fab3c1"
+      }
+    ],
+    "format_errors": []
+  },
+  "expected_sha256": "bfeac418e6c10bb130c922ac47c021a7d808586dfb0c8f99f8c670286deac340",
+  "expected_entries": 168,
+  "integrity_pass": false
+}

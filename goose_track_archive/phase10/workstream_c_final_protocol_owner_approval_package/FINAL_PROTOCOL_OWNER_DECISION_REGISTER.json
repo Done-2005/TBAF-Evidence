@@ -1,0 +1,257 @@
+{
+  "register_id": "WORKSTREAM_C_FINAL_PROTOCOL_OWNER_DECISION_REGISTER_001",
+  "status": "CONSOLIDATED_RECOMMENDATIONS_NOT_APPROVED",
+  "source_manifests": {
+    "refined_decision_package_manifest_sha256": "bfc7a70a23f2f38905295b89dee24514fbb457df190eaf72b66e2e671ad1d8bd",
+    "threshold_consistency_audit_manifest_sha256": "24b3a87fa83ef77918c818ebb54dfc99efbda43d5492b8251009c03a78200827"
+  },
+  "controlling_plan_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "notes": [
+    "RECOMMENDED_FOR_APPROVAL means recommended for protocol-owner approval in this package; it does NOT mean formally approved.",
+    "No proposal here grants execution or implementation authorization.",
+    "OD-05 numeric fields remain UNSET/MEASUREMENT_REQUIRED."
+  ],
+  "decisions": [
+    {
+      "id": "DEC-CAL-001",
+      "proposed_value_or_rule": "3 calibration runs x 120 samples per run @1s; 2x60 only REDUCED_CONFIDENCE/INCONCLUSIVE (not full PASS).",
+      "supporting_audit_finding": "Consistent (CAL-001).",
+      "technical_rationale": "Per-run statistics need stable sample count; minimum 3 runs for consistency.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "calibration capture record",
+        "calibration validity"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-002",
+      "proposed_value_or_rule": "1.0s scheduled interval, 120s per run; monotonic authoritative.",
+      "supporting_audit_finding": "Consistent (CAL-002).",
+      "technical_rationale": "Matches 1s monitoring model and evaluator scheduled-tick assumption.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "monitoring config",
+        "QW alignment"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-003",
+      "proposed_value_or_rule": "Monotonic clock resolution target <=1ms (record actual). Cross-check: error_s = abs(delta_mono-delta_perf); PASS if error_s <= max(0.005*delta_ref_s, 0.250s) over nominal 60s.",
+      "supporting_audit_finding": "Ambiguous 'or' clarified by explicit formula (CAL-003).",
+      "technical_rationale": "Explicit formula removes max-vs-min ambiguity; 0.5%/250ms floor bounds measurement noise.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of formula/interpretation.",
+      "downstream_dependencies": [
+        "calibration record",
+        "clock validity"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-004",
+      "proposed_value_or_rule": "Per-sample stats; per-run primary aggregation; pooled descriptive/visibility only (cannot rescue failed run); linear interpolation percentiles; p99 not gating when N<100.",
+      "supporting_audit_finding": "Consistent after refinement (CAL-004).",
+      "technical_rationale": "Prevents pooled masking of bad run; defines percentile method.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "calibration record schema/implementation"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-005",
+      "proposed_value_or_rule": "Collector overhead provisional operational limit: p95 <=200ms, max <=500ms. If exceeded on first authorized capture, require lighter collector/review.",
+      "supporting_audit_finding": "Not empirically justified (CAL-005).",
+      "technical_rationale": "Bounds observer effect; provisional until measured.",
+      "empirical_evidence_required": "Recommended (first authorized calibration capture).",
+      "required_approval": "Protocol owner approval of provisional numeric limit.",
+      "downstream_dependencies": [
+        "collector implementation choice",
+        "calibration validity"
+      ],
+      "status": "PROTOCOL_OWNER_APPROVAL_REQUIRED"
+    },
+    {
+      "id": "DEC-CAL-006",
+      "proposed_value_or_rule": "Zero missing clock timestamps. 0 samples exceeding approved max_tick_delta_s for PASS (evaluator-compatible). Any exceedance => FAIL/INCONCLUSIVE unless owner explicitly approves tolerance.",
+      "supporting_audit_finding": "Depends on CAL-007 binding; evaluator resets on missing/tick-bad (CAL-006).",
+      "technical_rationale": "Missing timestamps and tick-delta exceedances are evaluator-reset events; evaluator-compatible PASS needs zero.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of rule.",
+      "downstream_dependencies": [
+        "calibration validity",
+        "evaluator eligibility"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-007",
+      "proposed_value_or_rule": "Maximum absolute scheduling error (abs(actual_t_s-scheduled_t_s)) MUST NOT exceed explicitly approved evaluator max_tick_delta_s binding. If binding approved at 0.100s: p95 <=0.050s and max <=0.100s. No silent inheritance of code default.",
+      "supporting_audit_finding": "INCOMPATIBLE as proposed (250ms max / p95-at-limit) with 0.1s evaluator default; correction required (CAL-007).",
+      "technical_rationale": "Evaluator checks same per-sample scheduling error; samples above binding reset sustained counter.",
+      "empirical_evidence_required": "Recommended (confirm achievable on target at first authorized capture).",
+      "required_approval": "Protocol owner approval of numeric binding and limits.",
+      "downstream_dependencies": [
+        "run002_drift binding/config",
+        "quiet-window validity",
+        "OD-05 preflight"
+      ],
+      "status": "PROTOCOL_OWNER_APPROVAL_REQUIRED"
+    },
+    {
+      "id": "DEC-CAL-008",
+      "proposed_value_or_rule": "Invalidation conditions: hash/env/machine/clock/timestamp/criteria/staleness issues invalidate capture.",
+      "supporting_audit_finding": "Consistent (CAL-008).",
+      "technical_rationale": "Prevents stale/contaminated calibration evidence from being used.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "calibration record status"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-QW-001",
+      "proposed_value_or_rule": "10-minute baseline capture before quiet-window evaluation context.",
+      "supporting_audit_finding": "Consistent (QW-001).",
+      "technical_rationale": "Baseline context for interpreting window.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "QW capture"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-QW-002",
+      "proposed_value_or_rule": "30-minute minimum quiet-window capture; 60 minutes preferred.",
+      "supporting_audit_finding": "Consistent (QW-002).",
+      "technical_rationale": "Minimum duration for sustained-idle evidence.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "QW capture"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-QW-003",
+      "proposed_value_or_rule": "1.0s scheduled monotonic sampling interval.",
+      "supporting_audit_finding": "Consistent (QW-003).",
+      "technical_rationale": "Aligned with calibration/evaluator sampling assumption.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "monitoring config"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-QW-004",
+      "proposed_value_or_rule": "Required metrics and status semantics: OK/UNAVAILABLE/ERROR; GPU/disk-util only if supported; UNAVAILABLE never represented as zero or breach; throughput not saturation.",
+      "supporting_audit_finding": "Consistent (QW-004).",
+      "technical_rationale": "Prevents silent-zero/mislabeling of unsupported telemetry.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design/hard rule.",
+      "downstream_dependencies": [
+        "collector/schema implementation"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-QW-005",
+      "proposed_value_or_rule": "30-second process snapshots with excluded-class policy and recorded fields; retain limitation that snapshots cannot prove absence of short-lived activity between snapshots.",
+      "supporting_audit_finding": "Consistent with limitation (QW-005).",
+      "technical_rationale": "Provides process evidence while disclosing blind spot.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "process snapshot artifact"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-QW-006",
+      "proposed_value_or_rule": "Evaluator-eligible QW PASS requires 0 evaluator-reset events: no missing==true, no required clock timestamp missing, no abs(actual_t_s-scheduled_t_s) > approved max_tick_delta_s. Any evaluator-reset event => INCONCLUSIVE_FOR_SUSTAINED_EVALUATION (not PASS). No gap >5s (abs_tick_delta_s >5s or missing actual interval >5s => INVALIDATED). Diagnostic counts recorded separately.",
+      "supporting_audit_finding": "INCOMPATIBLE as proposed (tolerance allows evaluator resets) (QW-006).",
+      "technical_rationale": "Evaluator resets sustained counter on missing/tick-bad samples; tolerance would permit PASS while making sustained detection unreliable.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of rule.",
+      "downstream_dependencies": [
+        "QW validity",
+        "drift evaluation",
+        "prelaunch eligibility"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-QW-007",
+      "proposed_value_or_rule": "Provisional resource thresholds: CPU <=10% avg and <=25% sustained 30 consecutive OK samples; Memory <=60% sustained; Disk read <=20 MB/s sustained 30; Disk write <=20 MB/s sustained 30; Disk util <=20% sustained 30 only if supported; GPU <=5% util and <=5% memory sustained only if supported. Non-OK breaks counter; UNAVAILABLE!=breach!=zero; required metric unavailable => BLOCKED/INCONCLUSIVE.",
+      "supporting_audit_finding": "Not empirically justified; internally definable as provisional (QW-007).",
+      "technical_rationale": "Operational starting limits with explicit provisional label; empirical review required after first authorized capture.",
+      "empirical_evidence_required": "Recommended (first authorized quiet-window capture).",
+      "required_approval": "Protocol owner approval of provisional numeric thresholds.",
+      "downstream_dependencies": [
+        "QW invalidation",
+        "collector implementation"
+      ],
+      "status": "PROTOCOL_OWNER_APPROVAL_REQUIRED"
+    },
+    {
+      "id": "DEC-QW-008",
+      "proposed_value_or_rule": "Outcomes PASS / INVALIDATED / BLOCKED-INCONCLUSIVE with explicit triggers; evaluator-reset rule incorporated (see QW-006).",
+      "supporting_audit_finding": "Consistent after correction (QW-008).",
+      "technical_rationale": "Complete outcome model prevents ambiguous QW state.",
+      "empirical_evidence_required": false,
+      "required_approval": "Protocol owner approval of design.",
+      "downstream_dependencies": [
+        "QW record status"
+      ],
+      "status": "RECOMMENDED_FOR_APPROVAL"
+    },
+    {
+      "id": "DEC-OD05-001",
+      "proposed_value_or_rule": "probe_interval_n remains UNSET.",
+      "supporting_audit_finding": "Consistent; measurement required (OD-05-001).",
+      "technical_rationale": "No empirical characterization evidence; numeric value cannot be invented.",
+      "empirical_evidence_required": true,
+      "required_approval": "Protocol owner approval after separately authorized measurement/derivation.",
+      "downstream_dependencies": [
+        "prelaunch config/binding",
+        "checkpoint schedule"
+      ],
+      "status": "MEASUREMENT_REQUIRED"
+    },
+    {
+      "id": "DEC-OD05-002",
+      "proposed_value_or_rule": "r_max remains UNSET.",
+      "supporting_audit_finding": "Consistent; measurement required (OD-05-002).",
+      "technical_rationale": "Depends on overhead/storage/approved probe interval evidence.",
+      "empirical_evidence_required": true,
+      "required_approval": "Protocol owner approval after separately authorized measurement/derivation.",
+      "downstream_dependencies": [
+        "prelaunch config/binding",
+        "checkpoint budget"
+      ],
+      "status": "MEASUREMENT_REQUIRED"
+    },
+    {
+      "id": "DEC-OD05-003",
+      "proposed_value_or_rule": "wall_time_cap_s remains UNSET.",
+      "supporting_audit_finding": "Consistent; measurement required (OD-05-003).",
+      "technical_rationale": "Depends on observed runtime distribution and safety margin on frozen target.",
+      "empirical_evidence_required": true,
+      "required_approval": "Protocol owner approval after separately authorized measurement/derivation.",
+      "downstream_dependencies": [
+        "prelaunch config/binding",
+        "run termination policy"
+      ],
+      "status": "MEASUREMENT_REQUIRED"
+    }
+  ]
+}

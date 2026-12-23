@@ -1,0 +1,33 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.holm_c_removal.v1",
+  "binding_id": "BIND-HOLM-001",
+  "change_type": "BIND_AND_CLARIFY (carried from accepted addendum)",
+  "normative": true,
+  "normative_rule": {
+    "raw_p_values": "REMOVED_AS_DECISION_INPUT",
+    "holm_adjusted_p_values": "REMOVED_AS_DECISION_INPUT",
+    "holm_sequence_decision": "REMOVED",
+    "alpha_decision_threshold": "REMOVED_AS_ACTIVE_DECISION_THRESHOLD",
+    "p_value_gate_used": false,
+    "holm_alpha_config": "FORBIDDEN_MUST_BE_ABSENT",
+    "holm_family_config": "FORBIDDEN_MUST_BE_ABSENT",
+    "deprecated_helpers": {
+      "holm_adjust": "NON_AUTHORITATIVE_NOT_DECISION_PATH (retained only in run002_stats.py; no decision-path import/use)",
+      "sign_test_pvalue_greater": "NON_AUTHORITATIVE_NOT_DECISION_PATH (retained only in run002_stats.py; no decision-path import/use)"
+    },
+    "transparency_metric_scope_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "transparency_scope_not_winner_criterion": true,
+    "winner_gate_inputs": [
+      "A10_directional_MME_CI_same_sign_both_schedules",
+      "A7_CI_halfwidth_per_schedule_both_required",
+      "CV_A",
+      "existing_gates_validity"
+    ],
+    "new_winner_criterion_added": false
+  }
+}

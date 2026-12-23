@@ -1,0 +1,48 @@
+{
+  "schema": "verification.budget.v1",
+  "steps": 300,
+  "schedule": "si = step % n_train; 1 seq/step; tf_forward(seq_len=sl-1); no padding/mask",
+  "exposure": {
+    "nrtf": {
+      "n": 251,
+      "steps": 300,
+      "sequence_passes": 1.1952191235059761,
+      "seen_twice": 49,
+      "seen_once": 202,
+      "one_pass_supervised": 2008,
+      "mean_len": 9.0,
+      "mean_supervised": 8.0,
+      "supervised_exposure": 2412,
+      "forward_input_exposure": 2412,
+      "raw_token_occurrences_exposure": 2712,
+      "split_raw_tokens": 2259,
+      "train_sha256": "bddd9812799a9877555962d0b6472f71458e3f27d0f230c71e3b407e90c7663a"
+    },
+    "rtf": {
+      "n": 251,
+      "steps": 300,
+      "sequence_passes": 1.1952191235059761,
+      "seen_twice": 49,
+      "seen_once": 202,
+      "one_pass_supervised": 6387,
+      "mean_len": 26.44621513944223,
+      "mean_supervised": 25.44621513944223,
+      "supervised_exposure": 7656,
+      "forward_input_exposure": 7656,
+      "raw_token_occurrences_exposure": 7956,
+      "split_raw_tokens": 6638,
+      "train_sha256": "aa6778cb7d63a3bfecf60ed5f8599a2482f452a9608f2ad17fc3119d960b49c9"
+    }
+  },
+  "ratio_rtf_over_nrtf_supervised": 3.174129353233831,
+  "ratio_rtf_over_nrtf_raw_occurrences": 2.933628318584071,
+  "sequence_passes_equal": true,
+  "equal_token_alternative": {
+    "note": "NOT applied; illustrative only. To match RTF supervised exposure, NRTF needs more steps because it has fewer tokens/seq.",
+    "nrtf_steps_to_match_rtf_exposure": "RTF already lower",
+    "rtf_steps_to_match_nrtf_exposure": {
+      "steps": 94,
+      "exposure": 2426
+    }
+  }
+}

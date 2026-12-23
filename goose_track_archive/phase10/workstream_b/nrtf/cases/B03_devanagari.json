@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_devanagari",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "नमस्ते दुनिया"
+  },
+  "note": ""
+}

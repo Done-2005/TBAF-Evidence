@@ -1,0 +1,261 @@
+{
+  "schema": "phase10.owner_decision_resolution.odr_status_and_supersession_matrix.v1",
+  "task": "PHASE10_OWNER_DECISION_RESOLUTION_001",
+  "generated": "2026-12-13",
+  "register_of_record": {
+    "path": "phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md",
+    "sha256": "a209605fd8345122085c33a9f3fbc2d2d7d31963ac2fbc6f5244f85230992c60",
+    "treatment": "Read only. This matrix references the register's ODR IDs; it does not renumber, amend, or replace the register."
+  },
+  "authorization": {
+    "odr_d_010": "NOT_GRANTED",
+    "execution_permitted": false,
+    "a1_granted": false,
+    "a2_available": false,
+    "statement": "No training, inference, pilot, benchmark, or calibration was executed. This package prepares decisions and authorization proposals; it grants nothing."
+  },
+  "mapping_note": "The task brief restates some ODR topics with labels that differ from the register of record. Where they differ, this matrix records BOTH the register subject and the task topic label and keeps the register's ID. Differences: (1) register ODR-D-001 = accept Workstream A/B evidence, not model identity; model identity is ODR-D-004. (2) register ODR-D-004 = model identity + complete training config (reproduction is an input). (3) register ODR-D-006 = runtime + gap acceptance + determinism policy; the harness/checkpoint/recovery contract is treated as an input to it. (4) register ODR-D-009 = CAM-GOOSE-IDENT, whose register text says 'model identity (same as ODR-D-004)' while the controlling risk register defines CAM-GOOSE-IDENT as Goose executable identity. The object definition must be confirmed by the owner.",
+  "status_definitions": {
+    "PENDING": "No owner decision is recorded in the register.",
+    "NOT_GRANTED": "The default/withheld state is explicitly recorded (ODR-D-010 only).",
+    "SUPERSEDED": "A recommendation in the register or an earlier package has been shown by later evidence to be stale; the historical text is preserved, and the current recommendation is recorded separately."
+  },
+  "entries": [
+    {
+      "id": "ODR-D-001",
+      "register_subject": "D-REQ-001/002 — Accept Workstream A/B evidence for D entry (including B non-defect observations)",
+      "task_topic_label": "Model identity and configuration (task label); register subject is A/B evidence acceptance",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase10/workstream_a/WORKSTREAM_A_SUMMARY.json — WORKSTREAM_A_VERIFIED; RTF wheel e1ffdb9b..., NRTF wheel ce475cd3...",
+        "phase10/workstream_b/WORKSTREAM_B_SUMMARY.json — WORKSTREAM_B_VERIFIED; 58/58 regressions both; corrected counts NRTF 68 pass / 1 failed / 1 N/A, RTF 68 pass / 0 failed / 2 N/A",
+        "phase10/workstream_d_entry_assessment/D_GATE_REQUIREMENT_MATRIX.json — D-REQ-001 PASS_TECHNICAL_EVIDENCE_EXISTS"
+      ],
+      "superseded_recommendation": "An earlier package summary stated '68/70 each'; that is imprecise (NRTF has 1 failed). The subject itself is not superseded.",
+      "current_recommendation": "ACCEPT Workstream A/B evidence for D entry, with the corrected B counts and an explicit adapter contract. B observations (RTF fit-probe PROBE_MISUSE; NRTF B08 lossy OOV contract-limited) are non-defect and documented.",
+      "alternatives": [
+        {"option": "ACCEPT_WITH_CORRECTIONS", "recommended": true, "consequence": "D-entry evidence requirement is satisfied; no execution follows."},
+        {"option": "ACCEPT_AS_WRITTEN", "recommended": false, "consequence": "Record would carry the imprecise B count; avoid."},
+        {"option": "REJECT", "recommended": false, "consequence": "D entry stays closed; no technical basis for rejection found."}
+      ],
+      "exact_owner_approval_required": "Record ACCEPT for D-REQ-001/002 in the register, with the corrected B counts and the adapter-contract note.",
+      "execution_effect": "None. Relates to D-entry evidence only; ODR-D-010 remains separate."
+    },
+    {
+      "id": "ODR-D-002",
+      "register_subject": "D-REQ-003 — Workstream C evidence review/waiver for D-entry scope",
+      "task_topic_label": "Workstream C disposition for D scope",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase10/workstream_c/WORKSTREAM_C_SUMMARY.json — WORKSTREAM_C_INCONCLUSIVE; winner_declared false; 108 inconclusive cell metrics; invalid_commands 0",
+        "phase10/workstream_c_exit_assessment_2026-12-11/WORKSTREAM_C_EXIT_ASSESSMENT.md — EXIT_ASSESSMENT_COMPLETE; calibration/RUN_002/pilot/publication not imported",
+        "phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json — gate permits 'reviewed or explicit waiver recorded'",
+        "phase10/planning/RISK_AND_BLOCKER_REGISTER.md — P10-R-004/006/007 limits remain open"
+      ],
+      "superseded_recommendation": "A blanket statement that 'C is irrelevant to D' is too broad; C's limits remain relevant even though C establishes no performance winner.",
+      "current_recommendation": "Record a NARROW disposition — WAIVE_FOR_D_SCOPE or REVIEWED_ACCEPTED_FOR_D_SCOPE — that (a) states D inherits no C performance/superiority claim, (b) preserves P10-R-004/006/007 limits, and (c) does not import C calibration, RUN_002, pilot, or publication gates.",
+      "alternatives": [
+        {"option": "WAIVE_FOR_D_SCOPE_NARROW", "recommended": true, "consequence": "D-entry requirement met; D makes no C claim; the named limits remain disclosed."},
+        {"option": "REVIEWED_ACCEPTED_FOR_D_SCOPE", "recommended": true, "consequence": "Equivalent governance outcome with an explicit review record instead of a waiver."},
+        {"option": "REJECT", "recommended": false, "consequence": "D entry stays closed; no repository requirement compels rejection."}
+      ],
+      "exact_owner_approval_required": "Record the narrow waiver or reviewed-acceptance for D-REQ-003, naming the preserved P10-R-004/006/007 limits.",
+      "execution_effect": "None."
+    },
+    {
+      "id": "ODR-D-003",
+      "register_subject": "D-REQ-004/005 — Primary endpoint/estimand (CAM-ENDPOINT)",
+      "task_topic_label": "Evaluation endpoint and estimand, including BPC",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase10/d_pilot_readiness_closure/A1_READINESS_MATRIX.json (A1-1) — alignment 360/360; BPC constructible",
+        "phase10/d_pilot_readiness_closure/results/rtf_semantic_equivalence_audit.json — 360/360 token-identical",
+        "phase10/d_pilot_readiness_closure/TRAINING_HARNESS_IO_CONTRACT.md §7 — BPC formula and per-run values",
+        "phase9/stage_d_completion/configs/model_benchmark_config.json — token_level_metrics NOT_COMPARABLE; normalized_bpb_bpc only if mathematically valid",
+        "phase9/stage_d_completion/cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json — endpoint candidate and required analysis rules",
+        "phase10/workstream_d_entry_reconciliation/ENDPOINT_ESTIMAND_REVISED_PROPOSAL.md — R1/R2/R3"
+      ],
+      "superseded_recommendation": "Register and original package recommend per-token cross-entropy / perplexity as the primary endpoint. That is REJECTED as invalid cross-tokenizer: the denominator is tokens, and the two tokenizers produce 2.92x different token counts on identical source.",
+      "current_recommendation": "Adopt R1 — bits per canonical source character (BPC) — as the only cross-tokenizer loss unit, with the completed 360/360 alignment audit adopted as the preregistered precondition. Values: NRTF 0.36969515916733664, RTF 0.6286543348368893 on the same 2,103 test characters; numerator test target tokens 469 vs 1,459. Attach the statistical-plan analysis rules. If the owner does not want a cross-tokenizer loss claim, adopt R3 (descriptive feasibility, no effect claim).",
+      "alternatives": [
+        {"option": "R1_BPC", "recommended": true, "consequence": "Permits a source-normalized cross-tokenizer loss description; requires adopting the alignment audit; still descriptive at N=5, no confirmatory superiority claim."},
+        {"option": "R2_TASK_ENDPOINT", "recommended": false, "consequence": "Comparable by source documents but requires a fixed, hash-manifested task and scoring rule; not currently defined."},
+        {"option": "R3_DESCRIPTIVE_ONLY", "recommended": false, "consequence": "No cross-tokenizer effect claim; smallest defensible option; BPC reported as diagnostic only."},
+        {"option": "DEFER", "recommended": false, "consequence": "Keeps A1 blocked; choosing not to decide is a material choice."}
+      ],
+      "exact_owner_approval_required": "Select exactly one primary endpoint (R1, R2, or R3) and attach the analysis rules (per-seed table; descriptive mean/median/min/max; paired-vs-unpaired choice; invalid-run rule; outlier/multiplicity rule; practical-significance threshold; interpretation boundary).",
+      "execution_effect": "None until ODR-D-010."
+    },
+    {
+      "id": "ODR-D-004",
+      "register_subject": "D-REQ-006 — Model identity + complete training config",
+      "task_topic_label": "Model identity, configuration, and reproduction requirements (task spreads this across ODR-D-001 and ODR-D-004)",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase9/stage_d_completion/configs/model_benchmark_config.json — SHA-256 93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac",
+        "phase10/d_pilot_readiness_closure/MODEL_IDENTITY_VERIFIER_CORRECTION.md — 4,245 params reproduced by additive v2",
+        "phase9/stage_d/checkpoints/nrtf_ckpt.json — 3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513; rtf_ckpt.json — 352c24e6...",
+        "phase10/d_entry_remediation_001/OWNER_DECISIONS_REQUIRED.md — P1/P2 reproduction contract",
+        "phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json — unresolved fields list"
+      ],
+      "superseded_recommendation": "The original package claim 'no model identity or training config record exists' is false. A partial Phase 9 config and executed checkpoints exist; the task is to amend, not invent.",
+      "current_recommendation": "AMEND the Phase 9 config and record the identity: 4,245-parameter Stage C-family Transformer; d_model 16, n_heads 2, d_ff 32, seq 48, block 1, f64, SGD-momentum lr 0.03, momentum 0.9, grad_clip 1.0, 300 steps, batch 1 sequence/step, vocab 37. For the pilot, adopt reproduction contract P2: the recorded runnable program plus the seed patch are canonical and hashed; no regeneration is claimed. Fix initialization (source-defined LCG seeds seed+1..seed+9), constant LR schedule, program-fixed evaluation cadence, params-only checkpoint cadence, stop criteria, and hardware record.",
+      "alternatives": [
+        {"option": "P2_RECORDED_PROGRAMS_CANONICAL", "recommended": true, "consequence": "Pilot is executable and reproducible from hashes; no generator-regeneration claim; disclosed reconstruction of the harness."},
+        {"option": "P1_REGENERATE_FROM_GENERATOR", "recommended": false, "consequence": "Requires preserving the generator, which is not preserved; would be a new engineering task before the pilot."},
+        {"option": "INVENT_NEW_MODEL_CONFIG", "recommended": false, "consequence": "Forbidden; would break comparability and the frozen architecture."}
+      ],
+      "exact_owner_approval_required": "Record the model identity (4,245 params; config SHA-256 93f1f710...) and the complete amended training configuration, including the P2 reproduction contract and stop criteria.",
+      "execution_effect": "None until ODR-D-010 and the runtime gates."
+    },
+    {
+      "id": "ODR-D-005",
+      "register_subject": "D-REQ-010 — N and seed list",
+      "task_topic_label": "N=5 and seeds [42,43,44,45,46], including training-budget policy",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase9/stage_d_completion/cycle3/campaign_design/SEED_REGISTRY_V1.json — SHA-256 98c3baa3...; seeds 42-46, 10 run slots",
+        "phase9/stage_d_completion/configs/model_benchmark_config.json — seed_set [42,43,44,45,46], 5 runs",
+        "phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json — seeds 42-46; budgets.matched_source_budget REQUIRED_PRIMARY; matched_token_budget SECONDARY",
+        "phase10/workstream_d_entry_reconciliation/N_AND_SEED_RECONCILIATION.md — S1/S2; rejects ad hoc seeds",
+        "phase10/d_pilot_readiness_closure/results/seed_expectations.json — SHA-256 eaae8a42...; pre-registered seeds 42-46"
+      ],
+      "superseded_recommendation": "Register recommends N=3 seeds [42,1337,20261212]. This is REJECTED: it appears only in the package, two seeds have no registry entry, and 20261212 is the package date, not a preregistered seed. N=3 must not be presented as the authoritative experiment count.",
+      "current_recommendation": "Record N=5 seeds [42,43,44,45,46] as the controlling preregistration (10 run slots). Training-budget policy: matched source bytes/chars/documents/splits is PRIMARY for cross-tokenizer fairness; matched token count is SECONDARY. The fixed 300-step, 1-sequence/step schedule equalizes sequence passes (~1.195) but not token exposure: 2,412 vs 7,656 supervised tokens = 3.174129353233831x. Document this rather than silently changing it. S2 (N=3 prefix [42,43,44], explicitly labelled pilot, no effect claim) is available only as a formal amendment.",
+      "alternatives": [
+        {"option": "S1_N5_42_46", "recommended": true, "consequence": "Preserves preregistration; supports descriptive per-seed reporting; 10 slots, ~3 min compute."},
+        {"option": "S2_N3_PREFIX_42_44", "recommended": false, "consequence": "Feasibility shakeout only; must be a recorded amendment with no effect claim; do not describe as 'smallest defensible'."},
+        {"option": "S3_DEFER", "recommended": false, "consequence": "Keeps A1 blocked."},
+        {"option": "REGISTER_N3_42_1337_20261212", "recommended": false, "consequence": "Reject; ad hoc seeds and protocol deviation."}
+      ],
+      "exact_owner_approval_required": "Record N=5 and seeds [42,43,44,45,46], plus the budget policy (source-primary, token-secondary) and the unequal-exposure disclosure. Any reduction to N=3 requires a separate formal amendment using seeds 42-44.",
+      "execution_effect": "None until ODR-D-010."
+    },
+    {
+      "id": "ODR-D-006",
+      "register_subject": "D-REQ-007 — Runtime target + gap acceptance + determinism policy (CAM-HW, CAM-DET)",
+      "task_topic_label": "Training harness, checkpoint and recovery requirements (task label); register subject also covers runtime/determinism",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase10/d_pilot_readiness_closure/GOOSE_DETERMINISM_POLICY.md — D0 only; exp/log libm; run vs build; checkpoint limits",
+        "phase10/d_pilot_readiness_closure/TRAINING_HARNESS_IO_CONTRACT.md — stdout grammar; 5 acceptance tests; params-only checkpoints",
+        "phase10/workstream_c_runtime_corpus_evidence_closure/RUNTIME_FREEZE_RECORD.json — machine captured, not frozen/approved",
+        "phase10/planning/RISK_AND_BLOCKER_REGISTER.md — CAM-HW, CAM-DET REQUIRES_ADDITIONAL_EVIDENCE"
+      ],
+      "superseded_recommendation": "The earlier runtime/determinism proposal was written for PyTorch, but Goose owns training. That policy is superseded for this program.",
+      "current_recommendation": "Adopt the Goose-specific policy: single physical machine; CPU-only single process; D0 same-machine byte-identical stdout is the only reproducibility claim; no cross-machine or cross-engine-version bitwise claim; `goose run` vs `goose build` are different code paths and must not be assumed equal; invocation mode recorded per run. Adopt the harness I/O contract (1 init line, 6 step lines, 3 final lines, checkpoint block 6 headers + 4,245 params; `SEED_USED=` optional). Checkpoints are parameters-only and non-resumable; recovery = full rerun from step 0 with the same seed. Approve a maximum wall-clock stop criterion and the five harness acceptance tests.",
+      "alternatives": [
+        {"option": "H1_PILOT_GRADE", "recommended": true, "consequence": "Sufficient for a bounded pilot: contract, stop criterion, restart-from-seed recovery, D0 policy."},
+        {"option": "H2_CAMPAIGN_GRADE", "recommended": false, "consequence": "Would require extending the checkpoint emitter with momentum, step, and RNG state — a program change and new hash, not available now."},
+        {"option": "REJECT", "recommended": false, "consequence": "A1 stays blocked; no defensible run boundary."}
+      ],
+      "exact_owner_approval_required": "Adopt the determinism policy, the harness I/O contract, the params-only/non-resumable checkpoint rule, the max wall-clock stop criterion, and the five harness acceptance tests.",
+      "execution_effect": "None; adoption is a prerequisite for A1 authorization."
+    },
+    {
+      "id": "ODR-D-007",
+      "register_subject": "D-REQ-008 — RTF artifact scope/authority (CAM-RTF-AUTH)",
+      "task_topic_label": "RTF artifact authority and interchange scope",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase10/d_pilot_readiness_closure/RTF_ARTIFACT_PROVENANCE_RESOLUTION.md",
+        "phase9/stage_d_completion/results/cycle2/rtf_revalidation/rtf_revalidation_manifest.json — provenance.ok true; wheel e1ffdb9b...; manifest 5760623f...",
+        "phase9/stage_d/interchange/rtf_encoded.json — 2a6d30a7...; HISTORICAL_UNPROVENANCED_QUARANTINED",
+        "phase9/stage_d_completion/cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.json — PROPOSED_REQUIRES_APPROVAL; historical classification; Cycle 2 provenance_verified true",
+        "phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json — base config cites quarantined path/hash 2a6d30a7..."
+      ],
+      "superseded_recommendation": "Register recommends a wheels-only D scope. That is a design change, not an approved fact, and it does not match the campaign design, which names an interchange artifact. The historical quarantined file must not be treated as authorized.",
+      "current_recommendation": "Select the Cycle 2 interchange 0c166bd23550038780906a1ba2eb49914f852cd80066c864028bcc7be4252e8b as authoritative for the pilot; retain the historical 2a6d30a7... file as a quarantined record; apply a new versioned campaign config that points at Cycle 2. Because the two are token-identical 360/360, this is a provenance/fairness correction, not a data change. Do not assume wheels-only is approved; if the owner prefers wheels-only, record it explicitly as a design change with disclosed loss of historical comparability.",
+      "alternatives": [
+        {"option": "I2_CYCLE2_AUTHORITATIVE", "recommended": true, "consequence": "Provenance-verified; token-identical to historical; config correction required; no data change."},
+        {"option": "I1_RECORDED_HISTORICAL", "recommended": false, "consequence": "Would authorize an unprovenanced file; requires explicit risk acceptance; not recommended."},
+        {"option": "I3_WHEELS_ONLY", "recommended": false, "consequence": "A design change; must record supersession of the Phase 9 interchange inputs and state D makes no historical-comparability claim."},
+        {"option": "DEFER", "recommended": false, "consequence": "A1 stays blocked."}
+      ],
+      "exact_owner_approval_required": "Select the authoritative RTF artifact (or procedure) by exact path/hash; approve CAM-RTF-AUTH for that set; approve or reject the versioned config correction. If wheels-only is chosen, record the supersession and comparability consequences.",
+      "execution_effect": "None until ODR-D-010."
+    },
+    {
+      "id": "ODR-D-008",
+      "register_subject": "D-REQ-009 — Semantic-equivalence disposition (IR-C2-011)",
+      "task_topic_label": "IR-C2-011 semantic-equivalence disposition",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase10/d_pilot_readiness_closure/results/rtf_semantic_equivalence_audit.json — historical vs Cycle 2: 360/360 text hashes, ids, token counts, decoded token lists equal; 9,646 tokens; 0 mismatches",
+        "phase10/d_pilot_readiness_closure/results/data_lineage.json — datasets and embedded arrays equal both id streams, all splits",
+        "phase9/stage_d_completion/cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json — IR-C2-011 NOT_VERIFIED",
+        "phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json — RTF decode returns token strings; raw-text roundtrip not equivalent"
+      ],
+      "superseded_recommendation": "Register recommends scope-out because verification was absent. The read-only audit now exists, so a bare scope-out is no longer the only option; the owner must choose explicitly between evidence-accepted and scope-out.",
+      "current_recommendation": "Record IR-C2-011 as EVIDENCE_PROVIDED_OWNER_ACCEPTED for token-stream identity (360/360 documents, 9,646 tokens, 0 mismatches), with an explicit statement that this does NOT claim raw-text semantic equivalence of RTF decode (decode returns token strings). Alternatively, scope it out with stated consequences. Do not silently drop it; do not change the register status except by the owner's recorded act.",
+      "alternatives": [
+        {"option": "E2_EVIDENCE_ACCEPTED_TOKEN_STREAM", "recommended": true, "consequence": "Closes the 'missing audit' gap; remains honest about RTF raw-text decode; no historical-raw-text equivalence claim."},
+        {"option": "E1_SCOPE_OUT_WITH_CONSEQUENCES", "recommended": false, "consequence": "D makes no historical-comparability claim; the audit remains available as unadopted evidence."},
+        {"option": "E3_REQUIRE_FURTHER_RAW_TEXT_AUDIT", "recommended": false, "consequence": "Adds work; RTF decode does not reconstruct raw text, so a raw-text claim may be unattainable."}
+      ],
+      "exact_owner_approval_required": "Record the IR-C2-011 disposition (evidence-accepted or scope-out) with its scope statement. Status change in the register is an owner act.",
+      "execution_effect": "None until ODR-D-010."
+    },
+    {
+      "id": "ODR-D-009",
+      "register_subject": "D-REQ-004 / CAM-GOOSE-IDENT — engine identity disposition; register text says 'Provide model identity (same as ODR-D-004)'",
+      "task_topic_label": "Goose engine identity and determinism requirements",
+      "status": "PENDING",
+      "controlling_evidence": [
+        "phase10/d_pilot_readiness_closure/results/evidence_hashes.json — goose.exe 7461be2d7417bfac6c6fe7abb05a14be5edaca3322e4d8c2dc8b57424f13dc01, 8,796,672 bytes, goose v2026.5 runtime e5a0f153665a",
+        "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/command_line.md — goose run vs goose build; TinyCC no-opt vs /O2",
+        "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/implementation.md — FP contraction off; float text backend-stable",
+        "phase10/d_pilot_readiness_closure/GOOSE_DETERMINISM_POLICY.md — invocation mode not preserved for the historical run"
+      ],
+      "superseded_recommendation": "The register conflates CAM-GOOSE-IDENT with model identity ('same as ODR-D-004'). The controlling risk register defines CAM-GOOSE-IDENT as the Goose executable identity/version/SHA-256. The object definition needs owner confirmation, not silent reinterpretation.",
+      "current_recommendation": "Confirm that ODR-D-009 covers the Goose engine, and approve the engine identity object: path `.../goose-v2026.5-windows-x64/goose.exe`, SHA-256 7461be2d..., 8,796,672 bytes, goose v2026.5 (runtime e5a0f153665a). Require the invocation mode (run/build/build --debug) to be recorded per run. Determinism evidence and cross-machine limits are handled under ODR-D-006.",
+      "alternatives": [
+        {"option": "APPROVE_ENGINE_IDENTITY", "recommended": true, "consequence": "Runs become attributable to a known engine; determinism still requires ODR-D-006 measurement."},
+        {"option": "RECLASSIFY_ODR_D_009_AS_MODEL_IDENTITY", "recommended": false, "consequence": "Would duplicate ODR-D-004 and leave the engine unpinned; not recommended."},
+        {"option": "BLOCK", "recommended": false, "consequence": "A1 stays blocked; the engine is already hash-pinned, so blocking adds nothing technical."}
+      ],
+      "exact_owner_approval_required": "Confirm the ODR-D-009 object definition (engine) and approve the exact engine path/hash/version/size, with mandatory invocation-mode recording.",
+      "execution_effect": "None until ODR-D-010."
+    },
+    {
+      "id": "ODR-D-010",
+      "register_subject": "D-REQ-011 — Separate Workstream D execution authorization",
+      "task_topic_label": "Separate execution authorization",
+      "status": "NOT_GRANTED",
+      "controlling_evidence": [
+        "phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md — ODR-D-010 NOT_GRANTED",
+        "phase10/planning/EXECUTION_AUTHORIZATION_BOUNDARIES.md — D execution requires separate explicit training-execution authorization",
+        "phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json — LOCKED_FOR_FUTURE_EXECUTION_AUTHORIZATION"
+      ],
+      "superseded_recommendation": "None. The default remains NOT_GRANTED.",
+      "current_recommendation": "Keep ODR-D-010 NOT_GRANTED until ODR-D-001..009 are recorded and the A1 verification gates pass. When considered, grant A1 ONLY (bounded pilot) as a separate instrument naming exact programs, engine, commands, stop conditions, evidence, and exclusions. A2 remains unavailable.",
+      "alternatives": [
+        {"option": "A0_NO_AUTHORIZATION", "recommended": true, "consequence": "Status quo; nothing runs."},
+        {"option": "A1_BOUNDED_PILOT", "recommended": false, "consequence": "Permitted only after preconditions; bounded scope; no effect claim beyond the approved endpoint."},
+        {"option": "A2_FULL_CAMPAIGN", "recommended": false, "consequence": "Unavailable: campaign blockers and determinism requirements remain unresolved."}
+      ],
+      "exact_owner_approval_required": "A separate, explicit ODR-D-010 grant for A1 only. This package does not request it now; it prepares the proposal.",
+      "execution_effect": "This is the only decision that would permit execution, and it remains withheld."
+    }
+  ],
+  "summary": {
+    "entries_total": 10,
+    "recorded_decisions": 0,
+    "pending": 9,
+    "not_granted": 1,
+    "execution_permitted": false,
+    "a1_granted": false,
+    "a2_available": false,
+    "superseded_recommendations": [
+      "ODR-D-001: '68/70 each' imprecise; use corrected B counts.",
+      "ODR-D-003: per-token CE/perplexity rejected; use BPC or descriptive-only.",
+      "ODR-D-004: 'no model/config exists' false; amend existing Phase 9 config.",
+      "ODR-D-005: N=3 [42,1337,20261212] rejected; N=5 [42-46] controlling.",
+      "ODR-D-006: PyTorch determinism policy superseded by Goose-specific policy.",
+      "ODR-D-007: wheels-only is a design change, not an approved scope; historical file is quarantined.",
+      "ODR-D-008: bare scope-out superseded by available 360/360 audit; choose evidence-accepted vs scope-out.",
+      "ODR-D-009: register text conflates engine identity with model identity; clarify the object."
+    ]
+  },
+  "verdict": "OWNER_DECISION_PACKAGE_COMPLETE"
+}

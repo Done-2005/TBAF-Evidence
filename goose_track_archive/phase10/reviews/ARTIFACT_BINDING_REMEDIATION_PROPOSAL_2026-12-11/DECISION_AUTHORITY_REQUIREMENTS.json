@@ -1,0 +1,110 @@
+{
+  "schema": "phase10.artifact_binding_remediation.decision_authority_requirements.v1",
+  "generated_utc": "2026-12-11T00:00:00Z",
+  "status": "PROPOSAL_ONLY_NO_REMEDIATION_AUTHORIZED",
+  "rules": [
+    "No canonical specification may be selected by this proposal or by an assistant.",
+    "No approval, legal clearance, or execution authorization is granted by existing technical acceptance labels.",
+    "Historical records must be preserved; corrections should be additive amendments or superseding records with explicit references.",
+    "Any remediation that changes a controlling record/manifest/hash requires explicit human authorization before execution."
+  ],
+  "decisions": [
+    {
+      "decision_id": "D-A1",
+      "finding": "A",
+      "decision": "Identify the single canonical calibration specification artifact for future bounded-calibration planning/approval (choose 4561 draft, choose 7834 earlier spec, or authorize a new superseding spec).",
+      "authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "prerequisites": [
+        "Review both spec files for material differences",
+        "Confirm intended scope (bounded calibration only) and STOP conditions",
+        "Record decision in a new signed/attributed decision record (no silent selection)"
+      ],
+      "blocking": true,
+      "notes": "Cannot be inferred from file recency. 4561 is currently referenced by pending formal records but is not formally approved and not bound by C-R3.9 lock."
+    },
+    {
+      "decision_id": "D-A2",
+      "finding": "A",
+      "decision": "If the two specs contain materially different requirements, decide whether to (a) accept one as-is, (b) produce a new superseding draft, or (c) reject both and require re-draft; then approve the resulting spec by hash.",
+      "authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "prerequisites": [
+        "D-A1 candidate identified",
+        "Material-difference review completed and recorded",
+        "If new draft created, new hash/manifest produced and reviewed"
+      ],
+      "blocking": true,
+      "notes": "Any new/superseding spec would create a new hash and require updated references/manifests and fresh formal approval."
+    },
+    {
+      "decision_id": "D-A3",
+      "finding": "A",
+      "decision": "Approve the canonical calibration specification by explicit record referencing exact path+SHA-256.",
+      "authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "prerequisites": [
+        "D-A1",
+        "D-A2 resolved",
+        "No material unresolved ambiguity in chosen spec"
+      ],
+      "blocking": true,
+      "notes": "Approval of spec is separate from authorization to execute calibration."
+    },
+    {
+      "decision_id": "D-B1",
+      "finding": "B",
+      "decision": "Authorize a minimal documentary amendment to bind run002_drift.py identity (abe61...) in consolidated C-R3.9 traceability/lock package.",
+      "authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "prerequisites": [
+        "Confirm no intent to use r3_1 hash 6520...",
+        "Confirm amendment is documentary only (no code change)"
+      ],
+      "blocking": false,
+      "notes": "Low risk because R3.8/R3.9 manifests and source refs already bind abe61.... Still requires explicit authorization because it changes a controlling lock package artifact/manifest."
+    },
+    {
+      "decision_id": "D-C1",
+      "finding": "C",
+      "decision": "Approve terminology/state-separation policy for technical assessment vs provenance verification vs legal clearance vs human approval vs formal protocol approval vs execution authorization.",
+      "authority_required": [
+        "Authorized protocol/project owner (human)",
+        "Project legal reviewer/counsel for legal-clearance wording (advisory/required for legal-state fields)"
+      ],
+      "prerequisites": [
+        "Review TERM-001/002/003"
+      ],
+      "blocking": true,
+      "notes": "Policy must explicitly state technical acceptance is not legal clearance and not execution authorization."
+    },
+    {
+      "decision_id": "D-C2",
+      "finding": "C",
+      "decision": "Authorize corrective handling for existing ambiguous register entries (additive clarifying amendment/superseding register) without rewriting historical records.",
+      "authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "prerequisites": [
+        "D-C1 policy approved"
+      ],
+      "blocking": true,
+      "notes": "Do not silently relabel historical PENDING/LEGAL items as cleared/approved."
+    },
+    {
+      "decision_id": "D-EXEC-BOUNDARY",
+      "finding": "A/B/C",
+      "decision": "Explicitly reaffirm that remediation/documentary corrections do not grant calibration/QW/OD-05/RUN_002/pilot/training/inference/Workstream D/E authorization.",
+      "authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "prerequisites": [],
+      "blocking": true,
+      "notes": "Required guardrail for any remediation package."
+    }
+  ]
+}

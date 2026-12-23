@@ -1,0 +1,4 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\probes\probe_nested_dyn.goose:3: error: array elements may not be resizable: f64[>..]
+    var m: f64[>..][>..] = [];
+    ^
+  in fn main() instantiated from C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\probes\probe_nested_dyn.goose:2

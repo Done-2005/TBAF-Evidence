@@ -1,0 +1,10 @@
+{
+  "case_id": "B06_determinism_5_fresh",
+  "category": "B-06",
+  "op": "determinism_fresh",
+  "input": {
+    "kind": "literal",
+    "text": "the robot finds a cup."
+  },
+  "note": "5 fresh processes load the saved snapshot"
+}

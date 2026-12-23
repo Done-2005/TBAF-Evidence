@@ -1,0 +1,126 @@
+{
+  "generated": "2026-12-04T08:10:03.217145+05:30",
+  "review_id": "INDEPENDENT_REVIEW_20261204_C2",
+  "findings": [
+    {
+      "finding_id": "IR-C2-001",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "evidence": "reports/UPDATED_EVIDENCE_MANIFEST.sha256; manifests/stage_d_completion_manifest.sha256",
+      "explanation": "UPDATED_EVIDENCE_MANIFEST.sha256 lists manifests/stage_d_completion_manifest.sha256 with hash 71881a5e... but actual current hash is bc0a83e8...; the two manifest files have identical content. The manifest is internally inconsistent (stale hash for the sibling manifest file) and excludes itself.",
+      "required_action": "Regenerate evidence manifests in a deterministic order so manifest hashes are stable; include self-hash policy explicitly or exclude with documented rule."
+    },
+    {
+      "finding_id": "IR-C2-002",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "evidence": "machine/preliminary_snapshot/cycle2_pre_20261204T075725/manifest.json",
+      "explanation": "Cycle 2 pre-snapshot exists (66 files) and is prior to cycle2 outputs; readiness snapshots also exist. Snapshot policy is adequate for preservation evidence.",
+      "required_action": "None."
+    },
+    {
+      "finding_id": "IR-C2-003",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "evidence": "machine/protected_hashes_cycle2_pre.json; machine/protected_hashes_cycle2_post.json; reports/PROTECTED_HASHES_POST.json",
+      "explanation": "Protected core hashes all OK pre/post cycle2 (AWW original, RTF 0.2.2rc1 wheel/sdist, NRTF cleanroom, RTF 0.2.1). Copy-3 spec/F2 receipt remain unavailable/unverified as previously recorded.",
+      "required_action": "Keep unavailable spec/F2 receipt status explicit in future gates."
+    },
+    {
+      "finding_id": "IR-C2-004",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "evidence": "reports/SUITE1_CASE_LEDGER.json; results/cycle2/suite1_nrtf_cycle2.json; results/cycle2/suite1_rtf_cycle2.json",
+      "explanation": "Suite 1 totals reconcile (58/58/0/0 for both), IDs unique, required fields present, ledger summaries match. Provenance preflight recorded as ok/site-packages/wheel SHA ok.",
+      "required_action": "None for reconciliation; see coverage findings."
+    },
+    {
+      "finding_id": "IR-C2-005",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "evidence": "tools/cycle2/suite1_cycle2.py; results/cycle2/suite1_nrtf_cycle2.json",
+      "explanation": "Several Suite 1 cases are weak assertions: functional cases mark PASS based on no-crash/type/observed roundtrip fields and do not always assert semantic correctness beyond contract notes; RTF empty/space return 8 token ids and roundtrip_contract_equal False but still PASS. This is contract-aware but means 58/58 is not equivalent to exhaustive correctness.",
+      "required_action": "Add explicit expected-value assertions for deterministic corpus cases; separate 'observed/no-crash' from 'contract-verified' status or tighten expectations."
+    },
+    {
+      "finding_id": "IR-C2-006",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "evidence": "results/cycle2/suite1_nrtf_cycle2.json; results/cycle2/suite1_rtf_cycle2.json",
+      "explanation": "Unicode/adversarial coverage improved but remains bounded sample-based; no full Unicode plane/script matrix, no large randomized corpus beyond 150 ASCII + 120 unicode + 8 adversarial. Fresh-process determinism uses 3 processes and a 30-doc train subset only.",
+      "required_action": "Expand case matrix and cross-process repetition count if claiming stronger robustness; document coverage limits in final benchmark claims."
+    },
+    {
+      "finding_id": "IR-C2-007",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "evidence": "results/cycle2/suite2_nrtf_cycle2.json; results/cycle2/suite2_rtf_cycle2.json",
+      "explanation": "Suite 2 throughput calculations reconcile exactly to n_docs/mean(per_run_seconds). per_run_n=9, per_doc_n=3240. Timing boundaries are separated in code/report.",
+      "required_action": "None."
+    },
+    {
+      "finding_id": "IR-C2-008",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "evidence": "reports/SUITE2_FINAL_EFFICIENCY_REPORT.md; results/cycle2/suite2_nrtf_cycle2.json",
+      "explanation": "Suite 2 precision is limited: 9 measured reps, cold-process includes interpreter/import overhead and shows high variance (NRTF cold [0.0546,0.225,0.0539]s). Report appropriately caveats but still presents means/percentiles; p99 over 9 run means or 3240 doc samples can be unstable depending interpretation.",
+      "required_action": "Report confidence/dispersion more prominently; avoid strong precision claims; increase reps or justify statistical precision for final benchmark."
+    },
+    {
+      "finding_id": "IR-C2-009",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "evidence": "results/cycle2/suite2_nrtf_cycle2.json; reports/SUITE2_FINAL_EFFICIENCY_REPORT.md",
+      "explanation": "Memory/CPU boundaries are correctly labeled: process-wide Windows counters available; tokenizer-isolated RSS and CPU utilization explicitly NOT_AVAILABLE. No fabricated CPU/RSS values observed.",
+      "required_action": "None."
+    },
+    {
+      "finding_id": "IR-C2-010",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "evidence": "results/cycle2/rtf_revalidation/rtf_revalidation_manifest.json; rtf_d1_api_inventory_cycle2.json; rtf_interchange_cycle2.json",
+      "explanation": "RTF revalidation artifacts are provenance-attributed to frozen wheel e1ffdb9... in env site-packages, dist 0.2.2rc1/module 0.2.2-rc1. Manifest file hashes verify. Historical contaminated D1/D2 outputs are quarantined in reports.",
+      "required_action": "None."
+    },
+    {
+      "finding_id": "IR-C2-011",
+      "severity": "MEDIUM",
+      "status": "NOT_VERIFIED",
+      "evidence": "results/cycle2/rtf_revalidation/rtf_interchange_cycle2.json",
+      "explanation": "Regenerated RTF interchange was not byte-compared by this review against the full historical interchange semantics beyond manifest/provenance checks; executing comparison scripts would be read-only but interpreting semantic equivalence requires care. Provenance is verified; semantic parity with prior unprovenanced output is not fully audited here.",
+      "required_action": "Perform a read-only diff/semantic comparison report in next cycle if historical-to-revalidated equivalence matters."
+    },
+    {
+      "finding_id": "IR-C2-012",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "evidence": "reports/GOOSE_RUNNER_SMOKE_TEST_REPORT.md; results/goose_smoke.json",
+      "explanation": "Goose smoke evidence is clearly scoped: 20 steps, seed 42, RC 0, ckpt present, fresh-process reload inference ok. Report explicitly states not full 5-seed campaign and not launched. No overclaim observed.",
+      "required_action": "None."
+    },
+    {
+      "finding_id": "IR-C2-013",
+      "severity": "HIGH",
+      "status": "BLOCKING",
+      "evidence": "reports/BENCHMARK_READINESS_GATE.json; reports/BENCHMARK_REMEDIATION_CYCLE2_REPORT.md; results/goose_smoke.json",
+      "explanation": "Full 5-seed independent Goose campaign per tokenizer has not been executed. Existing evidence is smoke-only. This blocks any campaign-completion or performance-conclusion claim.",
+      "required_action": "Do not launch/claim campaign until authorized readiness gate passes; execute 5 independent seeds/tokenizer with per-run IDs, logs, checkpoints, fresh-process reloads, and statistical analysis."
+    },
+    {
+      "finding_id": "IR-C2-014",
+      "severity": "HIGH",
+      "status": "BLOCKING",
+      "evidence": "reports/SUITE2_FINAL_EFFICIENCY_REPORT.md; machine/defect_register.json",
+      "explanation": "Efficiency evidence is insufficient for final comparative benchmark claims: CPU/utilization and tokenizer-isolated RSS unavailable, cold-process variance large, 9 reps bounded, and scaling uses synthetic/derived repeated corpus text. Speed winner claims would be unsupported as definitive.",
+      "required_action": "Harden measurement design (more reps, process isolation, optional approved tooling for CPU/RSS) before final comparative performance claims."
+    },
+    {
+      "finding_id": "IR-C2-015",
+      "severity": "MEDIUM",
+      "status": "BLOCKING",
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion (no campaign design doc found)",
+      "explanation": "No dedicated five-seed campaign design package was found in stage_d_completion (no FIVE_SEED_CAMPAIGN_DESIGN.md/config/registry template beyond readiness notes). Design remains unreviewable as executable protocol.",
+      "required_action": "Produce a versioned five-seed campaign design/config with seed set, run IDs, budgets, split/leakage checks, metrics, statistics, acceptance criteria, and stop conditions before authorization."
+    }
+  ]
+}

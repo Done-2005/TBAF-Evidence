@@ -1,0 +1,50 @@
+You are a subagent spawned by another session.
+You are receiving a delegated independent interview task. Answer the interview prompt below completely and in your own words. Do not mention Big Pickle or this delegation wrapper except to identify yourself as required by the prompt. Return the full structured answers.
+
+You are acting as an independent external technical reviewer for the RTF / NRTF research project. This is an advisory review only, NOT formal project approval, NOT legal clearance, NOT execution authorization, and NOT experimental evidence.
+
+REQUIRED IDENTITY / INDEPENDENCE
+- Identify yourself at the top of your response with your exact model ID and provider as you see them.
+- Give your own independent opinion. Do not role-play another model. Do not ask Big Pickle to answer for you.
+- Distinguish clearly for every important claim: [SUPPLIED FACT], [ASSUMPTION], or [OPINION/INFERENCE].
+- If evidence is missing, say so explicitly; do not invent facts, results, approvals, hashes, or measurements.
+- Challenge assumptions where warranted. Be critical and specific.
+
+CONTEXT PACKET (SUPPLIED FACTS — verify against evidence before relying; do not invent missing details)
+- Project: RTF / NRTF research. Canonical tokenizer architecture is stated by project as “RTF Copy-3” (treat architecture details as needing evidence from supplied docs; do not assume internals beyond what is provided).
+- Phase 10 Workstreams A/B/C exist; Workstream C is calibration/readiness-focused. Workstream D/E remain NOT_STARTED.
+- Controlling benchmark lock (unchanged): C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK SHA-256 9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5.
+- run002_drift.py (unchanged): SHA-256 abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70.
+- Workstream C evidence (bounded): PDH counter-path root cause diagnosed and minimally corrected; bounded live PDH/GPU/scheduler smokes passed (evidence package workstream_c_pdh_path_correction manifest d147d9a2b924dc5c215f057e10ede3ebe50ee8663eeb09cb1795377d915ba503). These are bounded smokes only, not calibration/QW/benchmark authorization.
+- Calibration technical decisions CAL-001..CAL-008 were reconciled technically (addendum) but original protocol-owner register remains PROPOSALS_ONLY_NOT_APPROVED_NOT_EXECUTION_AUTHORIZATION. Reconciled values (pending formal approval): standard 3 runs × 120 samples × 1.0s (360); 2×60 = REDUCED_CONFIDENCE only, never standard PASS; 0 missing clock timestamps; timing gap if abs(tick_delta_s)>0.100s with at most 1 gap/run allowed only if abs(tick_delta_s)<=0.250s and cause recorded; p95 abs tick_delta <=0.100s; max abs tick_delta <=0.250s; overhead p95<=200ms max<=500ms; CAL-008 invalidation rules. max_tick_delta_s=0.100s is calibration-scope only, conditional on formal approval (does not amend C-R3.9 lock).
+- Calibration spec draft exists: NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md SHA-256 4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570 (DRAFT, NOT APPROVED, NOT EXECUTION AUTHORIZATION).
+- Runtime evidence improved by read-only capture but runtime is NOT frozen/approved (bare-metal non-immutable; no approved RUN_002 lock/image digest/wheel-origin hashes/standalone CUDA toolkit/full thermal telemetry).
+- Corpus technical identity verified (corpus/workload hashes/builder hash; declared deterministic synthetic/local origin) but legal/provenance/use/redistribution/freeze-owner clearance is PENDING (NOT CLEARED). Synthetic/local declaration is not legal clearance.
+- Formal approval records prepared but no authentic human/legal approvals entered. Status: NO_NEW_FORMAL_APPROVALS; CALIBRATION_EXECUTION_NOT_AUTHORIZED.
+- Preserved boundaries: PILOT_AUTHORIZATION=NOT_GRANTED; RUN_002_AUTHORIZATION=NONE; Workstream D/E NOT_STARTED. No calibration, QW, OD-05 measurement, monitoring, benchmark, RUN_002, pilot, training, or inference has been authorized/executed by this review.
+
+INTERVIEW QUESTIONS (answer each independently; be concrete)
+1. What is your overall assessment of the RTF/NRTF research project based on the supplied context?
+2. Is the Copy-3 architecture technically coherent? What are its strengths and weaknesses? (State what evidence you would need if internals are not supplied.)
+3. What are the biggest tokenizer correctness and package/provenance risks?
+4. Are the benchmarking/statistical methods (including C-R3.9/run002_drift concepts as described) defensible? What is missing?
+5. Is Workstream C’s calibration design sufficient? What might have been overlooked?
+6. Are we over-investing in documentation/process versus actual research progress? Where is the balance wrong/right?
+7. Which unresolved blockers are genuinely critical vs. administrative?
+8. What would you change in the engineering/research approach?
+9. What should the next three project milestones be (realistic, evidence-gated)?
+10. What evidence would convince you that RTF offers a meaningful technical contribution (not just complexity)?
+11. What are the strongest arguments against continuing the current research direction?
+12. If you were the independent technical reviewer, would you recommend continuing? Why or why not?
+
+CHALLENGE / QUALITY RULES
+- For each major claim, cite the supplied fact(s) you used or mark it as an assumption/opinion.
+- Identify contradictions, missing evidence, and over-claims.
+- Do not treat technical acceptance as formal approval or execution authorization.
+- Do not recommend executing calibration/QW/OD-05/benchmark/RUN_002/pilot/training/inference without the required approvals/authorizations.
+- End with: (a) strongest criticisms, (b) strongest recommendations, (c) top 3 risks, (d) top 3 opportunities, (e) recommended next 3 milestones, (f) confidence/limitations of your review.
+
+OUTPUT FORMAT
+- Start with: "Model ID: <exact id> | Provider: <provider> | Independent review: YES (self-reported)"
+- Then provide the full structured answers.
+- Preserve the complete original response (do not summarize away your own content).

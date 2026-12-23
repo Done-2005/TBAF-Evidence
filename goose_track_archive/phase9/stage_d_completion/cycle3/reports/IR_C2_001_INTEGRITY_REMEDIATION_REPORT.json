@@ -1,0 +1,52 @@
+{
+  "generated": "2026-12-04T08:14:59.642325+05:30",
+  "work_package": "CYCLE3_A_IR_C2_001",
+  "finding": "IR-C2-001",
+  "historical_files": {
+    "reports/UPDATED_EVIDENCE_MANIFEST.sha256": {
+      "recorded_hash_for_sibling_entry": "71881a5e3f5be2d66f17969cd3c4906e917040182ecc3514f422dd914e266ca6",
+      "actual_file_sha256": "bc0a83e882ce77d20373f6ed6a9f97d1e6d7d794f3932562387a88b6e4454641",
+      "bytes": 10153,
+      "line_endings": "LF",
+      "self_included": false
+    },
+    "manifests/stage_d_completion_manifest.sha256": {
+      "actual_file_sha256": "bc0a83e882ce77d20373f6ed6a9f97d1e6d7d794f3932562387a88b6e4454641",
+      "bytes": 10153,
+      "line_endings": "LF",
+      "identical_to_reports_manifest": true
+    }
+  },
+  "root_cause": "The reports/UPDATED_EVIDENCE_MANIFEST.sha256 contains a stale hash entry for manifests/stage_d_completion_manifest.sha256 (71881a5e...) while the sibling manifest file's current bytes hash to bc0a83e8..., identical to the reports manifest itself. This indicates a circular/sibling manifest generation ordering defect: the manifest content was finalized (or copied) after the sibling's hash was recorded, or the sibling was overwritten with identical content without recalculating its recorded hash. The manifest also implicitly excluded itself but did not document a self-exclusion policy; the stale sibling hash made the manifest internally inconsistent. No evidence of protected artifact modification was found.",
+  "policy": {
+    "policy_id": "CYCLE3_MANIFEST_POLICY_V1",
+    "version": "1.0",
+    "path_normalization": "relative POSIX paths from stage_d_completion root, no leading ./, no backslashes",
+    "ordering": "lexicographic ascending by normalized relative path (Unicode codepoint order via Python sorted)",
+    "line_endings": "LF (\\n) only; final trailing LF",
+    "format": "<sha256_lower_hex>  <relative_posix_path>",
+    "hash_algorithm": "SHA-256 over raw file bytes",
+    "missing_files": "ERROR - manifest generation fails; no silent omission",
+    "duplicate_paths": "ERROR - duplicate normalized paths rejected",
+    "symlinks": "not expected; if encountered, record as ERROR (no silent follow/omit)",
+    "self_inclusion": "EXCLUDED - the generated manifest file itself is excluded by explicit path rule and recorded in excluded_paths; sibling manifests are included as regular files when present",
+    "silent_omission": "forbidden; every file under root except explicit self-exclusion is included",
+    "historical_manifests": "never overwritten; corrected manifests written under new versioned filenames"
+  },
+  "corrected_manifest": {
+    "path": "cycle3/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE3_V1.sha256",
+    "sha256": "e7c1bb0315a818a1b5fff2745e5e02f066468714b955a9f6c7c742a2ba79e0fe",
+    "file_count": 107,
+    "excluded_paths": [
+      "cycle3/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE3_V1.sha256"
+    ],
+    "self_included": false
+  },
+  "verification": {
+    "all_hashes_recalculated": true,
+    "all_match": true,
+    "errors": [],
+    "excluded_paths_absent": true
+  },
+  "protected_files_changed": false
+}

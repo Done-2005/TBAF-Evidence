@@ -1,0 +1,17 @@
+{
+  "schema": "phase10.c_r3_6.independent_review.amb_001_holm_review.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "verdict": "DOCUMENTARY_REMEDIATION_ACCEPTED_DECISION_UNRESOLVED",
+  "sign_test_rejected": true,
+  "sign_test_rejection_basis": [
+    "Estimand mismatch vs A5/A10 paired ratio/MME CI.",
+    "Sidedness contradiction (two-sided vs favorable-direction).",
+    "Undefined observation unit.",
+    "Tie/zero handling unspecified; helper drops zeros and returns 1.0 when n==0.",
+    "Small-n discreteness (n=5 min two-sided p=0.0625; n=8 sparse)."
+  ],
+  "alternatives_assessed": "PVAL-CAND-2 bootstrap-derived ratio p-value and PVAL-CAND-3 permutation/randomization evaluated neutrally but not selected/fabricated; PVAL-CAND-4 default unresolved. Role options reporting-only/decision-gate/formal-amendment all PROPOSED_NOT_APPROVED.",
+  "fabricated_p_values": false,
+  "winner_gate_added": false,
+  "owner_decision_required": true
+}

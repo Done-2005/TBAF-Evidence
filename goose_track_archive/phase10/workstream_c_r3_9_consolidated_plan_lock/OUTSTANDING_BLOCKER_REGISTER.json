@@ -1,0 +1,69 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.outstanding_blocker_register.v1",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "execution_authorized": false,
+  "blockers": [
+    {
+      "id": "BLK-OD05",
+      "status": "OPEN",
+      "item": "OD-05 numeric ceiling unresolved."
+    },
+    {
+      "id": "BLK-PILOT-BUDGET",
+      "status": "OPEN",
+      "item": "PILOT_VARIANCE_AND_BUDGET.json missing."
+    },
+    {
+      "id": "BLK-RUNTIME-HASHES",
+      "status": "OPEN",
+      "item": "Runtime environment hashes unresolved."
+    },
+    {
+      "id": "BLK-INSTRUMENTATION-CAL",
+      "status": "OPEN",
+      "item": "Instrumentation calibration evidence missing."
+    },
+    {
+      "id": "BLK-QUIET-WINDOW",
+      "status": "OPEN",
+      "item": "Quiet-window/background-load evidence missing."
+    },
+    {
+      "id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "status": "OPEN",
+      "item": "Corpus/workload readiness and license/manifest freeze unresolved."
+    },
+    {
+      "id": "BLK-SCHEMA-HARDENING-R39-IR-002",
+      "status": "OPEN_PARTIAL",
+      "item": "Nested malformed-input/schema hardening partial (R39-IR-002 / C-R3.4-IR-F-003 class); bounded hardening exists; exhaustive adversarial fuzzing not performed; complete closure NOT claimed."
+    },
+    {
+      "id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "status": "OPEN",
+      "item": "Final approved prelaunch bindings / complete approved controlling prelaunch lock for execution incomplete."
+    },
+    {
+      "id": "BLK-PILOT-AUTH",
+      "status": "OPEN",
+      "item": "Separate explicit pilot authorization required (PILOT_AUTHORIZATION=NOT_GRANTED)."
+    },
+    {
+      "id": "BLK-RUN002-AUTH",
+      "status": "OPEN",
+      "item": "Separate explicit RUN_002 authorization required (RUN_002_AUTHORIZATION=NONE)."
+    },
+    {
+      "id": "BLK-WORKSTREAM-D-E",
+      "status": "OPEN",
+      "item": "Workstream D/E not started and remain blocked."
+    },
+    {
+      "id": "BLK-SUCCESSOR-INDEPENDENT-REVIEW",
+      "status": "OPEN",
+      "item": "This consolidated successor lock requires its own independent review before any execution-authorization review."
+    }
+  ],
+  "note": "A consolidated plan-lock does not close these operational requirements."
+}

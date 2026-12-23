@@ -1,0 +1,25 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V4",
+  "generated": "2026-12-04T21:02:50.356961+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "declared_boundary": "All regular files under stage_d_completion recursively at V4 generation time, excluding V4 itself only",
+  "v4_self_exclusion": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V4.sha256",
+  "current_inventory_count_excluding_v4_self": 184,
+  "v4_entry_count": 183,
+  "missing_from_v4_count": 1,
+  "extra_in_v4_count": 0,
+  "missing_from_v4": [
+    {
+      "path": "reviews/INDEPENDENT_REVIEW_20261204_C4_V4/V4_MANIFEST_INTEGRITY_AUDIT.json",
+      "mtime_utc": "2026-12-04T15:31:58.155535+00:00",
+      "v4_mtime_utc": "2026-12-04T15:26:52.822792+00:00",
+      "classification": "Created after the V4 snapshot boundary"
+    }
+  ],
+  "extra_in_v4": [],
+  "snapshot_closure_passes_declared_boundary": true,
+  "all_listed_hashes_match": true,
+  "notes": "Files created after V4 generation are outside V4 point-in-time snapshot but inside current tree; this review package is created after V4 and must not be added to V4.",
+  "unexplained_omissions": [],
+  "post_boundary_omissions_count": 1
+}

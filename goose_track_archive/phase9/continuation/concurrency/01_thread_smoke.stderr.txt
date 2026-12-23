@@ -1,0 +1,4 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\concurrency\01_thread_smoke.goose:13: warning: redundant `as i64`: i is already i64
+    for i in 0..5 { qput(Job { n: i as i64 }); }
+                                  ^~~~~~~~
+JIT mode does not support threads yet (TinyCC cannot place thread-local storage in an in-memory run); compile with -o and a C compiler instead

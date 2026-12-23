@@ -1,0 +1,31 @@
+{
+  "case_id": "B12_memory_plateau",
+  "category": "B-12",
+  "op": "resource_memory",
+  "input": {
+    "kind": "corpus_docs",
+    "doc_ids": [
+      "doc_0346",
+      "doc_0129",
+      "doc_0212",
+      "doc_0089",
+      "doc_0151",
+      "doc_0095",
+      "doc_0302",
+      "doc_0080",
+      "doc_0083",
+      "doc_0125",
+      "doc_0142",
+      "doc_0034",
+      "doc_0002",
+      "doc_0246",
+      "doc_0225",
+      "doc_0237",
+      "doc_0014",
+      "doc_0118",
+      "doc_0323",
+      "doc_0004"
+    ]
+  },
+  "note": ""
+}

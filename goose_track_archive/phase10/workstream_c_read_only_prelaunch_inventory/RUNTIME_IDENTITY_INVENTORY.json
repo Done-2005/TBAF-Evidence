@@ -1,0 +1,223 @@
+{
+  "schema": "phase10.workstream_c.read_only_prelaunch_inventory.runtime_identity_inventory.v1",
+  "status": "READ_ONLY_INVENTORY_NOT_FROZEN_NOT_REPRODUCIBILITY_CLAIM",
+  "os_hardware": {
+    "os": {
+      "Caption": "Microsoft Windows 11 Home Single Language",
+      "Version": "10.0.26300",
+      "BuildNumber": "26300",
+      "OSArchitecture": "64-bit",
+      "CSName": "MSI"
+    },
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i5-13420H",
+      "Manufacturer": "GenuineIntel",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 12,
+      "MaxClockSpeed": 2100
+    },
+    "gpus": [
+      {
+        "Name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "DriverVersion": "32.0.16.2114",
+        "AdapterRAM": 4293918720
+      },
+      {
+        "Name": "Intel(R) UHD Graphics",
+        "DriverVersion": "32.0.101.6078",
+        "AdapterRAM": 2147479552
+      }
+    ],
+    "source": "Directly captured this session via Get-CimInstance/PowerShell and python platform (read-only)."
+  },
+  "python_runtime": {
+    "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "implementation": "CPython"
+  },
+  "python_tools": {
+    "pip": "pip 25.0.1 (observed via python -m pip --version)",
+    "pytest": "pytest 9.2.0 (observed via python -m pytest --version)"
+  },
+  "relevant_file_hashes": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "bytes": 13849,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256",
+      "sha256": "e762a569e0731a1ba917b0a0c12b36f9b57718b98f7f01d737dfc1f7f986edb8",
+      "bytes": 1619,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/DOCUMENTATION_BUNDLE_MANIFEST.sha256",
+      "sha256": "120bbd73dd9f1440481ddbf7d4b7b4b64cdaa9cbe5d330380c6dc24204428069",
+      "bytes": 1025,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json",
+      "sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+      "bytes": 19978,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.sha256",
+      "sha256": "d27004674d902351bfe504528a44526560ac43d2d9f720d31a9a6caabb8d8120",
+      "bytes": 1800,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/WORKLOAD_DEFINITIONS.md",
+      "sha256": "8e3ebd09ae32b481169f5a2983bc75fd07713e2603a5691dd9876c12d75bbce9",
+      "bytes": 15779,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/build_workloads.py",
+      "sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "bytes": 13831,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus.json",
+      "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "bytes": 39462,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus_manifest.json",
+      "sha256": "6c2dabb782d8b8d0f51349040dd5ea4e51adac96ed71a2753fae513c8ff552e8",
+      "bytes": 173,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_runner.py",
+      "sha256": "95bd6d7243ca481e7b962460fbc8ce18a6d8dd14b96b9141c14d8caca294f3a8",
+      "bytes": 3215,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py",
+      "sha256": "5b109bec117e1fe9a894ac8a4c1383d27d920481fba9ed9e9530af53f2f811c7",
+      "bytes": 8964,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "sha256": "dd7a2b7b4b4033fcf34cf3f591a58c4acf5d923204baa1dd55be8266f8ea9656",
+      "bytes": 36954,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py",
+      "sha256": "9741034ab0eb49ea22ba72ad9ffb7121f0a7ae8b060c38f7d16b0176a4cf26c5",
+      "bytes": 7315,
+      "exists": true
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py",
+      "sha256": "0225efdca18ac800a27715cb47275ef4477872fbee341fc6ab17526772d73c4a",
+      "bytes": 1756,
+      "exists": true
+    }
+  ],
+  "dependency_lockfiles_found": [
+    {
+      "path": "NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/pyproject.toml",
+      "sha256": "a73a9de859cbbe047d233f60d048910e99181271f1d45d0df88636105b692ecc",
+      "bytes": 690
+    },
+    {
+      "path": "RTF_NRTF_OPTIMIZER_POC/pyproject.toml",
+      "sha256": "1e181bd1c50ccdd5dc73783c13af32b243c503aa283eb01c5a67a35eede1b598",
+      "bytes": 319
+    },
+    {
+      "path": "RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/candidate_package/pyproject.toml",
+      "sha256": "936b557c5c625344cd5622fe9f1f86030f3772d1f8f04fcbcc4c8e022f9ed33d",
+      "bytes": 840
+    },
+    {
+      "path": "RTF_PUBLICATION_BLOCKER_REMEDIATION_002/env/rb002_build/relational_token_framework-0.2.1/pyproject.toml",
+      "sha256": "ad9abe144d596f9f13ebb268d32092b843d024a1b3f0b435cd0dc291972dc640",
+      "bytes": 824
+    },
+    {
+      "path": "RTF_PUBLICATION_CANDIDATE_001/PUBLIC_RELEASE_STAGING/package/pyproject.toml",
+      "sha256": "ad9abe144d596f9f13ebb268d32092b843d024a1b3f0b435cd0dc291972dc640",
+      "bytes": 824
+    },
+    {
+      "path": "RTF_PUBLICATION_CANDIDATE_001/RELEASE_CANDIDATE_DOCUMENTATION/package/pyproject.toml",
+      "sha256": "ad9abe144d596f9f13ebb268d32092b843d024a1b3f0b435cd0dc291972dc640",
+      "bytes": 824
+    },
+    {
+      "path": "RTF_PUBLICATION_CANDIDATE_001/env/rb002/extract/relational_token_framework-0.2.1/pyproject.toml",
+      "sha256": "ad9abe144d596f9f13ebb268d32092b843d024a1b3f0b435cd0dc291972dc640",
+      "bytes": 824
+    },
+    {
+      "path": "packages/relational_token_framework/pyproject.toml",
+      "sha256": "ad9abe144d596f9f13ebb268d32092b843d024a1b3f0b435cd0dc291972dc640",
+      "bytes": 824
+    },
+    {
+      "path": "packages/rtf_bench/pyproject.toml",
+      "sha256": "fbc409aa8872aaa7efcdb6bca972fcfb3dee5fc924038077faeef55b9c9cfecd",
+      "bytes": 1162
+    },
+    {
+      "path": "pkg/pyproject.toml",
+      "sha256": "357d755a7c6eae918f721c329073849e2d8d04c00856402fd0ee126714d83f7f",
+      "bytes": 878
+    },
+    {
+      "path": "rtf_experiment_self_feeder/pyproject.toml",
+      "sha256": "3da345d1659fcce2da7ef277f97869229685affe493cb713fb5fc3f8dd67dec7",
+      "bytes": 1085
+    },
+    {
+      "path": "tokenizer-proof-of-concept/pyproject.toml",
+      "sha256": "24e2fcf26c661a02adce25a3146b3455c3d78a4dbb9dfc90a01bf88ca337e116",
+      "bytes": 521
+    }
+  ],
+  "missing_or_unavailable": [
+    "No dependency lockfile found in repo (no requirements/poetry.lock/uv.lock/pyproject found by scan).",
+    "No installed full package inventory captured as frozen artifact (pip freeze not recorded as evidence file).",
+    "No execution-target freeze record / immutable environment image hash.",
+    "No CPU microcode/BIOS/firmware/power-plan capture.",
+    "No GPU driver/runtime CUDA hash capture beyond driver version reported by OS.",
+    "No benchmark config frozen for intended RUN_002 execution target (only run_002_impl code present)."
+  ],
+  "classification": {
+    "directly_captured": [
+      "OS/CPU/GPU metadata",
+      "Python version/executable/platform",
+      "pip/pytest versions"
+    ],
+    "historical_evidence": [
+      "existing phase10 manifests/hashes"
+    ],
+    "inferred": [],
+    "unavailable": [
+      "frozen env image hash",
+      "full dependency lock/freeze",
+      "power/perf mode",
+      "firmware/microcode"
+    ]
+  }
+}

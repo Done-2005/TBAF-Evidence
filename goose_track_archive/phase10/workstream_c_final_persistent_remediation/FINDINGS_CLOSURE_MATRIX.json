@@ -1,0 +1,83 @@
+{
+  "artifact_class": "findings_closure_matrix",
+  "source_review_manifest_sha256": "7ce1ec9e2515afae61b1e121c7fb15ab92d4e19cbaae3afd54c19bab72b5dd09",
+  "findings": [
+    {
+      "id": "D-001",
+      "status": "CLOSED_FOR_SYNTHETIC_SCOPE",
+      "evidence": [
+        "run_002_impl/run002_persistent_collectors.py AsyncProcessSnapshotCache.request_snapshot/latest non-blocking cache",
+        "run_002_impl/run002_collector_coordinator.py due-tick request only/no synchronous collect_snapshot",
+        "tests/test_c_r3_9_final_persistent_remediation.py::test_d001_blocked_process_snapshot_does_not_stall_scheduler_and_no_overlap"
+      ],
+      "residual": [
+        "Real Windows process snapshot backend not live-validated.",
+        "Python cannot force-kill a stuck callable thread; backend must enforce timeout."
+      ]
+    },
+    {
+      "id": "D-002",
+      "status": "PARTIALLY_CLOSED",
+      "evidence": [
+        "run_002_impl/run002_windows_persistent_responder.py JSONL responder implementation",
+        "tests/test_c_r3_9_final_persistent_remediation.py::test_d002_jsonl_responder_protocol_valid_and_error_cases",
+        "test_d002_jsonl_framing_multiple_malformed_and_shutdown_no_stdout_noise"
+      ],
+      "residual": [
+        "Responder not started as real Windows process; no live persistent backend integration/overhead proof.",
+        "Default handlers are UNAVAILABLE unless real collectors injected by authorized launcher."
+      ]
+    },
+    {
+      "id": "F-001",
+      "status": "PARTIALLY_CLOSED",
+      "evidence": [
+        "PersistentJsonlSubprocessSession unchanged bounded protocol + prior/remediation tests passing"
+      ],
+      "residual": [
+        "No real Windows child process/orphan cleanup proof."
+      ]
+    },
+    {
+      "id": "F-002",
+      "status": "PARTIALLY_CLOSED",
+      "evidence": [
+        "run002_windows_persistent_responder.py + run002_persistent_windows_backend.py wiring"
+      ],
+      "residual": [
+        "No real Windows collector backend executed; live integration still required."
+      ]
+    },
+    {
+      "id": "F-003",
+      "status": "CLOSED_FOR_SYNTHETIC_SCOPE",
+      "evidence": [
+        "async cache for disk/gpu and process snapshots; coordinator cache-only reads",
+        "D-001 blocked snapshot test"
+      ],
+      "residual": [
+        "Real backend stuck-call resource cleanup not proven; process worker loop uses real-time sleeps for poll/backoff."
+      ]
+    },
+    {
+      "id": "F-004",
+      "status": "PARTIALLY_CLOSED",
+      "evidence": [
+        "bounded restart/backoff/terminal policy in AsyncLatestResultWorker and workers/session; max_cached_result_age_s canonical alias retained"
+      ],
+      "residual": [
+        "Cannot force-kill blocked Python threads; real subprocess orphan cleanup unproven."
+      ]
+    },
+    {
+      "id": "F-005",
+      "status": "PARTIALLY_CLOSED",
+      "evidence": [
+        "CPU/memory perf_now measured durations; overhead fields separated; no hardcoded 0 for measured callable durations"
+      ],
+      "residual": [
+        "Real startup/IPC/serialization/shutdown/restart overhead and CAL-005/CAL-007 not measured."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "phase10.workstream_c.read_only_prelaunch_inventory.blocker_evidence_matrix.v1",
+  "blockers": [
+    {
+      "blocker": "BLK-RUNTIME-HASHES",
+      "status": "OPEN",
+      "evidence_found": [
+        "Direct OS/CPU/GPU/Python/pip/pytest identity captured this session (read-only).",
+        "Relevant config/code/manifest SHA-256 hashes computed."
+      ],
+      "evidence_missing": [
+        "No dependency lockfile; no pip-freeze/package-hash artifact; no frozen env image/hash; no power/perf/firmware capture; no execution-target freeze record."
+      ],
+      "next_stage": "Requires technical inspection/evidence capture on intended target + documentation; no authorization granted.",
+      "can_proceed_without_authorization": "PARTIAL (read-only capture possible)"
+    },
+    {
+      "blocker": "BLK-CORPUS-LICENSE-MANIFEST",
+      "status": "OPEN",
+      "evidence_found": [
+        "Corpus manifest and 18 workload files present; all declared workload file SHA-256 hashes match; source corpus hash matches.",
+        "Provenance/origin notes present in manifest."
+      ],
+      "evidence_missing": [
+        "Separate legal license review/approval record; redistribution/terms review; frozen-version immutability/change-control record beyond existing hashes; natural-language corpus availability limits remain."
+      ],
+      "next_stage": "Documentation/legal review + manifest freeze artifact; no download/modification.",
+      "can_proceed_without_authorization": "PARTIAL (docs/inventory possible)"
+    },
+    {
+      "blocker": "BLK-INSTRUMENTATION-CAL",
+      "status": "OPEN",
+      "evidence_found": [
+        "Harness source inspected; no calibration implementation found."
+      ],
+      "evidence_missing": [
+        "Calibration procedure, measurements, acceptance criteria evidence, calibration artifact."
+      ],
+      "next_stage": "Requires measurement/calibration on target (and technical procedure) before pilot/RUN_002.",
+      "can_proceed_without_authorization": "NO for closure (measurement required)"
+    },
+    {
+      "blocker": "BLK-QUIET-WINDOW",
+      "status": "OPEN",
+      "evidence_found": [
+        "Drift evaluation logic exists in run002_drift.py (sample schema + sustained breach classifier).",
+        "No live monitor implementation found."
+      ],
+      "evidence_missing": [
+        "Actual background-load monitoring capture, logs, quiet-window evidence, protocol-approved numeric thresholds/bindings."
+      ],
+      "next_stage": "Requires measurement/monitoring capture on target.",
+      "can_proceed_without_authorization": "NO for closure (measurement required)"
+    },
+    {
+      "blocker": "BLK-OD05",
+      "status": "OPEN",
+      "evidence_found": [
+        "OD-05 fields known from protocol/templates; no numeric values in code/config artifacts."
+      ],
+      "evidence_missing": [
+        "Preflight-derived numeric probe_interval_n/r_max/wall_time_cap_s and frozen binding evidence."
+      ],
+      "next_stage": "Requires preflight characterization + documentation/freeze.",
+      "can_proceed_without_authorization": "NO for closure (measurement/characterization required)"
+    },
+    {
+      "blocker": "BLK-SCHEMA-HARDENING-R39-IR-002",
+      "status": "OPEN_PARTIAL",
+      "evidence_found": [
+        "Prior review condition carried forward; synthetic tests exist."
+      ],
+      "evidence_missing": [
+        "Explicit protocol-owner disposition (bounded hardening+review OR explicit risk acceptance) with evidence."
+      ],
+      "next_stage": "Requires protocol-owner decision and/or bounded hardening work.",
+      "can_proceed_without_authorization": "DECISION/DOC possible; closure needs owner action/review"
+    }
+  ]
+}

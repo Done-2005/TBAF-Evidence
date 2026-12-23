@@ -1,0 +1,304 @@
+{
+  "schema": "phase10.workstream_c.preflight.runtime_freeze_record.v1",
+  "status": "CAPTURED_PENDING_REVIEW",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED",
+    "execution_performed": false
+  },
+  "captured_runtime_identity": {
+    "os": {
+      "Caption": "Microsoft Windows 11 Home Single Language",
+      "Version": "10.0.26300",
+      "BuildNumber": "26300",
+      "OSArchitecture": "64-bit",
+      "CSName": "MSI"
+    },
+    "machine": {
+      "manufacturer": "Micro-Star International Co., Ltd.",
+      "model": "Thin 15 B13UDX",
+      "total_physical_memory_bytes": 16869146624
+    },
+    "bios": {
+      "SMBIOSBIOSVersion": "E16R8IMS.70A",
+      "Manufacturer": "American Megatrends International, LLC.",
+      "Version": "MSI_NB - 1072009",
+      "ReleaseDate": "/Date(1740614400000)/ (as reported by CIM; not independently normalized)"
+    },
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i5-13420H",
+      "Manufacturer": "GenuineIntel",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 12,
+      "MaxClockSpeed": 2100
+    },
+    "gpus": [
+      {
+        "Name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "DriverVersion": "32.0.16.2114",
+        "AdapterRAM": 4293918720
+      },
+      {
+        "Name": "Intel(R) UHD Graphics",
+        "DriverVersion": "32.0.101.6078",
+        "AdapterRAM": 2147479552
+      }
+    ],
+    "power_plan": {
+      "guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+      "name": "Balanced",
+      "source": "powercfg /GETACTIVESCHEME (read-only)"
+    },
+    "python": {
+      "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "executable": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "implementation": "CPython"
+    },
+    "python_tools": {
+      "pip": "pip 25.0.1 (observed via python -m pip --version)",
+      "pytest": "pytest 9.2.0 (observed via python -m pytest --version)"
+    },
+    "env_identity_partial": {
+      "COMPUTERNAME": "MSI",
+      "USERNAME": "Done m s",
+      "USERDOMAIN": "MSI",
+      "PROCESSOR_IDENTIFIER": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "NUMBER_OF_PROCESSORS": "12",
+      "OS": "Windows_NT"
+    }
+  },
+  "package_inventory": {
+    "method": "python -m pip list --format=json (read-only capture); pip freeze also captured",
+    "package_count": 21,
+    "packages": [
+      {
+        "name": "build",
+        "version": "1.6.1"
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6"
+      },
+      {
+        "name": "filelock",
+        "version": "4.2.4"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.3"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      },
+      {
+        "name": "networkx",
+        "version": "3.7"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.3"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "pyarrow",
+        "version": "26.0.1"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pyproject_hooks",
+        "version": "1.3.3"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "setuptools",
+        "version": "78.1.0"
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0"
+      },
+      {
+        "name": "torch",
+        "version": "2.13.0+cu130"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      }
+    ],
+    "pip_freeze_lines": [
+      "build==1.6.1",
+      "colorama==0.4.6",
+      "filelock==4.2.4",
+      "fsspec==2026.9.0",
+      "iniconfig==2.3.1",
+      "Jinja2==3.1.6",
+      "MarkupSafe==3.0.3",
+      "mpmath==1.3.0",
+      "networkx==3.7",
+      "numpy==2.5.3",
+      "packaging==26.3",
+      "pluggy==1.7.0",
+      "pyarrow==26.0.1",
+      "Pygments==2.21.0",
+      "pyproject_hooks==1.3.3",
+      "pytest==9.2.0",
+      "setuptools==78.1.0",
+      "sympy==1.14.0",
+      "torch==2.13.0+cu130",
+      "typing_extensions==4.16.0"
+    ],
+    "artifact_path": null,
+    "artifact_sha256": null,
+    "complete": true,
+    "notes": "Inventory captured from current Python environment; no package wheel/sdist hashes or immutable image digest captured. Not a frozen/reproducibility claim."
+  },
+  "dependency_lockfile": {
+    "present": false,
+    "path": null,
+    "sha256": null,
+    "lockfiles_found": [],
+    "pyproject_files_found_count": 12,
+    "pyproject_files_sample": [
+      "NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/pyproject.toml",
+      "RTF_NRTF_OPTIMIZER_POC/pyproject.toml",
+      "RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/candidate_package/pyproject.toml",
+      "RTF_PUBLICATION_BLOCKER_REMEDIATION_002/env/rb002_build/relational_token_framework-0.2.1/pyproject.toml",
+      "RTF_PUBLICATION_CANDIDATE_001/PUBLIC_RELEASE_STAGING/package/pyproject.toml",
+      "RTF_PUBLICATION_CANDIDATE_001/RELEASE_CANDIDATE_DOCUMENTATION/package/pyproject.toml",
+      "RTF_PUBLICATION_CANDIDATE_001/env/rb002/extract/relational_token_framework-0.2.1/pyproject.toml",
+      "packages/relational_token_framework/pyproject.toml",
+      "packages/rtf_bench/pyproject.toml",
+      "pkg/pyproject.toml",
+      "rtf_experiment_self_feeder/pyproject.toml",
+      "tokenizer-proof-of-concept/pyproject.toml"
+    ],
+    "notes": "No dependency lockfile (requirements/poetry.lock/uv.lock/Pipfile.lock/environment.yml) found in workspace scan. Multiple pyproject.toml files exist but are not execution-environment lockfiles; no single authoritative benchmark runtime lockfile identified."
+  },
+  "python_runtime": {
+    "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "implementation": "CPython",
+    "pip": "pip 25.0.1 (observed via python -m pip --version)",
+    "pytest": "pytest 9.2.0 (observed via python -m pytest --version)"
+  },
+  "configuration_hashes": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json",
+      "sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+      "bytes": 19978,
+      "note": "raw-byte sha256 verified this session; differs from prior inventory transcription (0db0bef...) - see report"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus.json",
+      "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "bytes": 39462
+    }
+  ],
+  "hardware_driver_identity": {
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i5-13420H",
+      "Manufacturer": "GenuineIntel",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 12,
+      "MaxClockSpeed": 2100
+    },
+    "gpus": [
+      {
+        "Name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "DriverVersion": "32.0.16.2114",
+        "AdapterRAM": 4293918720
+      },
+      {
+        "Name": "Intel(R) UHD Graphics",
+        "DriverVersion": "32.0.101.6078",
+        "AdapterRAM": 2147479552
+      }
+    ],
+    "os": {
+      "Caption": "Microsoft Windows 11 Home Single Language",
+      "Version": "10.0.26300",
+      "BuildNumber": "26300",
+      "OSArchitecture": "64-bit",
+      "CSName": "MSI"
+    },
+    "power_plan": "Balanced (381b4222-f694-41f0-9685-ff5bb260df2e)",
+    "notes": "GPU driver versions captured from CIM; no CUDA runtime/toolkit version capture, no microcode verification beyond BIOS field, no performance-mode/thermal-state capture."
+  },
+  "environment_identity": {
+    "hostname": "MSI",
+    "userdomain": "MSI",
+    "username": "Done m s",
+    "os": "Windows_NT",
+    "processor_identifier": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_processors_env": "12",
+    "notes": "Partial identity only; no immutable machine image/hash."
+  },
+  "capture_metadata": {
+    "captured_at_utc": "2026-12-10T01:50:22.087516Z",
+    "captured_by": "opencode agent (read-only inspection)",
+    "method": "PowerShell Get-CimInstance/powercfg + python platform/pip",
+    "workspace": "C:\\Users\\Done m s\\RTF-V5"
+  },
+  "missing_or_unverifiable": [
+    "No dependency lockfile / pinned execution-environment lock for RUN_002 target.",
+    "No immutable environment image/container/VM hash.",
+    "No package wheel/sdist artifact hashes for installed packages.",
+    "No CUDA toolkit/runtime version captured (nvidia-smi not invoked as privileged change; driver versions only from CIM).",
+    "No CPU microcode/firmware verification beyond BIOS version field.",
+    "No thermal/performance-mode/AC-power-state capture.",
+    "No execution-target freeze approval record.",
+    "Package inventory reflects current machine state, not a frozen execution target."
+  ],
+  "review_and_freeze": {
+    "frozen": false,
+    "approved": false,
+    "reviewed_by": null,
+    "review_date": null,
+    "freeze_decision": "NOT_FROZEN - capture only; human review/approval required"
+  }
+}

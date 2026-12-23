@@ -1,0 +1,55 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.holm_c_removal_binding.v1",
+  "binding_id": "BIND-HOLM-001",
+  "base_lock_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "base_lock_sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+  "normative_rule": {
+    "raw_p_value_decision_gate": "REMOVED_FORBIDDEN",
+    "adjusted_p_value_decision_gate": "REMOVED_FORBIDDEN",
+    "holm_sequence_or_holm_winner_decision": "REMOVED_FORBIDDEN",
+    "active_alpha_threshold_for_winner_selection": "REMOVED_FORBIDDEN",
+    "required_config_fields": {
+      "holm_alpha": "FORBIDDEN_MUST_BE_ABSENT",
+      "holm_family": "FORBIDDEN_MUST_BE_ABSENT"
+    },
+    "legacy_presence": "REJECTED_AS_SPECIFIED (config validation must fail closed)",
+    "deprecated_helpers": {
+      "holm_adjust": "NON_AUTHORITATIVE_NOT_DECISION_PATH",
+      "sign_test_pvalue_greater": "NON_AUTHORITATIVE_NOT_DECISION_PATH"
+    },
+    "transparency_scope_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "transparency_scope_is_not_winner_criterion": true,
+    "winner_gate_inputs_may_include_only_existing_non_pvalue_gates": [
+      "A10 directional MME/CI same-sign both schedules (as preserved)",
+      "A7 per-schedule CI halfwidth (as bound)",
+      "CV-A (as preserved)",
+      "existing validity/gate rules (as preserved)"
+    ],
+    "no_new_winner_criterion_added": true,
+    "unrelated_non_pvalue_gates_preserved": true
+  },
+  "implementation_binding": {
+    "code_paths": [
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py",
+      "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py"
+    ],
+    "required_behavior": [
+      "config rejects holm_alpha/holm_family if present",
+      "analysis/report emit no holm_alpha/holm_family decision fields",
+      "no p-values/adjusted p-values/Holm sequence/alpha decision threshold computed or consumed by decision path",
+      "deprecated helpers not imported/used by analysis/config/report/runner"
+    ]
+  },
+  "independent_review_evidence": {
+    "review_report": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+    "review_manifest_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+    "finding_closed": "F-C38-IR-002"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "method": "windows_GetSystemTimes_1s_sampling",
+  "duration_seconds": 60,
+  "sample_count": 60,
+  "mean_cpu_pct": 23.004,
+  "min_cpu_pct": 16.234,
+  "max_cpu_pct": 35.609,
+  "p95_cpu_pct": 28.829,
+  "samples": [
+    {
+      "t_rel_s": 1.001,
+      "system_cpu_utilization_pct": 21.12
+    },
+    {
+      "t_rel_s": 2.002,
+      "system_cpu_utilization_pct": 27.438
+    },
+    {
+      "t_rel_s": 3.003,
+      "system_cpu_utilization_pct": 26.903
+    },
+    {
+      "t_rel_s": 4.003,
+      "system_cpu_utilization_pct": 18.734
+    },
+    {
+      "t_rel_s": 5.004,
+      "system_cpu_utilization_pct": 21.516
+    },
+    {
+      "t_rel_s": 6.005,
+      "system_cpu_utilization_pct": 17.936
+    },
+    {
+      "t_rel_s": 7.006,
+      "system_cpu_utilization_pct": 24.198
+    },
+    {
+      "t_rel_s": 8.007,
+      "system_cpu_utilization_pct": 18.663
+    },
+    {
+      "t_rel_s": 9.008,
+      "system_cpu_utilization_pct": 22.222
+    },
+    {
+      "t_rel_s": 10.009,
+      "system_cpu_utilization_pct": 24.734
+    },
+    {
+      "t_rel_s": 11.011,
+      "system_cpu_utilization_pct": 22.644
+    },
+    {
+      "t_rel_s": 12.012,
+      "system_cpu_utilization_pct": 20.202
+    },
+    {
+      "t_rel_s": 13.013,
+      "system_cpu_utilization_pct": 35.609
+    },
+    {
+      "t_rel_s": 14.015,
+      "system_cpu_utilization_pct": 21.879
+    },
+    {
+      "t_rel_s": 15.016,
+      "system_cpu_utilization_pct": 22.339
+    },
+    {
+      "t_rel_s": 16.016,
+      "system_cpu_utilization_pct": 25.26
+    },
+    {
+      "t_rel_s": 17.017,
+      "system_cpu_utilization_pct": 25.033
+    },
+    {
+      "t_rel_s": 18.019,
+      "system_cpu_utilization_pct": 18.217
+    },
+    {
+      "t_rel_s": 19.019,
+      "system_cpu_utilization_pct": 19.367
+    },
+    {
+      "t_rel_s": 20.021,
+      "system_cpu_utilization_pct": 25.103
+    },
+    {
+      "t_rel_s": 21.022,
+      "system_cpu_utilization_pct": 23.238
+    },
+    {
+      "t_rel_s": 22.023,
+      "system_cpu_utilization_pct": 23.455
+    },
+    {
+      "t_rel_s": 23.024,
+      "system_cpu_utilization_pct": 19.531
+    },
+    {
+      "t_rel_s": 24.024,
+      "system_cpu_utilization_pct": 19.582
+    },
+    {
+      "t_rel_s": 25.025,
+      "system_cpu_utilization_pct": 18.566
+    },
+    {
+      "t_rel_s": 26.025,
+      "system_cpu_utilization_pct": 17.662
+    },
+    {
+      "t_rel_s": 27.026,
+      "system_cpu_utilization_pct": 16.234
+    },
+    {
+      "t_rel_s": 28.028,
+      "system_cpu_utilization_pct": 19.67
+    },
+    {
+      "t_rel_s": 29.03,
+      "system_cpu_utilization_pct": 23.618
+    },
+    {
+      "t_rel_s": 30.031,
+      "system_cpu_utilization_pct": 21.184
+    },
+    {
+      "t_rel_s": 31.032,
+      "system_cpu_utilization_pct": 27.284
+    },
+    {
+      "t_rel_s": 32.033,
+      "system_cpu_utilization_pct": 24.797
+    },
+    {
+      "t_rel_s": 33.034,
+      "system_cpu_utilization_pct": 22.194
+    },
+    {
+      "t_rel_s": 34.036,
+      "system_cpu_utilization_pct": 19.506
+    },
+    {
+      "t_rel_s": 35.038,
+      "system_cpu_utilization_pct": 25.162
+    },
+    {
+      "t_rel_s": 36.038,
+      "system_cpu_utilization_pct": 26.918
+    },
+    {
+      "t_rel_s": 37.039,
+      "system_cpu_utilization_pct": 20.603
+    },
+    {
+      "t_rel_s": 38.041,
+      "system_cpu_utilization_pct": 28.829
+    },
+    {
+      "t_rel_s": 39.041,
+      "system_cpu_utilization_pct": 33.694
+    },
+    {
+      "t_rel_s": 40.043,
+      "system_cpu_utilization_pct": 19.947
+    },
+    {
+      "t_rel_s": 41.044,
+      "system_cpu_utilization_pct": 22.917
+    },
+    {
+      "t_rel_s": 42.045,
+      "system_cpu_utilization_pct": 25.0
+    },
+    {
+      "t_rel_s": 43.046,
+      "system_cpu_utilization_pct": 26.542
+    },
+    {
+      "t_rel_s": 44.046,
+      "system_cpu_utilization_pct": 22.903
+    },
+    {
+      "t_rel_s": 45.047,
+      "system_cpu_utilization_pct": 23.01
+    },
+    {
+      "t_rel_s": 46.049,
+      "system_cpu_utilization_pct": 25.773
+    },
+    {
+      "t_rel_s": 47.049,
+      "system_cpu_utilization_pct": 21.204
+    },
+    {
+      "t_rel_s": 48.051,
+      "system_cpu_utilization_pct": 22.602
+    },
+    {
+      "t_rel_s": 49.051,
+      "system_cpu_utilization_pct": 22.038
+    },
+    {
+      "t_rel_s": 50.052,
+      "system_cpu_utilization_pct": 25.49
+    },
+    {
+      "t_rel_s": 51.053,
+      "system_cpu_utilization_pct": 26.385
+    },
+    {
+      "t_rel_s": 52.053,
+      "system_cpu_utilization_pct": 25.794
+    },
+    {
+      "t_rel_s": 53.054,
+      "system_cpu_utilization_pct": 26.003
+    },
+    {
+      "t_rel_s": 54.055,
+      "system_cpu_utilization_pct": 20.209
+    },
+    {
+      "t_rel_s": 55.056,
+      "system_cpu_utilization_pct": 22.251
+    },
+    {
+      "t_rel_s": 56.058,
+      "system_cpu_utilization_pct": 21.364
+    },
+    {
+      "t_rel_s": 57.058,
+      "system_cpu_utilization_pct": 21.682
+    },
+    {
+      "t_rel_s": 58.059,
+      "system_cpu_utilization_pct": 19.871
+    },
+    {
+      "t_rel_s": 59.061,
+      "system_cpu_utilization_pct": 24.932
+    },
+    {
+      "t_rel_s": 60.062,
+      "system_cpu_utilization_pct": 23.471
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schema": "phase10.c_r3.independent_review.provenance_verification.v1",
+  "review_id": "C-R3-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "blk07_lock_id": "C_R3_BLK07_PROVENANCE_LOCK_V1",
+  "blk07_status": "FROZEN_PENDING_INDEPENDENT_REVIEW",
+  "artifact_count": 19,
+  "hash_mismatches": [],
+  "missing_files": [],
+  "unresolved_placeholders": [
+    {
+      "category": "runtime_tool",
+      "canonical_path": "TBD_AT_LOCK_FREEZE (exact venv interpreter used for run)",
+      "expected_sha256": "REQUIRED_AT_PRELAUNCH",
+      "exists": false,
+      "actual_sha256": null,
+      "match": null,
+      "notes": "UNRESOLVED_PENDING_ENVIRONMENT_LOCK",
+      "resolution": "UNRESOLVED_PLACEHOLDER"
+    },
+    {
+      "category": "runtime_tool",
+      "canonical_path": "TBD_AT_LOCK_FREEZE",
+      "expected_sha256": "REQUIRED_AT_PRELAUNCH",
+      "exists": false,
+      "actual_sha256": null,
+      "match": null,
+      "notes": "UNRESOLVED_PENDING_ENVIRONMENT_LOCK",
+      "resolution": "UNRESOLVED_PLACEHOLDER"
+    }
+  ],
+  "all_existing_hashes_verified": true,
+  "entries": [
+    {
+      "category": "benchmark_implementation",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/bench_worker.py",
+      "expected_sha256": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+      "exists": true,
+      "actual_sha256": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+      "match": true,
+      "notes": "RUN_001 code; must be reviewed/revised for C-R2.2 compliance before run_002.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "benchmark_runner",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/run_benchmarks.py",
+      "expected_sha256": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd",
+      "exists": true,
+      "actual_sha256": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd",
+      "match": true,
+      "notes": "RUN_001 code; must be revised for C-R2.2 protocol (AB/BA schedules, warm-only winner family, new gates, etc.) before run_002.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "workload_builder",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/build_workloads.py",
+      "expected_sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "exists": true,
+      "actual_sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "match": true,
+      "notes": "Deterministic builder; rerun only if workload set changes under new lock.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "manifest_tools",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/make_manifest.py",
+      "expected_sha256": "38cf0d41f7cda15c0f34e5857fc123ae15ff4660d27ce4db088f6a1c25840984",
+      "exists": true,
+      "actual_sha256": "38cf0d41f7cda15c0f34e5857fc123ae15ff4660d27ce4db088f6a1c25840984",
+      "match": true,
+      "notes": "make_plan_lock.py is RUN_001 generator (superseded by C-R3 lock document).",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "manifest_tools",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/make_plan_lock.py",
+      "expected_sha256": "2283f477d2eb1b976f884debf58da4bdd783c274bd96185f9d8f771613929f14",
+      "exists": true,
+      "actual_sha256": "2283f477d2eb1b976f884debf58da4bdd783c274bd96185f9d8f771613929f14",
+      "match": true,
+      "notes": "make_plan_lock.py is RUN_001 generator (superseded by C-R3 lock document).",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "analysis_script",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/analyze.py",
+      "expected_sha256": "f409a9c6bbb5b2dcb7d2be6e2807d8e56679d49c98c4c2d5955e7896570e38ac",
+      "exists": true,
+      "actual_sha256": "f409a9c6bbb5b2dcb7d2be6e2807d8e56679d49c98c4c2d5955e7896570e38ac",
+      "match": true,
+      "notes": "RUN_001 analysis; NOT C-R2.2-aligned. New/revised analysis script required before run_002.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "report_generation",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/build_report.py",
+      "expected_sha256": "78b4c370bbb4984f121a42491bebc023299329ac1522bbc0d0c30d4ae4150440",
+      "exists": true,
+      "actual_sha256": "78b4c370bbb4984f121a42491bebc023299329ac1522bbc0d0c30d4ae4150440",
+      "match": true,
+      "notes": "RUN_001 report builder; revision required before run_002.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "report_generation",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/tools/build_reports.py",
+      "expected_sha256": "e97967829a2b5c440ead7e276cde094f4c6541b0ba1200503ad38c30bd05c3aa",
+      "exists": true,
+      "actual_sha256": "e97967829a2b5c440ead7e276cde094f4c6541b0ba1200503ad38c30bd05c3aa",
+      "match": true,
+      "notes": "RUN_001 report builder; revision required before run_002.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "manifest_verification",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/tools/verify_manifest.py",
+      "expected_sha256": "b35c02b52deb270522ada4e9796d622e7bd00f33ed27fc7071a63e546b95a258",
+      "exists": true,
+      "actual_sha256": "b35c02b52deb270522ada4e9796d622e7bd00f33ed27fc7071a63e546b95a258",
+      "match": true,
+      "notes": "Reusable verifier.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "reference_tool",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/tools/build_reports.py",
+      "expected_sha256": "e97967829a2b5c440ead7e276cde094f4c6541b0ba1200503ad38c30bd05c3aa",
+      "exists": true,
+      "actual_sha256": "e97967829a2b5c440ead7e276cde094f4c6541b0ba1200503ad38c30bd05c3aa",
+      "match": true,
+      "notes": "Not required for Workstream C execution; included for provenance completeness.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "config_or_frozen_input",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json",
+      "expected_sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+      "exists": true,
+      "actual_sha256": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+      "match": true,
+      "notes": "Run_001 corpus/snapshots/protocol locks remain historical; run_002 requires amended lock and any new corpora/snapshots must be separately frozen.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "config_or_frozen_input",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.sha256",
+      "expected_sha256": "d27004674d902351bfe504528a44526560ac43d2d9f720d31a9a6caabb8d8120",
+      "exists": true,
+      "actual_sha256": "d27004674d902351bfe504528a44526560ac43d2d9f720d31a9a6caabb8d8120",
+      "match": true,
+      "notes": "Run_001 corpus/snapshots/protocol locks remain historical; run_002 requires amended lock and any new corpora/snapshots must be separately frozen.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "config_or_frozen_input",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/models/snapshot_rtf.json",
+      "expected_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+      "exists": true,
+      "actual_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+      "match": true,
+      "notes": "Run_001 corpus/snapshots/protocol locks remain historical; run_002 requires amended lock and any new corpora/snapshots must be separately frozen.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "config_or_frozen_input",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/models/snapshot_nrtf.json",
+      "expected_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+      "exists": true,
+      "actual_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+      "match": true,
+      "notes": "Run_001 corpus/snapshots/protocol locks remain historical; run_002 requires amended lock and any new corpora/snapshots must be separately frozen.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "config_or_frozen_input",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/BENCHMARK_PROTOCOL_LOCK.json",
+      "expected_sha256": "d64254495253ddbe4444aadc2638e15c7acbd1879219bb91be2493b39935908d",
+      "exists": true,
+      "actual_sha256": "d64254495253ddbe4444aadc2638e15c7acbd1879219bb91be2493b39935908d",
+      "match": true,
+      "notes": "Run_001 corpus/snapshots/protocol locks remain historical; run_002 requires amended lock and any new corpora/snapshots must be separately frozen.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "config_or_frozen_input",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PACKAGE_PROVENANCE_LOCK.json",
+      "expected_sha256": "3da1e12340ed7cd797384c5c4306ecb42bfeac21141816536329c2e021d973ba",
+      "exists": true,
+      "actual_sha256": "3da1e12340ed7cd797384c5c4306ecb42bfeac21141816536329c2e021d973ba",
+      "match": true,
+      "notes": "Run_001 corpus/snapshots/protocol locks remain historical; run_002 requires amended lock and any new corpora/snapshots must be separately frozen.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "config_or_frozen_input",
+      "canonical_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/BENCHMARK_PROTOCOL.md",
+      "expected_sha256": "21096722da12c373149077f735c51341c566e7c8f7184075c0cd4b8b8e13e4e5",
+      "exists": true,
+      "actual_sha256": "21096722da12c373149077f735c51341c566e7c8f7184075c0cd4b8b8e13e4e5",
+      "match": true,
+      "notes": "Run_001 corpus/snapshots/protocol locks remain historical; run_002 requires amended lock and any new corpora/snapshots must be separately frozen.",
+      "resolution": "VERIFIED"
+    },
+    {
+      "category": "runtime_tool",
+      "canonical_path": "TBD_AT_LOCK_FREEZE (exact venv interpreter used for run)",
+      "expected_sha256": "REQUIRED_AT_PRELAUNCH",
+      "exists": false,
+      "actual_sha256": null,
+      "match": null,
+      "notes": "UNRESOLVED_PENDING_ENVIRONMENT_LOCK",
+      "resolution": "UNRESOLVED_PLACEHOLDER"
+    },
+    {
+      "category": "runtime_tool",
+      "canonical_path": "TBD_AT_LOCK_FREEZE",
+      "expected_sha256": "REQUIRED_AT_PRELAUNCH",
+      "exists": false,
+      "actual_sha256": null,
+      "match": null,
+      "notes": "UNRESOLVED_PENDING_ENVIRONMENT_LOCK",
+      "resolution": "UNRESOLVED_PLACEHOLDER"
+    }
+  ],
+  "assessment": "All existing repo-file SHA-256 values in BLK07/provenance inventories verified against actual files (0 mismatches, 0 missing). Two runtime-tool entries are explicit unresolved placeholders (REQUIRED_AT_PRELAUNCH) which is transparent but blocks execution. Run_001 scripts are hash-identified but not C-R2.2-compliant for run_002; BLK07 prose states this, but structured status is ambiguous (see findings)."
+}

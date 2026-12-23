@@ -1,0 +1,143 @@
+{
+  "total_completed_runs": 50,
+  "valid_bpb_comparisons": [
+    {
+      "dataset": "gsm8k_main",
+      "arm_a": "BPE_2K",
+      "arm_b": "BYTE_260",
+      "metric": "test_bpb (valid lossless UTF-8 comparison)",
+      "mean_a": 1.9024004623773016,
+      "mean_b": 2.921322562299425,
+      "diff_a_minus_b": -1.0189220999221236,
+      "hedges_g": -57.24495828402216,
+      "paired_t": -91.55137477072961,
+      "p_value": 8.533877724272688e-08
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm_a": "BPE_2K",
+      "arm_b": "BYTE_260",
+      "metric": "test_bpb (valid lossless UTF-8 comparison)",
+      "mean_a": 1.9255435906836416,
+      "mean_b": 2.879387251199712,
+      "diff_a_minus_b": -0.9538436605160705,
+      "hedges_g": -214.20766959601647,
+      "paired_t": -323.61493659044004,
+      "p_value": 5.470277660602002e-10
+    }
+  ],
+  "stream_dependent_bpt_comparisons": [
+    {
+      "dataset": "gsm8k_main",
+      "arm": "BYTE_260",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 2.9248264527535435,
+      "mean_bpe": 5.526108400085939,
+      "diff_arm_minus_bpe": -2.601281947332396,
+      "hedges_g": -134.6114595360097,
+      "paired_t": -193.1258769774638,
+      "p_raw": 4.312327658739109e-09,
+      "p_holm": 8.624655317478218e-09
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "RTF_FLAT",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 3.301120325153132,
+      "mean_bpe": 5.526108400085939,
+      "diff_arm_minus_bpe": -2.2249880749328073,
+      "hedges_g": -159.09156951134818,
+      "paired_t": -473.1270467732248,
+      "p_raw": 1.197366804867408e-10,
+      "p_holm": 9.578934438939264e-10
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "RTF_FACTORED",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 3.3312485475048845,
+      "mean_bpe": 5.526108400085939,
+      "diff_arm_minus_bpe": -2.1948598525810548,
+      "hedges_g": -137.810871965579,
+      "paired_t": -345.7309987603283,
+      "p_raw": 4.1992694774866964e-10,
+      "p_holm": 2.099634738743348e-09
+    },
+    {
+      "dataset": "gsm8k_main",
+      "arm": "NRTF_CLEANROOM",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 8.241082836512712,
+      "mean_bpe": 5.526108400085939,
+      "diff_arm_minus_bpe": 2.7149744364267727,
+      "hedges_g": 143.5112193545184,
+      "paired_t": 406.735838076633,
+      "p_raw": 2.192219253953295e-10,
+      "p_holm": 1.3153315523719771e-09
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "BYTE_260",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 2.8901277273130606,
+      "mean_bpe": 5.858402861696584,
+      "diff_arm_minus_bpe": -2.9682751343835236,
+      "hedges_g": -276.17202044234136,
+      "paired_t": -445.1280919205898,
+      "p_raw": 1.5282578126203776e-10,
+      "p_holm": 1.0697804688342643e-09
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "RTF_FLAT",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 3.7853289534452745,
+      "mean_bpe": 5.858402861696584,
+      "diff_arm_minus_bpe": -2.0730739082513097,
+      "hedges_g": -98.9574354707402,
+      "paired_t": -155.4743789850813,
+      "p_raw": 1.0265879428844056e-08,
+      "p_holm": 1.0265879428844056e-08
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "RTF_FACTORED",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 3.880628945908689,
+      "mean_bpe": 5.858402861696584,
+      "diff_arm_minus_bpe": -1.9777739157878953,
+      "hedges_g": -163.61001483348676,
+      "paired_t": -241.31543183429665,
+      "p_raw": 1.7691357201872318e-09,
+      "p_holm": 5.307407160561696e-09
+    },
+    {
+      "dataset": "cpython_stdlib",
+      "arm": "NRTF_CLEANROOM",
+      "baseline": "BPE_2K",
+      "metric": "test_bpt (TOKENIZER_STREAM_DEPENDENT - NOT BPB EQUIVALENT)",
+      "n_paired": 5,
+      "mean_arm": 10.34877773391216,
+      "mean_bpe": 5.858402861696584,
+      "diff_arm_minus_bpe": 4.490374872215575,
+      "hedges_g": 177.54919214002456,
+      "paired_t": 275.18649562815625,
+      "p_raw": 1.0461755052681837e-09,
+      "p_holm": 4.184702021072735e-09
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": "c_r3_7.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_7",
+  "scope": "DOCUMENTARY_STATIC_ONLY",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "source_refs": {
+    "STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "bytes": 22494
+    },
+    "AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "bytes": 73072
+    },
+    "BENCHMARK_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/BENCHMARK_PLAN_LOCK.json",
+      "sha256": "11f380ec777a258f00bc624dbbbb09b16a5a7ecca076bb85942cdc0012927d17",
+      "bytes": 17623
+    },
+    "C_R3_4_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "bytes": 12044
+    },
+    "C_R3_4_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+      "sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+      "bytes": 2749
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "bytes": 12622
+    },
+    "C_R3_4_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b61ed6d01ee8b9d3167e753183e2bbe8f8472aca34103b10b4bd9faa705c8365",
+      "bytes": 1160
+    },
+    "C_R3_4_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/FINDINGS.json",
+      "sha256": "55e06c6465da72e3c7da3e2ee8657d11ab548ac8443f63edefbb0d6daa7891d6",
+      "bytes": 5544
+    },
+    "C_R3_5_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/REVIEW_VERDICT.json",
+      "sha256": "470e6adf3100dc64b37213f633440afde5f63a4156ce5ed916704d301f2d3edf",
+      "bytes": 915
+    },
+    "C_R3_5_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5_independent_review/FINDINGS.json",
+      "sha256": "54c38ca111dabea21f6a1889f25213cd4e0ec17a2892632b3d2fa37c5a922d0b",
+      "bytes": 6349
+    },
+    "C_R3_6_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6_independent_review/REVIEW_VERDICT.json",
+      "sha256": "431542e5e2637101b47f90efed52b1eba5a47f2a57b6860793c8f7b242452c5f",
+      "bytes": 1868
+    },
+    "C_R3_6_IR_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+      "sha256": "0bc5ab8820872e00065d8894eb5640894b6ed7ac237fd3ae6b65af248b8773cf",
+      "bytes": 6632
+    },
+    "C_R3_6_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/C_R3_6_MANIFEST.sha256",
+      "sha256": "c324c9ec1a4cdb6fa79dccdf6ab55de26e1e97955f5ca8c4432f657fd8100783",
+      "bytes": 1105
+    },
+    "C_R3_6_SOURCE_REFS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/_SOURCE_REFS.json",
+      "sha256": "b1c4b296de8311c3deb436deb2b09f2dfb3e8aa50ec9746bdb9ac064cf019a62",
+      "bytes": 7898
+    },
+    "C_R3_6_HASH_RECONCILIATION_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6_hash_reconciliation/RECONCILIATION_VERDICT.json",
+      "sha256": "76160e88c053707ef3cca7f5f3ce8419d938e5615b86a5980194be5ee7c59fef",
+      "bytes": 1068
+    },
+    "C_R3_6_HOLM_TRACE": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6/HOLM_FAMILY_PLAN_LOCK_TRACEABILITY.json",
+      "sha256": "b21a5510e05a0be90a09b03db2680c7a0ae508c1928d83ef626d588974e398b7",
+      "bytes": 11910
+    },
+    "RUN002_ANALYSIS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "bytes": 28819
+    },
+    "RUN002_STATS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    "RUN002_CONFIG": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "bytes": 8314
+    },
+    "RUN002_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "bytes": 830
+    },
+    "TEST_C_R3_3": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/tests/test_c_r3_3.py",
+      "sha256": "234383d29cd9778865e7e4607d19c1076b8a14d3974130e3c6156a55b8b78ede",
+      "bytes": 9359
+    },
+    "TEST_C_R3_4": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/tests/test_c_r3_4.py",
+      "sha256": "2a43b98c0c31a7719a31d931373a760a0681dfba579c303ef5e7d72ad66a9b9f",
+      "bytes": 11706
+    }
+  },
+  "schema": "phase10.c_r3_7.amb_002_cv_final_recommendation.v1",
+  "decision_id": "DEC-C-R3.7-AMB002-CV",
+  "status": "RECOMMENDED_PENDING_PROTOCOL_OWNER_APPROVAL",
+  "original_frozen_requirement": {
+    "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+    "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+    "text": "Each key directly comparable warm cell-metric is PASS only if ... AND its block-level CV <= 10%; no aggregate percentage is a gate."
+  },
+  "c_r3_4_observed_implementation": {
+    "behavior": "CV computed over per-side block-level medians pooled across SCHEDULE_A and SCHEDULE_B; cv = max(cv_rtf,cv_nrtf); ddof=1; zero-mean raises StatsError.",
+    "issue": "Pooling across schedules can mask one-schedule instability; not explicitly frozen."
+  },
+  "options_considered": [
+    {
+      "id": "CV-A",
+      "name": "Per-side, per-schedule block-level median CV; both sides both schedules pass",
+      "verdict": "RECOMMENDED_PENDING_PROTOCOL_OWNER_APPROVAL"
+    },
+    {
+      "id": "CV-B",
+      "name": "Pooled-across-schedules per-side CV, max(side) (C-R3.4 shape)",
+      "verdict": "NOT_RECOMMENDED"
+    },
+    {
+      "id": "CV-C",
+      "name": "Paired-ratio CV object",
+      "verdict": "NOT_RECOMMENDED"
+    }
+  ],
+  "recommendation": "CV-A: per-side, per-schedule block-level median CV (ddof=1), both tokenizer sides and both schedules must pass independently.",
+  "rationale": [
+    "A6.2/A10 require per-schedule evidence; pooling CV across schedules can conceal instability in one schedule.",
+    "Per-side calculation preserves tokenizer-specific instability visibility (both sides must be stable).",
+    "Block-level medians are the frozen observation granularity (A1/A7).",
+    "ddof=1 (sample std) is conservative for small B and deterministic.",
+    "No aggregate percentage gate remains; this is a per-metric pass predicate."
+  ],
+  "exact_rule": {
+    "observation": "For schedule s in {SCHEDULE_A,SCHEDULE_B}, side t in {RTF,NRTF}, metric m: x_{s,t,i} = block-level median of measured warm units in block i, i=1..B_s.",
+    "mean": "mu_{s,t} = (1/B_s) * sum_{i=1..B_s} x_{s,t,i}",
+    "std": "sigma_{s,t} = sqrt(sum_{i=1..B_s}(x_{s,t,i}-mu_{s,t})^2 / (B_s - 1))  (ddof=1, sample std)",
+    "cv_pct": "CV_{s,t} = (sigma_{s,t} / abs(mu_{s,t})) * 100",
+    "denominator": "abs(mu_{s,t}) (mean of block-level medians for side/schedule).",
+    "zero_near_zero_behavior": "If B_s < 2: FAIL-CLOSED. If any x_{s,t,i} is missing/non-finite/negative where invalid: FAIL-CLOSED. If abs(mu_{s,t}) == 0: FAIL-CLOSED. If abs(mu_{s,t}) > 0 but CV is numerically unstable/Inf/NaN: FAIL-CLOSED. No epsilon bypass.",
+    "aggregation": "No cross-schedule pooling. No max-side collapse as sole rule; both sides must pass. No aggregate percentage gate.",
+    "pass_fail": "CV_PASS(m) iff for every schedule s in {A,B} and every side t in {RTF,NRTF}, CV_{s,t} <= 10.0 and all inputs valid.",
+    "interaction_with_ci_halfwidth": "A7 PASS requires BOTH CV_PASS and CI_HALF_WIDTH_PASS. They are independent gates; passing one does not compensate for the other.",
+    "missing_malformed": "Missing/malformed blocks/cells/observations => FAIL-CLOSED for affected metric."
+  },
+  "pseudocode": [
+    "for metric m in WARM_DIRECTLY_COMPARABLE_METRICS:",
+    "  for schedule s in [A,B]:",
+    "    for side t in [RTF,NRTF]:",
+    "      xs = block_level_medians(s,t,m)  # length B_s",
+    "      require len(xs) >= 2 and all finite(xs)",
+    "      mu = mean(xs)",
+    "      require abs(mu) > 0",
+    "      cv = (sample_std(xs, ddof=1) / abs(mu)) * 100",
+    "      require finite(cv)",
+    "      record cv; if cv > 10.0: fail",
+    "return PASS only if all sides/schedules pass"
+  ],
+  "formal_amendment_required": true,
+  "amendment_note": "A7 wording must explicitly specify per-side per-schedule CV inputs, ddof=1, denominator/zero handling, and both-sides-both-schedules pass rule."
+}

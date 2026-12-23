@@ -1,0 +1,95 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.config_execution_boundary_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "PASS_WITH_CONDITIONS",
+  "checks": [
+    {
+      "id": "CFG-01",
+      "area": "No hidden defaults / caller bypasses",
+      "result": "PASS",
+      "evidence": [
+        "run002_config.py validate_config"
+      ],
+      "detail": "Config requires explicit fields/values; unresolved prelaunch fields reject for execution. Runner refuses --execute regardless of config. Analysis validates config but accepts allow_pending_prelaunch for static analysis path (documented)."
+    },
+    {
+      "id": "CFG-02",
+      "area": "Required schedules/metrics/gates/family definitions",
+      "result": "PASS",
+      "evidence": [
+        "run002_config.py required constants"
+      ],
+      "detail": "Enforces schedules A/B, warm variants, winner family, cold metrics, gates exact ordered list, Holm family name, same_sign_both_schedules_required true."
+    },
+    {
+      "id": "CFG-03",
+      "area": "Micro/meso/large class mapping",
+      "result": "PASS",
+      "evidence": [
+        "run002_config.py PRIMARY_MODE_BY_CLASS"
+      ],
+      "detail": "Exact mapping enforced."
+    },
+    {
+      "id": "CFG-04",
+      "area": "SECONDARY_CONTEXT_ONLY_NON_POOLED_NON_WINNER policy",
+      "result": "PASS",
+      "evidence": [
+        "run002_config.py + run002_analysis.py"
+      ],
+      "detail": "Config enforces policy string; analysis excludes SECONDARY_CONTEXT_ONLY rows."
+    },
+    {
+      "id": "CFG-05",
+      "area": "Probe-count/r_max/wall-time-cap/warmup/timer-tick enforcement",
+      "result": "PASS_WITH_LIMITATION",
+      "evidence": [
+        "run002_analysis.py",
+        "run002_config.py"
+      ],
+      "detail": "See DRIFT-09. Timer ticks validated only when present; missing timer tick fields inside a provided tick record raise, but absence of timer_ticks metadata is not rejected."
+    },
+    {
+      "id": "CFG-06",
+      "area": "Unresolved prelaunch values rejected for execution",
+      "result": "PASS",
+      "evidence": [
+        "run002_config.py for_execution checks",
+        "runner --execute refused"
+      ],
+      "detail": "validate_config(for_execution=True) rejects pending fields; runner also hard-refuses --execute before analysis/execution."
+    },
+    {
+      "id": "CFG-07",
+      "area": "Run_001 contamination rejection",
+      "result": "PASS",
+      "evidence": [
+        "run002_config.py scrub reject_run_001_config"
+      ],
+      "detail": "Rejects any run_001 string anywhere in config except the control flag name itself."
+    },
+    {
+      "id": "CFG-08",
+      "area": "Default-deny runner / --execute refusal",
+      "result": "PASS",
+      "evidence": [
+        "run002_runner.py"
+      ],
+      "detail": "--execute returns code 3 with explicit refusal message. Dry-run validates only; synthetic analysis path requires --dry-run-validate? No: code allows --input without --dry-run-validate but still does synthetic analysis only (no execution). This is default-deny for execution but slightly permissive for synthetic analysis invocation; no execution path exists."
+    },
+    {
+      "id": "CFG-09",
+      "area": "No real execution path",
+      "result": "PASS",
+      "evidence": [
+        "run002_runner.py",
+        "no benchmark commands"
+      ],
+      "detail": "No subprocess/workload execution code present; only config load/validate/analysis/report JSON output."
+    }
+  ],
+  "conditions": [
+    "Runner allows synthetic analysis when --input is provided without --dry-run-validate; still no execution, but CLI semantics should be tightened in remediation.",
+    "Timer tick metadata is not mandatory in warm block schema; missing timer-tick evidence would not be caught unless provided."
+  ]
+}

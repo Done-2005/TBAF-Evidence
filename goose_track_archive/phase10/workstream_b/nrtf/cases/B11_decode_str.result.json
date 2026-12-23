@@ -1,0 +1,31 @@
+{
+  "case_id": "B11_decode_str",
+  "category": "B-11",
+  "op": "error",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "input_len_bytes": 4,
+  "input_len_chars": null,
+  "encode_ok": false,
+  "decode_ok": false,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "explicit_error",
+  "token_count": null,
+  "output_sha256": null,
+  "exception_type": "TokenizerError",
+  "exception_message_redacted": "ids must be a sequence of ints",
+  "duration_ms": 0.016,
+  "repeat_index": null,
+  "details": {
+    "target": "decode",
+    "bad_value_kind": "str",
+    "explicit_exception": true
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.015211,
+  "peak_rss_bytes": 26202112,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

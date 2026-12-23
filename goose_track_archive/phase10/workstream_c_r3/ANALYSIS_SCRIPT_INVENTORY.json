@@ -1,0 +1,38 @@
+{
+  "schema": "phase10.c_r3.analysis_script_inventory.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "status": "DOCUMENTARY_FROZEN_PENDING_REVIEW",
+  "artifacts": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/analyze.py",
+      "exists": true,
+      "size_bytes": 17165,
+      "sha256": "f409a9c6bbb5b2dcb7d2be6e2807d8e56679d49c98c4c2d5955e7896570e38ac",
+      "role": "Run_001 aggregation/statistics script. RUN_001 artifact - NOT aligned to C-R2.2 amendments; revised analysis script required before run_002 and must be independently reviewed/frozen."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/tools/build_report.py",
+      "exists": true,
+      "size_bytes": 41921,
+      "sha256": "78b4c370bbb4984f121a42491bebc023299329ac1522bbc0d0c30d4ae4150440",
+      "role": "Run_001 report builder. RUN_001 artifact - NOT aligned to C-R2.2 amendments; revision required before run_002."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/tools/verify_manifest.py",
+      "exists": true,
+      "size_bytes": 2068,
+      "sha256": "b35c02b52deb270522ada4e9796d622e7bd00f33ed27fc7071a63e546b95a258",
+      "role": "Manifest verifier (recomputes SHA-256 for manifest entries). Reusable utility; include in tool manifest when used."
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/tools/build_reports.py",
+      "exists": true,
+      "size_bytes": 10652,
+      "sha256": "e97967829a2b5c440ead7e276cde094f4c6541b0ba1200503ad38c30bd05c3aa",
+      "role": "Workstream B report builder (not used by Workstream C run_002). Reference only."
+    }
+  ],
+  "notes": [
+    "Existing analyze.py/build_report.py are RUN_001 artifacts and are not C-R2.2-aligned. A revised analysis script set must be created, hashed, frozen in ANALYSIS_MANIFEST.sha256, and independently reviewed before run_002."
+  ]
+}

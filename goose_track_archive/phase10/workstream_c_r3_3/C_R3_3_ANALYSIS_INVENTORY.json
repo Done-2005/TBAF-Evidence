@@ -1,0 +1,30 @@
+{
+  "schema": "phase10.c_r3_3.analysis_inventory.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "modules": [
+    {
+      "file": "run_002_impl/run002_analysis.py",
+      "role": "A10 decision orchestration; A7 CV; schedule/direction checks; fail-closed malformed input handling"
+    },
+    {
+      "file": "run_002_impl/run002_stats.py",
+      "role": "ratio/CI/CV/median/Holm utility (Holm utility retained, not winner gate); sign-test retained as non-decision diagnostic only"
+    },
+    {
+      "file": "run_002_impl/run002_drift.py",
+      "role": "deterministic drift/breach/tick classification"
+    },
+    {
+      "file": "run_002_impl/run002_config.py",
+      "role": "config validation; rejects p_value_winner_gate=true; rejects unresolved prelaunch for execution"
+    },
+    {
+      "file": "run_002_impl/run002_report.py",
+      "role": "report assembly; no-execution markers"
+    },
+    {
+      "file": "run_002_impl/run002_runner.py",
+      "role": "default-deny CLI; --execute refused; synthetic analysis requires --dry-run-validate"
+    }
+  ]
+}

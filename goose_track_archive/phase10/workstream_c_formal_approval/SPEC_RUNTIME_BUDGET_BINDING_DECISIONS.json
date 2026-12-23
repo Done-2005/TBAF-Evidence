@@ -1,0 +1,88 @@
+{
+  "record_utc": "2026-12-11T01:52:19.584456Z",
+  "schema": "phase10.workstream_c.formal_approval.spec_runtime_budget_binding_decisions.v1",
+  "status": "FORMAL_APPROVAL_RECORDS_READY_PENDING_HUMAN_APPROVAL",
+  "decisions": [
+    {
+      "decision_id": "CAL-SPEC-APPROVAL",
+      "name": "Calibration specification approval",
+      "exact_subject": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+      "exact_subject_sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED_FOR_FORMAL_REVIEW",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/CALIBRATION_STOP_CONDITIONS.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_precalibration_blocker_closure/CALIBRATION_RESOURCE_BUDGET_PROPOSAL.md"
+      ],
+      "risks_and_limitations": "Draft only; spec approval does not authorize execution; any change requires new hash/review.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "Approve only this exact spec hash for bounded calibration planning; no execution authorization granted.",
+      "signature_or_explicit_approval_reference": null
+    },
+    {
+      "decision_id": "RUNTIME-FREEZE-CHOICE-A",
+      "name": "Runtime freeze (Choice A recommended) with disclosed limitations",
+      "exact_subject": "Choice A: complete available reproducibility evidence and submit for freeze review; accept disclosed limitations explicitly or require further capture.",
+      "technical_recommendation": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/RUNTIME_REPRODUCIBILITY_EVIDENCE.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/RUNTIME_REPRODUCIBILITY_INVENTORY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/RUNTIME_FREEZE_RECOMMENDATION.md"
+      ],
+      "risks_and_limitations": "Bare-metal non-immutable; no approved RUN_002 lock; no wheel-origin hashes/image digest; no standalone CUDA toolkit; limited thermal/performance telemetry.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Project owner / human reviewer",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "Approve freeze only with limitations explicitly enumerated, or record explicit accepted-risk decision. No freeze approval is granted by this record.",
+      "signature_or_explicit_approval_reference": null
+    },
+    {
+      "decision_id": "CAL-BUDGET-APPROVAL",
+      "name": "Resource/budget approval",
+      "exact_subject": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_precalibration_blocker_closure/CALIBRATION_RESOURCE_BUDGET_PROPOSAL.md",
+      "exact_subject_sha256": "1360f440f2d60a6f39f1654c484c449458d94f1452f8c8ba3b41196db7bc36ce",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED_AS_BOUNDED_PROPOSAL",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_precalibration_blocker_closure/CALIBRATION_RESOURCE_BUDGET_PROPOSAL.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/CALIBRATION_STOP_CONDITIONS.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md"
+      ],
+      "risks_and_limitations": "All budget values are proposed only; safety guards not pass criteria.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "Approve bounded calibration budget only; no execution authorization granted.",
+      "signature_or_explicit_approval_reference": null
+    },
+    {
+      "decision_id": "FINAL-PRELAUNCH-BINDINGS",
+      "name": "Final prelaunch bindings or explicit calibration-scope bindings",
+      "exact_subject": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_precalibration_blocker_closure/FINAL_PRELAUNCH_BINDING_REGISTER.json",
+      "technical_recommendation": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_precalibration_blocker_closure/FINAL_PRELAUNCH_BINDING_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/RUNTIME_REPRODUCIBILITY_INVENTORY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_project_owner_decision_review/CORPUS_PROVENANCE_LEGAL_DECISION_SHEET.md"
+      ],
+      "risks_and_limitations": "OD-05 remains UNSET (out of calibration scope but unresolved for later stages); bindings currently missing/pending.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "Approve either full prelaunch bindings or an explicit scope-limited calibration-only binding record; no execution authorization granted.",
+      "signature_or_explicit_approval_reference": null
+    }
+  ]
+}

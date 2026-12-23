@@ -1,0 +1,35 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "future_bounded_live_backend_wiring_smoke_test_may_be_considered": "YES_WITH_CONDITIONS",
+  "not_authorized": [
+    "live calibration",
+    "quiet-window capture",
+    "periodic real monitoring",
+    "benchmark",
+    "pilot",
+    "RUN_002",
+    "training",
+    "inference",
+    "OD-05 setting",
+    "phase change",
+    "Workstream D/E"
+  ],
+  "conditions_blocking_live_smoke_decision": [
+    "Wire coordinator process snapshots through non-blocking cache/worker path or enforce bounded timeout on synchronous due-snapshot collection.",
+    "Provide/validate a real persistent backend responder (PowerShell/PDH/native) for collect_disk/collect_process_snapshot/collect_gpu JSONL protocol; current backend is placeholder wiring only.",
+    "Prove real child-process cleanup/orphan prevention and timeout behavior on Windows (including hung stdout/stderr/read cases).",
+    "Define/measure startup/IPC/serialization/shutdown/restart overhead components and run explicitly authorized bounded live smoke/calibration for CAL-005/CAL-007 (no claim now).",
+    "Add restart/backoff/terminal handling for AsyncLatestResultWorker failure loops and clarify max_collector_duration_s naming/semantics (age bound) vs call timeout."
+  ],
+  "external_blockers_still_open": [
+    "BLK-LIVE-CAL-CAPTURE",
+    "BLK-LIVE-QW-CAPTURE",
+    "BLK-OD05",
+    "BLK-RUNTIME-HASHES",
+    "BLK-CORPUS-LICENSE-MANIFEST",
+    "BLK-PILOT-BUDGET",
+    "BLK-FINAL-PRELAUNCH-BINDINGS",
+    "BLK-PILOT-AUTH (NOT_GRANTED)",
+    "BLK-RUN002-AUTH (NONE)"
+  ]
+}

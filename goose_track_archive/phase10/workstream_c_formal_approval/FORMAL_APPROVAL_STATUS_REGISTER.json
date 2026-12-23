@@ -1,0 +1,106 @@
+{
+  "record_utc": "2026-12-11T01:52:19.584456Z",
+  "schema": "phase10.workstream_c.formal_approval.status_register.v1",
+  "legend": [
+    "TECHNICALLY_ACCEPTED",
+    "PENDING_HUMAN_APPROVAL",
+    "PENDING_LEGAL_REVIEW",
+    "APPROVED",
+    "REJECTED",
+    "DEFERRED",
+    "NOT_AUTHORIZED"
+  ],
+  "rules": "Only mark APPROVED when an authentic authorized decision record exists. Technical acceptance is not formal approval. No approvals fabricated.",
+  "items": [
+    {
+      "id": "DEC-CAL-001",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-002",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-003",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-004",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-005",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-006",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-007",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-008",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "CAL-SPEC-APPROVAL",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "RUNTIME-FREEZE-CHOICE-A",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "CAL-BUDGET-APPROVAL",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "FINAL-PRELAUNCH-BINDINGS",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "CORPUS-AUTHORSHIP-PROVENANCE",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-LICENSE",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-RESEARCH-USE",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-REDISTRIBUTION-PUBLICATION",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-FREEZE-CHANGE-CONTROL-OWNER",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "BOUNDED-CALIBRATION-AUTHORIZATION",
+      "technical_status": "NOT_AUTHORIZED",
+      "formal_status": "NOT_AUTHORIZED"
+    }
+  ]
+}

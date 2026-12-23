@@ -1,0 +1,10 @@
+{
+  "case_id": "B04_format_controls",
+  "category": "B-04",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "test‌‍⁠﻿"
+  },
+  "note": ""
+}

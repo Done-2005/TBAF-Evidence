@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "run002_drift_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+  "run002_drift_unchanged": true,
+  "coordinator_unchanged": true,
+  "controlling_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "max_tick_delta_s": 0.1,
+  "one_second_schedule_preserved": true,
+  "thirty_second_process_snapshot_cadence_preserved": true,
+  "four_warm_inferential_metrics_preserved": true,
+  "per_schedule_acceptance_preserved": true,
+  "descriptive_only_fields_preserved": true,
+  "a7_cv_a_holm_c_unchanged": true,
+  "od05": "UNSET",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "workstreams_d_e": "NOT_STARTED",
+  "calibration_claims": false
+}

@@ -1,0 +1,7 @@
+{
+  "name": "tensor_tests",
+  "rc": 0,
+  "seconds": 0.08984065055847168,
+  "stdout": "PASS=12 FAIL=0\nALL_PASS\n",
+  "stderr": ""
+}

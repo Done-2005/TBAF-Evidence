@@ -1,0 +1,208 @@
+{
+  "schema": "phase10.c_r3_4.protocol_requirement_map.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "authority": "C-R2.2 accepted baseline (C_R2_2_ACCEPTED_WITH_CONDITIONS). No protocol change made.",
+  "sources": [
+    {
+      "id": "C_R2_2_STATISTICAL_DESIGN_REVISION",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030"
+    },
+    {
+      "id": "C_R2_2_AMENDMENT_CONDITIONS",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e"
+    },
+    {
+      "id": "C_R2_2_TRACEABILITY",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3"
+    },
+    {
+      "id": "C_R2_2_REMEDIATION_REPORT",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_REMEDIATION_REPORT.md",
+      "sha256": "2aa0777bf2afd87338b654dbd8263fc77694db9a9c4fb74cc857e4473d76d8bd"
+    },
+    {
+      "id": "C_R2_2_INDEPENDENT_REVIEW_VERDICT",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9"
+    },
+    {
+      "id": "C_R3_3_INDEPENDENT_REVIEW_VERDICT",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "1ecb80183a05b659950adcec7383ad7dc94cc6dc01129cbbd54b82ab02d13100"
+    },
+    {
+      "id": "C_R3_3_FINDINGS",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3_independent_review/FINDINGS.json",
+      "sha256": "3f5a034b84514c77b9e57f28643608156399451691cfa7cf245c586fd4c19df2"
+    },
+    {
+      "id": "C_R3_3_PLAN_LOCK",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_PLAN_LOCK.json",
+      "sha256": "ce38a467fe936a437c43fb1cc5ee55dd6d228cef0578b706b3ab3022880fa23d"
+    },
+    {
+      "id": "C_R3_3_MANIFEST",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_MANIFEST.sha256",
+      "sha256": "d740c1ea4ee70a43ace1dd56a97e3e78fb3ecda8e82966208720503c11d28f8e"
+    },
+    {
+      "id": "C_R3_3_PROTOCOL_REQUIREMENT_MAP",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "21d17fb53d78e9be2cccd72920ea908a2bbe4bb5e9b847aa3bb74ba0d5f36ec5"
+    }
+  ],
+  "requirements": [
+    {
+      "req_id": "A10",
+      "source_id": "C_R2_2_STATISTICAL_DESIGN_REVISION",
+      "section": "#10 Winner decision rule",
+      "frozen_requirement": "Winner candidate only if: (1) PASS under A7 for warm cell-metric; (2) A5 paired ratio CI excludes 1.0 in declared favorable direction via favorable_ratio; (3) favorable_ratio>=1.10 and CI lower >=1.10 (MME); (4) SCHEDULE_A and SCHEDULE_B results same-sign and both exclude 1.0 under A6.2; (5) all mandatory gates pass; (6) warm winner-eligible metric only. Cold excluded.",
+      "c_r3_3_behavior": "Combined pooled CI used for ci_excludes_1/MME and per-schedule sign used all-differences sign; per-schedule CI-excludes-1.0 not computed/enforced. Pooled CI could compensate.",
+      "required_c_r3_4_behavior": "Compute per-schedule paired-ratio estimate+CI independently for SCHEDULE_A and SCHEDULE_B; require each schedule independently satisfy A6.2 CI-excludes-1.0 in favorable direction and MME; enforce same-sign; enforce all A10 gates; pooled CI may be descriptive only and must not compensate.",
+      "implementation": [
+        "run_002_impl/run002_analysis.py: per-schedule bootstrap CI + ci_excludes_1_favorable + mme_ok per schedule; per_schedule_ci_ok/per_schedule_mme_ok_all gates; pooled_descriptive_only"
+      ],
+      "tests": [
+        "test_both_schedules_ci_pass_candidate_possible",
+        "test_schedule_a_pass_schedule_b_ci_includes_1_no_winner",
+        "test_schedule_b_pass_schedule_a_ci_includes_1_no_winner",
+        "test_pooled_ci_would_pass_but_one_schedule_fails_no_winner",
+        "test_opposite_schedule_directions_no_winner",
+        "test_missing_schedule_hard_failure",
+        "test_incomplete_malformed_schedule_hard_failure",
+        "test_per_schedule_ci_boundary_exact_1_0_fails"
+      ]
+    },
+    {
+      "req_id": "A6.2",
+      "source_id": "C_R2_2_STATISTICAL_DESIGN_REVISION",
+      "section": "#6 Same-sign requirement",
+      "frozen_requirement": "A metric may support a winner only if the A5 paired ratio CI excludes 1.0 in both schedules with the same sign/direction.",
+      "c_r3_3_behavior": "Used per-schedule all-diffs favorable sign, not per-schedule CI excludes 1.0.",
+      "required_c_r3_4_behavior": "Per-schedule CI excludes 1.0 in favorable direction required independently for each schedule; same-sign enforced.",
+      "implementation": [
+        "run_002_impl/run002_analysis.py: per-schedule ci_excludes_1_favorable and schedule_signs"
+      ],
+      "tests": [
+        "test_schedule_a_pass_schedule_b_ci_includes_1_no_winner",
+        "test_both_favorable_point_but_one_ci_includes_1_no_winner"
+      ]
+    },
+    {
+      "req_id": "A5",
+      "source_id": "C_R2_2_STATISTICAL_DESIGN_REVISION",
+      "section": "#5 Bootstrap confidence intervals (paired)",
+      "frozen_requirement": "95% bootstrap CI for ratio_hat = median(rtf)/median(nrtf) by resampling matched-pair indices jointly. CIs use percentile method unless revised. CI excluding 1.0 in declared favorable direction is required.",
+      "c_r3_3_behavior": "Percentile paired bootstrap used (pooled); method preserved.",
+      "required_c_r3_4_behavior": "Same method applied independently per schedule (and pooled descriptive only). No method change.",
+      "implementation": [
+        "run_002_impl/run002_stats.py: paired_bootstrap_ratio_ci (unchanged)",
+        "run_002_impl/run002_analysis.py: called per schedule"
+      ],
+      "tests": [
+        "test_both_schedules_ci_pass_candidate_possible"
+      ]
+    },
+    {
+      "req_id": "A7",
+      "source_id": "C_R2_2_STATISTICAL_DESIGN_REVISION",
+      "section": "#7 Per-metric pass rule",
+      "frozen_requirement": "CI95_halfwidth(block-level median) / block-level median <= 0.10 AND block-level CV <= 0.10. Each key warm cell-metric PASS only if block-level 95% CI half-width <=10% of block-level median AND block-level CV <=10%.",
+      "c_r3_3_behavior": "CV computed over block-level medians per tokenizer side across schedules (max side), ddof=1. Corrected per-pair-ratio defect; ddof/aggregation not frozen.",
+      "required_c_r3_4_behavior": "Keep block-level median CV (not per-pair ratios). Record method/inputs and AMB-002 unresolved choices; do not claim unresolved details frozen. Fail closed / block candidate when ambiguity affects result where applicable.",
+      "implementation": [
+        "run_002_impl/run002_analysis.py: cv_rtf_pct/cv_nrtf_pct over block medians, max, method records AMB_002_UNRESOLVED",
+        "run_002_impl/run002_stats.py: cv_pct ddof=1 (transparent)"
+      ],
+      "tests": [
+        "test_cv_uses_block_level_medians_not_pair_ratios",
+        "test_cv_boundary_exact_10_percent",
+        "test_cv_zero_mean_fail_closed"
+      ]
+    },
+    {
+      "req_id": "COND-07-04",
+      "source_id": "C_R2_2_AMENDMENT_CONDITIONS",
+      "section": "COND-07-04",
+      "frozen_requirement": "Holm family = enumerated set of directly comparable cell-metric comparisons in combined analysis; exact list, alpha 0.05 and adjusted-p sequence are frozen in the plan lock; tokenizer-native metrics excluded. Closure requires listed items and adjusted-p sequence for complete family.",
+      "c_r3_3_behavior": "Family/alpha retained; adjusted-p sequence marked BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE; no p-value gate. No fabrication.",
+      "required_c_r3_4_behavior": "Do not fabricate p-value statistic or adjusted-p sequence. Keep blocked/explicit. No p-value winner gate. Prepare clarification proposal (non-authoritative).",
+      "implementation": [
+        "run_002_impl/run002_analysis.py: holm_adjusted_p_values_status BLOCKED...; p_value_gate_used false",
+        "run_002_impl/run002_config.py: rejects p_value_winner_gate true"
+      ],
+      "tests": [
+        "test_no_pvalue_gate_in_winner_decision",
+        "test_config_rejects_p_value_winner_gate_true",
+        "test_no_hidden_holm_reactivation"
+      ]
+    },
+    {
+      "req_id": "MANIFEST_SEQUENCING",
+      "source_id": "C_R3_3_FINDINGS",
+      "section": "C-R3.3-IR-F-001/F-006/F-007",
+      "frozen_requirement": "Package integrity: manifest self-excluding, complete, no missing/extra/hash mismatch; plan-lock raw SHA-256/size/scope; no temp artifacts.",
+      "c_r3_3_behavior": "C_R3_3_LOCK_AND_MANIFEST_VERIFICATION.json missing from manifest; _pytest_tmp.txt included.",
+      "required_c_r3_4_behavior": "Deterministic packaging: finalize docs/code/tests; validate in isolated temp; copy only approved finals; remove temps; generate plan-lock; verify lock; generate manifest last; verify manifest; confirm no temp/unlisted files. Provide verification script evidence.",
+      "implementation": [
+        "C_R3_4_PACKAGING_VERIFICATION.json",
+        "C_R3_4_PLAN_LOCK.json",
+        "C_R3_4_MANIFEST.sha256"
+      ],
+      "tests": [
+        "packaging verification script checks (see C_R3_4_PACKAGING_VERIFICATION.json)"
+      ]
+    },
+    {
+      "req_id": "MALFORMED_INPUT",
+      "source_id": "C_R3_3_FINDINGS",
+      "section": "C-R3.3-IR-F-005",
+      "frozen_requirement": "Fail-closed for malformed/incomplete decision-affecting inputs (frozen by review remediation scope / A5-A10 integrity).",
+      "c_r3_3_behavior": "Targeted hard-fails existed; gaps: unknown config fields, timer ticks, probe spacing/r_max consistency, zero-mean CV behavior, some malformed cases.",
+      "required_c_r3_4_behavior": "Reject unknown top-level config fields; validate probe spacing consistency; require timer ticks when declared required; hard-fail malformed/insufficient evidence; zero-mean CV treated as fail-closed for pass; no silent dataset shrinking.",
+      "implementation": [
+        "run_002_impl/run002_config.py: unknown top-level field rejection",
+        "run_002_impl/run002_analysis.py: probe spacing checks, timer_ticks_required check, existing hard-fails"
+      ],
+      "tests": [
+        "test_unknown_config_field_rejected",
+        "test_probe_spacing_inconsistent_hard_fails",
+        "test_missing_timer_ticks_when_required_hard_fails",
+        "test_cv_zero_mean_fail_closed"
+      ]
+    },
+    {
+      "req_id": "EXECUTION_BOUNDARY",
+      "source_id": "C_R3_3_FINDINGS",
+      "section": "C-R3.3-IR-F-008 / C-R2.2",
+      "frozen_requirement": "No real benchmark/pilot/smoke/training/inference; run_002 --execute blocked; runner default-deny; no execution path; PILOT_AUTHORIZATION NOT_GRANTED; RUN_002_AUTHORIZATION NONE.",
+      "c_r3_3_behavior": "Preserved.",
+      "required_c_r3_4_behavior": "Preserve and state explicitly.",
+      "implementation": [
+        "run_002_impl/run002_runner.py",
+        "README/REPORT/ASSESSMENT"
+      ],
+      "tests": [
+        "test_runner_execute_refused",
+        "test_dry_run_validate_required_for_input"
+      ]
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "AMB-001",
+      "status": "BLOCKED_PENDING_FORMAL_PROTOCOL_CLARIFICATION",
+      "summary": "COND-07-04 requires adjusted-p sequence frozen in plan lock but accepted sources do not define p-value statistic or whether reporting-only/decision; A10 has no p-value gate. C-R3.4 does not fabricate.",
+      "affects_execution": true
+    },
+    {
+      "id": "AMB-002",
+      "status": "BLOCKED_PENDING_FORMAL_PROTOCOL_CLARIFICATION",
+      "summary": "A7 freezes block-level CV <=10% but not ddof, side aggregation, cross-schedule pooling, or zero-mean handling. C-R3.4 records choices transparently and does not promote to frozen.",
+      "affects_execution": true
+    }
+  ]
+}

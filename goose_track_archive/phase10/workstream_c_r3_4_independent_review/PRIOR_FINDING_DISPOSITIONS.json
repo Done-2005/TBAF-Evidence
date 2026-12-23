@@ -1,0 +1,70 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.prior_finding_dispositions.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "items": [
+    {
+      "original_finding": "C-R3.3-IR-F-001",
+      "original_issue": "Manifest incomplete/mutated after generation (verification json missing; temp artifact included)",
+      "c_r3_4_claim": "Remediated by deterministic packaging; manifest last; verification included; no temp artifacts",
+      "verification": "Independently verified manifest: 28 entries, all hashes match, self-excluding, missing=0 extra=0; C_R3_4_PACKAGING_VERIFICATION.json present and listed; no temp/cache artifacts found.",
+      "disposition": "REMEDIATED",
+      "remaining_impact": "None observed."
+    },
+    {
+      "original_finding": "C-R3.3-IR-F-002",
+      "original_issue": "A10/A6.2 per-schedule CI-excludes-1.0 requirement not enforced; pooled CI could compensate",
+      "c_r3_4_claim": "Per-schedule CI/MME computed independently; pooled descriptive only",
+      "verification": "Code inspection confirms per-schedule paired_bootstrap_ratio_ci calls, per-schedule ci_excludes_1_favorable/mme_ok, per_schedule_ci_ok/per_schedule_mme_ok_all gates required for winner_candidate; pooled_descriptive_only not used as gate. Adversarial tests pass including pooled-compensation case.",
+      "disposition": "REMEDIATED",
+      "remaining_impact": "Pooled descriptive top-level fields remain (non-gating) and could confuse readers; low risk."
+    },
+    {
+      "original_finding": "C-R3.3-IR-F-003",
+      "original_issue": "AMB-001 COND-07-04 Holm adjusted-p sequence unresolved; closure cannot be claimed",
+      "c_r3_4_claim": "Blocked pending formal protocol clarification; no fabrication; proposal non-authoritative",
+      "verification": "Code/config show no p-value gate, no holm_adjust in analyze_run, adjusted-p status BLOCKED. Proposal exists but marked non-authoritative. COND-07-04 still unresolved.",
+      "disposition": "BLOCKED_PENDING_FORMAL_PROTOCOL_CLARIFICATION",
+      "remaining_impact": "Execution/pilot and full COND-07-04 closure remain blocked."
+    },
+    {
+      "original_finding": "C-R3.3-IR-F-004",
+      "original_issue": "AMB-002 A7 CV formula/aggregation not fully frozen",
+      "c_r3_4_claim": "Blocked pending formal protocol clarification; choices transparent, not promoted to frozen",
+      "verification": "CV uses block-level medians (F-003 fixed) with ddof=1/max-side/pooled-across-schedules/zero-mean-raises; method records AMB_002_UNRESOLVED. Choices still unfrozen.",
+      "disposition": "BLOCKED_PENDING_FORMAL_PROTOCOL_CLARIFICATION",
+      "remaining_impact": "Strict protocol-conformance closure blocked; execution blocked."
+    },
+    {
+      "original_finding": "C-R3.3-IR-F-005",
+      "original_issue": "Malformed-input hard-fail scope-limited",
+      "c_r3_4_claim": "Partially remediated (unknown top-level config rejected; probe spacing/timer_ticks_required checks added)",
+      "verification": "Confirmed unknown top-level config rejection and probe-spacing/timer_ticks_required checks in code; tests cover these. Nested unknown fields, full r_max semantic cross-checks, and some malformed cases still weak.",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "remaining_impact": "Some malformed-input paths remain unvalidated; decision-affecting nested/schema gaps possible."
+    },
+    {
+      "original_finding": "C-R3.3-IR-F-006",
+      "original_issue": "Test suite insufficient for protocol-semantic proof",
+      "c_r3_4_claim": "Partially remediated with adversarial A6.2/A10.4 and boundary tests",
+      "verification": "42 tests pass including pooled-compensation and per-schedule CI cases. Gaps remain (CV boundary/old-vs-new, duplicate pair IDs, nested config unknowns, manifest/lock integrity in tests).",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "remaining_impact": "Suite improved and catches C-R3.3 pooled-CI regression; still not complete protocol proof."
+    },
+    {
+      "original_finding": "C-R3.3-IR-F-007",
+      "original_issue": "Temp pytest artifact packaged",
+      "c_r3_4_claim": "Remediated",
+      "verification": "No _pytest_tmp/__pycache__/.pytest_cache/.pyc found in package; manifest has no temp artifacts.",
+      "disposition": "REMEDIATED",
+      "remaining_impact": "None."
+    },
+    {
+      "original_finding": "C-R3.3-IR-F-008",
+      "original_issue": "Execution/pilot boundaries preserved (observation)",
+      "c_r3_4_claim": "Preserved",
+      "verification": "Runner refuses --execute and requires --dry-run-validate for --input; reports/assessments state NOT_GRANTED/NONE; no execute performed.",
+      "disposition": "REMEDIATED",
+      "remaining_impact": "None beyond existing authorization boundary."
+    }
+  ]
+}

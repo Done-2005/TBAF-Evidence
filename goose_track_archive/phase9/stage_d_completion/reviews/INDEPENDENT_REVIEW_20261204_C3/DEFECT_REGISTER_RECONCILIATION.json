@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-04T08:33:47.067357+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Recovered from supplied findings; no fresh review execution.",
+  "items": [
+    {
+      "id": "IR-C2-001",
+      "current": "PARTIALLY_REMEDIATED",
+      "class": "Findings carried forward",
+      "note": "C3 corrected manifest internally consistent; stale coverage later remediated by C4 V1 snapshot for declared scope."
+    },
+    {
+      "id": "IR-C2-005",
+      "current": "OPEN",
+      "class": "Findings carried forward",
+      "note": "Suite 1 bounded; no rerun."
+    },
+    {
+      "id": "IR-C2-006",
+      "current": "OPEN",
+      "class": "Findings carried forward",
+      "note": "Unicode/adversarial coverage bounded; no rerun."
+    },
+    {
+      "id": "IR-C2-008",
+      "current": "OPEN",
+      "class": "Findings carried forward",
+      "note": "Suite 2 reps/variance bounded; plan only."
+    },
+    {
+      "id": "IR-C2-011",
+      "current": "NOT_VERIFIED",
+      "class": "Findings carried forward / Directly inspected evidence",
+      "note": "RTF interchange semantic equivalence not verified; C4 authority decision proposed only."
+    },
+    {
+      "id": "IR-C2-013",
+      "current": "BLOCKING",
+      "class": "Findings carried forward",
+      "note": "Full 5-seed campaign not executed."
+    },
+    {
+      "id": "IR-C2-014",
+      "current": "BLOCKING",
+      "class": "Findings carried forward",
+      "note": "CPU/isolated RSS unavailable; no definitive perf claims."
+    },
+    {
+      "id": "IR-C2-015",
+      "current": "PARTIALLY_REMEDIATED",
+      "class": "Findings carried forward / Directly inspected evidence",
+      "note": "Design package exists; unresolved blocking fields remain; C4 amendment/plan V2 added but not approved."
+    },
+    {
+      "id": "BDC-006",
+      "current": "BLOCKING",
+      "class": "Findings carried forward",
+      "note": "Full 5-seed campaign unexecuted/unauthorized."
+    }
+  ]
+}

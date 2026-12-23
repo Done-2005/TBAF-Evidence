@@ -1,0 +1,46 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.plan_lock_verification.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "reviewed_plan_lock": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_PLAN_LOCK.json",
+  "plan_lock_sha256": "ce38a467fe936a437c43fb1cc5ee55dd6d228cef0578b706b3ab3022880fa23d",
+  "checked_entries": 30,
+  "all_bound_hashes_match": true,
+  "mismatches": [],
+  "self_referenced": false,
+  "manifest_referenced": false,
+  "verification_file_referenced": false,
+  "pytest_tmp_referenced": false,
+  "c_r3_2_f001_historical_mismatch_record_present": true,
+  "pending_runtime_prelaunch_markers": [
+    {
+      "name": "PILOT_VARIANCE_AND_BUDGET.json",
+      "status": "REQUIRED_FROM_AUTHORIZED_PILOT",
+      "sha256": "PENDING_NOT_VERIFIED"
+    },
+    {
+      "name": "RUNTIME_ENV_HASHES",
+      "status": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "PENDING_NOT_VERIFIED"
+    },
+    {
+      "name": "INSTRUMENTATION_CALIBRATION_EVIDENCE",
+      "status": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "PENDING_NOT_VERIFIED"
+    }
+  ],
+  "od05_numeric_fields": {
+    "probe_interval_n": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "r_max": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "wall_time_cap_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "B_micro_meso": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "B_large": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "seed_A": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "seed_B": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "washout_duration_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK"
+  },
+  "notes": [
+    "Plan lock binds 30 artifacts and all match. It does not bind itself, manifest, verification json, or _pytest_tmp.txt. Manifest/verif sequencing issue: verification json exists but is not in manifest; indicates post-manifest mutation/omission.",
+    "Historical C-R3.2 closure mismatch is accurately recorded as historical (F-001) and is not a C-R3.3 package hash mismatch."
+  ],
+  "verdict": "PASS_WITH_FINDING"
+}

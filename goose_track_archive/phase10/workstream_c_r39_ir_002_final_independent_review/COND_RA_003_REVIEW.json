@@ -1,0 +1,33 @@
+{
+  "condition": "COND-RA-003",
+  "result": "CLOSED_AS_DISCLOSED_LIMITATION",
+  "summary": "Residual limitation explicitly disclosed in condition-remediation package; no exhaustive fuzzing claim made; closure is conditioned on accepting disclosed bounded limitation (not on performing fuzzing).",
+  "evidence": [
+    "COND_RA_003_RESIDUAL_LIMITATIONS.md",
+    "UPDATED_FINDING_DISPOSITION.json",
+    "FINAL_INDEPENDENT_REVIEW_REPORT.md"
+  ],
+  "checks": [
+    {
+      "check": "No exhaustive adversarial fuzzing/property-based testing disclosed",
+      "pass": true,
+      "detail": "Explicitly stated in COND_RA_003_RESIDUAL_LIMITATIONS.md and disposition."
+    },
+    {
+      "check": "Bounded tests do not establish exhaustive robustness disclosed",
+      "pass": true,
+      "detail": "Explicitly stated."
+    },
+    {
+      "check": "No authoritative numeric size/depth limits invented disclosed",
+      "pass": true,
+      "detail": "Explicitly stated; none invented."
+    },
+    {
+      "check": "No exhaustive robustness claim made",
+      "pass": true,
+      "detail": "Package/report/disposition do not claim exhaustive robustness/closure without review."
+    }
+  ],
+  "residual_acceptance_note": "Residual risk remains (bounded hardening only, no exhaustive fuzz/property testing, no authoritative size/depth limits). This is explicitly documented and accepted as a bounded limitation for this closure decision; it does not authorize pilot/RUN_002."
+}

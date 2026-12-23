@@ -1,0 +1,102 @@
+{
+  "schema": "phase10.c_r3_1.independent_review.provenance_verification.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "package_manifest": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/C_R3_1_MANIFEST.sha256",
+    "entries": 35,
+    "self_excluding": true,
+    "all_hashes_verified": true,
+    "bad_hashes": [],
+    "missing_files": [],
+    "unlisted_files": []
+  },
+  "plan_lock_bindings": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/C_R3_1_PLAN_LOCK.json",
+    "bound_count": 25,
+    "all_existing_bound_hashes_verified": true,
+    "bound_hash_issues": [],
+    "pending_markers_present": true,
+    "pending_markers_examples": [
+      "od05.probe_interval_n/r_max/wall_time_cap_s=REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "final_prelaunch_fields.tool_manifest_sha256/environment_record_sha256/analysis_manifest_sha256/instrumentation_validation_sha256=REQUIRED_AT_PRELAUNCH",
+      "pilot_budget_block.status=PENDING_AUTHORIZED_PILOT_EXECUTION; cond_02_02=PENDING_EXECUTION"
+    ],
+    "fake_verified_hashes_detected": false
+  },
+  "accepted_c_r2_2_binding": {
+    "amendment_conditions_sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+    "matches_lock_and_binding": true,
+    "c_r2_2_review_verdict": "C_R2_2_ACCEPTED_WITH_CONDITIONS (bound hash verified)"
+  },
+  "historical_manifests": [
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_MANIFEST.sha256",
+      "entries": 17,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "entries": 10,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256",
+      "entries": 11,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256",
+      "entries": 326,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+      "entries": 6,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "entries": 5,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.sha256",
+      "entries": 19,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/C_R3_MANIFEST.sha256",
+      "entries": 11,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/independent_review/C_R3_REVIEW_MANIFEST.sha256",
+      "entries": 8,
+      "bad": [],
+      "missing": [],
+      "ok": true
+    }
+  ],
+  "historical_manifests_all_ok": true,
+  "run_001_reference_files_unchanged_by_manifest_check": true,
+  "notes": [
+    "C-R3.1 manifest includes __pycache__ .pyc files and _pytest_stdout.txt as listed artifacts; not unlisted, but environment-generated.",
+    "No PILOT_VARIANCE_AND_BUDGET.json present in C-R3.1 package."
+  ]
+}

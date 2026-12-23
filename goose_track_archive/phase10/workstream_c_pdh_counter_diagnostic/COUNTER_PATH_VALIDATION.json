@@ -1,0 +1,127 @@
+{
+  "record_utc": "2026-12-11T01:01:52.132448Z",
+  "validation_method": "PdhValidatePathW (read-only). Also bounded PdhAddEnglishCounterW check for bad/good path (read-only).",
+  "results": [
+    {
+      "path": "\\\\PhysicalDisk(_Total)\\\\Disk Read Bytes/sec",
+      "path_note": "EXACT string value used by current _PdhDiskReader (raw literal r'\\\\PhysicalDisk...' yields leading double backslash character in string value)",
+      "validate_return_code": -2147481648,
+      "validate_return_hex": "0x800007D0",
+      "valid": false,
+      "meaning": "PDH_CSTATUS_NO_COUNTER (path malformed for PDH: contains extra leading backslash)"
+    },
+    {
+      "path": "\\PhysicalDisk(_Total)\\Disk Read Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true,
+      "path_note": "Correct PDH path form (single leading backslash) / same logical counter as implementation intended"
+    },
+    {
+      "path": "\\PhysicalDisk(_Total)\\Disk Write Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(_Total)\\% Idle Time",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(0 C:)\\Disk Read Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(0 C:)\\Disk Write Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(0 C:)\\% Idle Time",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(*)\\Disk Read Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(*)\\Disk Write Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(*)\\% Idle Time",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\LogicalDisk(_Total)\\Disk Read Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\LogicalDisk(_Total)\\Disk Write Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\LogicalDisk(_Total)\\% Idle Time",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\LogicalDisk(C:)\\Disk Read Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\LogicalDisk(C:)\\Disk Write Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\LogicalDisk(C:)\\% Idle Time",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\PhysicalDisk(_Total)\\Disk Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    },
+    {
+      "path": "\\LogicalDisk(_Total)\\Disk Bytes/sec",
+      "validate_return_code": 0,
+      "validate_return_hex": "0x00000000",
+      "valid": true
+    }
+  ],
+  "bad_vs_good_confirmation": {
+    "bad_path_string_value": "\\\\PhysicalDisk(_Total)\\\\Disk Read Bytes/sec",
+    "bad_path_python_repr": "'\\\\\\\\PhysicalDisk(_Total)\\\\\\\\Disk Read Bytes/sec'",
+    "bad_validate_hex": "0x800007D0",
+    "bad_add_english_hex": "0x800007D0",
+    "good_path_string_value": "\\PhysicalDisk(_Total)\\Disk Read Bytes/sec",
+    "good_path_python_repr": "'\\\\PhysicalDisk(_Total)\\\\Disk Read Bytes/sec'",
+    "good_validate_hex": "0x00000000",
+    "good_add_english_hex": "0x00000000"
+  }
+}

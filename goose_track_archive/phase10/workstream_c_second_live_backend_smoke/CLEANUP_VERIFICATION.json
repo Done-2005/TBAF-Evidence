@@ -1,0 +1,54 @@
+{
+  "record_utc": "2026-12-11T00:52:29.743163Z",
+  "tracked_pids": {
+    "responder_smoke_pids_seen": [
+      11128,
+      22472,
+      11128,
+      22472
+    ],
+    "scheduler_disk_pid": 24836,
+    "scheduler_gpu_pid": 4928,
+    "scheduler_process_pid": 11964
+  },
+  "responder_shutdown_sequence": [
+    {
+      "event": "request_timeout_zero",
+      "result": "TimeoutError raised as expected for 0.0s timeout (bounded failure path exercised)"
+    },
+    {
+      "event": "restart",
+      "old_pid": 11128,
+      "new_pid": 22472,
+      "restart_count": 1,
+      "result": "OK"
+    },
+    {
+      "event": "post_restart_ping",
+      "status": "OK",
+      "op": "ping"
+    },
+    {
+      "event": "shutdown_response",
+      "status": "OK",
+      "op": "shutdown",
+      "pid": 22472
+    },
+    {
+      "event": "stop",
+      "returncode_before_stop": 0,
+      "session_started": false,
+      "result": "session stopped cleanly"
+    }
+  ],
+  "post_smoke_process_check": {
+    "method": "Get-Process python/powershell/pwsh/nvidia-smi after smoke script exit",
+    "observed_before_forced_cleanup": "one python PID 784 remained (temp smoke harness process) after _raw_second_smoke.json was written; no nvidia-smi processes observed",
+    "forced_cleanup_action": "Stop-Process -Id 784 -Force (bounded, local temp harness only)",
+    "post_cleanup_observed": "no python/nvidia-smi processes remained; only PowerShell host processes for subsequent commands",
+    "nvidia_smi_left_running": false,
+    "responder_children_left_running": false
+  },
+  "verdict": "CLEANUP_OK_WITH_NOTE",
+  "note": "A single temp Python harness process (PID 784) remained after the smoke script completed writing raw evidence; it was force-stopped and absence confirmed. All tracked persistent responder child processes were shut down/restarted/stopped within the smoke and no nvidia-smi processes were left running."
+}

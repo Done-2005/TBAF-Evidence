@@ -1,0 +1,63 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.final_independent_review.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "MANIFESTS_VERIFIED",
+      "pass": true,
+      "detail": {
+        "condition_remediation": {
+          "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/CONDITION_REMEDIATION_MANIFEST.sha256",
+          "manifest_sha256": "b8f2a009ea2aa342e93d1c135667d330157bc0ba000257c3989615034d8f8060",
+          "entries": 41,
+          "bad": [],
+          "ok": true
+        },
+        "route_a_remediation": {
+          "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/REMEDIATION_MANIFEST.sha256",
+          "manifest_sha256": "8e0e50c668719f8dd570ea8d60d96f851b56b935b557bcef16acfeba508bd470",
+          "entries": 38,
+          "bad": [],
+          "ok": true
+        },
+        "previous_independent_review": {
+          "manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_independent_review/INDEPENDENT_REVIEW_MANIFEST.sha256",
+          "manifest_sha256": "984288669f95f18366722dbee2e5bf786d6494d333bb91f4f59fbb9134e5f943",
+          "entries": 7,
+          "bad": [],
+          "ok": true
+        },
+        "controlling_lock": {
+          "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+          "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+          "expected": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "INDEPENDENT_RERUN_PASS",
+      "pass": true,
+      "detail": "107 passed, 0 failed (synthetic only)"
+    },
+    {
+      "id": "NO_SOURCE_MODS",
+      "pass": true,
+      "detail": "reviewer made no source/test/config/historical changes"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE",
+        "workstream_d_e": "NOT_STARTED"
+      }
+    }
+  ],
+  "overall": "PASS"
+}

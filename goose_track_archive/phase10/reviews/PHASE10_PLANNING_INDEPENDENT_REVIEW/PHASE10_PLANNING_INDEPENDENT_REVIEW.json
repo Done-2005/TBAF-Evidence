@@ -1,0 +1,153 @@
+{
+  "review_id": "PHASE10_PLANNING_INDEPENDENT_REVIEW_20261204",
+  "generated": "2026-12-04T21:20:02.141480+05:30",
+  "mode": "READ_ONLY_REVIEW",
+  "review_target": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/",
+  "artifacts_reviewed": [
+    "BENCHMARK_PROTOCOL.md",
+    "EXECUTION_AUTHORIZATION_BOUNDARIES.md",
+    "FUNCTIONAL_TEST_SPEC.md",
+    "GITHUB_RELEASE_READINESS_CHECKLIST.md",
+    "PHASE10_EXECUTION_PLAN.md",
+    "REAL_MODEL_VALIDATION_PROTOCOL.md",
+    "RISK_AND_BLOCKER_REGISTER.md",
+    "WORKSTREAM_A_PACKAGE_PROVENANCE_PLAN.md",
+    "WORKSTREAM_DEPENDENCY_MAP.md"
+  ],
+  "verdict": "PHASE10_PLAN_ACCEPTED",
+  "verdict_rationale": "All five workstreams have clear objectives/deliverables; dependency order A->B->C->D decision gate->E is consistent; provenance, functional, benchmark, training-validation, and release controls are materially present; Phase 9/campaign blockers are carried forward; authorization boundaries explicitly prohibit execution/training/publish/campaign. Findings are minor clarifications to lock before execution, not contradictions or accidental execution permissions.",
+  "checks": {
+    "all_five_workstreams_clear": true,
+    "dependency_order_consistent": true,
+    "provenance_reproducible": true,
+    "functional_coverage_adequate": true,
+    "benchmark_method_defensible_with_minor_clarifications": true,
+    "cpu_memory_limitations_honest": true,
+    "training_validation_distinguishes_causes": true,
+    "release_requirements_complete_for_planning": true,
+    "phase9_blockers_carried_forward": true,
+    "authorization_boundaries_explicit_no_accidental_execution": true
+  },
+  "findings": [
+    {
+      "id": "P10-REV-001",
+      "severity": "LOW",
+      "workstream": "B",
+      "type": "ambiguity",
+      "title": "Timeout/resource limits not numerically fixed",
+      "evidence": "FUNCTIONAL_TEST_SPEC.md B-02/B-04/B-05/B-12 require no hang/timeout but no numeric timeout values or max memory ceiling are preregistered.",
+      "impact": "Execution could use inconsistent timeouts making runs non-comparable.",
+      "recommendation": "At execution-plan-lock time, set explicit per-case timeout (e.g., seconds) and max RSS/heap ceiling; record in FUNCTIONAL_TEST_PLAN_LOCK.json."
+    },
+    {
+      "id": "P10-REV-002",
+      "severity": "LOW",
+      "workstream": "C",
+      "type": "ambiguity",
+      "title": "CPU sampling method not specified",
+      "evidence": "BENCHMARK_PROTOCOL.md requires CPU utilization sampled (method recorded) but does not nominate primary tool/method (psutil/resource.getrusage/perf counters).",
+      "impact": "Different tools may produce non-comparable CPU metrics.",
+      "recommendation": "Pre-register primary and fallback CPU measurement method and sampling interval; mark unavailable if not supported."
+    },
+    {
+      "id": "P10-REV-003",
+      "severity": "LOW",
+      "workstream": "C",
+      "type": "missing_requirement",
+      "title": "Network/isolation constraint not explicit in benchmark run rules",
+      "evidence": "Corpus manifest says no mutable online fetch during benchmark runs; protocol does not explicitly require network-disabled/idle-system verification step.",
+      "impact": "Background network/update activity could add variance.",
+      "recommendation": "Add explicit pre-run idle check and network-isolation/no-download rule for benchmark execution window."
+    },
+    {
+      "id": "P10-REV-004",
+      "severity": "INFO",
+      "workstream": "A",
+      "type": "clarification",
+      "title": "sdist hash verification scope",
+      "evidence": "A verifies sdist hash and metadata; install step states wheel first then sdist verification as separate step but does not state sdist build must be no-network/offline-wheelhouse if used.",
+      "impact": "sdist install may fetch deps and contaminate provenance.",
+      "recommendation": "Require sdist verification in isolated no-network environment with pinned deps or verify metadata-only unless dependency set is controlled."
+    },
+    {
+      "id": "P10-REV-005",
+      "severity": "INFO",
+      "workstream": "D",
+      "type": "clarification",
+      "title": "N seeds not fixed in planning (appropriately deferred)",
+      "evidence": "REAL_MODEL_VALIDATION_PROTOCOL.md proposes 2 tokenizers x N seeds (N preregistered) and notes 5-seed campaign remains blocked.",
+      "impact": "None at planning stage; execution would need fixed N.",
+      "recommendation": "Keep deferred; require N/seed list in execution authorization record."
+    },
+    {
+      "id": "P10-REV-006",
+      "severity": "LOW",
+      "workstream": "C",
+      "type": "ambiguity",
+      "title": "Comparability normalization for tokens/sec needs explicit adapter contract lock",
+      "evidence": "Protocol includes tokens/sec with contract caveat and depends on B adapter; but no explicit rule that tokens/sec is non-comparable unless same token definition.",
+      "impact": "Readers may compare token throughput across different token semantics.",
+      "recommendation": "Add hard rule: cross-tokenizer tokens/sec reported only as tokenizer-native metric, not normalized winner metric unless tokenization contract equivalent (currently not established)."
+    }
+  ],
+  "workstream_readiness": {
+    "A": {
+      "name": "Package and provenance validation",
+      "status": "READY_FOR_PLANNING_ACCEPTANCE",
+      "strengths": [
+        "Exact hash/version/module-path/clean-venv/import provenance required",
+        "Cross-contamination controls and AWW exclusion explicit",
+        "Mismatch/blocker handling defined"
+      ],
+      "gaps": [
+        "sdist no-network build constraint not explicit (P10-REV-004)"
+      ]
+    },
+    "B": {
+      "name": "Functional correctness",
+      "status": "READY_FOR_PLANNING_ACCEPTANCE",
+      "strengths": [
+        "Covers Unicode/multilingual, malformed/adversarial, long-form, empty/boundary, determinism, roundtrip contracts, error handling, regression/resource cases",
+        "Independent RTF/NRTF recording and contract adapters required"
+      ],
+      "gaps": [
+        "Numeric timeout/memory ceilings deferred (P10-REV-001)"
+      ]
+    },
+    "C": {
+      "name": "Reproducible performance benchmarking",
+      "status": "READY_FOR_PLANNING_ACCEPTANCE",
+      "strengths": [
+        "Identical workloads, warm/cold, repetitions, bootstrap CI/robust stats, outlier sensitivity, CV-based inconclusive rule",
+        "Corpus manifest+SHA-256/provenance required; tokenizer-isolated memory/CPU NOT_AVAILABLE rule stated"
+      ],
+      "gaps": [
+        "CPU sampling method and network/idle isolation not fully prespecified (P10-REV-002/003/006)"
+      ]
+    },
+    "D": {
+      "name": "Real-model training validation",
+      "status": "READY_FOR_PLANNING_ACCEPTANCE",
+      "strengths": [
+        "Clear causal attribution matrix separates tokenizer/data/integration/config/model-performance",
+        "Hard prerequisites and explicit execution authorization boundary",
+        "Invalid-run rules and confounding guardrails present"
+      ],
+      "gaps": [
+        "Seed count/N deferred (acceptable at planning) (P10-REV-005)"
+      ]
+    },
+    "E": {
+      "name": "GitHub release preparation",
+      "status": "READY_FOR_PLANNING_ACCEPTANCE",
+      "strengths": [
+        "Integrity, docs, API, reproducibility, checksums/provenance, limitations, non-claims included",
+        "Publish/push explicitly blocked"
+      ],
+      "gaps": [
+        "No material gap for planning stage"
+      ]
+    }
+  },
+  "campaign_status": "NOT_AUTHORIZED"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.protocol_requirement_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "PASS_WITH_AMBIGUITIES",
+  "sources": {
+    "C_R2_2_STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030"
+    },
+    "C_R2_2_AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e"
+    },
+    "C_R2_2_TRACEABILITY": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3"
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77"
+    }
+  },
+  "items": [
+    {
+      "id": "A10/A6.2",
+      "result": "PASS",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md #6 and #10 (sha df1e3ec1eb4305d05916b527bd6b33f5e76c9680fef36e33df340cc06831f91cc)",
+        "run002_analysis.py: per-schedule bootstrap CI computed independently per schedule; sched_ci_excludes_1 = fr_low > 1.0 per schedule; sched_mme_ok per schedule; per_schedule_ci_ok/per_schedule_mme_ok_all required; pooled_descriptive_only not used as gate"
+      ],
+      "detail": "Implementation computes SCHEDULE_A and SCHEDULE_B paired-ratio CI independently (paired_bootstrap_ratio_ci called per schedule). Each schedule must independently satisfy CI excludes 1.0 in favorable direction and MME (point and CI lower >=1.10). Same-sign enforced. Pooled CI retained only as descriptive_only and not used in winner_candidate. A10.4 same-sign/both-exclude-1.0 satisfied by per-schedule checks."
+    },
+    {
+      "id": "A5",
+      "result": "PASS",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md #5",
+        "run002_stats.py paired_bootstrap_ratio_ci (percentile, resample matched-pair indices jointly, deterministic seed)"
+      ],
+      "detail": "Percentile paired bootstrap, matched-pair joint resampling, deterministic seed 20261205, resamples 10000, CI 0.95 preserved. Used per schedule and for descriptive pooled stats."
+    },
+    {
+      "id": "A7/AC-07a-R",
+      "result": "PASS_WITH_AMBIGUITY",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md #7",
+        "run002_analysis.py cv over block-level medians per tokenizer side (rtf_medians/nrtf_medians) max(side); cv_method records AMB_002_UNRESOLVED",
+        "run002_stats.py cv_pct ddof=1; zero-mean raises StatsError"
+      ],
+      "detail": "CV uses block-level medians (not per-pair ratios) - F-003 fix preserved. Per-side across schedules with max aggregation, ddof=1, zero-mean fail-closed. These choices are transparent but not fully frozen by A7 (AMB-002 remains unresolved)."
+    },
+    {
+      "id": "COND-07-04/AMB-001",
+      "result": "AMBIGUOUS_PRESERVED",
+      "evidence": [
+        "AMENDMENT_CONDITIONS.json COND-07-04 (sha e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e)",
+        "run002_analysis.py holm_adjusted_p_values_status BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE; p_value_gate_used false; no holm_adjust call",
+        "run002_config.py rejects p_value_winner_gate true"
+      ],
+      "detail": "No p-value statistic/adjusted-p sequence fabricated. No p-value gate. AMB-001 explicitly blocked and recorded; proposal is non-authoritative."
+    },
+    {
+      "id": "Gates/eligibility",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py gates_pass required; family_complete required; cold descriptive only; warm-only winner family"
+      ],
+      "detail": "Mandatory gates, family completeness, warm-only eligibility, cold descriptive-only preserved."
+    }
+  ]
+}

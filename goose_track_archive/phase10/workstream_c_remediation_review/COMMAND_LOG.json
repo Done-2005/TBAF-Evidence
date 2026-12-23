@@ -1,0 +1,60 @@
+{
+  "schema": "phase10.workstream_c_remediation_review.command_log.v1",
+  "review_id": "C-R1",
+  "generated": "2026-12-05T06:27:22+05:30",
+  "note": "Read-only review commands. All Paths are under the Phase 10 evidence tree or the pre-created OS temp directory. No benchmark was executed.",
+  "commands": [
+    {
+      "step": 1,
+      "purpose": "Load validation and frozen-spec skills",
+      "command": "skill: rtf-experiment-validation; rtf-frozen-spec-compliance; verification-before-completion",
+      "effect": "read-only context"
+    },
+    {
+      "step": 2,
+      "purpose": "Verify all controlling manifests and direct hashes",
+      "command": "python %TEMP%\\c_r1_verify.py",
+      "result": "workstream_c 830/830, workstream_a 11/11, workstream_b 326/326, pre_execution_locks 6/6, planning_review 5/5; all intact",
+      "effect": "read-only; results folded into REVIEW_INPUT_VERIFICATION.json"
+    },
+    {
+      "step": 3,
+      "purpose": "Reconstruct run timeline vs agent activity",
+      "command": "python %TEMP%\\c_r1_timeline2.py; python %TEMP%\\c_r1_analyze1.py",
+      "result": "run 05:50:47-06:04:19; observed activity 05:50:52-05:52:25; 88.9 s overlap / 800.8 s = 11.1%",
+      "effect": "read-only; results folded into CONTAMINATION_ANALYSIS.json"
+    },
+    {
+      "step": 4,
+      "purpose": "Analyse CV failures, buckets, and process variance",
+      "command": "python tools\\analyze_review.py",
+      "result": "108/108 warm and 52/64 cold metrics > 10% CV; eta2=0.970 for 10 MB RTF encode",
+      "effect": "writes only workstream_c_remediation_review/*.json"
+    },
+    {
+      "step": 5,
+      "purpose": "Inspect raw per-rep large-input instability",
+      "command": "python %TEMP%\\c_r1_instab.py",
+      "result": "10 MB RTF warm block means 20.746 s / 12.725 s vs cold 9.316 s; within-block CV 5.2%/2.3%",
+      "effect": "read-only; results in WARM_PROCESS_VARIANCE.json"
+    },
+    {
+      "step": 6,
+      "purpose": "Write review report and proposed protocol",
+      "command": "write REMEDIATION_DECISION_REPORT.md; write PROPOSED_RERUN_PROTOCOL.md",
+      "effect": "creates review artifacts only"
+    },
+    {
+      "step": 7,
+      "purpose": "Create self-excluding SHA-256 manifest",
+      "command": "python tools\\make_review_manifest.py",
+      "effect": "writes SHA256SUMS.txt excluding itself and __pycache__"
+    },
+    {
+      "step": 8,
+      "purpose": "Verify manifest round-trip",
+      "command": "python - <<'PY' ... re-hash each listed file ... PY",
+      "effect": "read-only verification of the review package"
+    }
+  ]
+}

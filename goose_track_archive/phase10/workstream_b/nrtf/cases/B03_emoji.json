@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_emoji",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "robot 🤖 map 🗺️ cat 🐈"
+  },
+  "note": ""
+}

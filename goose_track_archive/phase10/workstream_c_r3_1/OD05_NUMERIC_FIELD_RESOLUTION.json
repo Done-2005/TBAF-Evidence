@@ -1,0 +1,48 @@
+{
+  "schema": "phase10.c_r3_1.od05_numeric_field_resolution.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "finding": "C-R3-F-001",
+  "status": "RESOLVED_WITH_CONSISTENT_PENDING_STATUS_NO_INVENTED_VALUES",
+  "rule": "Do not invent values. Use one consistent status/timing definition. OD-05 cannot be altered after observing benchmark results.",
+  "fields": {
+    "probe_interval_n": {
+      "od05_meaning": "Steady-state warm drift probe interval in measured units (integer >=1).",
+      "frozen_by_accepted_protocol_or_lock": false,
+      "deterministically_derivable_from_accepted_evidence": false,
+      "depends_on_future_authorized_pilot": false,
+      "depends_on_actual_execution_environment_or_preflight": true,
+      "classification": "DEPENDS_ON_EXECUTION_ENVIRONMENT_PREFLIGHT_AND_FINAL_PRELAUNCH_LOCK",
+      "status_value": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "timing_gate": "FINAL_PRELAUNCH_LOCK (after preflight, before pre_launch gate / before any measured run_002 execution)",
+      "source": "C-R2.2 STATISTICAL_DESIGN_REVISION.md §8 defines probe every n units (probe_interval_n, frozen) but gives no numeric n; C-R2.2 AMENDMENT_CONDITIONS COND-03-03 requires frozen non-null value in amended plan lock.",
+      "post_result_mutation": "PROHIBITED - value must be frozen in versioned final prelaunch lock before execution and cannot change after observing benchmark results."
+    },
+    "r_max": {
+      "od05_meaning": "Maximum number of steady-state probe/drift-check repetitions/windows allowed before stopping probe collection (upper bound control).",
+      "frozen_by_accepted_protocol_or_lock": false,
+      "deterministically_derivable_from_accepted_evidence": false,
+      "depends_on_future_authorized_pilot": false,
+      "depends_on_actual_execution_environment_or_preflight": true,
+      "classification": "DEPENDS_ON_EXECUTION_ENVIRONMENT_PREFLIGHT_AND_FINAL_PRELAUNCH_LOCK",
+      "status_value": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "timing_gate": "FINAL_PRELAUNCH_LOCK (after preflight, before pre_launch gate / before any measured run_002 execution)",
+      "source": "Referenced by C-R2.2 AMENDMENT_CONDITIONS COND-03-03 / OPEN_CONDITIONS_AND_BLOCKERS as required non-null lock field; numeric value not fixed in accepted C-R2.2 text or existing evidence.",
+      "post_result_mutation": "PROHIBITED - value must be frozen in versioned final prelaunch lock before execution and cannot change after observing benchmark results."
+    },
+    "wall_time_cap_s": {
+      "od05_meaning": "Prerecorded wall-time cap (seconds) for a cell/block measurement window; reaching cap before floor marks warm cell UNDERPOWERED (per C-R2.2).",
+      "frozen_by_accepted_protocol_or_lock": false,
+      "deterministically_derivable_from_accepted_evidence": false,
+      "depends_on_future_authorized_pilot": false,
+      "depends_on_actual_execution_environment_or_preflight": true,
+      "classification": "DEPENDS_ON_EXECUTION_ENVIRONMENT_PREFLIGHT_AND_FINAL_PRELAUNCH_LOCK",
+      "status_value": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "timing_gate": "FINAL_PRELAUNCH_LOCK (after preflight, before pre_launch gate / before any measured run_002 execution)",
+      "source": "C-R2.2 STATISTICAL_DESIGN_REVISION.md §2.4/§4.3 requires preregistered wall-time cap and UNDERPOWERED if reached before floors; COND-01-03/COND-03-03 require non-null frozen value in amended plan lock. No numeric cap fixed by accepted evidence.",
+      "post_result_mutation": "PROHIBITED - value must be frozen in versioned final prelaunch lock before execution and cannot change after observing benchmark results."
+    }
+  },
+  "consistent_label": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+  "label_inconsistency_resolution": "C-R3 used mixed timing labels for the same fields. C-R3.1 uses REQUIRED_AT_FINAL_PRELAUNCH_LOCK for all three fields everywhere in this package to mean: numeric non-null value must be frozen in the final prelaunch lock revision after authorized preflight/environment characterization and before pre_launch gate; no nulls; no post-result changes.",
+  "od05_policy_unchanged": true
+}

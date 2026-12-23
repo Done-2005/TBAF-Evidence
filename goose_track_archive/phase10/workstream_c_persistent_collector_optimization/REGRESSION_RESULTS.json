@@ -1,0 +1,17 @@
+{
+  "artifact_class": "regression_results",
+  "combined_selected_suites": {
+    "passed": 113,
+    "failed": 0,
+    "errors": 0
+  },
+  "suites": [
+    "tests/test_c_r3_9_persistent_optimization.py",
+    "tests/test_c_r3_9_windows_collectors_capture.py",
+    "tests/test_c_r3_9_monitoring_calibration.py",
+    "tests/test_c_r3_9.py",
+    "tests/test_c_r3_8.py",
+    "tests/test_c_r3_4.py",
+    "tests/test_c_r3_3.py"
+  ]
+}

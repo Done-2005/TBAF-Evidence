@@ -1,0 +1,11 @@
+{
+  "case_id": "B12_long_line_1m",
+  "category": "B-12",
+  "op": "resource_longline",
+  "input": {
+    "kind": "repeat_char",
+    "char": "a",
+    "count": 1048576
+  },
+  "note": ""
+}

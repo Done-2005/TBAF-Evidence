@@ -1,0 +1,39 @@
+{
+ "workload_id": "multilingual_11docs",
+ "class": "fixed_authored_synthetic",
+ "purpose": "Fixed multilingual sample covering 11 scripts plus mixed-script and ZWJ/combining text.",
+ "provenance": {
+  "source_class": "fixed_authored_synthetic",
+  "origin": "authored in tools/build_workloads.py for this benchmark; no external download",
+  "builder_sha256": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+  "scripts": [
+   "Latin-diacritics",
+   "Cyrillic",
+   "Greek",
+   "Arabic",
+   "Hebrew",
+   "Devanagari",
+   "Han",
+   "Japanese",
+   "Hangul",
+   "Thai",
+   "mixed",
+   "emoji"
+  ]
+ },
+ "n_docs": 12,
+ "texts": [
+  "café naïve résumé São Paulo Œuvre façade",
+  "Привет мир это тест токенизации",
+  "Καλημέρα κόσμε αυτή είναι μια δοκιμή",
+  "مرحبا بالعالم هذا اختبار",
+  "שלום עולם זה מבחן",
+  "नमस्ते दुनिया यह एक परीक्षण है",
+  "你好世界 这是一个测试",
+  "こんにちは世界 これはテストです",
+  "안녕하세요 세계 이것은 테스트입니다",
+  "สวัสดีชาวโลก นี่คือการทดสอบ",
+  "مرحبا 你好 Привет γεια שלום नमस्ते 🚀🌍",
+  "👩‍👩‍👧‍👦 🌍 🚀 🧪 é́ é"
+ ]
+}

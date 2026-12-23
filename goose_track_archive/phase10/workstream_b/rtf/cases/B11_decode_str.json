@@ -1,0 +1,10 @@
+{
+  "case_id": "B11_decode_str",
+  "category": "B-11",
+  "op": "error",
+  "input": {
+    "target": "decode",
+    "value_kind": "str"
+  },
+  "note": ""
+}

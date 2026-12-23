@@ -1,0 +1,35 @@
+{
+  "lock_id": "PHASE10_REAL_MODEL_VALIDATION_GATE_LOCK_V1",
+  "generated": "2026-12-04T21:27:51.711015+05:30",
+  "status": "LOCKED_FOR_FUTURE_EXECUTION_AUTHORIZATION",
+  "scope": "Workstream D execution gate lock (planning-only; does not authorize execution)",
+  "resolves_findings": [
+    "P10-REV-005"
+  ],
+  "deferred_to_separate_d_execution_authorization": {
+    "sample_count_N": "UNRESOLVED - must be fixed in separate explicit Workstream D execution authorization.",
+    "seed_list": "UNRESOLVED - must be fixed in separate explicit Workstream D execution authorization.",
+    "model_identity": "UNRESOLVED - exact model name/version/artifact/hash must be fixed in separate explicit Workstream D execution authorization.",
+    "training_configuration": "UNRESOLVED - full training config (hyperparameters, optimizer, schedule, batch, precision, steps/epochs, eval cadence, checkpoint policy, hardware/runtime, determinism controls) must be fixed in separate explicit Workstream D execution authorization.",
+    "primary_endpoint_estimand": "UNRESOLVED_BLOCKING (carried forward).",
+    "rtf_interchange_authority": "PROPOSED_REQUIRES_APPROVAL (carried forward)."
+  },
+  "hard_gates_before_d_execution": [
+    "Workstream A VERIFIED for both tokenizers",
+    "Workstream B evidence reviewed",
+    "Workstream C evidence reviewed or explicit waiver recorded",
+    "All campaign/config blockers dispositioned",
+    "Primary endpoint/estimand fixed and approved",
+    "Hardware/runtime/determinism policy fixed and recorded",
+    "RTF interchange authority approved for exact artifact set",
+    "Semantic equivalence historical vs regenerated interchange resolved or explicitly scoped out",
+    "Separate explicit human authorization for D execution with fixed N/seeds/model/config"
+  ],
+  "campaign_status": "NOT_AUTHORIZED",
+  "prohibited": [
+    "No training",
+    "No inference campaign",
+    "No Goose five-seed campaign",
+    "No execution authorization implied"
+  ]
+}

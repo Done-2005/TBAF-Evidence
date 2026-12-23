@@ -1,0 +1,26 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a.approval_record.v1",
+  "protocol_owner_decision": "ROUTE_A_BOUNDED_TECHNICAL_HARDENING",
+  "decision_date_context": "User message authorizing Route A implementation (this session)",
+  "authorized_scope": "A-01 through A-07 only, as defined in ROUTE_A_BOUNDED_REMEDIATION_SCOPE.json",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "assessment_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_technical_assessment/",
+  "assessment_manifest_sha256": "fe72d23299f25b2c3ac9e0e365138670bf5e6f1159f214323631a31fdaed2496",
+  "authorization_boundaries": {
+    "pilot_execution": "NOT_AUTHORIZED",
+    "run_002_execution": "NOT_AUTHORIZED",
+    "real_benchmark_execution": "NOT_AUTHORIZED",
+    "training": "NOT_AUTHORIZED",
+    "inference": "NOT_AUTHORIZED",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  },
+  "preserved_flags": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE"
+  }
+}

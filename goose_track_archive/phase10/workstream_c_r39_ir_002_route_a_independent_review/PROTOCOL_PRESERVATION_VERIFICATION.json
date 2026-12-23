@@ -1,0 +1,46 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a_independent_review.protocol_preservation_verification.v1",
+  "controlling_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "expected_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "observed_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "unchanged": true
+  },
+  "checks": [
+    {
+      "item": "A7 estimand/bootstrap semantics",
+      "result": "PASS",
+      "evidence": "No diff in A7/bootstrap computation; run002_stats only _finite guard added."
+    },
+    {
+      "item": "Independent A/B schedule gates",
+      "result": "PASS",
+      "evidence": "No diff in A7 gate evaluation logic; per-schedule independence preserved."
+    },
+    {
+      "item": "CV-A requirements",
+      "result": "PASS",
+      "evidence": "No diff in CV-A computation/threshold logic."
+    },
+    {
+      "item": "Holm/p-value winner gates removed",
+      "result": "PASS",
+      "evidence": "No Holm/p-value winner logic added; config still rejects legacy fields."
+    },
+    {
+      "item": "Descriptive-only fields non-acceptance",
+      "result": "PASS",
+      "evidence": "No changes to descriptive-only handling."
+    },
+    {
+      "item": "Default-deny execution behavior",
+      "result": "PASS",
+      "evidence": "run002_runner.py byte-identical to C-R3.9 base."
+    },
+    {
+      "item": "No benchmark acceptance semantic changes",
+      "result": "PASS",
+      "evidence": "Thresholds/gate semantics untouched in diffs."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "phase10.workstream_c.remediation.change_inventory.v1",
+  "record_utc": "2026-12-11T00:00:00Z",
+  "mode": "DOCUMENTARY_ONLY_NO_EXECUTION",
+  "changes": [
+    {
+      "action": "CREATE",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/CANONICAL_SPECIFICATION_DECISION.json",
+      "reason": "Record delegated technical decision selecting Spec B as technical baseline (pending formal approval).",
+      "documentary_or_methodological": "documentary",
+      "formal_approval_still_outstanding": true,
+      "previous_identity": null
+    },
+    {
+      "action": "CREATE",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/SUPERSEDING_C_R3_9_LOCK.json",
+      "reason": "Versioned additive/superseding lock binding Spec B (4561...) + Spec A historical identity (7834...) and run002_drift selected hash (abe61...) + historical r3_1 hash (6520...). Supersedes prior lock for future reference; original preserved.",
+      "documentary_or_methodological": "documentary",
+      "formal_approval_still_outstanding": true,
+      "previous_identity": {
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+        "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+        "preserved_unchanged": true
+      }
+    },
+    {
+      "action": "CREATE",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/UPDATED_SOURCE_TRACEABILITY.json",
+      "reason": "Add explicit traceability entries for Spec A/B and run002_drift selected/historical identities omitted/ambiguous in prior consolidated traceability.",
+      "documentary_or_methodological": "documentary",
+      "formal_approval_still_outstanding": true,
+      "previous_identity": {
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json",
+        "sha256": "9a2cb45b66066caecf83d5c25512496735acf70bd91ff4311e79431e0d1bbf4e",
+        "preserved_unchanged": true
+      }
+    },
+    {
+      "action": "CREATE",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/APPROVAL_STATE_CLARIFICATION.md",
+      "reason": "Additive clarification separating technical assessment/provenance verification/legal clearance/human approval/formal protocol approval/execution authorization. Enforces rule that TECHNICALLY_ACCEPTED does not imply legal clearance/formal approval/execution authorization.",
+      "documentary_or_methodological": "documentary",
+      "formal_approval_still_outstanding": true,
+      "previous_identity": null
+    },
+    {
+      "action": "CREATE",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/CHANGE_INVENTORY.json",
+      "reason": "Before/after inventory of remediation changes.",
+      "documentary_or_methodological": "documentary",
+      "formal_approval_still_outstanding": true,
+      "previous_identity": null
+    },
+    {
+      "action": "CREATE",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/POST_REMEDIATION_VERIFICATION.json",
+      "reason": "Verification evidence (hashes, preservation, binding checks).",
+      "documentary_or_methodological": "documentary",
+      "formal_approval_still_outstanding": true,
+      "previous_identity": null
+    },
+    {
+      "action": "CREATE",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/REMEDIATION_EXECUTION_REPORT.md",
+      "reason": "Human-readable remediation report.",
+      "documentary_or_methodological": "documentary",
+      "formal_approval_still_outstanding": true,
+      "previous_identity": null
+    }
+  ],
+  "explicitly_not_changed": [
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md (Spec B content unchanged)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md (Spec A content unchanged)",
+    "All run002_drift.py implementation copies unchanged",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json (preserved; superseded for future reference by new record only)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json (preserved)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256 (preserved)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_STATUS_REGISTER.json (preserved)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/CONSOLIDATED_DECISION_REGISTER.json (preserved)",
+    "No other Phase 10 historical manifests/registers modified",
+    "No datasets/model source code modified"
+  ]
+}

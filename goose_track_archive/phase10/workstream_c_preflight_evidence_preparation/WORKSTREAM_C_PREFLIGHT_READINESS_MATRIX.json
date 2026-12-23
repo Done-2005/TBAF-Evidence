@@ -1,0 +1,182 @@
+{
+  "schema": "phase10.workstream_c.preflight.readiness_matrix.v1",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "WORKSTREAM_D": "NOT_STARTED",
+    "WORKSTREAM_E": "NOT_STARTED"
+  },
+  "stages": [
+    "1_documentation_prepared",
+    "2_read_only_evidence_captured",
+    "3_preflight_measurements_under_applicable_authorization",
+    "4_evidence_frozen_and_independently_reviewed",
+    "5_pilot_authorization_requested_and_separately_granted",
+    "6_pilot_executed_only_after_authorization",
+    "7_pilot_variance_budget_populated_from_actual_evidence",
+    "8_run_002_specific_evidence_completed_and_independently_reviewed",
+    "9_run_002_separately_authorized",
+    "10_run_002_executed_only_after_authorization"
+  ],
+  "blockers": [
+    {
+      "blocker": "BLK-CORPUS-LICENSE-MANIFEST",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json"
+      ],
+      "new_artifacts": [
+        "CORPUS_PROVENANCE_LICENSE_REVIEW_RECORD.json",
+        "CORPUS_FREEZE_CONTROL_PROCEDURE.md"
+      ],
+      "local_capture_or_inspection": "Reverify hashes on target if needed",
+      "measurement_required": false,
+      "technical_remediation_required": false,
+      "protocol_owner_decision_required": true,
+      "independent_review_required": true,
+      "pilot_prereq": true,
+      "run_002_prereq": true,
+      "authorization_gate": "No execution before freeze+approval"
+    },
+    {
+      "blocker": "BLK-RUNTIME-HASHES",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/RUNTIME_IDENTITY_INVENTORY.json"
+      ],
+      "new_artifacts": [
+        "RUNTIME_FREEZE_RECORD.schema.json",
+        "RUNTIME_FREEZE_PROCEDURE.md"
+      ],
+      "local_capture_or_inspection": "Capture package inventory/lockfile hashes/power mode on target",
+      "measurement_required": false,
+      "technical_remediation_required": "Possible approved lockfile/package capture process (no install now)",
+      "protocol_owner_decision_required": false,
+      "independent_review_required": true,
+      "pilot_prereq": true,
+      "run_002_prereq": true,
+      "authorization_gate": "No execution before freeze+approval"
+    },
+    {
+      "blocker": "BLK-INSTRUMENTATION-CAL",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/HARNESS_CAPTURE_POINT_INVENTORY.json"
+      ],
+      "new_artifacts": [
+        "INSTRUMENTATION_CALIBRATION_PROTOCOL.md",
+        "INSTRUMENTATION_CALIBRATION_RECORD.schema.json"
+      ],
+      "local_capture_or_inspection": "Confirm instrumentation components",
+      "measurement_required": true,
+      "technical_remediation_required": "Possible harness instrumentation implementation (separate task)",
+      "protocol_owner_decision_required": true,
+      "independent_review_required": true,
+      "pilot_prereq": true,
+      "run_002_prereq": true,
+      "authorization_gate": "Calibration only under applicable authorization/policy; no benchmark execution"
+    },
+    {
+      "blocker": "BLK-QUIET-WINDOW",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/HARNESS_CAPTURE_POINT_INVENTORY.json"
+      ],
+      "new_artifacts": [
+        "QUIET_WINDOW_CAPTURE_PROTOCOL.md",
+        "QUIET_WINDOW_CAPTURE_RECORD.schema.json"
+      ],
+      "local_capture_or_inspection": "Confirm monitor tooling availability",
+      "measurement_required": true,
+      "technical_remediation_required": "Possible live monitor/log writer (separate task)",
+      "protocol_owner_decision_required": true,
+      "independent_review_required": true,
+      "pilot_prereq": true,
+      "run_002_prereq": true,
+      "authorization_gate": "Monitoring only under applicable authorization/policy; no benchmark execution"
+    },
+    {
+      "blocker": "BLK-OD05",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/OD05_NUMERIC_CEILING_TEMPLATE.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/HARNESS_CAPTURE_POINT_INVENTORY.json"
+      ],
+      "new_artifacts": [
+        "OD05_NUMERIC_DERIVATION_PROCEDURE.md",
+        "OD05_PREFLIGHT_EVIDENCE_BINDING.schema.json"
+      ],
+      "local_capture_or_inspection": "Target runtime context",
+      "measurement_required": true,
+      "technical_remediation_required": false,
+      "protocol_owner_decision_required": true,
+      "independent_review_required": true,
+      "pilot_prereq": true,
+      "run_002_prereq": true,
+      "authorization_gate": "Preflight characterization only under applicable authorization; values frozen before execution"
+    },
+    {
+      "blocker": "BLK-SCHEMA-HARDENING-R39-IR-002",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/R39_IR_002_RISK_DISPOSITION_TEMPLATE.json"
+      ],
+      "new_artifacts": [
+        "R39_IR_002_PROTOCOL_OWNER_DECISION_MEMO.md"
+      ],
+      "local_capture_or_inspection": "None",
+      "measurement_required": false,
+      "technical_remediation_required": "Route A only",
+      "protocol_owner_decision_required": true,
+      "independent_review_required": "Route A yes; Route B record review",
+      "pilot_prereq": true,
+      "run_002_prereq": true,
+      "authorization_gate": "No route selected; no execution"
+    },
+    {
+      "blocker": "BLK-PILOT-BUDGET",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/PILOT_VARIANCE_AND_BUDGET.schema.json"
+      ],
+      "new_artifacts": [],
+      "local_capture_or_inspection": "N/A",
+      "measurement_required": true,
+      "technical_remediation_required": false,
+      "protocol_owner_decision_required": false,
+      "independent_review_required": true,
+      "pilot_prereq": "Template only",
+      "run_002_prereq": true,
+      "authorization_gate": "Pilot must be separately authorized before pilot measurement"
+    },
+    {
+      "blocker": "BLK-PILOT-AUTH",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/FINAL_PRELAUNCH_BINDINGS_CHECKLIST.json"
+      ],
+      "new_artifacts": [],
+      "local_capture_or_inspection": "N/A",
+      "measurement_required": false,
+      "technical_remediation_required": false,
+      "protocol_owner_decision_required": true,
+      "independent_review_required": true,
+      "pilot_prereq": true,
+      "run_002_prereq": false,
+      "authorization_gate": "Separate explicit pilot authorization required"
+    },
+    {
+      "blocker": "BLK-RUN002-AUTH",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_documentation_bundle/FINAL_PRELAUNCH_BINDINGS_CHECKLIST.json"
+      ],
+      "new_artifacts": [],
+      "local_capture_or_inspection": "N/A",
+      "measurement_required": false,
+      "technical_remediation_required": false,
+      "protocol_owner_decision_required": true,
+      "independent_review_required": true,
+      "pilot_prereq": false,
+      "run_002_prereq": true,
+      "authorization_gate": "Separate explicit RUN_002 authorization required"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204",
+  "generated": "2026-12-04T09:30:45.259502+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "verdict": "INDEPENDENT_REVIEW_REQUIRES_REMEDIATION",
+  "findings": [
+    {
+      "finding_id": "IR-C4-001",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "class": "Independently recalculated evidence",
+      "evidence": [
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+        "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+        "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md",
+        "cycle4/reports/CYCLE4_STATIC_VALIDATION.json"
+      ],
+      "observation": "C4 V2 is internally hash-consistent (149 entries, format/order/LF/self-exclusion OK, all hashes match) but is not complete relative to current stage_d_completion tree: it omits 3 in-scope files created after V2 generation: cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json, cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md, cycle4/reports/CYCLE4_STATIC_VALIDATION.json. C4 completion report describes V2 as authoritative final snapshot covering final declared scope including remaining C4 artifacts; this is overstated.",
+      "impact": "Final evidence closure is incomplete; review/audit trail for Cycle 4 final controls is not captured in V2.",
+      "action": "Generate C4 manifest V3 (new versioned, V1/V2 preserved) with explicit snapshot boundary including final C4 artifacts; update completion/defect language to reference V3."
+    },
+    {
+      "finding_id": "IR-C4-002",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "class": "Independently recalculated evidence",
+      "evidence": [
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+        "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md",
+        "cycle4/reports/CYCLE4_STATIC_VALIDATION.json"
+      ],
+      "observation": "C4 V1 preserved unchanged; SHA-256 and entry count match recorded values. V1 has exactly 2 hash mismatches for IR_C3_001_MANIFEST_REMEDIATION.md/json updated after V1 generation. C4 report and 50/51 static validation accurately disclose this failure.",
+      "impact": "Low if interpreted as preserved snapshot with documented verification failure; misleading if described as currently hash-valid.",
+      "action": "Keep V1 unchanged; ensure any future report references V1 as preserved-with-documented-failure."
+    },
+    {
+      "finding_id": "IR-C4-003",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "class": "Directly inspected evidence / Independently recalculated evidence",
+      "evidence": [
+        "reviews/INDEPENDENT_REVIEW_20261204_C3/INDEPENDENT_REVIEW_MANIFEST.sha256",
+        "reviews/INDEPENDENT_REVIEW_20261204_C3/INDEPENDENT_REVIEW_REPORT.md"
+      ],
+      "observation": "Recovered C3 review package manifest verifies (9 entries, ordering/LF/self-exclusion OK, no mismatches). Report clearly labels recovered record, OS error 206 provenance, and assertion classes.",
+      "impact": "Recovered provenance is transparent; not a fresh re-execution.",
+      "action": "None; treat as recovered record only."
+    },
+    {
+      "finding_id": "IR-C4-004",
+      "severity": "INFO",
+      "status": "CONFIRMED",
+      "class": "Independently recalculated evidence",
+      "evidence": [
+        "cycle4/machine/protected_hashes_cycle4_pre.json",
+        "cycle4/machine/protected_hashes_cycle4_post.json",
+        "cycle4/reports/PROTECTED_HASH_CYCLE4_PRE_POST_COMPARE.json"
+      ],
+      "observation": "Protected hashes independently recalculated match pre/post/expected for AWW original, RTF 0.2.2-rc1 wheel/sdist, NRTF clean-room wheel, RTF 0.2.1. all_core_ok_pre/post true, all_match true.",
+      "impact": "No protected-artifact drift detected in audited set.",
+      "action": "Keep Copy-3/F2 unavailable/unverified until authoritative evidence found."
+    },
+    {
+      "finding_id": "IR-C4-005",
+      "severity": "HIGH",
+      "status": "BLOCKING",
+      "class": "Directly inspected evidence",
+      "evidence": [
+        "cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json",
+        "cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json",
+        "cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.md"
+      ],
+      "observation": "Campaign remains NOT_AUTHORIZED and not execution-ready. Primary endpoint/estimand UNRESOLVED_BLOCKING; multiple config fields REQUIRES_ADDITIONAL_EVIDENCE/PROPOSED_REQUIRES_APPROVAL; RTF interchange authority proposed only; semantic equivalence NOT_VERIFIED; 5-seed campaign unexecuted.",
+      "impact": "No campaign execution or campaign-based claims permitted.",
+      "action": "Resolve/approve blocking fields, settle interchange authority, obtain fresh independent review/readiness gate and explicit human authorization before any campaign."
+    }
+  ]
+}

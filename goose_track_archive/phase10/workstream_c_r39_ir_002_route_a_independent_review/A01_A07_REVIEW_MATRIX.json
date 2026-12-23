@@ -1,0 +1,109 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a_independent_review.a01_a07_matrix.v1",
+  "verdict": "R39_IR_002_ROUTE_A_ACCEPTED_WITH_CONDITIONS",
+  "items": [
+    {
+      "id": "A-01",
+      "result": "PASS_BOUNDED",
+      "implementation": [
+        "run_002_impl/run002_config.py::validate_config (nested type checks + unknown-key allowlists for statistical_rules/drift/breach_classification)"
+      ],
+      "tests_verified": [
+        "test_a01_config_rejects_statistical_rules_wrong_type",
+        "test_a01_config_rejects_drift_wrong_type",
+        "test_a01_config_rejects_breach_classification_wrong_type",
+        "test_a01_config_rejects_unknown_nested_stats_key",
+        "test_a01_config_rejects_unknown_nested_drift_key",
+        "test_a01_config_rejects_unknown_nested_breach_key",
+        "test_a01_config_rejects_gates_wrong_type"
+      ],
+      "notes": "Matches approved gap. Unknown keys inside provenance_bindings/fields and deeper per-field shapes not fully restricted (outside stated A-01 gap text).",
+      "regression_risk": "Low; existing valid fixtures pass."
+    },
+    {
+      "id": "A-02",
+      "result": "PASS",
+      "implementation": [
+        "run_002_impl/run002_analysis.py::_validate_block"
+      ],
+      "tests_verified": [
+        "test_a02_rejects_negative_timer_tick",
+        "test_a02_rejects_unknown_timer_tick_key",
+        "test_a02_rejects_unknown_block_key"
+      ],
+      "notes": "Also rejects non-string/empty block_id/pair_id and bool warmup_discarded; aligns with A-05 support.",
+      "regression_risk": "Low."
+    },
+    {
+      "id": "A-03",
+      "result": "PASS_BOUNDED",
+      "implementation": [
+        "run_002_impl/run002_analysis.py::_validate_warm_cell_meta"
+      ],
+      "tests_verified": [
+        "test_a03_rejects_unknown_cell_key_typo",
+        "test_a03_rejects_unknown_probe_key",
+        "test_a03_rejects_negative_probe_index"
+      ],
+      "notes": "Allows internal injected 'schedule' key for compatibility; caller-supplied 'schedule' key would be accepted (minor). Probe spacing/value presence checks remain.",
+      "regression_risk": "Low."
+    },
+    {
+      "id": "A-04",
+      "result": "PASS",
+      "implementation": [
+        "run_002_impl/run002_analysis.py::_validate_gates"
+      ],
+      "tests_verified": [
+        "test_a04_rejects_unknown_gate_key",
+        "test_a04_rejects_unknown_gate_record_key",
+        "test_a04_rejects_gate_record_wrong_type"
+      ],
+      "notes": "Unknown gate names/keys rejected fail-closed.",
+      "regression_risk": "Low."
+    },
+    {
+      "id": "A-05",
+      "result": "PASS",
+      "implementation": [
+        "run_002_impl/run002_analysis.py::analyze_run",
+        "run_002_impl/run002_analysis.py::_collect_pairs"
+      ],
+      "tests_verified": [
+        "test_a05_rejects_unknown_input_top_level_key",
+        "test_a05_rejects_unknown_schedule_key",
+        "test_a05_rejects_non_string_pair_id"
+      ],
+      "notes": "Top-level/schedule key allowlists enforced; pair_id type checked.",
+      "regression_risk": "Low."
+    },
+    {
+      "id": "A-06",
+      "result": "PASS",
+      "implementation": [
+        "run_002_impl/run002_stats.py::_finite"
+      ],
+      "tests_verified": [
+        "test_a06_stats_reject_bool_observations",
+        "test_a06_config_rejects_bool_numeric_field",
+        "existing test_c_r3_9::test_stats_api_rejects_unlocked_params_by_default (regression)"
+      ],
+      "notes": "Explicit bool/type guard added; numpy scalar acceptance not evaluated (out of scope).",
+      "regression_risk": "Low for existing contract."
+    },
+    {
+      "id": "A-07",
+      "result": "PASS_WITH_CONDITION",
+      "implementation": [
+        "run_002_impl/run002_report.py::build_report"
+      ],
+      "tests_verified": [
+        "test_a07_report_rejects_malformed_comparisons_type",
+        "test_a07_report_rejects_malformed_comparison_shape",
+        "existing test_c_r3_8::test_report_contains_amendment_and_no_execution_no_pvalues (regression)"
+      ],
+      "notes": "Fails closed for malformed known canonical shapes when present; accepts missing canonical fields for legacy-shaped dicts. This is a bounded compatibility tradeoff but leaves a partial malformed-shape gap.",
+      "regression_risk": "Low/medium (compatibility preserved; some malformed missing-field cases not rejected)."
+    }
+  ]
+}

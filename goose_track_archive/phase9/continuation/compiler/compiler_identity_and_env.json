@@ -1,0 +1,10 @@
+﻿{
+    "timestamp":  "2026-12-03T20:02:02.0569566+05:30",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "arch":  "AMD64",
+    "ps":  "5.1.26100.9818",
+    "compiler_path":  "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "compiler_version_output":  "goose v2026.5 (runtime e5a0f153665a)",
+    "toolchain_output":  "C compiler:   cannot find a C compiler (looked for cl, clang-cl and clang on PATH and in Visual Studio, for clang in Program Files\\LLVM, and for gcc and cc on PATH); install Visual Studio with C++ or LLVM, or set GOOSE_CC\r\ncmake:       not found on PATH\r\ngit:         C:\\Program Files\\Git\\cmd\\git.exe (2.56.0.windows.4)\r\nbuilt in:     physics, gfx, audio, ui\r\nGOOSE_HOME:   C:/Users/Done m s/.goose",
+    "goose_home_default":  "C:\\Users\\Done m s\\.goose"
+}

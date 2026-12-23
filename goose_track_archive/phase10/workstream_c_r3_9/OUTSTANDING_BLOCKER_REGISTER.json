@@ -1,0 +1,82 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.outstanding_blocker_register.v1",
+  "blockers": [
+    {
+      "id": "BLK-C39-001",
+      "status": "OPEN",
+      "category": "PROTOCOL_GOVERNANCE",
+      "summary": "C-R3.8 controlling plan lock needs versioned patch/addendum to bind C-R3.9 per-schedule A7 halfwidth gate and holm_alpha/holm_family removal before execution authorization review.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-002",
+      "status": "OPEN",
+      "category": "OPERATIONAL_PRELAUNCH",
+      "summary": "OD-05 numeric ceiling unresolved.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-003",
+      "status": "OPEN",
+      "category": "OPERATIONAL_PRELAUNCH",
+      "summary": "PILOT_VARIANCE_AND_BUDGET.json missing.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-004",
+      "status": "OPEN",
+      "category": "OPERATIONAL_PRELAUNCH",
+      "summary": "Runtime environment hashes unresolved.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-005",
+      "status": "OPEN",
+      "category": "OPERATIONAL_PRELAUNCH",
+      "summary": "Instrumentation calibration evidence missing.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-006",
+      "status": "OPEN",
+      "category": "OPERATIONAL_PRELAUNCH",
+      "summary": "Quiet-window/background-load evidence missing.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-007",
+      "status": "OPEN",
+      "category": "OPERATIONAL_PRELAUNCH",
+      "summary": "Corpus/workload readiness and license/manifest freeze unresolved.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-008",
+      "status": "OPEN",
+      "category": "IMPLEMENTATION_HARDENING",
+      "summary": "Nested malformed-input/schema hardening remains partially remediated only (C-R3.4-IR-F-003 class); deep adversarial schema fuzzing not complete.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-009",
+      "status": "OPEN",
+      "category": "OPERATIONAL_PRELAUNCH",
+      "summary": "Complete approved controlling prelaunch bindings/final prelaunch lock incomplete.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-010",
+      "status": "OPEN",
+      "category": "AUTHORIZATION",
+      "summary": "Separate pilot authorization NOT_GRANTED.",
+      "blocks_execution": true
+    },
+    {
+      "id": "BLK-C39-011",
+      "status": "OPEN",
+      "category": "AUTHORIZATION",
+      "summary": "Separate RUN_002 authorization NONE.",
+      "blocks_execution": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9.plan_lock_impact_and_bindings.v1",
+  "controlling_plan_lock": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "controlling_plan_lock_sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+  "impact": "REQUIRES_PLAN_LOCK_PATCH_BEFORE_EXECUTION_AUTHORIZATION_REVIEW",
+  "reason": "C-R3.9 remediates C-R3.8 review findings by (1) enforcing per-schedule A/B A7 halfwidth gate and (2) removing residual holm_alpha/holm_family config/metadata. C-R3.8 plan lock still states holm_alpha/holm_family fixed values and does not explicitly encode the per-schedule-halfwidth code gate shape beyond text; an updated controlling plan lock/versioned addendum is required before any execution authorization package.",
+  "required_plan_lock_updates": [
+    "Bind C-R3.9 remediation package and supersede/patch C-R3.8 lock for implementation gate semantics.",
+    "State A7 halfwidth gate is computed independently per SCHEDULE_A and SCHEDULE_B; both must pass; pooled CI descriptive only.",
+    "Remove holm_alpha/holm_family as active required config fields; retain HOLM-C removal/no alpha decision threshold.",
+    "Document strict bootstrap API lock behavior (10000, seed 20261205, alpha 0.05).",
+    "Carry forward unresolved prelaunch/operational blockers unchanged."
+  ],
+  "no_execution_authorization_granted": true
+}

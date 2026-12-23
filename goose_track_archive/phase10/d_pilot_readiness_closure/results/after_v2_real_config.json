@@ -1,0 +1,123 @@
+{
+  "schema": "phase10.d_pilot_readiness_closure.model_identity.v2",
+  "config": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\configs\\model_benchmark_config.json",
+    "sha256_recomputed": "93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac",
+    "sha256_expected": "93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac",
+    "sha256_match": true,
+    "schema_source": "training",
+    "architecture": {
+      "d_model": 16,
+      "n_heads": 2,
+      "d_ff": 32,
+      "seq": 48,
+      "block": 1,
+      "dtype": "f64",
+      "vocab": 37,
+      "vocab_source": "checkpoints (both pipelines agree)"
+    },
+    "training": {
+      "steps": 300,
+      "optimizer": "sgd_momentum",
+      "lr": 0.03,
+      "momentum": 0.9,
+      "grad_clip": 1.0,
+      "batch": "1 sequence/step deterministic cycling"
+    }
+  },
+  "parameter_layout": {
+    "parts": {
+      "tok_embedding": 592,
+      "pos_embedding": 768,
+      "ln1_gamma": 16,
+      "ln1_beta": 16,
+      "Wq": 256,
+      "bq": 16,
+      "Wk": 256,
+      "bk": 16,
+      "Wv": 256,
+      "bv": 16,
+      "Wo": 256,
+      "bo": 16,
+      "ln2_gamma": 16,
+      "ln2_beta": 16,
+      "W1": 512,
+      "b1": 32,
+      "W2": 512,
+      "b2": 16,
+      "lnf_gamma": 16,
+      "lnf_beta": 16,
+      "Wvocab": 592,
+      "bvocab": 37
+    },
+    "total": 4245
+  },
+  "checkpoints": {
+    "nrtf": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\nrtf_ckpt.json",
+      "sha256_recomputed": "3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513",
+      "sha256_recorded": "3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513",
+      "sha256_match": true,
+      "n": 4245,
+      "param_vector_len": 4245,
+      "declared_arch": {
+        "vocab": 37,
+        "seq": 48,
+        "d_model": 16,
+        "n_heads": 2,
+        "d_ff": 32
+      },
+      "keys": [
+        "format",
+        "pipeline",
+        "vocab",
+        "seq",
+        "d_model",
+        "n_heads",
+        "d_ff",
+        "n",
+        "params",
+        "generated"
+      ],
+      "has_optimizer_momentum": false,
+      "has_step_counter": false,
+      "has_rng_state": false,
+      "resumable": false,
+      "n_matches_layout": true
+    },
+    "rtf": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\rtf_ckpt.json",
+      "sha256_recomputed": "352c24e6179214ad632f7256cef7232389fea2444cc096b89f2cdb8fc5486fa9",
+      "sha256_recorded": "352c24e6179214ad632f7256cef7232389fea2444cc096b89f2cdb8fc5486fa9",
+      "sha256_match": true,
+      "n": 4245,
+      "param_vector_len": 4245,
+      "declared_arch": {
+        "vocab": 37,
+        "seq": 48,
+        "d_model": 16,
+        "n_heads": 2,
+        "d_ff": 32
+      },
+      "keys": [
+        "format",
+        "pipeline",
+        "vocab",
+        "seq",
+        "d_model",
+        "n_heads",
+        "d_ff",
+        "n",
+        "params",
+        "generated"
+      ],
+      "has_optimizer_momentum": false,
+      "has_step_counter": false,
+      "has_rng_state": false,
+      "resumable": false,
+      "n_matches_layout": true
+    }
+  },
+  "errors": [],
+  "all_checks_pass": true
+}

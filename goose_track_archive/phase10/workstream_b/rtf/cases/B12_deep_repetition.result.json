@@ -1,0 +1,30 @@
+{
+  "case_id": "B12_deep_repetition",
+  "category": "B-12",
+  "op": "resource_repeat_text",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "748f4308d9b5dfa281c93667044ed459f75e020750a9248a29f27ad4f81b8a7c",
+  "input_len_bytes": 900000,
+  "input_len_chars": 900000,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "resource_deep_repetition",
+  "token_count": 600008,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 1089.576,
+  "repeat_index": null,
+  "details": {
+    "chars": 900000,
+    "elapsed_ms": 1085.419
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 1.314541,
+  "peak_rss_bytes": 171069440,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

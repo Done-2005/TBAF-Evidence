@@ -1,0 +1,25 @@
+﻿
+=== new_persistent_disk_gpu_integration ===
+CMD: python -m pytest -q tests/test_c_r3_9_persistent_disk_gpu_integration.py
+.......                                                                  [100%]
+7 passed in 0.03s
+
+EXIT:0
+
+=== targeted_windows_and_persistent_integration_existing_suite ===
+CMD: python -m pytest -q tests/test_c_r3_9_persistent_disk_gpu_integration.py tests/test_c_r3_9_windows_collectors_capture.py
+....................                                                     [100%]
+20 passed in 0.07s
+
+EXIT:0
+
+=== established_workstream_c_regression_from_run002_impl_dir ===
+CMD: python -m pytest -q tests
+........................................................................ [ 54%]
+.............................................................            [100%]
+133 passed in 12.13s
+
+EXIT:0
+
+NOTE: earlier targeted command in this session used a non-existent test filename (test_c_r3_9_persistent_backend_integration.py / test_c_r3_9_windows_runtime_collectors.py) and was corrected to existing suite names; corrected runs recorded above.
+DONE e1=0 e2=0 e3=0

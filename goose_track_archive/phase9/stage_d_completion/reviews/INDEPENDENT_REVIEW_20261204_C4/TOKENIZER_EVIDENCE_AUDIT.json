@@ -1,0 +1,51 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204",
+  "generated": "2026-12-04T09:30:20.598204+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "functional": {
+    "rtf": {
+      "id": null,
+      "pass": null,
+      "fail": null,
+      "errors": null,
+      "provenance_verified": null
+    },
+    "nrtf": {
+      "id": null,
+      "pass": null,
+      "fail": null,
+      "errors": null,
+      "provenance_verified": null
+    },
+    "credibility_within_scope": "Credible within bounded contract-aware suite scope evidenced in Cycle 2; not evidence of full NL/unicode/domain/adversarial correctness or real-model validity."
+  },
+  "benchmark": {
+    "rtf": {
+      "id": null,
+      "reps": null,
+      "cpu_tokenizer_isolated": null,
+      "rss_tokenizer_isolated": null
+    },
+    "nrtf": {
+      "id": null,
+      "reps": null,
+      "cpu_tokenizer_isolated": null,
+      "rss_tokenizer_isolated": null
+    },
+    "sufficient_for_definitive_speed_comparison": false,
+    "limitations": [
+      "9 reps",
+      "cold-process/subprocess boundary variance",
+      "synthetic derived non-NL scaling",
+      "process-wide Windows RSS only",
+      "tokenizer-isolated RSS NOT_AVAILABLE",
+      "CPU NOT_AVAILABLE"
+    ]
+  },
+  "rtf_revalidation": {
+    "manifest_exists": true,
+    "provenance_ok": true,
+    "wheel": null
+  },
+  "not_reexecuted_in_this_review": true
+}

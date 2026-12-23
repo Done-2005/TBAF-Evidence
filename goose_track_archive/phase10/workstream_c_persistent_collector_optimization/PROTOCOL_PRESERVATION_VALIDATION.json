@@ -1,0 +1,23 @@
+{
+  "validation_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_OPTIMIZATION_PROTOCOL_PRESERVATION_001",
+  "checks": {
+    "max_tick_delta_s_0_100s_preserved": true,
+    "calibration_p95_le_50ms_preserved": true,
+    "calibration_max_le_100ms_preserved": true,
+    "zero_evaluator_resets_required_for_evaluator_eligible_quiet_window_pass": true,
+    "one_second_monitoring_schedule_preserved": true,
+    "thirty_second_process_snapshot_cadence_preserved": true,
+    "disk_throughput_utilization_distinction_preserved": true,
+    "gpu_unavailable_semantics_preserved": true,
+    "a7_cv_a_holm_c_removed_unchanged": true,
+    "four_eligible_warm_inferential_metrics_unchanged": true,
+    "per_schedule_acceptance_unchanged": true,
+    "descriptive_only_fields_unchanged": true,
+    "od05_numeric_values_remain_unset": true,
+    "default_deny_execution_behavior_preserved": true,
+    "run002_drift_py_semantics_unchanged": true,
+    "controlling_c_r3_9_plan_lock_unchanged": true
+  },
+  "controlling_plan_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "status": "PASS"
+}

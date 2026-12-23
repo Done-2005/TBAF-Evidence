@@ -1,0 +1,42 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.descriptive_only_and_execution_boundary_review.v1",
+  "bindings": [
+    "BIND-DESC-001",
+    "BIND-EXEC-001"
+  ],
+  "result": "PASS_WITH_OBSERVATION",
+  "descriptive_only_checks": [
+    {
+      "item": "pooled A7 descriptive fields explicitly non-gating/non-authorizing",
+      "pass": true,
+      "evidence": "DESCRIPTIVE_ONLY_FIELDS.json lists pooled_descriptive_only.ratio_hat/ci_lower/ci_upper/ci_halfwidth_pct/ci_halfwidth_pass/note with may_influence_gate/winner/authorization False; A7 binding prohibits pooled A+B CI/halfwidth use."
+    },
+    {
+      "item": "legacy pooled CV fields explicitly descriptive-only",
+      "pass": true,
+      "evidence": "DESCRIPTIVE_ONLY_FIELDS.json lists cv_rtf_pct/cv_nrtf_pct/cv_pct as DESCRIPTIVE_ONLY; CV binding states legacy_pooled_cv_fields DESCRIPTIVE_ONLY_NOT_A_GATE."
+    },
+    {
+      "item": "descriptive-only fields cannot be acceptance inputs / influence winner/authorization",
+      "pass": true,
+      "evidence": "Explicit prohibition in DESCRIPTIVE_ONLY_FIELDS.json and A7/CV binding text; code uses a7_halfwidth_gate_pass and cv_gate_pass (per-combo) for decisions."
+    }
+  ],
+  "execution_boundary_checks": [
+    {
+      "item": "execution remains default-deny",
+      "pass": true,
+      "evidence": "addendum BIND-EXEC-001 preserves default-deny; C-R3.9 execution boundary/review confirm --execute refusal, --input requires --dry-run-validate, config denies execution/pilot authorization; no real workload path."
+    },
+    {
+      "item": "addendum does not authorize pilot/RUN_002/Workstream D/E",
+      "pass": true,
+      "evidence": "AUTHORIZATION_BOUNDARY.json and PLAN_LOCK_ADDENDUM.json set NOT_GRANTED/NONE/false and workstream_d_started/workstream_e_started false."
+    }
+  ],
+  "contradiction_check": {
+    "machine_readable_binding_map_consistent": true,
+    "cross_reference_consistency": "No contradictions found among PLAN_LOCK_ADDENDUM.json, binding map, A7/HOLM/CV/DESC/EXEC JSONs, and review requirements.",
+    "observation": "DESCRIPTIVE_ONLY_FIELDS.json enumerates pooled_descriptive_only.* but does not enumerate legacy top-level mirror fields (ratio_hat/ratio_ci_low/ratio_ci_high/favorable_ratio*/ci_halfwidth_pct/ci_halfwidth_pct_descriptive_pooled_only) retained by run002_analysis.py as descriptive-only mirror (lines 486-494). A7 binding text prohibits \"any pooled A+B CI/halfwidth field\" generally and R39-IR-001 is carried forward; no gate bypass observed. Documentary enumeration gap only (F-ADDREV-001)."
+  }
+}

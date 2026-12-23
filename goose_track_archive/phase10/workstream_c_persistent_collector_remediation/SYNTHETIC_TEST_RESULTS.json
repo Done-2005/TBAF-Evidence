@@ -1,0 +1,31 @@
+{
+  "artifact_class": "synthetic_mock_test_results",
+  "execution_performed": "SYNTHETIC_MOCK_TESTS_ONLY",
+  "live_persistent_windows_collectors_started": false,
+  "live_smoke_or_calibration_performed": false,
+  "commands": [
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_remediation.py",
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_optimization.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py"
+  ],
+  "new_remediation_tests": {
+    "passed": 9,
+    "failed": 0,
+    "errors": 0
+  },
+  "combined_regression_selected": {
+    "passed": 122,
+    "failed": 0,
+    "errors": 0
+  },
+  "cases_covered": [
+    "persistent session framing multiple responses and unrelated-id ignore",
+    "malformed JSON and child-process exit fail explicitly",
+    "read timeout and stop timeout enforced",
+    "restart/backoff limits enforced and terminal failure on exhaustion",
+    "no stale measurement becomes fresh OK",
+    "genuinely blocked optional collector does not stall 1s scheduler output",
+    "process snapshots remain on 30s cadence and command_line minimized",
+    "CPU/memory durations measured (not hardcoded)",
+    "missing metrics not coerced to zero; evaluator compatibility preserved"
+  ]
+}

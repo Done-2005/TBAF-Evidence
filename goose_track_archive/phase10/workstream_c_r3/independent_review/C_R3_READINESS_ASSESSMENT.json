@@ -1,0 +1,27 @@
+{
+  "schema": "phase10.c_r3.independent_review.readiness_assessment.v1",
+  "review_id": "C-R3-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "documentary_plan_lock_acceptance": {
+    "status": "ACCEPTED_WITH_CONDITIONS",
+    "rationale": "OD-05/OD-08 policy decisions, BLK-07 provenance structure, 45-condition coverage, and historical integrity are acceptable/documentary-sound; numeric warm identity fields and minor binding/status ambiguities require a versioned lock revision."
+  },
+  "plan_lock_readiness": {
+    "status": "NOT_READY",
+    "rationale": "C-R3 freezes structure/policy but not final numeric prelaunch fields (probe_interval_n/r_max/wall_time_cap_s/K/B/seeds/washout/Holm exact list) and not C-R2.2-compliant run_002 scripts/analysis manifest."
+  },
+  "execution_readiness": {
+    "status": "BLOCKED",
+    "blockers": [
+      "COND-02-02 pilot not executed (AT-15 unpassed)",
+      "No PILOT_VARIANCE_AND_BUDGET.json",
+      "BLK-01/BLK-02/BLK-03/BLK-05 remain open per C-R3 lock",
+      "Run_001 runner/worker/analysis/report not C-R2.2-compliant for run_002",
+      "Tool/env/analysis manifests and runtime hashes not frozen",
+      "Final prelaunch numeric lock fields unresolved",
+      "Independent review condition(s) require versioned lock revision",
+      "Separate execution authorization required"
+    ]
+  },
+  "run_002_authorization_status": "NONE"
+}

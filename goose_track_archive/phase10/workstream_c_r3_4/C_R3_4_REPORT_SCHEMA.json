@@ -1,0 +1,28 @@
+{
+  "schema": "phase10.c_r3_4.report_schema.v1",
+  "required": [
+    "schema",
+    "config",
+    "analysis",
+    "p_value_gate_used",
+    "holm_adjusted_p_values_status",
+    "comparison_rows"
+  ],
+  "comparison_row_required": [
+    "schedules",
+    "per_schedule_ci_excludes_1",
+    "per_schedule_mme_ok",
+    "per_schedule_ci_ok",
+    "per_schedule_mme_ok_all",
+    "pooled_descriptive_only",
+    "same_favorable_direction_both_schedules",
+    "mme_ok",
+    "ci_excludes_1",
+    "per_metric_pass",
+    "winner_candidate",
+    "decision",
+    "decision_reasons",
+    "p_value_gate_used"
+  ],
+  "notes": "Per-schedule CI/MME are decision gates; pooled_descriptive_only is not a gate."
+}

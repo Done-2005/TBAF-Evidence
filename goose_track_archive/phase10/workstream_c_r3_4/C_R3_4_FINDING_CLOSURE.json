@@ -1,0 +1,88 @@
+{
+  "schema": "phase10.c_r3_4.finding_closure.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "source_review": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+  "source_review_verdict": "C_R3_3_REVISION_REQUIRED",
+  "items": [
+    {
+      "finding": "C-R3.3-IR-F-001",
+      "disposition": "REMEDIATED",
+      "evidence": [
+        "C_R3_4_PACKAGING_VERIFICATION.json",
+        "C_R3_4_MANIFEST.sha256",
+        "C_R3_4_PLAN_LOCK.json"
+      ],
+      "notes": "Deterministic packaging procedure documented and verified; manifest generated last and verified; verification json included in package/manifest; no missing/extra/hash mismatch in final package."
+    },
+    {
+      "finding": "C-R3.3-IR-F-002",
+      "disposition": "REMEDIATED",
+      "evidence": [
+        "run_002_impl/run002_analysis.py",
+        "C_R3_4_PROTOCOL_REQUIREMENT_MAP.json (A10/A6.2)",
+        "run_002_impl/tests/test_c_r3_4.py"
+      ],
+      "notes": "Per-schedule paired-ratio CI computed independently for SCHEDULE_A and SCHEDULE_B; each must independently satisfy CI-excludes-1.0 in favorable direction and MME; pooled CI retained as descriptive only and not used as gate. Adversarial tests added."
+    },
+    {
+      "finding": "C-R3.3-IR-F-003",
+      "disposition": "BLOCKED_PENDING_FORMAL_PROTOCOL_CLARIFICATION",
+      "evidence": [
+        "C_R3_4_AMB_001_CLARIFICATION_PROPOSAL.md",
+        "C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/run002_config.py"
+      ],
+      "notes": "AMB-001 not fabricated/resolved. No p-value gate. Adjusted-p sequence remains blocked pending formal accepted clarification/amendment."
+    },
+    {
+      "finding": "C-R3.3-IR-F-004",
+      "disposition": "BLOCKED_PENDING_FORMAL_PROTOCOL_CLARIFICATION",
+      "evidence": [
+        "C_R3_4_AMB_002_CLARIFICATION_PROPOSAL.md",
+        "C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+        "run_002_impl/run002_analysis.py"
+      ],
+      "notes": "A7 block-level-median CV fix preserved. ddof/aggregation/pooling/zero-mean details remain unfrozen; recorded transparently; not promoted to frozen protocol."
+    },
+    {
+      "finding": "C-R3.3-IR-F-005",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "run_002_impl/run002_config.py",
+        "run_002_impl/run002_analysis.py",
+        "run_002_impl/tests/test_c_r3_4.py"
+      ],
+      "notes": "Unknown top-level config fields rejected; probe spacing consistency checked; timer_ticks_required supported; existing hard-fails preserved. Some protocol-unspecified cases remain fail-closed/blocked rather than guessed."
+    },
+    {
+      "finding": "C-R3.3-IR-F-006",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "C_R3_4_STATIC_TEST_SPEC.md",
+        "run_002_impl/tests/test_c_r3_4.py",
+        "C_R3_4_STATIC_VALIDATION_REPORT.json"
+      ],
+      "notes": "Adversarial per-schedule CI tests, packaging/manifest checks, malformed-input tests, and AMB-001/AMB-002 guard tests added. Still synthetic-only; not a claim of real-world validity or protocol closure for AMB-001/002."
+    },
+    {
+      "finding": "C-R3.3-IR-F-007",
+      "disposition": "REMEDIATED",
+      "evidence": [
+        "C_R3_4_PACKAGING_VERIFICATION.json",
+        "C_R3_4_MANIFEST.sha256"
+      ],
+      "notes": "No temp pytest/cache artifacts included in final C-R3.4 package; packaging verification confirms absence."
+    },
+    {
+      "finding": "C-R3.3-IR-F-008",
+      "disposition": "REMEDIATED",
+      "evidence": [
+        "run_002_impl/run002_runner.py",
+        "C_R3_4_READINESS_ASSESSMENT.json",
+        "C_R3_4_REMEDIATION_REPORT.md"
+      ],
+      "notes": "Execution boundaries preserved/tightened; no execution performed; authorizations remain NOT_GRANTED/NONE."
+    }
+  ]
+}

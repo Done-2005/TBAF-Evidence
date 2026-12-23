@@ -1,0 +1,168 @@
+{
+  "schema": "phase10.artifact_binding_remediation.dependency_plan.v1",
+  "generated_utc": "2026-12-11T00:00:00Z",
+  "status": "PROPOSAL_ONLY_NO_REMEDIATION_AUTHORIZED",
+  "ordering_principle": "Minimal, additive, evidence-preserving. No historical rewrite. No canonical selection without authority. No execution authorization.",
+  "steps": [
+    {
+      "step": 1,
+      "finding_id": "A",
+      "action": "Material-difference review (read-only) between 7834 spec and 4561 draft; produce comparison note as new evidence artifact.",
+      "exact_affected_artifacts": [
+        "NEW: NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_spec_binding_review/ (proposed)",
+        "READ-ONLY INPUTS: .../BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md (7834...)",
+        "READ-ONLY INPUTS: .../BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md (4561...)"
+      ],
+      "why_necessary": "Cannot determine canonical spec or approval readiness without knowing whether requirements diverge materially.",
+      "evidence_required": [
+        "Both spec files by exact hash",
+        "Line/section diff summary",
+        "List of material requirement changes"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human) to commission/accept review"
+      ],
+      "new_hash_or_manifest": "New package would create new hashes/manifest for new review artifact only.",
+      "changes_approval_or_authorization_state": false
+    },
+    {
+      "step": 2,
+      "finding_id": "A",
+      "action": "Owner decision record selects canonical spec path+hash OR directs superseding draft. Record must preserve 7834 as historical and 4561 as historical/pending as applicable.",
+      "exact_affected_artifacts": [
+        "NEW: decision record (proposed; do not overwrite existing records)",
+        "READ-ONLY REFERENCES: existing formal approval and decision registers"
+      ],
+      "why_necessary": "No canonical spec is currently bound by controlling lock; downstream records reference unapproved 4561 draft.",
+      "evidence_required": [
+        "Step 1 comparison",
+        "Exact chosen path+SHA-256",
+        "Rationale and scope statement"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "new_hash_or_manifest": "New decision record creates new hash/manifest.",
+      "changes_approval_or_authorization_state": "May record spec selection/approval decision only if explicitly made; must not grant execution authorization."
+    },
+    {
+      "step": 3,
+      "finding_id": "A",
+      "action": "If a superseding spec is required, create new versioned spec file (new name/version) and manifest; do not overwrite 7834 or 4561 files.",
+      "exact_affected_artifacts": [
+        "NEW: superseding spec file + manifest (proposed)",
+        "PRESERVE: both existing spec files unchanged"
+      ],
+      "why_necessary": "Needed only when D-A2 finds material conflicts or owner rejects both existing drafts.",
+      "evidence_required": [
+        "D-A2 decision",
+        "Superseding spec content",
+        "New SHA-256 manifest"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "new_hash_or_manifest": "Yes - new spec hash and manifest.",
+      "changes_approval_or_authorization_state": "No; new draft remains unapproved until explicit approval."
+    },
+    {
+      "step": 4,
+      "finding_id": "A",
+      "action": "Add a minimal binding amendment (new artifact) that maps controlling plan context to canonical spec hash/path and states approval status; update downstream pending records only via superseding/addendum records, not in-place rewrite.",
+      "exact_affected_artifacts": [
+        "NEW: calibration spec binding amendment (proposed)",
+        "POTENTIAL SUPERSEDING RECORDS: SPEC_RUNTIME_BUDGET_BINDING_DECISIONS.json, CAL001_CAL008_FORMAL_DECISION_RECORDS.json, BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json, FORMAL_APPROVAL_PACKAGE.json (only if owner authorizes new superseding package; historical preserved)",
+        "OPTIONAL AMENDMENT: C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json (only by explicit authorized lock amendment process; manifest/hash would change)"
+      ],
+      "why_necessary": "Current controlling lock binds neither spec; formal records reference an unapproved draft with no canonical binding note.",
+      "evidence_required": [
+        "Step 2/3 decision",
+        "Canonical spec hash",
+        "Owner authorization for any controlling-lock amendment"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "new_hash_or_manifest": "Yes for any new/superseding/amended artifact.",
+      "changes_approval_or_authorization_state": "No execution authorization. Approval state changes only if explicit owner approval recorded."
+    },
+    {
+      "step": 5,
+      "finding_id": "B",
+      "action": "Add minimal documentary traceability amendment for run002_drift.py: record canonical path+hash abe61... and note r3_1 6520... as historical non-controlling copy. Prefer additive amendment note or a narrowly scoped superseding traceability file; avoid unnecessary lock rewrite.",
+      "exact_affected_artifacts": [
+        "NEW (preferred): traceability amendment note/json in a new forensic-remediation evidence package, referencing existing manifests/source refs",
+        "OR AMEND (only if authorized): NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json",
+        "IF amended: NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256"
+      ],
+      "why_necessary": "Consolidated C-R3.9 source traceability omits explicit run002_drift.py hash entry though R3.8/R3.9 manifests and _SOURCE_REFS bind abe61....",
+      "evidence_required": [
+        "Existing R3.8/R3.9 manifests and _SOURCE_REFS showing abe61...",
+        "Forensic hash audit"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human) for any change to controlling lock package files; otherwise no authority needed for read-only reference note in new package"
+      ],
+      "new_hash_or_manifest": "Only if existing lock-package files amended.",
+      "changes_approval_or_authorization_state": false
+    },
+    {
+      "step": 6,
+      "finding_id": "C",
+      "action": "Adopt terminology/state schema (additive policy) defining separate fields/states: technical_assessment, provenance_verification, legal_clearance, human_approval, formal_protocol_approval, execution_authorization.",
+      "exact_affected_artifacts": [
+        "NEW: terminology policy record (proposed)",
+        "REFERENCE: FORMAL_APPROVAL_STATUS_REGISTER.json and CONSOLIDATED_DECISION_REGISTER.json (historical, preserved)"
+      ],
+      "why_necessary": "Current TECHNICALLY_ACCEPTED label is ambiguous for corpus legal items and inconsistent across registers.",
+      "evidence_required": [
+        "D-C1 policy decision",
+        "Forensic TERM-001/002/003"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human)",
+        "Legal reviewer/counsel input for legal-clearance semantics"
+      ],
+      "new_hash_or_manifest": "New policy artifact hash/manifest.",
+      "changes_approval_or_authorization_state": false
+    },
+    {
+      "step": 7,
+      "finding_id": "C",
+      "action": "Create superseding clarification register/addendum (new artifact) that maps old ambiguous labels to explicit separated states; do not rewrite historical registers.",
+      "exact_affected_artifacts": [
+        "NEW: superseding clarification register/addendum (proposed)",
+        "PRESERVE UNCHANGED: FORMAL_APPROVAL_STATUS_REGISTER.json",
+        "PRESERVE UNCHANGED: CONSOLIDATED_DECISION_REGISTER.json"
+      ],
+      "why_necessary": "Corrects misread risk (especially corpus legal items) while preserving audit history.",
+      "evidence_required": [
+        "Approved terminology policy",
+        "Item-by-item mapping"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human)"
+      ],
+      "new_hash_or_manifest": "New artifact hash/manifest.",
+      "changes_approval_or_authorization_state": false
+    },
+    {
+      "step": 8,
+      "finding_id": "A/B/C",
+      "action": "Post-remediation cross-reference audit (read-only) confirming no approval/authorization state changed and all bindings resolve to exact hashes/paths.",
+      "exact_affected_artifacts": [
+        "NEW: audit report/manifest (proposed)"
+      ],
+      "why_necessary": "Prevents silent state changes and confirms minimal remediation achieved.",
+      "evidence_required": [
+        "All amended/new artifacts",
+        "Hash verification"
+      ],
+      "decision_authority_required": [
+        "Authorized protocol/project owner (human) to accept audit"
+      ],
+      "new_hash_or_manifest": "New audit artifact hash/manifest.",
+      "changes_approval_or_authorization_state": false
+    }
+  ]
+}

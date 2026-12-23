@@ -1,0 +1,116 @@
+{
+  "adapter": "nrtf",
+  "experiment_id": "S1-P10B-NRTF-001",
+  "ok": true,
+  "command": {
+    "argv": [
+      "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools\\cycle2\\suite1_cycle2.py",
+      "--adapter",
+      "nrtf_cleanroom",
+      "--corpus",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+      "--out",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\suite1_nrtf_phase10b.json",
+      "--workdir",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\work_nrtf",
+      "--expected-dist",
+      "nrtf-aww-cleanroom-prototype",
+      "--expected-wheel-sha",
+      "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "--experiment-id",
+      "S1-P10B-NRTF-001"
+    ],
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "timeout_seconds": 300,
+    "returncode": 0,
+    "elapsed_seconds": 1.0173,
+    "stdout_tail": "{\"ok\": true, \"out\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase10\\\\workstream_b\\\\regression\\\\suite1_nrtf_phase10b.json\", \"summary\": {\"total\": 58, \"passed\": 58, \"failed\": 0, \"skipped\": 0}}\n",
+    "stderr_tail": "",
+    "timed_out": false
+  },
+  "summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "by_group": {
+    "functional": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unicode": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "reliability": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "robustness": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "baseline_summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline_experiment_id": "S1-C2-NRTF-002",
+  "provenance": {
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+    "sys_path_first6": [
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools\\cycle2",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+      "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312",
+      "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom"
+    ],
+    "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+    "module_version_attr": "0.1.0",
+    "dist_version": "0.1.0",
+    "dist_name": "nrtf-aww-cleanroom-prototype",
+    "dist_version_meta": "0.1.0",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+        "hashes": {
+          "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+    },
+    "site_packages": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages",
+    "in_site_packages": true,
+    "forbidden_hits": [],
+    "wheel_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001\\dist\\nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+    "wheel_sha256_ok": true,
+    "ok": true
+  },
+  "meta": {
+    "adapter": "nrtf_cleanroom",
+    "package": "nrtf-aww-cleanroom-prototype",
+    "version": "0.1.0",
+    "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+    "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+    "experiment_id": "S1-P10B-NRTF-001"
+  },
+  "per_case_deltas": [],
+  "result_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\suite1_nrtf_phase10b.json",
+  "result_sha256": "3a99c4e7876194983627f610a5c02752ef0eaa55bd8dbfebcca291ade66c405f",
+  "matches_baseline_58_58": true
+}

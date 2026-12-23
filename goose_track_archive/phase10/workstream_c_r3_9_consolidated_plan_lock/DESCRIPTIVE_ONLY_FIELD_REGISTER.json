@@ -1,0 +1,238 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.descriptive_only_field_register.v1",
+  "status": "ENUMERATED_FOR_BINDING",
+  "basis": "Actual C-R3.9 implementation inspection (run002_analysis.py lines 471-497, 548-555) plus accepted C-R3.9 addendum/review artifacts. Documentary consolidation only; no new implementation verification performed.",
+  "rule": "Every field listed below is DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT. Presence in output does not grant decision authority.",
+  "prohibited_uses": [
+    "per_metric_pass_fail",
+    "winner_candidacy",
+    "winner_selection",
+    "execution_authorization",
+    "pilot_authorization",
+    "run_002_authorization"
+  ],
+  "fields": [
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.ratio_hat",
+      "source": "run002_analysis.py:477",
+      "type": "pooled A+B A7 point/CI mirror",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.ratio_ci_low",
+      "source": "run002_analysis.py:478",
+      "type": "pooled A+B A7 CI",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.ratio_ci_high",
+      "source": "run002_analysis.py:479",
+      "type": "pooled A+B A7 CI",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.favorable_ratio",
+      "source": "run002_analysis.py:480",
+      "type": "pooled A+B derived ratio",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.favorable_ratio_ci_low",
+      "source": "run002_analysis.py:481",
+      "type": "pooled A+B derived CI",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.favorable_ratio_ci_high",
+      "source": "run002_analysis.py:482",
+      "type": "pooled A+B derived CI",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.ci_halfwidth_pct",
+      "source": "run002_analysis.py:483",
+      "type": "pooled A+B A7 halfwidth",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].pooled_descriptive_only.note",
+      "source": "run002_analysis.py:484",
+      "type": "descriptive marker",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].ratio_hat",
+      "source": "run002_analysis.py:487",
+      "type": "legacy top-level pooled CI mirror (traceability)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].ratio_ci_low",
+      "source": "run002_analysis.py:488",
+      "type": "legacy top-level pooled CI mirror (traceability)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].ratio_ci_high",
+      "source": "run002_analysis.py:489",
+      "type": "legacy top-level pooled CI mirror (traceability)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].favorable_ratio",
+      "source": "run002_analysis.py:490",
+      "type": "legacy top-level pooled derived mirror (traceability)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].favorable_ratio_ci_low",
+      "source": "run002_analysis.py:491",
+      "type": "legacy top-level pooled derived CI mirror (traceability)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].favorable_ratio_ci_high",
+      "source": "run002_analysis.py:492",
+      "type": "legacy top-level pooled derived CI mirror (traceability)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].ci_halfwidth_pct",
+      "source": "run002_analysis.py:493",
+      "type": "legacy top-level pooled A7 halfwidth mirror (traceability)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].ci_halfwidth_pct_descriptive_pooled_only",
+      "source": "run002_analysis.py:494",
+      "type": "legacy top-level pooled A7 halfwidth mirror (explicit descriptive name)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].cv_pct",
+      "source": "run002_analysis.py:495",
+      "type": "legacy pooled CV (descriptive-only)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].cv_rtf_pct",
+      "source": "run002_analysis.py:496",
+      "type": "legacy pooled CV RTF (descriptive-only)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    },
+    {
+      "field_path": "per_metric_results[].cv_nrtf_pct",
+      "source": "run002_analysis.py:497",
+      "type": "legacy pooled CV NRTF (descriptive-only)",
+      "status": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+      "may_influence_gate": false,
+      "may_influence_winner_candidacy": false,
+      "may_influence_winner_selection": false,
+      "may_influence_execution_authorization": false
+    }
+  ],
+  "authoritative_non_descriptive_fields_for_contrast": [
+    {
+      "field_path": "per_metric_results[].a7_halfwidth_by_schedule.SCHEDULE_A|SCHEDULE_B.{ratio_hat,ci_lower,ci_upper,ci_halfwidth_pct,ci_halfwidth_pass,n_pairs,n_resamples,seed,ci_level,exclusion_reason}",
+      "role": "AUTHORITATIVE_PER_SCHEDULE_A7_EVIDENCE"
+    },
+    {
+      "field_path": "per_metric_results[].per_schedule_ci_halfwidth_pass",
+      "role": "AUTHORITATIVE_PER_SCHEDULE_A7_PASS_FLAGS"
+    },
+    {
+      "field_path": "per_metric_results[].a7_halfwidth_gate_pass",
+      "role": "AUTHORITATIVE_A7_GATE_INPUT"
+    },
+    {
+      "field_path": "per_metric_results[].a7_halfwidth_fail_reasons",
+      "role": "AUTHORITATIVE_A7_FAIL_REASONS"
+    },
+    {
+      "field_path": "per_metric_results[].cv_by_schedule_side",
+      "role": "AUTHORITATIVE_CV_A_EVIDENCE"
+    },
+    {
+      "field_path": "per_metric_results[].cv_gate_pass",
+      "role": "AUTHORITATIVE_CV_A_GATE_INPUT"
+    },
+    {
+      "field_path": "per_metric_results[].per_metric_pass",
+      "role": "AUTHORITATIVE_PER_METRIC_PASS (a7_halfwidth_gate_pass AND cv_ok)"
+    }
+  ],
+  "unresolved_fields": [],
+  "f_addrev_001_disposition": "RESOLVED_DOCUMENTARILY_BY_EXPLICIT_ENUMERATION_IN_SUCCESSOR_LOCK (no implementation change; no new implementation verification claim)."
+}

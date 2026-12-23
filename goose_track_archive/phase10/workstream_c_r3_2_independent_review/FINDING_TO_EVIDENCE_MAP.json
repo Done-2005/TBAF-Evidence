@@ -1,0 +1,68 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.finding_to_evidence_map.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "items": [
+    {
+      "finding_id": "C-R3.2-IR-F-001",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_PLAN_LOCK.json (c_r3_2_control_artifacts entry for C_R3_2_FINDING_CLOSURE.json sha256=4acdabdf5c8ac072b3cbe2eeb85619c21839e49c9b86259d7791627128f6e72e)",
+        "Actual file sha256=5b125cc7aa0500ce0313979fdd576f1583d53953beb2e30adb6794d83410a93c",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_MANIFEST.sha256 line for C_R3_2_FINDING_CLOSURE.json matches actual 5b125cc..."
+      ],
+      "verification": "Recomputed SHA-256 of C_R3_2_FINDING_CLOSURE.json and compared with plan-lock bound value and manifest. Mismatch confirmed."
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-002",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_stats.py:sign_test_p_value_two_sided",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py: p_raw = sign_test_p_value_two_sided(all_diffs); holm adjusts those p-values; holm_ok required for winner_candidate",
+        "C-R2.2 STATISTICAL_DESIGN_REVISION.md A5/A10 require paired-ratio CI/favorable_ratio/CI excludes 1.0 and same-sign both schedules; no sign-test/holm p-value procedure specified as winner p-value gate"
+      ],
+      "verification": "Code inspection of analysis/stats; compared to C-R2.2 A5.2/A5.3/A10 and AC-10k-R."
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-003",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py: cv = cv_pct([fr]) if len(all_pair_ids) < 2 else cv_pct([ (r/n if metric in THROUGHPUT_METRICS else n/r) for r,n in zip(all_rtf,all_nrtf) ])",
+        "C-R2.2 STATISTICAL_DESIGN_REVISION.md A7/AC-07a-R requires block-level CV <= 10% of block-level median per warm cell-metric."
+      ],
+      "verification": "Code inspection; compared formula to A7 requirement."
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-004",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py: invalid warm cells appended to exclusions and family marked incomplete; missing fresh-process fallback after drift excluded; cold analysis errors excluded.",
+        "Tests expect exclusion for missing probe/warmup/r_max/wall-cap cases."
+      ],
+      "verification": "Code inspection and existing tests (missing probe/r_max/wall-cap/warmup)."
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-005",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_analysis.py",
+        "test_stats.py",
+        "test_drift.py",
+        "coverage gaps listed in TEST_COVERAGE_ASSESSMENT.json"
+      ],
+      "verification": "Reviewed all 42 tests and compared to required case list and implementation."
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-006",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_PLAN_LOCK.json binding_completeness_note",
+        "plan lock omits self entry but manifest covers it; closure hash mismatch shows post-lock mutation occurred."
+      ],
+      "verification": "Inspection of plan lock/manifest and hash comparison."
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-007",
+      "evidence": [
+        "run002_runner.py refuses --execute",
+        "run002_config.py rejects unresolved prelaunch for execution",
+        "C_R3_2_READINESS_ASSESSMENT.json / C_R3_2_REMEDIATION_REPORT.md / report schema/analysis output all state RUN_002_AUTHORIZATION NONE and PILOT_AUTHORIZATION NOT_GRANTED",
+        "no PILOT_VARIANCE_AND_BUDGET.json present in package"
+      ],
+      "verification": "Code/doc inspection and package listing."
+    }
+  ]
+}

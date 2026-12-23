@@ -1,0 +1,22 @@
+{
+  "validation_id": "WORKSTREAM_C_CAPTURE_DEFAULT_DENY_VALIDATION_001",
+  "dry_run_validation": {
+    "command": "python -m run002_capture --dry-run-validate (module entry point)",
+    "status": "DRY_RUN_VALIDATION_ONLY",
+    "live_capture_performed": false,
+    "default_deny": true
+  },
+  "execute_without_authorization": {
+    "result": "REFUSED",
+    "reason": "authorization record required"
+  },
+  "invalid_authorization_cases_tested": [
+    "missing record",
+    "wrong scope",
+    "protocol_approval_claimed_as_live_measurement_authorization",
+    "mismatched approval hash/path"
+  ],
+  "valid_authorization_record_behavior": "Validation passes record checks but live capture still refused in this task/context (implementation-only mode)",
+  "no_live_scheduler_or_monitoring_daemon_started": true,
+  "status": "PASS"
+}

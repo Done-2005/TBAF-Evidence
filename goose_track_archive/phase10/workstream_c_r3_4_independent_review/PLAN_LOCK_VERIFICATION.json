@@ -1,0 +1,45 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.plan_lock_verification.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "reviewed_plan_lock": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+  "plan_lock_sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+  "checked_entries": 36,
+  "all_bound_hashes_match": true,
+  "mismatches": [],
+  "self_referenced": false,
+  "manifest_referenced": false,
+  "pending_runtime_prelaunch_markers": [
+    {
+      "field": "PILOT_VARIANCE_AND_BUDGET.json",
+      "status": "PENDING_NOT_VERIFIED"
+    },
+    {
+      "field": "RUNTIME_ENV_HASHES",
+      "status": "PENDING_NOT_VERIFIED"
+    },
+    {
+      "field": "INSTRUMENTATION_CALIBRATION_EVIDENCE",
+      "status": "PENDING_NOT_VERIFIED"
+    },
+    {
+      "field": "OD-05 numeric prelaunch fields",
+      "status": "UNRESOLVED"
+    }
+  ],
+  "od05_numeric_fields": {
+    "probe_interval_n": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "r_max": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "wall_time_cap_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "B_micro_meso": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "B_large": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "seed_A": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "seed_B": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "washout_duration_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "k_values": "REQUIRED_FROM_PREFLIGHT_AT_FINAL_PRELAUNCH_LOCK",
+    "unit_budget": "REQUIRED_FROM_PREFLIGHT_AT_FINAL_PRELAUNCH_LOCK"
+  },
+  "notes": [
+    "Plan lock binds 36 artifacts (27 package control+impl/test + 9 historical refs) and all match by raw SHA-256 and size. No self-reference, no manifest reference. Pending prelaunch/runtime markers preserved as PENDING/UNRESOLVED."
+  ],
+  "verdict": "PASS"
+}

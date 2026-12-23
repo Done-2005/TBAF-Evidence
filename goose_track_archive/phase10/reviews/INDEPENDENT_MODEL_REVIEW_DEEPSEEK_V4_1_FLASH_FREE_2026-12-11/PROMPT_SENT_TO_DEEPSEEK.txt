@@ -1,0 +1,681 @@
+You are an independent external technical reviewer for the RTF/NRTF research project. This is an independent review only.
+
+INDEPENDENCE / DISCLOSURE (read first):
+- You are Reviewer 2 (DeepSeek). A prior independent reviewer (Nemotron) completed a review, but its transcript/conclusions were NOT provided to you and must not be assumed.
+- The exact original Nemotron interview question file/transcript could not be recovered from the workspace. The 12 questions below are the question set supplied by the project coordinator for this review; this limitation is explicitly disclosed.
+- The exact Nemotron evidence package could not be recovered. The evidence package below is a workspace-verified, read-only package assembled from existing project artifacts (hashes/contents shown). It may differ from Nemotron's package; this limitation is disclosed.
+- Do not pretend to have inspected source code, artifacts, experiments, or runtime outputs that are not supplied here. Distinguish: (a) verified evidence from supplied artifacts, (b) claims supported only by project documentation, (c) missing evidence, (d) assumptions, (e) your own recommendations.
+
+STRICT BOUNDARIES:
+- Do not execute research experiments, training, inference, calibration, QW, OD-05, benchmarking, RUN_002, or pilot.
+- Do not modify source code/specs/datasets/manifests. Do not approve any blocked execution. Recommendations are NOT formal project authorization.
+
+EVIDENCE PACKAGE (supplied; workspace-verified artifacts, read-only)
+- Workspace: C:\Users\Done m s\RTF-V5 (not a git repo)
+- Verified hashes (from local files):
+  - controlling_lock_sha256: 9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5
+  - run002_drift_sha256: abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70
+  - cal_spec_draft_sha256: 4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570
+  - final_decision_review_manifest_sha256: 0613de33e2929fb6d06e882ded7fe2506c30071d071b499df622f5a055118980  CONSOLIDATED_DECISION_REGISTER.json
+dad2ad1c21162670654e8ba0094618b5c8ac9911cb5ca186d095162834541c40  FINAL_TECHNICAL_DECISION_REVIEW.md
+f3abbd3d9eefbf2b47e2b59934bae83cf4056c82175970aaa46e81bb1a6e5412  REMAINING_APPROVALS_AND_BLOCKERS.md
+167abe80072cacc4b149972b660fdf715185c3a8495fa1735484962ef2110e40  WORKSTREAM_C_READINESS_VERDICT.md
+  - formal_approval_manifest_sha256: a8b7f2a9482f0dc3001ab0b03e975e286a458b3030e9deb02189307f8a2cebe3  BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json
+6b13feac11dc0bff503617b89eaa2f5be41c6e7374c1eec556aefa306a04fe78  CAL001_CAL008_FORMAL_DECISION_RECORDS.json
+61a98f068092e58c43cbad841ce819a7c1539ef439ddd7338fa2a5d7f47325ba  CORPUS_LEGAL_REVIEW_DECISION_RECORD.json
+72bda7f7786a1a7110324e289b8ea3fe3293a9d1527a7e5e9f664d263eac07c4  FORMAL_APPROVAL_STATUS_REGISTER.json
+4597c9b3c8b152a84dc8d10a4909feeda5d08db78ad42ac7ad1223073e3daa55  SPEC_RUNTIME_BUDGET_BINDING_DECISIONS.json
+
+- Key status facts from supplied artifacts:
+  - Controlling benchmark plan lock: C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK, status READY_FOR_INDEPENDENT_REVIEW_NOT_ACCEPTED_NOT_EXECUTION_AUTHORIZATION; execution_authorized false; pilot_authorization NOT_GRANTED; run_002_authorization NONE; Workstream D/E not started.
+  - Formal approval status register (2026-12-11T01:52:19.584456Z): CAL-001..CAL-008/SPEC/runtime-freeze/budget/final-prelaunch-bindings/corpus-freeze-owner = PENDING_HUMAN_APPROVAL (or PENDING_LEGAL_REVIEW for corpus legal items); BOUNDED-CALIBRATION-AUTHORIZATION = NOT_AUTHORIZED. No new formal approvals recorded.
+  - Technical decision review: CAL-001..CAL-008 and spec/budget technically accepted as draft/recommendations only; runtime freeze Choice A recommended pending formal approval; corpus legal clearance required; no execution authorization.
+  - Remaining blockers include BLK-INSTRUMENTATION-CAL, BLK-QUIET-WINDOW, BLK-OD05 (UNSET), BLK-RUNTIME-HASHES (evidence improved but approval/accepted-risk missing), BLK-CORPUS-LICENSE-MANIFEST (legal pending), BLK-PILOT-BUDGET, BLK-FINAL-PRELAUNCH-BINDINGS, BLK-CAL-DECISIONS-APPROVAL, BLK-CAL-SPEC-APPROVAL, BLK-CAL-AUTH, BLK-PILOT-AUTH, BLK-RUN002-AUTH, BLK-WORKSTREAM-D-E.
+  - No calibration/QW/OD-05 measurement/benchmark/RUN_002/pilot/training/inference executed or authorized. Smoke evidence is bounded/non-authorizing only.
+  - PDH root cause was accepted and a minimal PDH path-literal correction was applied earlier (bounded evidence; not calibration/QW/benchmark authorization). Controlling lock and run002_drift.py hashes unchanged as listed.
+
+--- SUPPLIED ARTIFACT: CONSOLIDATED_DECISION_REGISTER.json ---
+{
+  "record_utc": "2026-12-11T01:47:59.800915Z",
+  "schema": "phase10.workstream_c.final_decision_review.consolidated_decision_register.v1",
+  "status": "TECHNICAL_REVIEW_COMPLETE_FORMAL_APPROVALS_PENDING",
+  "authority_boundary": {
+    "technical_delegation_to_chatgpt": true,
+    "delegation_scope": "technical recommendations/technical acceptance supported by evidence only",
+    "not_legal_clearance": true,
+    "not_human_legal_signature": true,
+    "not_corpus_ownership_proof": true,
+    "not_formal_external_protocol_owner_approval": true,
+    "not_execution_authorization": true,
+    "no_approver_signature_date_invented": true
+  },
+  "original_registers_unchanged": [
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD.json"
+  ],
+  "items": [
+    {
+      "id": "CAL-001",
+      "name": "Calibration repetitions/sample count",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-002",
+      "name": "Sampling interval/calibration duration",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-003",
+      "name": "Clock resolution/monotonic consistency",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-004",
+      "name": "Scheduling jitter measurements/statistics",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-005",
+      "name": "Sampling overhead measurement",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-006",
+      "name": "Missing sample/timing gap handling",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-007",
+      "name": "Calibration pass/fail criteria",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-008",
+      "name": "Calibration invalidation conditions",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized protocol/project owner (human)"
+    },
+    {
+      "id": "CAL-SPEC",
+      "name": "Bounded calibration execution specification",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)"
+    },
+    {
+      "id": "RUNTIME-FREEZE-CHOICE-A",
+      "name": "Runtime freeze (Choice A: complete evidence then freeze review)",
+      "status": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Project owner / human reviewer"
+    },
+    {
+      "id": "CORPUS-PROVENANCE-LEGAL",
+      "name": "Corpus authorship/provenance/legal/use/redistribution/freeze ownership",
+      "status": "LEGAL_CLEARANCE_REQUIRED",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Legal reviewer + project owner (human)"
+    },
+    {
+      "id": "CAL-BUDGET",
+      "name": "Bounded calibration resource budget",
+      "status": "TECHNICALLY_ACCEPTED",
+      "formal_governance_approval": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)"
+    },
+    {
+      "id": "FINAL-PRELAUNCH-BINDINGS",
+      "name": "Final prelaunch binding approval (or scope-limited calibration binding)",
+      "status": "RECOMMENDED_PENDING_FORMAL_APPROVAL",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)"
+    },
+    {
+      "id": "CAL-LIVE-AUTH",
+      "name": "Separate bounded live-calibration authorization",
+      "status": "NOT_AUTHORIZED",
+      "formal_governance_approval": "HUMAN_REVIEW_REQUIRED",
+      "execution_authorization": "NOT_AUTHORIZED",
+      "decision_maker": "Authorized project owner (human)",
+      "note": "BLOCKED until G1-G6 approvals/clearances are explicitly recorded."
+    }
+  ]
+}
+
+--- SUPPLIED ARTIFACT: FORMAL_APPROVAL_STATUS_REGISTER.json ---
+{
+  "record_utc": "2026-12-11T01:52:19.584456Z",
+  "schema": "phase10.workstream_c.formal_approval.status_register.v1",
+  "legend": [
+    "TECHNICALLY_ACCEPTED",
+    "PENDING_HUMAN_APPROVAL",
+    "PENDING_LEGAL_REVIEW",
+    "APPROVED",
+    "REJECTED",
+    "DEFERRED",
+    "NOT_AUTHORIZED"
+  ],
+  "rules": "Only mark APPROVED when an authentic authorized decision record exists. Technical acceptance is not formal approval. No approvals fabricated.",
+  "items": [
+    {
+      "id": "DEC-CAL-001",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-002",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-003",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-004",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-005",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-006",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-007",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "DEC-CAL-008",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "CAL-SPEC-APPROVAL",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "RUNTIME-FREEZE-CHOICE-A",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "CAL-BUDGET-APPROVAL",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "FINAL-PRELAUNCH-BINDINGS",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "CORPUS-AUTHORSHIP-PROVENANCE",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-LICENSE",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-RESEARCH-USE",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-REDISTRIBUTION-PUBLICATION",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_LEGAL_REVIEW"
+    },
+    {
+      "id": "CORPUS-FREEZE-CHANGE-CONTROL-OWNER",
+      "technical_status": "TECHNICALLY_ACCEPTED",
+      "formal_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "BOUNDED-CALIBRATION-AUTHORIZATION",
+      "technical_status": "NOT_AUTHORIZED",
+      "formal_status": "NOT_AUTHORIZED"
+    }
+  ]
+}
+
+--- SUPPLIED ARTIFACT: C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json (compact extract) ---
+{
+  "schema": "phase10.workstream_c.c_r3_9.controlling_benchmark_plan_lock.v1",
+  "plan_lock_id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+  "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_ACCEPTED_NOT_EXECUTION_AUTHORIZATION",
+  "controlling_scope": {
+    "in_scope": [
+      "protocol/implementation remediation",
+      "synthetic/unit/static validation",
+      "documentary evidence packaging"
+    ],
+    "out_of_scope": [
+      "run_002 --execute",
+      "pilot execution",
+      "real workloads/benchmarks/training/inference",
+      "environment changes",
+      "dependency changes",
+      "tokenizer/package rebuilds",
+      "git/publish/upload",
+      "Workstream D/E"
+    ]
+  },
+  "decision_bindings": [
+    {
+      "decision_id": "DEC-C-R3.7-A7-CI-OBJECT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "OBJ-A7-2",
+      "correction_applied": "A7_CI_ESTIMAND_CORRECTION",
+      "normative_rule": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p))); paired bootstrap resamples matched block pairs jointly (B=10000, seed=20261205, 95% percentile), computes log-ratio median per resample, exponentiates CI endpoints; ci_halfwidth_pct=((CI_upper-CI_lower)/2)/ratio_hat*100; PASS iff <=10.0 per warm directly comparable cell-metric and per schedule independently (both A and B). Fail-closed on invalid/non-positive/non-finite/missing/malformed input; no silent drops.",
+      "supersedes": "Any interpretation using ratio of independent block-level medians for A7 CI point estimate."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB002-CV",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "CV-A",
+      "normative_rule": "Per schedule s in {A,B} and side t in {RTF,NRTF}, CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians for that side/schedule. PASS requires >=2 valid finite observations, abs(mean)>0, finite CV, CV<=10.0. All four combos (A/RTF,A/NRTF,B/RTF,B/NRTF) must pass. No pooling across schedules. No CV on paired ratios. No max-side aggregate substitute as the rule. Missing/malformed/non-finite/zero-mean/insufficient observations fail closed with explicit reason codes. A7 acceptance requires CI_HALF_WIDTH_PASS AND CV_PASS per eligible warm cell-metric and schedule."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB001-HOLM",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "HOLM-C",
+      "correction_applied": "HOLM_REMOVAL_CLEANUP",
+      "normative_rule": "Remove raw p-values, Holm-adjusted p-values/sequences, Holm-based winner decisions, and alpha 0.05 as an active decision threshold from C-R3.8 logic/protocol. Retain 4-metric transparency/reporting scope only (encode_chars_per_s, encode_bytes_per_s, encode_docs_per_s, encode_latency_ms_per_input) governed by approved A5/A6.2/A7/A10 only. No p-value/adjusted-p/significance/Holm decision produced. No new winner criterion. Tokenizer-native/cold excluded per frozen protocol."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-COND0704-FAMILY",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "AMEND_COND_07_04",
+      "normative_rule": "COND-07-04 is formally amended/superseded by C-R3.7-AMEND-01: Holm procedure removed; transparency/reporting scope of 4 warm throughput/latency metrics retained only; no p-values/adjusted p-values/Holm decision/alpha winner gate. Original COND-07-04 text preserved as history."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-FORMAL-AMENDMENT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "C-R3.7-AMEND-01_FORMALIZE",
+      "normative_rule": "C-R3.7-AMEND-01 is approved as the consolidated formal protocol amendment controlling C-R3.8 implementation/test/protocol artifacts."
+    }
+  ],
+  "a7_normative": {
+    "estimand": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+    "point_definition": "exponentiated median of matched log-ratios",
+    "forbidden_point_definition": "ratio of two independent block-level medians",
+    "bootstrap": {
+      "paired_joint_resample": true,
+      "B": 10000,
+      "seed": 20261205,
+      "ci": "percentile_95",
+      "statistic_per_resample": "median(log_ratio_p_resample)",
+      "endpoint_transform": "exp",
+      "resampling_scope": "independently within Schedule A and Schedule B (no cross-schedule pair mixing)"
+    },
+    "halfwidth": "((CI_upper-CI_lower)/2)/ratio_hat*100",
+    "pass_threshold_pct": 10.0,
+    "boundary_inclusive": true,
+    "evaluation": "per warm directly comparable cell-metric independently per Schedule A and Schedule B; both must pass (a7_halfwidth_gate_pass == SCHEDULE_A pass AND SCHEDULE_B pass)",
+    "per_metric_pass_rule": "per_metric_pass = (a7_halfwidth_gate_pass AND cv_ok)",
+    "pooled_ab_policy": "DESCRIPTIVE_ONLY_NOT_A_GATE_DO_NOT_USE_FOR_PASS_FAIL. Pooled A+B A7 CI/halfwidth (including legacy top-level mirrors) MUST NOT influence per-metric pass/fail, winner candidacy, winner selection, or execution authorization.",
+    "fail_closed": [
+      "invalid",
+      "non-positive",
+      "non-finite",
+      "missing",
+      "malformed",
+      "length_mismatch",
+      "insufficient_pairs",
+      "n_resamples_lt_1000",
+      "missing_schedule_evidence",
+      "schedule_level_failure"
+    ],
+    "implementation_binding": {
+      "authoritative_fields": [
+        "a7_halfwidth_by_schedule.SCHEDULE_A",
+        "a7_halfwidth_by_schedule.SCHEDULE_B",
+        "a7_halfwidth_gate_pass",
+        "per_schedule_ci_halfwidth_pass",
+        "a7_halfwidth_fail_reasons"
+      ],
+      "per_metric_pass_requires": [
+        "a7_halfwidth_gate_pass",
+        "cv_ok"
+      ],
+      "descriptive_only_fields_ref": "DESCRIPTIVE_ONLY_FIELD_REGISTER.json"
+    }
+  },
+  "cv_a_normative": {
+    "rule": "per_side_per_schedule_block_level_median_cv_ddof1_all_four_required",
+    "schedules": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "sides": [
+      "RTF",
+      "NRTF"
+    ],
+    "required_combos": [
+      "A/RTF",
+      "A/NRTF",
+      "B/RTF",
+      "B/NRTF"
+    ],
+    "ddof": 1,
+    "formula": "CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians",
+    "pass_conditions": [
+      "n>=2 valid finite observations",
+      "abs(mean)>0",
+      "finite CV",
+      "CV_percent<=10.0"
+    ],
+    "forbidden": [
+      "pooling_across_schedules",
+      "cv_on_paired_ratios",
+      "max_side_aggregate_substitute_as_rule"
+    ],
+    "fail_closed_reason_codes": [
+      "CV_INVALID",
+      "CV_GT_10PCT",
+      "CV_SCHEDULE_ERROR",
+      "CV_INSUFFICIENT_OBSERVATIONS"
+    ],
+    "legacy_pooled_cv_fields": "DESCRIPTIVE_ONLY_NOT_A_GATE (see DESCRIPTIVE_ONLY_FIELD_REGISTER.json)"
+  },
+  "holm_c_normative": {
+    "raw_p_values": "REMOVED_AS_DECISION_INPUT",
+    "holm_adjusted_p_values": "REMOVED_AS_DECISION_INPUT",
+    "holm_sequence_decision": "REMOVED",
+    "alpha_decision_threshold": "REMOVED_AS_ACTIVE_DECISION_THRESHOLD",
+    "p_value_gate_used": false,
+    "holm_alpha_config": "FORBIDDEN_MUST_BE_ABSENT",
+    "holm_family_config": "FORBIDDEN_MUST_BE_ABSENT",
+    "deprecated_helpers": {
+      "holm_adjust": "NON_AUTHORITATIVE_NOT_DECISION_PATH (retained only in run002_stats.py; no decision-path import/use)",
+      "sign_test_pvalue_greater": "NON_AUTHORITATIVE_NOT_DECISION_PATH (retained only in run002_stats.py; no decision-path import/use)"
+    },
+    "transparency_metric_scope_only": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "transparency_scope_not_winner_criterion": true,
+    "winner_gate_inputs": [
+      "A10_directional_MME_CI_same_sign_both_schedules",
+      "A7_CI_halfwidth_per_schedule_both_required",
+      "CV_A",
+      "existing_gates_validity"
+    ],
+    "new_winner_criterion_added": false
+  },
+  "descriptive_only_fields": {
+    "register_ref": "DESCRIPTIVE_ONLY_FIELD_REGISTER.json",
+    "rule": "DESCRIPTIVE_ONLY_NOT_AN_ACCEPTANCE_INPUT",
+    "prohibited_uses": [
+      "per_metric_pass_fail",
+      "winner_candidacy",
+      "winner_selection",
+      "execution_authorization",
+      "pilot_authorization",
+      "run_002_authorization"
+    ],
+    "includes": [
+      "pooled_descriptive_only.*",
+      "legacy_top_level_pooled_ci_mirrors",
+      "legacy_pooled_cv_fields_cv_rtf_pct_cv_nrtf_pct_cv_pct"
+    ]
+  },
+  "preserved_controls": {
+    "a5_a6_2_a10_preserved": true,
+    "warm_cold_separation_preserved": true,
+    "tokenizer_native_cold_non_winner_preserved": true,
+    "cond_07_04_status": "AMENDED_BY_C_R3_7_AMEND_01_HOLM_C_TRANSPARENCY_SCOPE_RETAINED",
+    "A5_preserved": true,
+    "A6_2_preserved": true,
+    "A10_non_pvalue_rules_preserved": true,
+    "CV_A_preserved": true,
+    "family_level_non_holm_gates_preserved": true,
+    "execution_refusal_default_deny_preserved": true,
+    "existing_workload_measurement_reporting_requirements_preserved": true,
+    "no_new_statistical_tests": true,
+    "no_new_winner_criteria": true,
+    "no_new_thresholds": true
+  },
+  "unresolved_prelaunch_fields": {
+    "OD-05_numeric_ceiling": "UNRESOLVED",
+    "PILOT_VARIANCE_AND_BUDGET": "MISSING",
+    "runtime_environment_hashes": "UNRESOLVED",
+    "instrumentation_calibration_evidence": "MISSING",
+    "quiet_window_background_load_evidence": "MISSING",
+    "corpus_workload_readiness_license_manifest_freeze": "UNRESOLVED",
+    "nested_malformed_input_schema_hardening_C_R3_4_IR_F003": "UNRESOLVED",
+    "complete_approved_controlling_prelaunch_bindings": "INCOMPLETE_PENDING_FINAL_PRELAUNCH_LOCK"
+  },
+  "outstanding_blockers": [
+    {
+      "id": "BLK-OD05",
+      "status": "OPEN",
+      "item": "OD-05 numeric ceiling unresolved."
+    },
+    {
+      "id": "BLK-PILOT-BUDGET",
+      "status": "OPEN",
+      "item": "PILOT_VARIANCE_AND_BUDGET.json missing."
+    },
+    {
+      "id": "BLK-RUNTIME-HASHES",
+      "status": "OPEN",
+      "item": "Runtime environment hashes unresolved."
+    },
+    {
+      "id": "BLK-INSTRUMENTATION-CAL",
+      "status": "OPEN",
+      "item": "Instrumentation calibration evidence missing."
+    },
+    {
+      "id": "BLK-QUIET-WINDOW",
+      "status": "OPEN",
+      "item": "Quiet-window/background-load evidence missing."
+    },
+    {
+      "id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "status": "OPEN",
+      "item": "Corpus/workload readiness and license/manifest freeze unresolved."
+    },
+    {
+      "id": "BLK-SCHEMA-HARDENING-R39-IR-002",
+      "status": "OPEN_PARTIAL",
+      "item": "Nested malformed-input/schema hardening partial (R39-IR-002 / C-R3.4-IR-F-003 class); bounded hardening exists; exhaustive adversarial fuzzing not performed; complete closure NOT claimed."
+    },
+    {
+      "id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "status": "OPEN",
+      "item": "Final approved prelaunch bindings / complete approved controlling prelaunch lock for execution incomplete."
+    },
+    {
+      "id": "BLK-PILOT-AUTH",
+      "status": "OPEN",
+      "item": "Separate explicit pilot authorization required (PILOT_AUTHORIZATION=NOT_GRANTED)."
+    },
+    {
+      "id": "BLK-RUN002-AUTH",
+      "status": "OPEN",
+      "item": "Separate explicit RUN_002 authorization required (RUN_002_AUTHORIZATION=NONE)."
+    },
+    {
+      "id": "BLK-WORKSTREAM-D-E",
+      "status": "OPEN",
+      "item": "Workstream D/E not started and remain blocked."
+    },
+    {
+      "id": "BLK-SUCCESSOR-INDEPENDENT-REVIEW",
+      "status": "OPEN",
+      "item": "This consolidated successor lock requires its own independent review before any execution-authorization review."
+    }
+  ],
+  "execution_gates": {
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE",
+    "execution_authorized": false,
+    "workstream_d_started": false,
+    "workstream_e_started": false
+  },
+  "authorization_boundary": "PROTOCOL_CONTROL_ARTIFACT_ONLY_NOT_EXECUTION_AUTHORIZATION",
+  "review_conditions": {
+    "R39-IR-001": "CARRIED_FORWARD_DOCUMENTARILY_RESOLVED_IN_REGISTER (no new impl verification claim)",
+    "R39-IR-002": "OPEN_PARTIAL - bounded hardening exists; exhaustive adversarial nested-schema fuzzing NOT performed; complete schema-hardening closure NOT claimed",
+    "F-ADDREV-001": "RESOLVED_DOCUMENTARILY_BY_EXPLICIT_ENUMERATION",
+    "F-ADDREV-002": "ADDRESSED_BY_SUCCESSOR_CREATION_PENDING_INDEPENDENT_REVIEW"
+  }
+}
+
+--- SUPPLIED ARTIFACT: FINAL_TECHNICAL_DECISION_REVIEW.md ---
+# Final Technical Decision Review (Workstream C)
+
+Record UTC: 2026-12-11T01:47:59.800915Z
+Scope: read-only review/decision documentation only. No calibration/QW/OD-05/monitoring/benchmark/RUN_002/pilot/training/inference executed. No source/lock/protocol/historical evidence modified.
+
+## Authority boundary (explicit)
+- The user delegated **technical decision-making** to ChatGPT. This record applies that delegation only to technical recommendations/technical acceptance supported by existing evidence.
+- This delegation is **NOT**: legal clearance; human legal signature; proof of corpus ownership; formal approval by an external protocol owner; or execution authorization.
+- No approver, signature, date, or approval record is invented. Original historical registers remain unchanged.
+
+## Verified inputs (hashes checked before reliance)
+- Owner review package manifest: `9ae63488e1852a94e0bccd7133f3629791c01204f4b6d1a1110ed7499d351c55`
+- Technical decision reconciliation package manifest: `e9eab48b06c082776642ed4606ab64e53448950256cf5c8da549f5732c6bfcfc`
+- Protocol owner decisions manifest (original, unchanged): `76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4`
+- Calibration decision package manifest: `e2fc7465db7eb4ddc69766e99aa9e93c590aad479ab47c727b6fe4ddef9805be`
+- Precalibration blocker closure manifest: `f9af398401bf1fbf915b6fa649ae4946db52bf5198151751db37dd3eac43b9f2`
+- Post-smoke readiness manifest: `be8549e3adb702510069230ae4fe32994a00d4025141c201a246c2f60b5d6d3e`
+- PDH correction manifest: `d147d9a2b924dc5c215f057e10ede3ebe50ee8663eeb09cb1795377d915ba503`
+- Runtime/corpus closure manifest: `ce2c86dd2b3f439d6c717e1f1828826804593ddd8201494d20424adda1abe3b5`
+- Controlling lock (unchanged): `9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5`
+- `run002_drift.py` (unchanged): `abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70`
+- Original stop conditions SHA-256: `5b06c3d3f38ce38fb0b10424a084a6e4805105be303bb010e8702f3464dea27c`
+- Original budget proposal SHA-256: `1360f440f2d60a6f39f1654c484c449458d94f1452f8c8ba3b41196db7bc36ce`
+
+## Decision-by-decision review
+
+| # | Item | Existing status | Technical recommendation / disposition | Evidence | Risks/limitations | Required decision-maker | Exact closure condition | Downstream dependencies |
+|---|---|---|---|---|---|---|---|---|
+| 1 | CAL-001 (3x120 standard; 2x60 REDUCED_CONFIDENCE only, never PASS) | PROPOSAL_ONLY_NOT_APPROVED (original register) | **TECHNICALLY_ACCEPTED** (reconciled value) | Reconciliation addendum/JSON; CAL decision sheet; run002_drift needs multi-sample tick evidence; no calibration artifact exists | 2x60 gives weak confidence; must not be treated as PASS | Authorized protocol/project owner (human) for formal approval | Explicit owner approval record for CAL-001 (approve/reject/defer) referencing reconciled value | Spec approval; then live-calibration authorization only after all gates |
+| 2 | CAL-002 (1.0s monotonic, 120s/run) | PROPOSAL_ONLY_NOT_APPROVED | **TECHNICALLY_ACCEPTED** | Matches 1s design/windowing; low overhead; reconciled addendum | Subsecond higher overhead; >5s misses jitter | Protocol/project owner (human) formal approval | Explicit owner approval record for CAL-002 | Spec approval |
+| 3 | CAL-003 (resolution <=0.001s; 60s consistency within 0.5% or 250ms whichever larger) | PROPOSAL_ONLY_NOT_APPROVED | **TECHNICALLY_ACCEPTED** | Monotonic domain required; no external clock; reconciled addendum | Tight systems may false-fail under load | Protocol/project owner (human) formal approval | Explicit owner approval record for CAL-003 | Spec approval |
+| 4 | CAL-004 (full raw tick/interval stats + raw retained) | PROPOSAL_ONLY_NOT_APPROVED | **TECHNICALLY_ACCEPTED** | run002_drift uses tick deltas; tails matter; reconciled addendum | Mean-only insufficient | Protocol/project owner (human) formal approval | Explicit owner approval record for CAL-004 | Spec approval |
+| 5 | CAL-005 (overhead p95<=200ms max<=500ms @1s) | PROPOSAL_ONLY_NOT_APPROVED | **TECHNICALLY_ACCEPTED** | Windows collectors/subprocess can be slow; smoke shows small PDH post-init but not calibration; reconciled addendum | Too tight may reject viable collector; too loose perturbs schedule | Protocol/project owner (human) formal approval | Explicit owner approval record for CAL-005 | Spec approval |
+| 6 | CAL-006 (0 missing clock timestamps; <=1 timing-gap/run only if abs<=0.250s and cause recorded; gap when >0.100s) | PROPOSAL_ONLY_NOT_APPROVED | **TECHNICALLY_ACCEPTED** (reconciled) | Reconciled ambiguity fix (2x removed); calibration must be clean; run002_drift fail-closed | Any looser rule weakens trust | Protocol/project owner (human) formal approval | Explicit owner approval record for CAL-006 | Spec approval |
+| 7 | CAL-007 (pass criteria incl p95 abs tick_delta<=0.100s, max<=0.250s, 3x120, freeze ref present) | PROPOSAL_ONLY_NOT_APPROVED | **TECHNICALLY_ACCEPTED** (reconciled; calibration-scope) | Reconciled addendum; 0.100s is calibration-scope binding conditional on approval (not controlling-lock amendment) | Threshold not protocol-approved; env drift invalidates | Protocol/project owner (human) formal approval | Explicit owner approval record for CAL-007 | Spec approval |
+| 8 | CAL-008 (invalidation rules) | PROPOSAL_ONLY_NOT_APPROVED | **TECHNICALLY_ACCEPTED** | Prevents stale/non-reproducible evidence; mutable env; reconciled addendum | Too strict churn; too loose stale reuse | Protocol/project owner (human) formal approval | Explicit owner approval record for CAL-008 | Spec approval |
+| 9 | Calibration specification (`BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md`) | DRAFT_NOT_APPROVED | **TECHNICALLY_ACCEPTED** as draft for formal review (content aligned to reconciled values/gates) | Spec draft in recon package (manifest `e9eab48b06c082776642ed4606ab64e53448950256cf5c8da549f5732c6bfcfc`); consistency audit included | Still draft; no approved spec hash; approval != execution auth | Authorized project owner (human) | Explicit spec approval record referencing final spec hash/version | Live-calibration authorization (after all gates) |
+| 10 | Runtime freeze — Choice A (complete available evidence; submit for freeze review) | CAPTURED_PENDING_REVIEW_NOT_FROZEN_NOT_APPROVED | **RECOMMENDED_PENDING_FORMAL_APPROVAL** (Choice A) | Runtime reproducibility evidence/inventory captured read-only (pip/freeze hashes, dist RECORD hashes, nvidia-smi/CUDA UMD, torch CUDA build, power plan, microcode) | Bare-metal non-immutable; no approved RUN_002 lock; no wheel-origin hashes/image digest; no standalone CUDA toolkit; limited thermal/perf telemetry | Project owner / human reviewer | Explicit freeze approval OR explicit accepted-risk record enumerating disclosed limitations | Final binding confidence; calibration authorization |
+| 11 | Corpus authorship/provenance and legal clearance | TECHNICAL_IDENTITY_VERIFIED_LEGAL_CLEARANCE_PENDING | **HUMAN_REVIEW_REQUIRED / LEGAL_CLEARANCE_REQUIRED** (no technical substitute) | Corpus/manifest/workload hashes verified; declared synthetic/local origin; no license/permission/redistribution/freeze-owner record | Hash identity is not legal clearance; synthetic declaration not license/permission | Legal reviewer + project owner (human) | Written provenance/authorship confirmation; license/permission-to-use determination; redistribution/publication decision; freeze/change-control owner record | Final prelaunch bindings; any use beyond approved scope |
+| 12 | Resource/budget | PROPOSED_NOT_APPROVED | **TECHNICALLY_ACCEPTED** as bounded proposal for review (not approval) | Budget proposal SHA `1360f440f2d60a6f39f1654c484c449458d94f1452f8c8ba3b41196db7bc36ce`; PDH/scheduler smoke measurements; safety caps | Proposed only; depends on approved CAL bounds and owner judgment | Authorized project owner (human) | Explicit budget approval record | Live-calibration authorization |
+| 13 | Final prelaunch bindings | MISSING | **RECOMMENDED_PENDING_FORMAL_APPROVAL** (prepare/approve binding record) | Final prelaunch binding register (precal package) identifies missing/pending items | OD-05 still UNSET; bindings incomplete | Authorized project owner (human) | Approved final prelaunch binding record (or explicit scope-limited calibration binding) | Live-calibration authorization; later pilot/RUN_002 gates |
+| 14 | Separate bounded calibration authorization | MISSING_NOT_AUTHORIZED | **NOT_AUTHORIZED / BLOCKED** | Stop conditions STOP-002/003/004/005/006; authorization template requires all gates | Any execution without explicit authorization violates boundaries | Authorized project owner (human) | Explicit written authorization for specific bounded run (machine/scope/window/operator/stop authority/evidence destination) after G1-G6 satisfied | Only bounded calibration; no QW/OD-05/benchmark/RUN_002/pilot/training/inference/Workstream D/E |
+
+## Delegated technical-decision application (what was/was not done)
+- **Done (technical):** accepted/reconciled CAL technical values and spec content as technically supported by evidence; recommended Runtime Choice A; accepted budget as technically reasonable bounded proposal.
+- **Not done / not claimed:** no formal protocol-owner approval recorded; no legal clearance; no corpus ownership proof; no runtime freeze approval; no execution authorization; no human signature/date invented.
+
+
+--- SUPPLIED ARTIFACT: REMAINING_APPROVALS_AND_BLOCKERS.md ---
+# Remaining Approvals and Blockers
+
+Record UTC: 2026-12-11T01:47:59.800915Z
+
+## Minimum remaining work (only what is needed)
+
+### Technical work (remaining)
+- None required before formal decision review. (Optional only if owner requests: additional read-only runtime captures or an approved-spec hash/finalization pass after approval decisions.)
+
+### Human/project-owner decisions (required)
+1. Record formal approval/reject/defer for CAL-001..CAL-008 (can follow technical acceptance).
+2. Approve calibration specification (final hash/version) — approval does not authorize execution.
+3. Runtime freeze decision: approve freeze with disclosed limitations accepted, or record accepted-risk decision (Choice A recommended).
+4. Approve resource/budget.
+5. Approve final prelaunch bindings (or explicit scope-limited calibration binding).
+6. Issue separate bounded live-calibration authorization only after 1-5 and legal gate are satisfied.
+
+### Legal/provenance decisions (required)
+- Corpus authorship/provenance confirmation.
+- License/permission-to-use determination.
+- Redistribution/publication decision.
+- Freeze/change-control owner assignment.
+- No legal clearance is claimed by technical review.
+
+### Execution authorization (required, separate)
+- Explicit written bounded live-calibration authorization for specific machine/scope/window/operator/stop authority/evidence destination.
+- Without it: NOT AUTHORIZED.
+
+## Blockers (current)
+- BLK-CAL-DECISIONS-APPROVAL (formal) — OPEN (technically accepted, approval record missing).
+- BLK-CAL-SPEC-APPROVAL — OPEN.
+- BLK-RUNTIME-HASHES / freeze approval — PARTIALLY_EVIDENCED_STILL_BLOCKED (evidence improved; approval/accepted-risk missing).
+- BLK-CORPUS-LICENSE-MANIFEST / legal clearance — TECHNICAL_IDENTITY_VERIFIED_LEGAL_CLEARANCE_PENDING.
+- BLK-PILOT-BUDGET / BLK-FINAL-PRELAUNCH-BINDINGS — OPEN.
+- BLK-CAL-AUTH — OPEN (NOT_AUTHORIZED).
+- BLK-INSTRUMENTATION-CAL / BLK-QUIET-WINDOW / BLK-OD05 — remain OPEN/UNSET (not needed for this decision package; needed for later execution stages as applicable).
+- BLK-PILOT-AUTH / BLK-RUN002-AUTH — NOT_GRANTED/NONE (unchanged).
+
+## Explicitly not required now
+- No rerun of tests/smokes/diagnostics.
+- No new calibration/QW/OD-05 measurements.
+- No code changes.
+
+
+INTERVIEW QUESTIONS (answer all 12 independently):
+1. Overall assessment of the RTF/NRTF research project.
+2. Technical coherence of the canonical Copy-3 architecture.
+3. Principal technical, methodological, and research risks.
+4. Defensibility of the benchmarking methodology.
+5. Workstream C calibration readiness and unresolved requirements.
+6. Whether the project is overly process/documentation-heavy relative to actual research evidence.
+7. Whether the remaining blockers are justified.
+8. Recommended technical and research direction.
+9. What evidence would most improve confidence in the project.
+10. Which parts of the project have genuine research contribution potential.
+11. Strongest criticisms and potential failure modes.
+12. Whether the project should continue, pause, or change direction, with reasons.
+
+RESPONSE FORMAT REQUIREMENTS:
+- Answer each question numbered 1-12.
+- For each answer, explicitly label where relevant: Verified evidence / Documentation-supported claim / Missing evidence / Assumption / Recommendation.
+- End with a short "Evidence limitations" section listing what you could not inspect.
+- Do not claim to have inspected source code, raw datasets, or experiments not supplied.

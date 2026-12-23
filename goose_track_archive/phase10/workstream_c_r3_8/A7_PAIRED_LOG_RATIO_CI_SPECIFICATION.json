@@ -1,0 +1,47 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.a7_paired_log_ratio_ci_spec.v1",
+  "decision": "DEC-C-R3.7-A7-CI-OBJECT",
+  "status": "APPROVED_BY_PROTOCOL_OWNER",
+  "option": "OBJ-A7-2",
+  "correction": "A7_CI_ESTIMAND_CORRECTION",
+  "estimand": {
+    "name": "paired_log_ratio_median",
+    "formula": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p)))",
+    "notes": [
+      "median of matched log-ratios exponentiated",
+      "NOT ratio of two independent block-level medians"
+    ]
+  },
+  "input_validation": {
+    "pairing": "matched block pairs joint",
+    "min_pairs": 2,
+    "positive_finite_required": true,
+    "length_mismatch": "FAIL_CLOSED",
+    "non_positive": "FAIL_CLOSED",
+    "non_finite": "FAIL_CLOSED",
+    "missing_malformed": "FAIL_CLOSED",
+    "silent_drop": false
+  },
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261205,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "resample_unit": "matched_pair_joint",
+    "resample_statistic": "median(log(m_rtf_p/m_nrtf_p)) over resampled pairs",
+    "endpoint_transform": "exp"
+  },
+  "halfwidth": {
+    "formula": "((ci_upper-ci_lower)/2)/ratio_hat*100",
+    "pass": "<=10.0"
+  },
+  "evaluation": {
+    "scope": "per warm directly comparable cell-metric",
+    "per_schedule_independent": true,
+    "schedules_required": [
+      "SCHEDULE_A",
+      "SCHEDULE_B"
+    ],
+    "both_must_pass": true
+  }
+}

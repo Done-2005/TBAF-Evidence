@@ -1,0 +1,54 @@
+{
+  "schema": "phase10.workstream_c_remediation_review.rerun_feasibility_verdict.v1",
+  "review_id": "C-R1",
+  "verdict": "C_PROTOCOL_AMENDMENT_REQUIRED",
+  "verdict_scope": "Phase 10 Workstream C remediation decision (C-R1); does not authorize a rerun.",
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "inputs_verified": true,
+  "provenance_findings": [
+    {
+      "id": "C-R1-PF-01",
+      "severity": "PROVENANCE_FINDING_NOT_BLOCKING",
+      "artifact": "workstream_c/tools/run_benchmarks.py",
+      "declared_in_plan_lock": "3997b139685cdb00a04aeea049431ef1b3627c11f1a944fe7fe709338e8f9ba1",
+      "actual_preserved_executed_file": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd",
+      "explanation": "The pre-execution BENCHMARK_PLAN_LOCK.json (frozen 05:33:29) recorded a hash for run_benchmarks.py that differs from the file preserved in the frozen Workstream C manifest (mtime 05:33:39). The preserved file is the one that executed (all 256 raw worker artifacts carry its provenance), so run_001 remains interpretable; however the lock was not re-frozen after the final tool edit.",
+      "impact": "Does not invalidate run_001 measurements. Weakens the claim that the locked plan is an exact hash-lock on the executed orchestrator; a rerun must re-freeze tool hashes after the final edit."
+    }
+  ],
+  "performance_winner": "NOT_DECLARED",
+  "answers": {
+    "can_a_second_controlled_run_resolve_the_inconclusive_result": "YES, CONDITIONALLY -- after the protocol amendments below; not under the protocol as currently locked.",
+    "is_a_rerun_justified": "YES -- the inconclusive verdict is driven by measurement design and environment, not by a package/API failure; the executed cells were mechanically valid (256/256 commands, 0 invalid).",
+    "can_the_current_locked_protocol_be_reused_unchanged": "NO -- the dominant variance sources cannot be removed by simply repeating the same cells (sub-ms per-rep granularity, between-process state differences, and missing NL/multilingual coverage).",
+    "is_contamination_the_primary_cause": "NO -- agent-side overlap is real but bounded (88.9 s of 800.8 s, ~2.1 MB hashing + text writes); it cannot explain 108/108 CV or post-window RTF instability.",
+    "would_larger_small-workload_batches_help": "YES, MATERIALLY -- 42/108 metrics are sub-millisecond and <10KB cells have median CV ~63%; batching to >=50 ms timed units removes most relative overhead. This is a measurement-unit change (AMD-01), not a free rerun knob.",
+    "would_more_reps_within_a_process_help_large_cells": "NO, NOT BY ITSELF -- large-cell variance is between-process (10 MB RTF within-block CV 5.2%/2.3%, between-block ratio 1.63x; longform 2.43x). More independent processes and a defined warm-state policy are required (AMD-02, AMD-03).",
+    "can_nl_and_multilingual_gaps_be_closed_now": "NO -- closing them requires license review, download, a new hash-pinned corpus manifest, and explicit authorization (AMD-05).",
+    "can_tokenizer_isolated_cpu_memory_be_obtained_without_methodology_change": "NO -- a validated per-call method is new instrumentation; it is feasible as a secondary metric but requires amendment (AMD-06)."
+  },
+  "verdict_reasons": [
+    "All controlling manifests verified intact before analysis (Workstream C 830/830, A 11/11, B 326/326, pre-execution locks 6/6, planning review 5/5).",
+    "The original run is mechanically valid but statistically inconclusive: 108/108 warm cell-metrics exceed the locked 10% CV threshold.",
+    "The required remedies change locked protocol elements (batched measurement unit, hierarchical block statistics, warm-state policy, quiet/frequency controls, corpus set, instrumentation, acceptance rule).",
+    "Therefore a rerun cannot be executed under the existing lock; a formal amendment and independent review are prerequisites.",
+    "Remediation is not blocked: all required measures are technically obtainable and no package/API defect was established."
+  ],
+  "required_before_any_rerun": [
+    "Approve AMD-01..AMD-07 (and AMD-05 corpus licences) via formal amendment.",
+    "Freeze a new BENCHMARK_PLAN_LOCK and hash-pinned corpus manifest.",
+    "Obtain a separate explicit execution authorization for the rerun (new versioned run_002).",
+    "Record the quiet-window/idle gate and power plan before execution.",
+    "Independent review of the amended protocol and analysis plan."
+  ],
+  "explicitly_not_authorized": [
+    "Executing another benchmark",
+    "Modifying workstream_c/ evidence",
+    "Installing dependencies or downloading corpora",
+    "Workstreams D or E",
+    "Goose training or inference",
+    "Declaring a performance winner"
+  ],
+  "stop_state": "STOP_AFTER_C_R1_REVIEW_PACKAGE",
+  "generated": "2026-12-05T06:27:22+05:30"
+}

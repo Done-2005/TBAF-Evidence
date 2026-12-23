@@ -1,0 +1,65 @@
+{
+  "schema": "phase10.c_r3_5.independent_review.amb_002_cv_review.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "reviewed_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/AMB_002_CV_CLARIFICATION_OPTIONS.json",
+  "overall_assessment": "AMBIGUITY_CORRECTLY_IDENTIFIED_BUT_PACKAGE_MISSES_KEY_CI_HALFWIDTH_AMBIGUITY",
+  "frozen_confirmed": {
+    "a7_ac_07a_r": "Each key directly comparable warm cell-metric is PASS only if its own block-level 95% CI half-width <= 10% of its block-level median AND its block-level CV <= 10%; no aggregate percentage is a gate.",
+    "block_level": true,
+    "thresholds_pct": 10.0,
+    "per_key_directly_comparable_warm_cell_metric": true,
+    "aggregate_not_gate": true
+  },
+  "unresolved_confirmed": [
+    "ddof sample vs population",
+    "zero/near-zero mean/denominator handling",
+    "per-side vs combined aggregation",
+    "cross-schedule pooling",
+    "max-side aggregation",
+    "per-schedule vs across-schedule enforcement",
+    "block-level median input definition details"
+  ],
+  "additional_gap_found": {
+    "id": "C-R3.5-GAP-AMB002-CI-HALFWIDTH",
+    "severity": "MAJOR",
+    "detail": "C-R3.5 identifies CV ambiguities but does not adequately address the A7 CI-halfwidth object ambiguity: A7 states \"CI95_halfwidth(block-level median) / block-level median <= 0.10\" (reads like CI of a block-level median statistic), while C-R3.4 computes ci_halfwidth_pct from the paired ratio bootstrap (ratio_hat CI) in run002_analysis.py (uses boot[\"ci_halfwidth_pct\"] of paired_bootstrap_ratio_ci) and uses that for per-metric PASS. This is a material protocol-implementation alignment ambiguity affecting the same A7/AC-07a-R gate and should be explicitly resolved by protocol owner; C-R3.5 omitted it."
+  },
+  "option_reviews": [
+    {
+      "option": "AMB-002-A",
+      "proposal_status_seen": "PROPOSED_NOT_APPROVED",
+      "technical_assessment": "PLAUSIBLE_BUT_NOT_PROTOCOL-FROZEN; INCOMPLETE",
+      "issues": [
+        "Per-schedule/per-side/both-schedules pass is conservative and aligns with A6.2 independence, but A7 text does not explicitly mandate this decomposition.",
+        "ddof=1 is reasonable for sample std but not frozen.",
+        "Zero-mean hard fail is safe but near-zero instability/denominator policy not addressed.",
+        "Does not resolve CI-halfwidth object ambiguity.",
+        "C-R3.4 would need revision (currently pools across schedules and uses max side)."
+      ]
+    },
+    {
+      "option": "AMB-002-B",
+      "proposal_status_seen": "PROPOSED_NOT_APPROVED",
+      "technical_assessment": "MATCHES_C_R3_4_SHAPE_BUT_CAN_MASK_INSTABILITY; NOT_FROZEN",
+      "issues": [
+        "Matches C-R3.4 implementation shape (pooled across schedules per side, max side, ddof=1).",
+        "Pooling across schedules can conceal schedule-specific instability, which is in tension with A6.2/A10 per-schedule independence philosophy.",
+        "Max-side aggregation not named in A7.",
+        "Not frozen by protocol."
+      ]
+    },
+    {
+      "option": "AMB-002-C",
+      "proposal_status_seen": "PROPOSED_NOT_APPROVED",
+      "technical_assessment": "CORRECTLY_REJECTED",
+      "issues": [
+        "Conflicts with A7 block-level median wording and would regress C-R3.3 remediation direction. C-R3.5 correctly marks not recommended."
+      ]
+    }
+  ],
+  "required_remediations": [
+    "Add explicit clarification option/analysis for A7 CI-halfwidth object (CI of block-level median per side/metric vs CI of paired ratio) and its relation to A10 paired-ratio CI.",
+    "Do not promote ddof/max-side/pooling to frozen.",
+    "Owner must decide decomposition (per-side/per-schedule/both) and zero/near-zero handling."
+  ]
+}

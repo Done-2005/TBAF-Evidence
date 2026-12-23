@@ -1,0 +1,157 @@
+{
+  "schema": "phase10.workstream_c_remediation_review.protocol_amendment_register.v1",
+  "review_id": "C-R1",
+  "original_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "amendment_count": 8,
+  "procedural_count": 2,
+  "items": [
+    {
+      "id": "AMD-01",
+      "title": "Batch sub-millisecond cells into timed loops",
+      "current": "Each repetition times a single encode/decode call; small cells are sub-millisecond.",
+      "proposed": "Per repetition, time K consecutive calls (choose K so the timed unit is >=50 ms, capped by memory/time budget); report total/K plus per-call distribution. Keep the same packages and inputs.",
+      "evidence": "42/108 metrics have median < 1 ms; <10KB cells median CV ~63%; fixed per-call/scheduler overhead dominates relative variance.",
+      "affects": [
+        "measurement_unit",
+        "repetition_count",
+        "statistics"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": true,
+      "risk": "Changes what a 'rep' means; must be frozen before rerun and reported separately from run_001."
+    },
+    {
+      "id": "AMD-02",
+      "title": "Block-level hierarchical statistics",
+      "current": "Pooled per-rep mean/median/CV across all blocks; CV > 10% is inconclusive.",
+      "proposed": "Treat worker process (block) as a random effect: report between-process and within-process variance, block-level bootstrap CIs, and an explicit CV decomposition. Keep the 10% inconclusive threshold applied to the block-level estimate.",
+      "evidence": "10 MB RTF encode within-block CV 5.2%/2.3% but between-block ratio 1.63x; longform 2.43x; pooled CV is dominated by between-process differences.",
+      "affects": [
+        "statistics",
+        "acceptance_rule",
+        "reporting"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": true,
+      "risk": "More independent processes increases wall time; statistical model must be preregistered."
+    },
+    {
+      "id": "AMD-03",
+      "title": "Define warm-process state and call-count policy",
+      "current": "5 warmup reps discarded, then 10-30 measured reps in one process; process state is not bounded or characterised.",
+      "proposed": "Preregister a warm/cold state definition: either (a) fresh process per measured rep for state-sensitive large inputs, or (b) fixed warmup + bounded call count with a documented state-control method. Report both fresh-process and steady-state variants where feasible.",
+      "evidence": "10 MB RTF warm block means 20.7 s and 12.7 s vs cold fresh-process 9.3 s (CV 7.6%); longform warm 0.64 s and 1.56 s vs cold 0.62 s. Within-block CV is low, so the effect is process-state dependent.",
+      "affects": [
+        "execution_modes",
+        "warmup",
+        "cell_timeouts"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": true,
+      "risk": "Fresh-process-per-rep raises wall time substantially for 10 MB cells; must cap scope."
+    },
+    {
+      "id": "AMD-04",
+      "title": "Quiet-window and frequency controls",
+      "current": "60 s idle observation; record power mode; balanced plan; no requirement to suspend agent harness/Discord/AV.",
+      "proposed": "Rerun on a quiet window with a preregistered idle ceiling (e.g. mean <=5%, max <=10% over 60 s), fixed High Performance / fixed-frequency plan, unrelated heavy apps suspended, and the agent harness excluded from the measured host where practical. Record the process list and per-minute system CPU during the run.",
+      "evidence": "Idle baseline mean 23.0% (16.2-35.6%) on 12 logical CPUs (~2.8 CPUs busy); Balanced power plan; agent tooling overlapped first 93 s.",
+      "affects": [
+        "environment",
+        "idle_gate",
+        "power_mode",
+        "authorization"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": true,
+      "risk": "May require a different host or administrative changes; if unavailable, results remain descriptive only."
+    },
+    {
+      "id": "AMD-05",
+      "title": "Add license-reviewed NL and independent multilingual corpora",
+      "current": "Approved corpus is 13 KB synthetic; NL-small/NL-medium/longform/multilingual are NOT_AVAILABLE or derived-only.",
+      "proposed": "Add hash-pinned, license-reviewed natural-language and independent multilingual corpora (see CORPUS_COVERAGE_GAP_ANALYSIS.json). Freeze a new CORPUS_MANIFEST and per-file hashes before any rerun.",
+      "evidence": "CORPUS_MANIFEST availability block; no natural-language or independent multilingual coverage in run_001.",
+      "affects": [
+        "corpus",
+        "coverage",
+        "comparability"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": true,
+      "risk": "Licence compatibility and corpus provenance must be reviewed; downloading is prohibited until separately authorized."
+    },
+    {
+      "id": "AMD-06",
+      "title": "Optional validated tokenizer-isolated instrumentation",
+      "current": "Only process-wide CPU (GetProcessTimes) and peak RSS are recorded; tokenizer-isolated metrics are NOT_AVAILABLE.",
+      "proposed": "Add a secondary, validated method: single-threaded time.process_time() deltas around tokenizer calls, tracemalloc peaks for Python allocations, and pre/post RSS deltas. Validate against a no-op baseline and label as tokenizer-attributed, not whole-process. Keep process-wide metrics as primary.",
+      "evidence": "Protocol lock explicitly permits tokenizer-isolated CPU only if a dedicated per-call method is validated.",
+      "affects": [
+        "instrumentation",
+        "metrics",
+        "reporting"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": true,
+      "risk": "tracemalloc adds overhead and measures Python allocations only; must not replace process-wide figures."
+    },
+    {
+      "id": "AMD-07",
+      "title": "Preregister uncertainty target and winner policy",
+      "current": "CV > 10% is inconclusive; no numeric winner threshold; no multiple-comparison policy.",
+      "proposed": "Preregister per-metric uncertainty target (e.g. 95% CI half-width <=10% of median, or block-level CV <=10%) and, only if a winner is desired, a minimum meaningful effect plus multiplicity control. Otherwise retain 'no winner'.",
+      "evidence": "Workstream C declared no winner because no threshold was preregistered; CV rule alone cannot order the packages.",
+      "affects": [
+        "acceptance_rule",
+        "winner_policy",
+        "statistics"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": true,
+      "risk": "A weak threshold could manufacture a spurious winner; independent review required."
+    },
+    {
+      "id": "AMD-08",
+      "title": "Clarify cold-cache semantics (optional)",
+      "current": "Cold = fresh process only; OS page/file cache is not cleared; documented as not cold-disk.",
+      "proposed": "Keep the fresh-process definition unless a true cold-disk estimand is required; if required, preregister an administrative cache-clear/reboot procedure and label it separately.",
+      "evidence": "COLD_WARM definition in run_001.",
+      "affects": [
+        "cold_definition"
+      ],
+      "requires_formal_amendment": false,
+      "requires_independent_review": false,
+      "risk": "Interpretation error if readers assume cold disk."
+    },
+    {
+      "id": "AMD-09",
+      "title": "Version and retain rerun without overwriting run_001",
+      "current": "Rerun policy already requires a new versioned run and retention of all raw artifacts.",
+      "proposed": "Execute any rerun as run_002 in a new directory; never splice or overwrite run_001; produce a self-excluding manifest.",
+      "evidence": "Protocol interruption/rerun policy.",
+      "affects": [
+        "artifact_policy"
+      ],
+      "requires_formal_amendment": false,
+      "requires_independent_review": false,
+      "risk": "None if followed."
+    },
+    {
+      "id": "AMD-10",
+      "title": "Re-freeze all tool hashes after the final edit, before execution",
+      "current": "The pre-execution plan lock recorded a hash for run_benchmarks.py (3997b1...) that differs from the preserved executed file (c98886...), because the tool was edited after the lock was frozen.",
+      "proposed": "After the final tool edit, regenerate the plan lock and tool hashes, then verify them immediately before launching the rerun. Make hash re-freeze a hard pre-launch gate.",
+      "evidence": "REVIEW_INPUT_VERIFICATION.json plan_tool_hashes: run_benchmarks.py mismatch; the preserved executed file still matches the frozen Workstream C manifest.",
+      "affects": [
+        "provenance",
+        "pre_execution_lock",
+        "reproducibility"
+      ],
+      "requires_formal_amendment": true,
+      "requires_independent_review": false,
+      "risk": "Procedural only; does not change measurement semantics."
+    }
+  ],
+  "summary": "A rerun is technically feasible, but the changes needed to make it decision-grade modify locked protocol elements (measurement unit, statistics, warm/cold state, environment gate, corpus, instrumentation, acceptance rule, and tool-hash freeze). They therefore require a formal amendment and independent review before execution."
+}

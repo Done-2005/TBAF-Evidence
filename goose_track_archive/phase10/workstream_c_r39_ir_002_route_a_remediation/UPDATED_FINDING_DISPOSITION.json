@@ -1,0 +1,16 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a.finding_disposition.v1",
+  "finding": "BLK-SCHEMA-HARDENING-R39-IR-002 / R39-IR-002 / F-CONSREV-003 / F-C38-IR-006",
+  "protocol_owner_decision": "ROUTE_A_BOUNDED_TECHNICAL_HARDENING",
+  "disposition": "REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+  "closure_claim": "NOT_CLOSED",
+  "rationale": "Bounded A-01..A-07 hardening implemented with targeted and full synthetic regression passing (25 + full 105). Exhaustive adversarial fuzzing not performed; independent review required before closure.",
+  "evidence": [
+    "REMEDIATION_CHANGELOG.md",
+    "A01_A07_REQUIREMENT_TRACEABILITY.json",
+    "TARGETED_TEST_RESULTS.json",
+    "REGRESSION_TEST_RESULTS.json",
+    "PROTOCOL_PRESERVATION_REPORT.md",
+    "REMEDIATION_MANIFEST.sha256"
+  ]
+}

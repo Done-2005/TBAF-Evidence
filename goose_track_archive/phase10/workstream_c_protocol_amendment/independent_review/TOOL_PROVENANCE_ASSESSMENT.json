@@ -1,0 +1,84 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.tool_provenance_assessment.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "TOOL_PROVENANCE_ASSESSMENT.json",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "review_verdict": "C_R2_REVISION_REQUIRED",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "scope": "Independent assessment of AMD-09, AMD-10 and TOOL_PROVENANCE_LOCK_SPEC.md, including the prospective closure of C-R1-PF-01 and independent re-verification of the reviewed package manifest.",
+  "c_r1_pf_01": {
+    "classification": "NON_BLOCKING_HISTORICAL_PROVENANCE_FINDING",
+    "plan_lock_declared_run_benchmarks_py": "3997b139685cdb00a04aeea049431ef1b3627c11f1a944fe7fe709338e8f9ba1",
+    "preserved_executed_run_benchmarks_py": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd",
+    "plan_lock_freeze_time": "2026-12-05T05:33:29",
+    "executed_file_mtime": "2026-12-05T05:33:39",
+    "verified_finding": "The orchestrator was edited after the plan lock was frozen. The preserved executed file matches the frozen Workstream C manifest and the 256 raw worker artifacts, so run_001 remains interpretable.",
+    "prospective_closure": "AMD-10 specifies re-freezing all tool hashes after the final edit, a pre-launch two-sided gate, a post-run gate, preserved executed copies and hard STOP/INVALID failure rules. This is the correct prospective closure.",
+    "retroactive_action": "NONE. run_001 is not reclassified, invalidated or re-analysed."
+  },
+  "gate_assessment": {
+    "tool_inventory": {
+      "status": "ADEQUATE",
+      "assessment": "The inventory covers workload builder, benchmark worker, benchmark orchestrator, environment preflight/acceptance recorder, corpus manifest builder, statistical analysis and decision script, manifest generator, any patch or shim, and the exact Python interpreter and virtual-environment freeze. Required fields include role, path, size, mtime, SHA-256, preserved copy, declared hash, actual hash and match. This is complete enough for an exact-tool freeze.",
+      "finding_ids": []
+    },
+    "refreeze_procedure": {
+      "status": "ADEQUATE",
+      "assessment": "Finish edits, test, generate TOOL_MANIFEST.sha256, compute the manifest aggregate hash, write the plan lock with per-file and aggregate hashes plus corpus/environment/statistical hashes, freeze, copy every tool to tools_executed/, and record hashes in the command log. The no-edit-after-freeze rule has no 'small edit' exception and requires a full restart on any change. This directly prevents the C-R1-PF-01 failure mode.",
+      "finding_ids": []
+    },
+    "pre_launch_gate": {
+      "status": "ADEQUATE",
+      "assessment": "Recomputes every tool hash, compares to TOOL_MANIFEST.sha256, compares the manifest hash to the plan-lock tool_manifest_sha256, compares corpus and environment hashes, and verifies the interpreter and package wheels. Any failure is a hard STOP. The gate log schema records tools checked, matched, mismatched, plan-lock hash, manifest hash and result.",
+      "finding_ids": []
+    },
+    "post_run_gate": {
+      "status": "ADEQUATE_WITH_CONDITION",
+      "assessment": "The post-run gate rechecks tool, corpus and environment hashes and compares preserved executed copies. A mismatch is INVALID_PROVENANCE with raw retention and no performance claim. The gate closes the edit window around benchmark execution but stops before the statistical analysis is run. An analysis script edited after the post-run gate would not be caught. This is finding F-12.",
+      "finding_ids": ["F-12"]
+    },
+    "invalidation_rule": {
+      "status": "ADEQUATE",
+      "assessment": "Tool mismatch before launch is a STOP; after launch it is INVALID_PROVENANCE. Plan-lock aggregate mismatch, corpus mismatch and environment mismatch are handled. A tool edited after freeze requires re-freeze and re-running the gates. A changed run_001 hash is a STOP with restoration from preserved evidence. The rules are explicit and enforceable.",
+      "finding_ids": []
+    },
+    "analysis_script_gap": {
+      "status": "REVISION_REQUIRED",
+      "assessment": "The statistical analysis and decision script is in the tool inventory, but the post-run gate occurs before analysis. The tool that produces the acceptance and winner outputs is therefore not covered between the post-run gate and the reported result. A pre-analysis hash gate or frozen analysis environment is required, together with preservation of the exact executed analysis script. This is finding F-12.",
+      "finding_ids": ["F-12"]
+    },
+    "run_lineage_and_no_overwrite": {
+      "status": "ADEQUATE",
+      "assessment": "run_002 must live in a new versioned directory, never in workstream_c/. LINEAGE.json links the run to the amendment, plan lock, corpus manifest, tool manifest, environment record, statistical plan and raw manifest. run_001 must remain byte-identical and its 830/830 manifest is verified before and after. This is consistent with AMD-09 and the original interruption/rerun policy.",
+      "finding_ids": []
+    }
+  },
+  "independent_manifest_verification": {
+    "method": "Recomputed SHA-256 for every manifest entry with an independent read-only script; compared to the declared digest; counted entries, OK, missing and mismatch per manifest.",
+    "manifest_self_excluding": true,
+    "results": [
+      {"name": "c_r2_amendment", "manifest": "workstream_c_protocol_amendment/SHA256SUMS.txt", "entries": 12, "ok": 12, "missing": 0, "mismatch": 0, "manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1"},
+      {"name": "workstream_c", "manifest": "workstream_c/SHA256SUMS.txt", "entries": 830, "ok": 830, "missing": 0, "mismatch": 0, "manifest_sha256": "15142e5b1065f7904e50d3cfd9b2c3285665087fc0fc4b691541187be3af9e16"},
+      {"name": "workstream_a", "manifest": "workstream_a/WORKSTREAM_A_MANIFEST.sha256", "entries": 11, "ok": 11, "missing": 0, "mismatch": 0, "manifest_sha256": "a2eb139b34292ee9ea94b67151a4786da054e5fa0288160a2f6fed9f7d7fbb05"},
+      {"name": "workstream_b", "manifest": "workstream_b/WORKSTREAM_B_MANIFEST.sha256", "entries": 326, "ok": 326, "missing": 0, "mismatch": 0, "manifest_sha256": "c40aa91330c5f3176aad9d1821486dec43baaded983b7053737fa35204aa7473"},
+      {"name": "pre_execution_locks", "manifest": "planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256", "entries": 6, "ok": 6, "missing": 0, "mismatch": 0, "manifest_sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0"},
+      {"name": "planning_independent_review", "manifest": "reviews/PHASE10_PLANNING_INDEPENDENT_REVIEW/PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256", "entries": 5, "ok": 5, "missing": 0, "mismatch": 0, "manifest_sha256": "e6d1ff6406525488532761899409bceb747c6ff274bd8139b4d40af2473615b4"},
+      {"name": "c_r1_review", "manifest": "workstream_c_remediation_review/SHA256SUMS.txt", "entries": 12, "ok": 12, "missing": 0, "mismatch": 0, "manifest_sha256": "ea689ff3ce57596e76f751773b10c957dcc0cc8bd6e1df594b91cf2ed86a0187"}
+    ],
+    "conclusion": "The C-R2 package is 12/12 intact and self-excluding. All six historical evidence manifests are intact at the required counts: Workstream C 830/830, Workstream A 11/11, Workstream B 326/326, pre-execution locks 6/6, planning independent review 5/5, C-R1 review 12/12. No reviewed or historical file was modified."
+  },
+  "overall_assessment": {
+    "status": "ACCEPT_WITH_CONDITIONS",
+    "summary": "AMD-10 is the correct prospective closure of C-R1-PF-01 and provides an enforceable exact-tool hash freeze with a clear invalidation rule for post-lock edits. The single material gap is that the two-sided gate does not extend to the analysis script between the post-run gate and the statistical analysis. AMD-09 is accepted: versioned rerun, no-overwrite, lineage and self-excluding manifest are correct.",
+    "findings": ["F-12", "F-07"],
+    "conditions_for_acceptance": [
+      "Add a pre-analysis hash gate or freeze the analysis environment before the statistical analysis is executed.",
+      "Preserve the exact executed analysis script with the statistical outputs and verify its hash after the summary is produced.",
+      "Include the Python interpreter, package wheels and any shims in the tool inventory.",
+      "Restate or explicitly inherit the full original evidence-output list (captured under F-07)."
+    ]
+  },
+  "execution_authorization": "NONE. This assessment verifies hashes read-only and does not authorize a tool edit, lock regeneration, download or execution."
+}

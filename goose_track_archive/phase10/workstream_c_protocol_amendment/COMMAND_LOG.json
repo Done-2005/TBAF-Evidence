@@ -1,0 +1,157 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.command_log.v1",
+  "amendment_id": "C-R2",
+  "parent_review": "C-R1",
+  "generated": "2026-12-05T06:43:02+05:30",
+  "read_only": true,
+  "benchmark_executed": false,
+  "run_002_created": false,
+  "corpora_downloaded": false,
+  "packages_modified": false,
+  "environment_modified": false,
+  "git_or_publication_performed": false,
+  "working_directory": "C:\\Users\\Done m s\\RTF-V5",
+  "evidence_root": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10",
+  "purpose": "Record the read-only verification and package-authoring operations performed for C-R2. This is not a benchmark command log.",
+  "commands": [
+    {
+      "seq": 1,
+      "operation": "Directory existence check",
+      "command": "Test-Path evidence/phase10/workstream_c_protocol_amendment",
+      "result": "TARGET_DIR_MISSING at start; created during authoring",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 2,
+      "operation": "Read C-R1 protocol amendment register",
+      "command": "json.load(workstream_c_remediation_review/PROTOCOL_AMENDMENT_REGISTER.json)",
+      "result": "10 items (AMD-01..AMD-10); 8 formal, 2 procedural",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 3,
+      "operation": "Read original benchmark protocol",
+      "command": "read evidence/phase10/planning/BENCHMARK_PROTOCOL.md",
+      "result": "85 lines; fairness, corpus, measurement, statistics, environment, outputs, prohibitions",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 4,
+      "operation": "Read pre-execution protocol lock",
+      "command": "read evidence/phase10/planning/pre_execution_locks/BENCHMARK_PROTOCOL_LOCK.json",
+      "result": "CPU sampling, run-window controls, tokens/sec rule, prohibitions",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 5,
+      "operation": "Verify all controlling manifests and compute direct input hashes",
+      "command": "python verify_inputs.py (SHA-256 over each manifest entry and key inputs)",
+      "result": "workstream_c 830/830 OK; workstream_a 11/11 OK; workstream_b 326/326 OK; pre_execution_locks 6/6 OK; planning_independent_review 5/5 OK; c_r1_review 12/12 OK",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 6,
+      "operation": "Read Workstream C report and companion evidence",
+      "command": "read WORKSTREAM_C_REPORT.md, COMPARABILITY_ASSESSMENT.md, LIMITATIONS_AND_ANOMALY_REGISTER.md, REPRODUCIBILITY.md, PROTOCOL_COMPLIANCE.md",
+      "result": "run_001 INCONCLUSIVE; 256/256 valid; 812.13 s; no winner; tokenizer-native caveats",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 7,
+      "operation": "Read C-R1 CV, variance, contamination and corpus analyses",
+      "command": "json.load CV_FAILURE_ANALYSIS.json, WARM_PROCESS_VARIANCE.json, CONTAMINATION_ANALYSIS.json, CORPUS_COVERAGE_GAP_ANALYSIS.json",
+      "result": "108/108 warm CV failures; 52/64 cold; between-block eta2 up to 0.970; 23.004% idle; NL/multilingual gaps",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 8,
+      "operation": "Read C-R1 feasibility verdict and input verification",
+      "command": "json.load RERUN_FEASIBILITY_VERDICT.json, REVIEW_INPUT_VERIFICATION.json",
+      "result": "C_PROTOCOL_AMENDMENT_REQUIRED; C-R1-PF-01 tool-hash finding recorded",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 9,
+      "operation": "Read Workstream A and B provenance summaries",
+      "command": "read WORKSTREAM_A_EXECUTION_REPORT.md, WORKSTREAM_B_SUMMARY.md",
+      "result": "WORKSTREAM_A_VERIFIED; WORKSTREAM_B_VERIFIED; packages and clean-env provenance confirmed",
+      "mode": "READ_ONLY"
+    },
+    {
+      "seq": 10,
+      "operation": "Author C-R2 amendment package",
+      "command": "write 12 deliverables and self-excluding SHA256SUMS.txt under evidence/phase10/workstream_c_protocol_amendment/",
+      "result": "Package written; no benchmark executed; no historical evidence modified",
+      "mode": "AUTHORING_ONLY"
+    },
+    {
+      "seq": 11,
+      "operation": "Verify package manifest and re-verify historical manifests",
+      "command": "python verify_manifest.py (self-excluding) and re-run historical manifest verification",
+      "result": "Package SHA256SUMS.txt: 12 entries, 12 OK, 0 missing, 0 mismatch. Historical: workstream_c 830/830, workstream_a 11/11, workstream_b 326/326, pre_execution_locks 6/6, planning_independent_review 5/5, c_r1_review 12/12, all intact.",
+      "mode": "READ_ONLY"
+    }
+  ],
+  "inputs_verified": {
+    "planning/BENCHMARK_PROTOCOL.md": "21096722da12c373149077f735c51341c566e7c8f7184075c0cd4b8b8e13e4e5",
+    "planning/pre_execution_locks/BENCHMARK_PROTOCOL_LOCK.json": "d64254495253ddbe4444aadc2638e15c7acbd1879219bb91be2493b39935908d",
+    "planning/pre_execution_locks/PRE_EXECUTION_LOCKS_MANIFEST.sha256": "ae7f3d0dbc7079cd7cbe810e022886a771c60b704df1d82a144db232c394adc0",
+    "workstream_c/BENCHMARK_PLAN_LOCK.json": "11f380ec777a258f00bc624dbbbb09b16a5a7ecca076bb85942cdc0012927d17",
+    "workstream_c/CORPUS_MANIFEST.json": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+    "workstream_c/ENVIRONMENT_LOCK.json": "0675230297763ccd51642b8ef6e95dd11047bf0e5998e18d7eb225858727aef4",
+    "workstream_c/IDLE_OBSERVATION.json": "b78b8907305c395c051782d9f442b568a24d53a361e464da68f775ce492310f4",
+    "workstream_c/WORKSTREAM_C_REPORT.md": "d710e0be94e0aad1f304a3c311e422f625ccd5cadd5eb19b709d45de97ed224f",
+    "workstream_c/WORKSTREAM_C_SUMMARY.json": "33927706ba67e85a3f30739f53e156e3f1449b0f3c0be95d678f345533955a13",
+    "workstream_c/PROTOCOL_COMPLIANCE.json": "3125f8c56a8555ab7857bb779eeee66a652b7b20e99f13973ca2199e02d3cd2c",
+    "workstream_c/COMPARABILITY_ASSESSMENT.md": "8be1c31f3556b609c572a6ba8bac9961743ea156a8b0143b7b4ed9d809ff2458",
+    "workstream_c/LIMITATIONS_AND_ANOMALY_REGISTER.md": "4680e626ee86a6edf1ab29e6655a37a67ddaef95f1664dcff6ef72f60359a172",
+    "workstream_c_remediation_review/REMEDIATION_DECISION_REPORT.md": "071aa89d0dbae2f897476d50ed46ec6e4881a5c5d0d50b93be154519e5c8a26c",
+    "workstream_c_remediation_review/CV_FAILURE_ANALYSIS.json": "e764ee26b5d371acbfb409704ea3d945608cc20ee5c38b442e8a299fb33982a1",
+    "workstream_c_remediation_review/WARM_PROCESS_VARIANCE.json": "6e3cb0fc2a6fba88e27b39a7d7247cba80ee042976b505abe398dc2a07b71d90",
+    "workstream_c_remediation_review/CONTAMINATION_ANALYSIS.json": "fbd21990192b3e6c7357d0904241b1baaa04e456cdc71766fc9d56c467340bc0",
+    "workstream_c_remediation_review/CORPUS_COVERAGE_GAP_ANALYSIS.json": "7f89c00970a1e60f0be0678fe1b29125b8e5317f0dd43b075921e4b51aed3cd7",
+    "workstream_c_remediation_review/REVIEW_INPUT_VERIFICATION.json": "a649a8e465effee8079fdaba9e36c1c4d6a23dff73257659678d1e5d0f40f1b2",
+    "workstream_c_remediation_review/PROTOCOL_AMENDMENT_REGISTER.json": "c70265944161c12a2f5c54501832bc76d1fe497ecd0b1eb46296d978953b0fae",
+    "workstream_c_remediation_review/RERUN_FEASIBILITY_VERDICT.json": "8c193c6f0ed96e6cf12c7c8f68845a321b72e4d63dc42c882c77b73cf2c09992",
+    "workstream_a/WORKSTREAM_A_EXECUTION_REPORT.md": "7f2ad48c926168f02158b086af204e71f249300c995f6fdbe3df31dbac086917",
+    "workstream_b/WORKSTREAM_B_SUMMARY.md": "fe98e6fdfb9ef1e5c40d600d4b3058ee6a6d64cc58782d3d0d9284ce676f75c6"
+  },
+  "manifest_verification": {
+    "package_self_excluding": {"path": "SHA256SUMS.txt", "entries": 12, "ok": 12, "missing": 0, "mismatch": 0, "intact": true},
+    "workstream_c": {"entries": 830, "ok": 830, "missing": 0, "mismatch": 0, "intact": true},
+    "workstream_a": {"entries": 11, "ok": 11, "missing": 0, "mismatch": 0, "intact": true},
+    "workstream_b": {"entries": 326, "ok": 326, "missing": 0, "mismatch": 0, "intact": true},
+    "pre_execution_locks": {"entries": 6, "ok": 6, "missing": 0, "mismatch": 0, "intact": true},
+    "planning_independent_review": {"entries": 5, "ok": 5, "missing": 0, "mismatch": 0, "intact": true},
+    "c_r1_review": {"entries": 12, "ok": 12, "missing": 0, "mismatch": 0, "intact": true}
+  },
+  "tool_provenance": {
+    "plan_lock_declared": {
+      "build_workloads.py": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "bench_worker.py": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+      "run_benchmarks.py": "3997b139685cdb00a04aeea049431ef1b3627c11f1a944fe7fe709338e8f9ba1"
+    },
+    "preserved_executed_actual": {
+      "build_workloads.py": "0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a",
+      "bench_worker.py": "5436431e8612fea7f572b78c8accd44ee83e848a1f8396fa708bbc98104f9ba5",
+      "run_benchmarks.py": "c98886fc022af9c0c1cbc98275be64f3bbe6b75ebcf57748fa34c229c29bfacd"
+    },
+    "finding": "C-R1-PF-01: run_benchmarks.py declared hash differs from the preserved executed file; the executed file matches the frozen Workstream C manifest, so run_001 remains interpretable. C-R2 AMD-10 adds a two-sided pre-launch and post-run hash gate.",
+    "historical_reclassification": false
+  },
+  "no_execution_attestation": {
+    "benchmark_runs": 0,
+    "smoke_tests": 0,
+    "worker_processes_started": 0,
+    "corpora_downloaded": 0,
+    "pip_installs": 0,
+    "package_rebuilds": 0,
+    "source_changes": 0,
+    "environment_changes": 0,
+    "git_commands": 0,
+    "publications": 0,
+    "winner_declarations": 0,
+    "statement": "No benchmark, smoke test, download, install, package rebuild, source change, environment change, Git operation or publication was performed during C-R2."
+  },
+  "integrity_statement": "All controlling manifests were verified before authoring. The C-R2 package modifies only the new workstream_c_protocol_amendment directory and does not touch workstream_c/, workstream_a/, workstream_b/, the planning locks or the C-R1 package."
+}

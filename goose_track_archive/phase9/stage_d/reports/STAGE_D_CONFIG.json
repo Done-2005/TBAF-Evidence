@@ -1,0 +1,29 @@
+{
+  "generated": "2026-12-04T06:13:15.445860+05:30",
+  "stage_c_baseline": "PHASE9_STAGE_C_COMPLETE",
+  "model": {
+    "d_model": 16,
+    "n_heads": 2,
+    "d_ff": 32,
+    "seq": 48,
+    "block": 1,
+    "activation": "relu",
+    "norm": "preln",
+    "dtype": "f64"
+  },
+  "optimizer": {
+    "type": "sgd_momentum",
+    "lr": 0.03,
+    "momentum": 0.9,
+    "grad_clip": 1.0
+  },
+  "training": {
+    "steps": 300,
+    "batch": "1 sequence/step deterministic cycling",
+    "seed": 42
+  },
+  "pipelines": [
+    "nrtf-aww-cleanroom-prototype==0.1.0",
+    "relational_token_framework==0.2.2rc1"
+  ]
+}

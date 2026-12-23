@@ -1,0 +1,136 @@
+{
+  "schema": "phase10.workstream_c.prelaunch.final_prelaunch_bindings_checklist.v1",
+  "status": "TEMPLATE_ONLY_DEFAULT_DENY",
+  "controlling_lock_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "assessment_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_readiness_assessment/PRELAUNCH_READINESS_REPORT.md",
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE"
+  },
+  "default_deny_rule": "If any mandatory item for the requested scope is missing, unresolved, unapproved, or not frozen, execution authorization MUST NOT be granted.",
+  "pilot_scope_mandatory": [
+    {
+      "id": "PILOT-001",
+      "item": "OD-05 numeric values and derivation (probe_interval_n,r_max,wall_time_cap_s) frozen",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT",
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "PILOT-002",
+      "item": "Runtime environment hashes captured and frozen for target machine",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT",
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "PILOT-003",
+      "item": "Instrumentation calibration evidence complete and valid for target environment",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT",
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "PILOT-004",
+      "item": "Quiet-window/background-load evidence complete and valid",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT",
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "PILOT-005",
+      "item": "Corpus/workload/license/manifest freeze complete",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT",
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "PILOT-006",
+      "item": "R39-IR-002 disposition resolved or explicitly risk-accepted by protocol owner (documented scope)",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT",
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "PILOT-007",
+      "item": "Required approvals recorded (protocol/technical owner as applicable)",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT",
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "PILOT-008",
+      "item": "Separate explicit pilot authorization record present",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "PILOT"
+      ]
+    }
+  ],
+  "run_002_additional_mandatory": [
+    {
+      "id": "RUN2-001",
+      "item": "PILOT_VARIANCE_AND_BUDGET.json completed from authorized pilot/preflight evidence and frozen",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "RUN2-002",
+      "item": "Pilot outcome reviewed/accepted if pilot required by plan",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "RUN2-003",
+      "item": "RUN_002-scope final prelaunch bindings package complete",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "RUN_002"
+      ]
+    },
+    {
+      "id": "RUN2-004",
+      "item": "Separate explicit RUN_002 authorization record present",
+      "evidence_ref": null,
+      "status": "PENDING",
+      "blocks": [
+        "RUN_002"
+      ]
+    }
+  ],
+  "notes": [
+    "Pilot authorization does not imply RUN_002 authorization.",
+    "RUN_002 authorization requires all pilot-scope mandatory items plus RUN_002 additional mandatory items.",
+    "No item may be marked COMPLETE without evidence reference and verification.",
+    "R39-IR-002 remains open until formally resolved or explicitly accepted."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "B02_whitespace_mixed",
+  "category": "B-02",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": " \t\n\r\n "
+  },
+  "note": ""
+}

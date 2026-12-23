@@ -1,0 +1,1 @@
+{"ok": true, "mode": "warm", "adapter": "rtf_canonical", "workload_id": "nl_train_251", "out": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c\\raw\\run_001\\warm\\rtf\\nl_train_251\\block_00.json"}

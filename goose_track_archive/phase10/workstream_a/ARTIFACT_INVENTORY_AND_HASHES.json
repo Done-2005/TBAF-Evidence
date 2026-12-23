@@ -1,0 +1,65 @@
+{
+  "generated": "2026-12-04T21:37:25.292222+05:30",
+  "artifacts": [
+    {
+      "id": "rtf_022rc1_wheel",
+      "role": "RTF_PRIMARY_WHEEL",
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "exists": true,
+      "expected_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "filename": "relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "size_bytes": 149429,
+      "mtime_utc": "2026-12-02T21:27:07.492010+00:00",
+      "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "hash_match_expected": true
+    },
+    {
+      "id": "rtf_022rc1_sdist",
+      "role": "RTF_SDIST_METADATA_ONLY",
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1.tar.gz",
+      "exists": true,
+      "expected_sha256": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+      "filename": "relational_token_framework-0.2.2rc1.tar.gz",
+      "size_bytes": 147903,
+      "mtime_utc": "2026-12-02T21:27:03.083249+00:00",
+      "sha256": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+      "hash_match_expected": true
+    },
+    {
+      "id": "nrtf_cleanroom_wheel",
+      "role": "NRTF_PRIMARY_WHEEL",
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001\\dist\\nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+      "exists": true,
+      "expected_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "filename": "nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+      "size_bytes": 4949,
+      "mtime_utc": "2026-12-02T22:27:59.636352+00:00",
+      "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "hash_match_expected": true
+    },
+    {
+      "id": "rtf_021_wheel",
+      "role": "RTF_REFERENCE_BASELINE_ONLY",
+      "path": "C:\\Users\\Done m s\\RTF-V5\\distribution\\rtf-tokenizer\\releases\\relational_token_framework-0.2.1-py3-none-any.whl",
+      "exists": true,
+      "expected_sha256": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+      "filename": "relational_token_framework-0.2.1-py3-none-any.whl",
+      "size_bytes": 144435,
+      "mtime_utc": "2026-11-18T08:49:54.646574+00:00",
+      "sha256": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+      "hash_match_expected": true
+    },
+    {
+      "id": "aww_original_wheel",
+      "role": "AWW_CONTROL_DO_NOT_INSTALL",
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_OPTIMIZER_POC\\artifacts\\nrtf_aww_experiment-0.1.0-py3-none-any.whl",
+      "exists": true,
+      "expected_sha256": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+      "filename": "nrtf_aww_experiment-0.1.0-py3-none-any.whl",
+      "size_bytes": 6300,
+      "mtime_utc": "2026-11-29T16:17:05.869880+00:00",
+      "sha256": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+      "hash_match_expected": true
+    }
+  ]
+}

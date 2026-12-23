@@ -1,0 +1,29 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\tools\\cycle2\\suite1_cycle2.py",
+      "--adapter",
+      "rtf_frozen_canonical",
+      "--corpus",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+      "--out",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\suite1_rtf_phase10b.json",
+      "--workdir",
+      "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\regression\\work_rtf",
+      "--expected-dist",
+      "relational-token-framework",
+      "--expected-wheel-sha",
+      "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "--experiment-id",
+      "S1-P10B-RTF-001"
+    ],
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "timeout_seconds": 300,
+    "returncode": 0,
+    "elapsed_seconds": 2.0128,
+    "stdout_tail": "{\"ok\": true, \"out\": \"C:\\\\Users\\\\Done m s\\\\RTF-V5\\\\NRTF_GOOSE_MODEL_RESEARCH_001\\\\evidence\\\\phase10\\\\workstream_b\\\\regression\\\\suite1_rtf_phase10b.json\", \"summary\": {\"total\": 58, \"passed\": 58, \"failed\": 0, \"skipped\": 0}}\n",
+    "stderr_tail": "",
+    "timed_out": false
+  }
+]

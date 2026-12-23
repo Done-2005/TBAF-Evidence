@@ -1,0 +1,11 @@
+{
+  "case_id": "B12_deep_repetition",
+  "category": "B-12",
+  "op": "resource_repeat_text",
+  "input": {
+    "kind": "repeat_text",
+    "text": "ab ",
+    "times": 300000
+  },
+  "note": ""
+}

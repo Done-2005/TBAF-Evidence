@@ -1,0 +1,157 @@
+{
+  "schema": "phase10.c_r3_3.protocol_requirement_map.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "method": "Mapped from accepted C-R2.2 source documents by section/condition IDs; no rules inferred from C-R3.2 implementation.",
+  "sources": [
+    {
+      "id": "STATISTICAL_DESIGN_REVISION",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030"
+    },
+    {
+      "id": "AMENDMENT_CONDITIONS",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e"
+    },
+    {
+      "id": "REVIEW_FINDING_TRACEABILITY",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3"
+    },
+    {
+      "id": "C_R3_2_REVIEW_FINDINGS",
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/FINDINGS.json",
+      "sha256": "b59edbe38029ed1b0b178188b2c297fc4b7bbcf63864f012b66a8b4b47d7113b"
+    }
+  ],
+  "rules": [
+    {
+      "requirement_id": "A5-A10-WINNER-PREDICATE",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "source_sections": [
+        "5.3/AC-02h",
+        "6 (two schedules same sign)",
+        "7 (A7 per-metric PASS)",
+        "10 Winner decision rule / AC-10k-R"
+      ],
+      "frozen_rule": "Warm directly-comparable metric may be declared faster only if: (1) metric PASS under A7; (2) A5 paired ratio CI excludes 1.0 in declared favorable direction expressed via favorable_ratio; (3) favorable_ratio >= 1.10 and favorable_ratio CI lower >= 1.10; (4) A5 paired ratio CI excludes 1.0 in both SCHEDULE_A and SCHEDULE_B with same sign; (5) all mandatory gates pass. Cold metrics absent from every winner predicate. No p-value/sign-test gate specified.",
+      "c_r3_2_implementation": [
+        "run_002_impl/run002_analysis.py used exact two-sided sign test p_raw + Holm adjusted p (holm_ok) as winner gate",
+        "run_002_impl/run002_stats.py sign_test_p_value_two_sided"
+      ],
+      "defect": "C-R3.2-IR-F-002",
+      "c_r3_3_behavior": "Removed p-value winner gate. winner_candidate uses only frozen A10 conditions. p_value_gate_used=false; no p_raw/p_holm decision fields. Holm family/alpha retained as reporting metadata only; adjusted-p sequence blocked pending protocol-defined p-value source.",
+      "tests": [
+        "run_002_impl/tests/test_c_r3_3.py::test_no_pvalue_gate_in_winner_decision",
+        "run_002_impl/tests/test_c_r3_3.py::test_config_rejects_p_value_winner_gate_true",
+        "run_002_impl/tests/test_c_r3_3.py::test_ci_lower_below_1_10_fails_even_if_point_above",
+        "run_002_impl/tests/test_c_r3_3.py::test_mme_boundary_exact",
+        "run_002_impl/tests/test_c_r3_3.py::test_opposite_directions_not_candidate"
+      ]
+    },
+    {
+      "requirement_id": "A7-CV-BLOCK-LEVEL",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "source_sections": [
+        "7 Per-metric acceptance (warm cells)",
+        "AC-07a-R"
+      ],
+      "frozen_rule": "For each key directly comparable warm cell x tokenizer x metric: CI95_halfwidth(block-level median)/block-level median <= 0.10 AND block-level CV <= 0.10. PASS only if both hold. Cold metrics DESCRIPTIVE_ONLY_COLD.",
+      "c_r3_2_implementation": [
+        "run_002_impl/run002_analysis.py computed CV over per-pair favorable ratios (r/n or n/r)"
+      ],
+      "defect": "C-R3.2-IR-F-003",
+      "c_r3_3_behavior": "CV computed over block-level medians (per-block medians) per tokenizer side across both schedules; cv=max(cv_rtf,cv_nrtf) used for PASS. Inputs/method recorded (cv_rtf_block_medians/cv_nrtf_block_medians/cv_method). No per-pair ratio CV used.",
+      "tests": [
+        "run_002_impl/tests/test_c_r3_3.py::test_cv_uses_block_level_medians_not_pair_ratios",
+        "run_002_impl/tests/test_c_r3_3.py::test_cv_block_level_definition_fails_when_block_medians_variable",
+        "run_002_impl/tests/test_c_r3_3.py::test_cv_boundary_at_threshold"
+      ]
+    },
+    {
+      "requirement_id": "COND-07-04-HOLM-FAMILY",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "source_sections": [
+        "COND-07-04"
+      ],
+      "frozen_rule": "Holm family is the enumerated set of directly comparable cell-metric comparisons in combined analysis; exact list, alpha 0.05 and adjusted-p sequence frozen in plan lock; tokenizer-native metrics excluded. Closure requires identical/complete family list.",
+      "c_r3_2_implementation": [
+        "run002_analysis.py computed/used Holm-adjusted p as winner gate; family name present."
+      ],
+      "defect": "C-R3.2-IR-F-002 / ambiguity",
+      "c_r3_3_behavior": "Family name and alpha retained in config/reporting. No Holm p-value winner gate. Adjusted-p sequence not fabricated because no protocol-frozen p-value source is defined for this decision; status BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE.",
+      "tests": [
+        "run_002_impl/tests/test_c_r3_3.py::test_no_pvalue_gate_in_winner_decision",
+        "run_002_impl/tests/test_c_r3_3.py::test_config_rejects_p_value_winner_gate_true"
+      ]
+    },
+    {
+      "requirement_id": "DRIFT-FALLBACK-A4-A6",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "source_sections": [
+        "A4 STATE_DRIFT / AC-04a-R",
+        "A6 two-schedule / AC-05a-R context"
+      ],
+      "frozen_rule": "Drift invalidates steady-state primary evidence for affected cell; mandatory fresh-process fallback required. Probe/warmup/tick/background rules apply. No unvalidated inferential p-value method for drift execution decisions.",
+      "c_r3_2_implementation": [
+        "run002_drift.py deterministic fitted percent change (no p-value) ok; run002_analysis.py excluded missing fallback instead of hard-fail."
+      ],
+      "defect": "C-R3.2-IR-F-004",
+      "c_r3_3_behavior": "Missing/malformed fresh-process fallback after drift hard-fails (AnalysisError). Drift check remains deterministic fitted percent-change; p-value method remains pending/not execution-usable.",
+      "tests": [
+        "run_002_impl/tests/test_c_r3_3.py::test_missing_fallback_after_drift_hard_fails",
+        "run_002_impl/tests/test_c_r3_3.py::test_drift_boundaries",
+        "run_002_impl/tests/test_c_r3_3.py::test_drift_missing_tick_resets"
+      ]
+    },
+    {
+      "requirement_id": "MALFORMED-INPUT-FAIL-CLOSED",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/FINDINGS.json",
+      "source_sections": [
+        "C-R3.2-IR-F-004"
+      ],
+      "frozen_rule": "Malformed required evidence must not be silently excluded/converted into candidate-producing dataset; invalid inputs fail closed.",
+      "c_r3_2_implementation": [
+        "run002_analysis.py excluded invalid warm cells / incomplete schedules / missing fallback in some paths."
+      ],
+      "defect": "C-R3.2-IR-F-004",
+      "c_r3_3_behavior": "Invalid warm-cell inputs, malformed/incomplete schedule evidence, and missing/malformed drift fallback raise AnalysisError. Secondary-context remains explicit exclusion (non-primary by protocol).",
+      "tests": [
+        "run_002_impl/tests/test_c_r3_3.py::test_malformed_warm_cell_hard_fails",
+        "run_002_impl/tests/test_c_r3_3.py::test_missing_schedule_hard_fails",
+        "run_002_impl/tests/test_c_r3_3.py::test_secondary_context_excluded"
+      ]
+    },
+    {
+      "requirement_id": "EXECUTION-BOUNDARY",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/FINDINGS.json",
+      "source_sections": [
+        "C-R3.2-IR-F-007"
+      ],
+      "frozen_rule": "No execution/pilot authorization. --execute refused. No real benchmark path.",
+      "c_r3_2_implementation": [
+        "run002_runner.py refused --execute but accepted --input without --dry-run-validate."
+      ],
+      "defect": "C-R3.2-IR-F-007 (tightening)",
+      "c_r3_3_behavior": "--execute refused; --input requires --dry-run-validate; synthetic-only analysis path; report marks execution_performed false, RUN_002_AUTHORIZATION NONE, PILOT_AUTHORIZATION NOT_GRANTED.",
+      "tests": [
+        "run_002_impl/tests/test_c_r3_3.py::test_runner_requires_dry_run_for_input",
+        "run_002_impl/tests/test_c_r3_3.py::test_runner_execute_refused",
+        "run_002_impl/tests/test_c_r3_3.py::test_runner_synthetic_analysis_ok_with_dry_run",
+        "run_002_impl/tests/test_c_r3_3.py::test_report_marks_no_execution"
+      ]
+    }
+  ],
+  "ambiguities_blocking_execution": [
+    {
+      "id": "AMB-001",
+      "issue": "COND-07-04 freezes Holm family/list/alpha/adjusted-p sequence but C-R2.2 A10/A5 do not freeze a p-value statistic to adjust for winner decisions. C-R3.2 sign-test p-values were not protocol-frozen.",
+      "disposition": "No p-value winner gate. Adjusted-p sequence marked BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE. Execution blocked."
+    },
+    {
+      "id": "AMB-002",
+      "issue": "A7 requires \"block-level CV <= 0.10\" but does not fully specify sample vs population CV formula or aggregation across tokenizer sides/schedules.",
+      "disposition": "C-R3.3 uses sample std (ddof=1) over per-block medians per tokenizer side across schedules, max(side CV) for gate, and records inputs/method. Transparent/conservative; protocol confirmation required before execution."
+    }
+  ]
+}

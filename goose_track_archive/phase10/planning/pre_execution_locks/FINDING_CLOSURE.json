@@ -1,0 +1,56 @@
+{
+  "review_id": "PHASE10_PLANNING_INDEPENDENT_REVIEW_20261204",
+  "lock_package": "PHASE10_PRE_EXECUTION_LOCKS_V1",
+  "generated": "2026-12-04T21:27:51.711015+05:30",
+  "status": "PHASE10_PRE_EXECUTION_LOCKS_COMPLETE",
+  "findings": [
+    {
+      "id": "P10-REV-001",
+      "status": "CLOSED",
+      "evidence": [
+        "pre_execution_locks/FUNCTIONAL_TEST_PLAN_LOCK.json"
+      ],
+      "rationale": "Numeric per-category wall-clock timeouts, process RSS ceilings, fixture/input size ceilings, and global suite limits were preregistered with measurable methods and timeout/memory handling. Values are guardrails, not observed performance values."
+    },
+    {
+      "id": "P10-REV-002",
+      "status": "CLOSED",
+      "evidence": [
+        "pre_execution_locks/BENCHMARK_PROTOCOL_LOCK.json"
+      ],
+      "rationale": "Primary CPU method (psutil process sampling, 1.0s interval, named metrics) and Windows/fallback methods (Get-Counter/typeperf/resource.getrusage, 1.0s) specified. Tokenizer-isolated CPU defaults to NOT_AVAILABLE unless validated. No-fabrication rule recorded."
+    },
+    {
+      "id": "P10-REV-003",
+      "status": "CLOSED",
+      "evidence": [
+        "pre_execution_locks/BENCHMARK_PROTOCOL_LOCK.json"
+      ],
+      "rationale": "Pre-run idle checks, fixed power/idle observation, network isolation/fallback, no-download/dependency-download prohibition, pre-staged hash-verified inputs, and interruption handling (INVALID_INTERRUPTED, retain artifacts, rerun as new versioned cell) defined."
+    },
+    {
+      "id": "P10-REV-004",
+      "status": "CLOSED",
+      "evidence": [
+        "pre_execution_locks/PACKAGE_PROVENANCE_LOCK.json"
+      ],
+      "rationale": "Sdist primary path is metadata-only no-build/no-network with hash+metadata verification. Secondary build/install path requires pinned hashed local wheelhouse, --no-index/PIP_NO_INDEX=1, no network, and stops on unpinned/missing deps. Fallback records NOT_EXECUTED_DEPENDENCY_PINS_UNAVAILABLE."
+    },
+    {
+      "id": "P10-REV-005",
+      "status": "DEFERRED_TO_D_EXECUTION_AUTHORIZATION",
+      "evidence": [
+        "pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json"
+      ],
+      "rationale": "Sample count N, seed list, model identity, and training configuration are explicitly recorded as UNRESOLVED and must be fixed in a separate explicit Workstream D execution authorization. No values invented."
+    },
+    {
+      "id": "P10-REV-006",
+      "status": "CLOSED",
+      "evidence": [
+        "pre_execution_locks/BENCHMARK_PROTOCOL_LOCK.json"
+      ],
+      "rationale": "tokens/sec defined as tokenizer-native only. Raw cross-tokenizer tokens/sec speed ranking prohibited unless tokenization/output-work equivalence independently established (not currently established). Comparable doc/char/byte/latency-per-fixed-input metrics preferred; reporting label required."
+    }
+  ]
+}

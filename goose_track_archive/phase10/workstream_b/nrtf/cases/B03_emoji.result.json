@@ -1,0 +1,47 @@
+{
+  "case_id": "B03_emoji",
+  "category": "B-03",
+  "op": "encode_decode",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "9f64b9ec41605eaf42721e37baa8f45af00f65b2882f64bfbc01de046c667f86",
+  "input_len_bytes": 31,
+  "input_len_chars": 20,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 7,
+  "output_sha256": "36640467a50eb50649a94b88b7f70f124f91cfc4ca8c6edb202c5f151dd5c826",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 2.43,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": false,
+      "coverage_complete": false,
+      "oov_terms_preview": [
+        "🤖",
+        "🗺️",
+        "🐈"
+      ],
+      "oov_term_count": 3,
+      "expected_decode_preview": "robot map cat",
+      "decoded_preview": "robot map cat"
+    },
+    "oov": {
+      "oov_term_count": 3,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.011777,
+  "peak_rss_bytes": 26071040,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

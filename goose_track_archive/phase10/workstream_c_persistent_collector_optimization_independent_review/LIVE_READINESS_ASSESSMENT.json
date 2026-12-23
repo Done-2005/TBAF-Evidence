@@ -1,0 +1,33 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_OPTIMIZATION_INDEPENDENT_REVIEW_001",
+  "suitable_for_separately_authorized_bounded_live_backend_wiring_and_smoke_test_consideration": true,
+  "suitable_only_with_conditions": true,
+  "live_calibration_qw_pilot_run002_authorized": false,
+  "readiness": {
+    "persistent_powershell_jsonl_session_robust": false,
+    "concrete_persistent_disk_backend_wired": false,
+    "process_enumeration_off_one_second_path_in_real_backend": "PARTIAL_BY_DESIGN_ONLY",
+    "gpu_collection_persistent_or_bounded": "PARTIAL_WRAPPER_ONLY",
+    "slow_optional_collectors_non_blocking_real_runtime": false,
+    "overhead_accounting_complete_for_calibration_claim": false,
+    "cal_005_cal_007_thresholds_met": "NOT_MEASURED_SYNTHETIC_ONLY"
+  },
+  "required_before_live_wiring_smoke": [
+    "Implement real persistent disk backend/session with bounded timeouts and restart limits.",
+    "Make optional collector reads non-blocking with stale-cache boundary or hard timeout.",
+    "Wire real process snapshot backend off 1s path with command-line minimization preserved.",
+    "Measure CPU/memory/IPC/worker startup/shutdown/restart overheads.",
+    "Run explicitly authorized bounded live smoke/calibration only; no QW/pilot/RUN_002."
+  ],
+  "external_blockers_still_open": [
+    "BLK-LIVE-CAL-CAPTURE",
+    "BLK-LIVE-QW-CAPTURE",
+    "BLK-OD05",
+    "BLK-RUNTIME-HASHES",
+    "BLK-CORPUS-LICENSE-MANIFEST",
+    "BLK-PILOT-BUDGET",
+    "BLK-FINAL-PRELAUNCH-BINDINGS",
+    "BLK-PILOT-AUTH (PILOT_AUTHORIZATION=NOT_GRANTED)",
+    "BLK-RUN002-AUTH (RUN_002_AUTHORIZATION=NONE)"
+  ]
+}

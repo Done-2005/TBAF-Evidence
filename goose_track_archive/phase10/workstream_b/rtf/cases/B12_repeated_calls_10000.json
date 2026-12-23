@@ -1,0 +1,10 @@
+{
+  "case_id": "B12_repeated_calls_10000",
+  "category": "B-12",
+  "op": "resource_repeat",
+  "input": {
+    "kind": "literal",
+    "text": "the robot finds a cup."
+  },
+  "note": ""
+}

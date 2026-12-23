@@ -1,0 +1,6 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\07_vector_f32vec.goose:2: error: type expected, found '{'
+    let v: {f32,f32,f32,f32} = {1.0,2.0,3.0,4.0};
+           ^
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\07_vector_f32vec.goose:3: error: type expected, found '{'
+    let w: {f32,f32,f32,f32} = {2.0,0.5,1.0,2.0};
+           ^

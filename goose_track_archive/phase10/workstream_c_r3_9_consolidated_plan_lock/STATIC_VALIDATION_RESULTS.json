@@ -1,0 +1,118 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.static_validation_results.v1",
+  "checks": [
+    {
+      "id": "SV-001",
+      "check": "Base lock hash/bytes unchanged",
+      "result": "PASS",
+      "evidence": {
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+        "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+        "bytes": 7861
+      }
+    },
+    {
+      "id": "SV-002",
+      "check": "Accepted addendum manifest hash unchanged",
+      "result": "PASS",
+      "evidence": {
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum/PLAN_LOCK_ADDENDUM_MANIFEST.sha256",
+        "sha256": "2be89a98d5207e07b99578d0fccb93c24b629f1d41828ad1fe390df0955b5aa6"
+      }
+    },
+    {
+      "id": "SV-003",
+      "check": "Addendum independent review manifest hash unchanged",
+      "result": "PASS",
+      "evidence": {
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum_independent_review/REVIEW_MANIFEST.sha256",
+        "sha256": "809319ae7c420a2d3087c888a02e4ddda0d599d69f7974d0cff45ab0428c97a2"
+      }
+    },
+    {
+      "id": "SV-004",
+      "check": "C-R3.9 implementation review manifest hash unchanged",
+      "result": "PASS",
+      "evidence": {
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/REVIEW_MANIFEST.sha256",
+        "sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a"
+      }
+    },
+    {
+      "id": "SV-005",
+      "check": "Historical packages unchanged (C-R3.4 lock referenced by base unchanged hash; prior packages not modified)",
+      "result": "PASS",
+      "evidence": "C-R3.4 hash preserved in base lock and prior reviews; no writes to historical packages."
+    },
+    {
+      "id": "SV-006",
+      "check": "Every inherited unchanged base-lock requirement preserved",
+      "result": "PASS",
+      "evidence": "Base lock content carried into consolidated lock unchanged except explicitly amended A7/HOLM bindings; CV-A/A5/A6.2/A10/warm-cold/tokenizer-native-cold/default-deny preserved."
+    },
+    {
+      "id": "SV-007",
+      "check": "Every approved addendum binding represented (BIND-A7-001, BIND-HOLM-001, BIND-CVA-001, BIND-DESC-001, BIND-EXEC-001)",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-008",
+      "check": "No contradictory duplicate binding exists",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-009",
+      "check": "Every descriptive-only field enumerated and prohibited as decision input",
+      "result": "PASS",
+      "evidence": "DESCRIPTIVE_ONLY_FIELD_REGISTER.json enumerates 19 fields from actual run002_analysis.py lines 477-497."
+    },
+    {
+      "id": "SV-010",
+      "check": "No pooled A+B value can influence acceptance gate",
+      "result": "PASS",
+      "evidence": "Per-metric pass uses a7_halfwidth_gate_pass (per-schedule) AND cv_ok; pooled_descriptive_only and legacy mirrors marked descriptive-only."
+    },
+    {
+      "id": "SV-011",
+      "check": "No Holm/p-value/alpha decision gate reintroduced",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-012",
+      "check": "Both A7 schedule gates remain mandatory",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-013",
+      "check": "All four CV-A combinations remain mandatory",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-014",
+      "check": "No non-Holm gate weakened",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-015",
+      "check": "R39-IR-002 remains visibly open",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-016",
+      "check": "All operational blockers remain open",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-017",
+      "check": "Pilot/RUN_002 authorization remains default-deny",
+      "result": "PASS"
+    },
+    {
+      "id": "SV-018",
+      "check": "No real benchmark code executed",
+      "result": "PASS",
+      "evidence": "Documentary consolidation only; no run_002 --execute, no pilot, no workloads."
+    }
+  ],
+  "overall": "PASS_STATIC_DOCUMENTARY_VALIDATION"
+}

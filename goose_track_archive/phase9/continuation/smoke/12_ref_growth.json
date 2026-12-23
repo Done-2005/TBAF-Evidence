@@ -1,0 +1,13 @@
+{
+  "name": "12_ref_growth",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\12_ref_growth.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\12_ref_growth.goose"
+  ],
+  "rc": 0,
+  "expect_rc": 0,
+  "seconds": 0.059778451919555664,
+  "stdout": "99.5,1000",
+  "stderr": ""
+}

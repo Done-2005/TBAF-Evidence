@@ -1,0 +1,169 @@
+{
+  "record_utc": "2026-12-11T01:27:58.303703Z",
+  "schema": "phase10.workstream_c.precalibration_blocker_closure.cal_decision_dependency_register.v1",
+  "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+  "source_manifest_sha256": "76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4",
+  "notes": "No proposals promoted. No fabricated signatures/approvals. All CAL decisions currently require protocol owner approval per source register.",
+  "decisions": [
+    {
+      "id": "DEC-CAL-001",
+      "parameter": "calibration_repetitions_and_sample_count",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "3 independent calibration runs x 120 tick samples per run (360 total) at approved 1.0s interval; each run as separate raw JSONL with manifest. Minimum acceptable if constrained: 2 runs x 60 samples marked REDUCED_CONFIDENCE.",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    },
+    {
+      "id": "DEC-CAL-002",
+      "parameter": "sampling_interval_and_calibration_duration",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "Sampling interval = 1.0s (monotonic). Per-run duration = 120s. Total ~6-8 minutes including 3 runs and brief pauses.",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    },
+    {
+      "id": "DEC-CAL-003",
+      "parameter": "clock_resolution_and_monotonic_consistency",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "Report monotonic/perf_counter resolution; require <= 0.001s. Consistency check: monotonic-vs-perf_counter elapsed delta over 60s agrees within 0.5% or 250ms (whichever larger); else BLOCKED.",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    },
+    {
+      "id": "DEC-CAL-004",
+      "parameter": "scheduling_jitter_measurements_and_summary_statistics",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "Per sample tick_delta_s = actual_t_s - scheduled_t_s (monotonic). Report n, missing, min, max, mean, median, p95, p99, max_abs, stddev; plus inter-sample interval stats. Retain raw per-sample values.",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    },
+    {
+      "id": "DEC-CAL-005",
+      "parameter": "sampling_overhead_measurement",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "Measure per-sample overhead as actual_end_t_s - actual_start_t_s. Report min/max/mean/p95/max. Proposed pass: p95 <= 200ms, max <= 500ms at 1s interval (BLOCKED if exceeded).",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    },
+    {
+      "id": "DEC-CAL-006",
+      "parameter": "missing_sample_and_timing_gap_handling_calibration",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "Missing = collector failure or timestamp unavailable. Timing gap = abs(tick_delta_s) > approved max_tick_delta_s. Allow 0 missing clock timestamps; allow <=1 timing-gap sample per run only if max_abs <= 2x approved max_tick_delta_s and cause recorded; else FAIL/BLOCKED.",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    },
+    {
+      "id": "DEC-CAL-007",
+      "parameter": "calibration_pass_fail_criteria",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "PROPOSED (approval required): PASS only if (a) clock resolution <=1ms monotonic+perf_counter; (b) consistency within DEC-CAL-003; (c) missing clock timestamps=0; (d) p95 abs tick_delta_s <=0.100s and max abs <=0.250s; (e) p95 overhead <=200ms max <=500ms; (f) >=3 runs completed with >=120 samples each; (g) runtime freeze ref present and env unchanged. Else BLOCKED/FAIL.",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    },
+    {
+      "id": "DEC-CAL-008",
+      "parameter": "calibration_invalidation_conditions",
+      "current_status": "PROPOSAL_ONLY_NOT_APPROVED",
+      "source_proposal": "Invalidate when: required raw artifact missing/hash mismatch; runtime freeze ref missing or env changed (package/driver/OS/Python/power-plan/hardware/collector impl change); wrong machine; clock-domain mismatch; missing timestamps; criteria fail; stale (>30 days or any env change, whichever first).",
+      "requires_protocol_owner_or_human_approval": true,
+      "can_be_technically_recommended_under_existing_project_delegation": false,
+      "delegation_note": "Existing DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD was narrowly scoped to C-R3.9 protocol-addendum technical acceptance and explicitly stated it is not human/legal signature and not execution authorization. It does not approve CAL-001..CAL-008 or authorize live calibration. Therefore formal project-owner/human approval is required.",
+      "technical_recommendation_status": "MAY_BE_REVIEWED_AS_TECHNICAL_PROPOSAL_ONLY",
+      "blocks": [
+        "bounded live calibration execution authorization",
+        "calibration evidence acceptance"
+      ],
+      "depends_on": [
+        "runtime freeze review/acceptance",
+        "resource budget approval",
+        "explicit live-calibration authorization"
+      ],
+      "closure_condition": "Explicit protocol-owner/project-owner approval record (or reject/defer) for this specific decision"
+    }
+  ]
+}

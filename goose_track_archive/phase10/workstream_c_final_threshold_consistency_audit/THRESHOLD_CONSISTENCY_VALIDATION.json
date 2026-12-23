@@ -1,0 +1,74 @@
+{
+  "audit_id": "WORKSTREAM_C_FINAL_THRESHOLD_CONSISTENCY_AUDIT_001",
+  "artifact_class": "documentary_static_audit_no_execution",
+  "authoritative_refined_package_manifest": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions_refined/REFINED_DECISION_PACKAGE_MANIFEST.sha256",
+    "sha256": "bfc7a70a23f2f38905295b89dee24514fbb457df190eaf72b66e2e671ad1d8bd",
+    "expected_sha256": "bfc7a70a23f2f38905295b89dee24514fbb457df190eaf72b66e2e671ad1d8bd",
+    "verified": true
+  },
+  "original_decision_package_preserved": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/DECISION_PACKAGE_MANIFEST.sha256",
+    "sha256": "76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4",
+    "expected_sha256": "76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4",
+    "verified": true,
+    "modified": false
+  },
+  "inspected_implementation": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+    "function": "sustained_above_threshold",
+    "read_only": true,
+    "source_modified": false
+  },
+  "tick_delta_implementation_findings": {
+    "scheduled_t_s_use": "required finite float; sort key and reference timestamp for delta",
+    "actual_t_s_use": "required finite float; observed timestamp for delta",
+    "tick_delta_calculation": "abs(actual_t_s - scheduled_t_s) <= max_tick_delta_s (per-sample absolute scheduling error)",
+    "default_0_1s_represents": "max allowed absolute scheduled-vs-actual timestamp error per sample (scheduling error tolerance), NOT inter-sample interval deviation",
+    "missing_samples_reset_counter": true,
+    "delayed_samples_reset_counter": true,
+    "delayed_reset_condition": "abs(actual-scheduled) > max_tick_delta_s",
+    "evaluator_timebase_alignment": "compatible if monitoring supplies monotonic seconds for scheduled_t_s and actual_t_s, one record per scheduled tick, with missing flag; evaluator does not enforce monotonic source and does not compute inter-sample intervals"
+  },
+  "threshold_consistency": {
+    "calibration_max_250ms_vs_evaluator_100ms_default": "INCOMPATIBLE (250ms sample would fail tick_ok at 100ms default and reset counter)",
+    "calibration_p95_100ms_vs_evaluator_100ms_default": "INCOMPATIBLE_RISK (up to 5% may exceed 100ms, causing resets; PASS could coexist with evaluator-unusable jitter)",
+    "quiet_window_gap_tolerance_vs_evaluator_reset": "INCOMPATIBLE (0.5% timing-gap allowance and <=3 consecutive missing allow evaluator-reset events while QW may pass)",
+    "recommended_smallest_correction": "Bind calibration max abs_tick_delta_s <= approved evaluator max_tick_delta_s; p95 <= 50ms if binding 100ms; evaluator-eligible QW requires 0 evaluator-reset events (missing or tick-delta exceedance > approved max_tick_delta_s); do not silently change run002_drift.py default"
+  },
+  "protocol_preservation": {
+    "a7_bootstrap_estimand_ci_method_changed": false,
+    "cv_a_changed": false,
+    "holm_c_removal_changed": false,
+    "four_eligible_warm_inferential_metrics_changed": false,
+    "per_schedule_acceptance_changed": false,
+    "descriptive_only_fields_changed": false,
+    "default_deny_behavior_changed": false,
+    "authorization_boundaries_changed": false,
+    "controlling_plan_lock_modified": false,
+    "run002_drift_py_modified": false,
+    "run002_config_modified": false,
+    "status": "PASS"
+  },
+  "boundaries": {
+    "source_code_changes": false,
+    "config_changes": false,
+    "plan_lock_changes": false,
+    "installs_or_environment_changes": false,
+    "measurements_or_live_monitoring": false,
+    "calibration_or_quiet_window_execution": false,
+    "benchmark_pilot_or_run_002": false,
+    "training_or_inference": false,
+    "git_or_publication": false,
+    "authorization_changes": false,
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE",
+    "r39_ir_002_closed_not_reopened": true
+  },
+  "od05_unset_confirmed": {
+    "probe_interval_n": "UNSET_MEASUREMENT_REQUIRED",
+    "r_max": "UNSET_MEASUREMENT_REQUIRED",
+    "wall_time_cap_s": "UNSET_MEASUREMENT_REQUIRED"
+  },
+  "verdict": "AUDIT_COMPLETE_THRESHOLD_CORRECTIONS_REQUIRED_BEFORE_APPROVAL"
+}

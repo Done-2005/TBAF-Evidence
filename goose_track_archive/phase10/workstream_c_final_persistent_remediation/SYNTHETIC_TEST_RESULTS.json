@@ -1,0 +1,33 @@
+{
+  "artifact_class": "synthetic_mock_test_results",
+  "execution_performed": "SYNTHETIC_MOCK_TESTS_ONLY",
+  "real_responder_started": false,
+  "real_windows_collectors_started": false,
+  "live_smoke_or_calibration_performed": false,
+  "commands": [
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_final_persistent_remediation.py",
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_optimization.py",
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_final_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_remediation.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_optimization.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py"
+  ],
+  "final_remediation_suite": {
+    "passed": 5,
+    "failed": 0,
+    "errors": 0
+  },
+  "persistent_remediation_plus_optimization": {
+    "passed": 16,
+    "failed": 0,
+    "errors": 0
+  },
+  "full_selected_regression": {
+    "passed": 126,
+    "failed": 0,
+    "errors": 0
+  },
+  "key_cases": [
+    "D-001 blocked fake process snapshot collector does not stall 1s scheduler; no overlap; no stale-as-fresh handoff before completion; bounded shutdown",
+    "D-002 JSONL responder valid disk/process/gpu responses, request-id preservation, malformed/unknown/invalid handling, EOF/shutdown, stderr-only diagnostics, no command_line leakage",
+    "AsyncLatestResultWorker transient failure recovery with bounded restart/backoff",
+    "AsyncLatestResultWorker repeated failure exhaustion to terminal state; no stale-as-fresh conversion"
+  ]
+}

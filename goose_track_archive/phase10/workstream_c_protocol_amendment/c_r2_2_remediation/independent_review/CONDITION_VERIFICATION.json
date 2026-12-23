@@ -1,0 +1,427 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.condition_verification.v1",
+  "review_id": "C-R2.2-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "total_conditions": 45,
+  "unique_condition_ids": 45,
+  "missing_required_field_count": 0,
+  "status_counts": {
+    "SATISFIED_IN_REVISION_PENDING_REVIEW": 29,
+    "PENDING_LOCK_RESOLUTION": 8,
+    "PENDING_EXECUTION": 8
+  },
+  "all_ids_preserved_from_c_r2_1": true,
+  "cond_02_02_status": "PENDING_EXECUTION",
+  "cond_04_03_status": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+  "cond_10_06_status": "PENDING_EXECUTION",
+  "conditions": [
+    {
+      "condition_id": "COND-PKG-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-PKG-02",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-PKG-03",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-01-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-01-02",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-01-03",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-02-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-02-02",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS",
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-02-03",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-02-04",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-02-05",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-02-06",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-03-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-03-02",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-03-03",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-03-04",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-03-05",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-04-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-04-02",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-04-03",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-04-04",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-04-05",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "ENVIRONMENT_READINESS"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-05-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-05-02",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-05-03",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-05-04",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "CORPUS_AVAILABILITY"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-05-05",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "CORPUS_AVAILABILITY",
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-05-06",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-06-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-06-02",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-06-03",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-06-04",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-06-05",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-07-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-07-02",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-07-03",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-07-04",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-07-05",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-07-06",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-10-01",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-10-02",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-10-03",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-10-04",
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-10-05",
+      "status_after_revision": "PENDING_LOCK_RESOLUTION",
+      "blocking_scope": [
+        "PRE_LAUNCH_LOCK"
+      ],
+      "missing_fields": [],
+      "ok": true
+    },
+    {
+      "condition_id": "COND-10-06",
+      "status_after_revision": "PENDING_EXECUTION",
+      "blocking_scope": [
+        "EXECUTION_READINESS"
+      ],
+      "missing_fields": [],
+      "ok": true
+    }
+  ],
+  "result": "PASS"
+}

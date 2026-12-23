@@ -1,0 +1,16 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.run_002_readiness_requirements.v1",
+  "run_002_authorization": "NONE",
+  "ready": false,
+  "mandatory_before_run_002_authorization": [
+    "All pilot-mandatory prelaunch blockers resolved",
+    "BLK-PILOT-BUDGET completed with evidence",
+    "Pilot executed/reviewed only if separately authorized and required by final prelaunch plan",
+    "BLK-SCHEMA-HARDENING-R39-IR-002 resolved or explicitly accepted with documented scope",
+    "BLK-FINAL-PRELAUNCH-BINDINGS complete for RUN_002 scope",
+    "BLK-RUN002-AUTH explicit authorization record"
+  ],
+  "not_mandatory_before_run_002_authorization": [
+    "Workstream D/E"
+  ]
+}

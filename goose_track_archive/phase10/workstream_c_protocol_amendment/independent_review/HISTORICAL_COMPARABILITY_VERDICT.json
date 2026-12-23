@@ -1,0 +1,78 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.historical_comparability_verdict.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "HISTORICAL_COMPARABILITY_VERDICT.json",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "review_verdict": "C_R2_REVISION_REQUIRED",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "scope": "Independent verdict on HISTORICAL_COMPARABILITY_ASSESSMENT.md, preservation of run_001 and the original verdict/winner status, and the permitted and prohibited cross-run statements.",
+  "preservation_checks": [
+    {
+      "id": "P-01",
+      "requirement": "Preserve and harden the original cross-tokenizer comparability partition; do not relax it to create a winner.",
+      "status": "VERIFIED",
+      "assessment": "The directly comparable encode metrics and cold import/load are winner-eligible; decode throughput, end-to-end latency and tokens-per-second are tokenizer-native and never cross-tokenizer ranked. The partition is preserved exactly and enforced by the decision rule. No relaxation was found."
+    },
+    {
+      "id": "P-02",
+      "requirement": "WORKSTREAM_C_INCONCLUSIVE remains authoritative for run_001; C-R2 does not reclassify, repair or overwrite it.",
+      "status": "VERIFIED",
+      "assessment": "The package states run_001 remains WORKSTREAM_C_INCONCLUSIVE, is not re-analysed, re-batched or retroactively declared ineligible. The Workstream C manifest independently verifies 830/830 and the C report and summary hashes match the controlling inputs."
+    },
+    {
+      "id": "P-03",
+      "requirement": "No performance winner is declared; any future winner requires the AMD-07 preregistered rule and separate authorization.",
+      "status": "VERIFIED",
+      "assessment": "The winner default is NOT_DECLARED and no winner is declared. The historical winner status NOT_DECLARED is preserved. The AMD-07 rule is not executable yet (F-04/F-05), but the no-winner preservation itself is correct."
+    }
+  ],
+  "verified_integrity": {
+    "workstream_c_manifest": {"entries": 830, "ok": 830, "missing": 0, "mismatch": 0},
+    "workstream_a_manifest": {"entries": 11, "ok": 11, "missing": 0, "mismatch": 0},
+    "workstream_b_manifest": {"entries": 326, "ok": 326, "missing": 0, "mismatch": 0},
+    "pre_execution_locks_manifest": {"entries": 6, "ok": 6, "missing": 0, "mismatch": 0},
+    "planning_independent_review_manifest": {"entries": 5, "ok": 5, "missing": 0, "mismatch": 0},
+    "c_r1_review_manifest": {"entries": 12, "ok": 12, "missing": 0, "mismatch": 0},
+    "run_001_replaced": false,
+    "run_001_retrospectively_reinterpreted": false,
+    "run_001_verdict": "WORKSTREAM_C_INCONCLUSIVE",
+    "winner_status": "NOT_DECLARED"
+  },
+  "comparability_matrix_verdict": {
+    "status": "ADEQUATE_WITH_MINOR_CORRECTION",
+    "assessment": "The matrix correctly declares no absolute metric comparable across run_001 and run_002, because the measurement unit, statistical model, warm state, environment, corpus and acceptance rule all change. It correctly distinguishes cross-run directional statements from within-run cross-tokenizer eligibility. It correctly makes tokenizer-native metrics non-comparable in both directions and marks tokenizer-isolated CPU/memory NOT_AVAILABLE for run_001 and secondary-only for run_002. The preservation of the original partition is the most important positive finding of this review.",
+    "cross_run_numeric_comparison": "PROHIBITED",
+    "within_run_cross_tokenizer_comparison": "PERMITTED_ONLY_FOR_DIRECTLY_COMPARABLE_METRICS_UNDER_THE_AMENDED_RULE",
+    "finding_ids": ["F-14"]
+  },
+  "permitted_statements_review": {
+    "status": "MOSTLY_ADEQUATE",
+    "assessment": "Permitted cross-run statements are appropriately limited to order-of-magnitude or qualitative claims with the caveat 'different protocol version; directional only'. The cold-import ranges are slightly imprecise: the document states RTF '~130-195 ms' and NRTF '~33-46 ms', while the preserved run_001 cold table shows RTF 122.4-194.8 ms and NRTF 29.6-45.7 ms. The stated ranges exclude the observed minima. 'On the order of' softens this, but the ranges are presented as observed and should contain every cited value. This is finding F-14 (MINOR).",
+    "finding_ids": ["F-14"]
+  },
+  "prohibited_statements_review": {
+    "status": "ADEQUATE",
+    "assessment": "The prohibited list correctly bans mixing run_001 and run_002 numbers, pooling repetitions/blocks/cells across runs, re-batching or re-scaling run_001, declaring a winner from run_001 or a cross-run comparison, presenting synthetic scaling as natural-language performance, and presenting tokens-per-second as a cross-tokenizer ranking. These prohibitions are consistent with the original protocol and the preservation principle."
+  },
+  "c_r1_pf_01_handling": {
+    "status": "CORRECT",
+    "assessment": "C-R1-PF-01 is treated as non-blocking. The plan lock declared a different run_benchmarks.py hash than the preserved executed file; the executed file matches the frozen Workstream C manifest and all raw artifacts, so run_001 remains interpretable. AMD-10 closes this prospectively for run_002. No retroactive invalidation, reclassification or re-analysis was performed.",
+    "finding_ids": []
+  },
+  "overall_assessment": {
+    "status": "ADEQUATE_WITH_MINOR_CORRECTION",
+    "summary": "Historical preservation is correct and is the strongest part of the package. run_001's verdict, winner status and 830/830 manifest are preserved; no retroactive reinterpretation was found. The comparability matrix correctly prohibits cross-run numeric comparison and preserves the original tokenizer-native partition. One MINOR correction remains: the permitted cold-import ranges should be made exactly consistent with the preserved cold table.",
+    "findings": ["F-14"],
+    "recommended_corrections": [
+      "Use exact observed cold ranges (RTF 122.4-194.8 ms, NRTF 29.6-45.7 ms) or rounded ranges that contain them, and label them order-of-magnitude only."
+    ],
+    "authoritative_status": {
+      "run_001_verdict": "WORKSTREAM_C_INCONCLUSIVE",
+      "winner": "NOT_DECLARED",
+      "run_002_authorized": false
+    }
+  },
+  "execution_authorization": "NONE. No historical evidence was modified and no run_002 was authorized."
+}

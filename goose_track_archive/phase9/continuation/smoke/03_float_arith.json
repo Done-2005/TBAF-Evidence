@@ -1,0 +1,13 @@
+{
+  "name": "03_float_arith",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\03_float_arith.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\03_float_arith.goose"
+  ],
+  "rc": 0,
+  "expect_rc": 0,
+  "seconds": 0.0621335506439209,
+  "stdout": "10.0,5.0,18.75,3.0\n",
+  "stderr": ""
+}

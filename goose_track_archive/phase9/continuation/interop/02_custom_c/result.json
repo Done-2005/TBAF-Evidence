@@ -1,0 +1,11 @@
+{
+  "name": "02_custom_c",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\interop\\02_custom_c\\main.goose"
+  ],
+  "rc": 1,
+  "seconds": 0.11949491500854492,
+  "stdout": "",
+  "stderr": "cannot find a C compiler (looked for cl, clang-cl and clang on PATH and in Visual Studio, for clang in Program Files\\LLVM, and for gcc and cc on PATH); install Visual Studio with C++ or LLVM, or set GOOSE_CC\n"
+}

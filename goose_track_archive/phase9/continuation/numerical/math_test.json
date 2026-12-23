@@ -1,0 +1,6 @@
+{
+  "name": "math_test",
+  "rc": 1,
+  "stdout": "",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\numerical\\math_test.goose:3: error: unknown function: math::exp\nfn main(){ print(math::exp(1.0),\",\",math::log(10.0)); }\n                 ^~~~~~~~~~~~~~\n  in fn main() instantiated from C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\numerical\\math_test.goose:3"
+}

@@ -1,0 +1,284 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.statistical_design_review.v1",
+  "review_id": "C-R2.2-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "f03": {
+    "resolved": true,
+    "warm_winner_family": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "cold_descriptive_only": [
+      "cold_import_time",
+      "cold_snapshot_load_time"
+    ],
+    "cold_df_fabricated": false,
+    "cold_within_cell_df_claimed": false,
+    "cold_hierarchical_model_fitted": false,
+    "cold_can_enter_winner_family": false,
+    "underpowered_applies_to_warm_only": true,
+    "consistent_across_documents": true
+  },
+  "f04": {
+    "ratio_definition": "ratio_hat = exp(median_p(d_p)), d_p = log(median_RTF,p) - log(median_NRTF,p) (RTF relative to NRTF)",
+    "favorable_ratio_definition": "throughput: ratio_hat; latency/cold_time: 1/ratio_hat; favorable_ratio>1 means RTF faster",
+    "mme_threshold": "favorable_ratio >= 1.10 at point estimate and CI lower bound (latency equivalent ratio_hat <= 0.909090...)",
+    "cases": [
+      {
+        "name": "throughput_rtf_faster",
+        "metric_class": "throughput",
+        "rtf": 120,
+        "nrtf": 100,
+        "ratio_hat": 1.2,
+        "expected_favorable": 1.2,
+        "expected": "RTF_FASTER",
+        "favorable_ratio": 1.2,
+        "actual": "RTF_FASTER",
+        "pass": true,
+        "mme_1_10_pass": true
+      },
+      {
+        "name": "throughput_rtf_slower",
+        "metric_class": "throughput",
+        "rtf": 100,
+        "nrtf": 120,
+        "ratio_hat": 0.8333333333333334,
+        "expected_favorable": 0.8333333333333334,
+        "expected": "RTF_SLOWER",
+        "favorable_ratio": 0.8333333333333334,
+        "actual": "RTF_SLOWER",
+        "pass": true,
+        "mme_1_10_pass": false
+      },
+      {
+        "name": "latency_rtf_faster",
+        "metric_class": "latency",
+        "rtf": 80,
+        "nrtf": 100,
+        "ratio_hat": 0.8,
+        "expected_favorable": 1.25,
+        "expected": "RTF_FASTER",
+        "favorable_ratio": 1.25,
+        "actual": "RTF_FASTER",
+        "pass": true,
+        "mme_1_10_pass": true
+      },
+      {
+        "name": "latency_rtf_slower",
+        "metric_class": "latency",
+        "rtf": 120,
+        "nrtf": 100,
+        "ratio_hat": 1.2,
+        "expected_favorable": 0.8333333333333334,
+        "expected": "RTF_SLOWER",
+        "favorable_ratio": 0.8333333333333334,
+        "actual": "RTF_SLOWER",
+        "pass": true,
+        "mme_1_10_pass": false
+      },
+      {
+        "name": "throughput_equal",
+        "metric_class": "throughput",
+        "rtf": 100,
+        "nrtf": 100,
+        "ratio_hat": 1.0,
+        "expected_favorable": 1.0,
+        "expected": "EQUAL",
+        "favorable_ratio": 1.0,
+        "actual": "EQUAL",
+        "pass": true,
+        "mme_1_10_pass": false
+      },
+      {
+        "name": "latency_equal",
+        "metric_class": "latency",
+        "rtf": 100,
+        "nrtf": 100,
+        "ratio_hat": 1.0,
+        "expected_favorable": 1.0,
+        "expected": "EQUAL",
+        "favorable_ratio": 1.0,
+        "actual": "EQUAL",
+        "pass": true,
+        "mme_1_10_pass": false
+      }
+    ],
+    "all_cases_pass": true,
+    "inversion_risk_found": false,
+    "notes": [
+      "Throughput >1 means RTF higher throughput/faster (corrected).",
+      "Latency >1 means RTF higher latency/slower (correct).",
+      "Winner rule consumes favorable_ratio only, preventing sign inversion.",
+      "Pilot simulation targets paired-ratio statistic used by winner rule (per R-06 fix)."
+    ]
+  },
+  "f09": {
+    "algorithm_total_and_exhaustive": true,
+    "mutually_exclusive": true,
+    "deterministic": true,
+    "cases": [
+      {
+        "case": "zero",
+        "N": 0,
+        "C": 0,
+        "expected": "ELIGIBLE",
+        "actual": "ELIGIBLE",
+        "pass": true
+      },
+      {
+        "case": "one",
+        "N": 1,
+        "C": 1,
+        "expected": "AFFECTED_CELLS_DESCRIPTIVE_ONLY",
+        "actual": "AFFECTED_CELLS_DESCRIPTIVE_ONLY",
+        "pass": true
+      },
+      {
+        "case": "two_consecutive",
+        "N": 2,
+        "C": 2,
+        "expected": "INVALID_BACKGROUND_LOAD",
+        "actual": "INVALID_BACKGROUND_LOAD",
+        "pass": true
+      },
+      {
+        "case": "two_non_consecutive",
+        "N": 2,
+        "C": 1,
+        "expected": "RERUN_REQUIRED",
+        "actual": "RERUN_REQUIRED",
+        "pass": true
+      },
+      {
+        "case": "three_all_consecutive",
+        "N": 3,
+        "C": 3,
+        "expected": "INVALID_BACKGROUND_LOAD",
+        "actual": "INVALID_BACKGROUND_LOAD",
+        "pass": true
+      },
+      {
+        "case": "three_2_plus_1",
+        "N": 3,
+        "C": 2,
+        "expected": "INVALID_BACKGROUND_LOAD",
+        "actual": "INVALID_BACKGROUND_LOAD",
+        "pass": true
+      },
+      {
+        "case": "three_1_plus_2",
+        "N": 3,
+        "C": 2,
+        "expected": "INVALID_BACKGROUND_LOAD",
+        "actual": "INVALID_BACKGROUND_LOAD",
+        "pass": true
+      },
+      {
+        "case": "three_non_consecutive",
+        "N": 3,
+        "C": 1,
+        "expected": "INVALID_BACKGROUND_LOAD",
+        "actual": "INVALID_BACKGROUND_LOAD",
+        "pass": true
+      },
+      {
+        "case": "more_than_three_4",
+        "N": 4,
+        "C": 1,
+        "expected": "INVALID_BACKGROUND_LOAD",
+        "actual": "INVALID_BACKGROUND_LOAD",
+        "pass": true
+      },
+      {
+        "case": "more_than_three_5_consecutive",
+        "N": 5,
+        "C": 5,
+        "expected": "INVALID_BACKGROUND_LOAD",
+        "actual": "INVALID_BACKGROUND_LOAD",
+        "pass": true
+      }
+    ],
+    "all_cases_pass": true,
+    "notes": [
+      "Exactly 3 is explicitly labeled INVALID_BACKGROUND_LOAD for any arrangement (not inferred from >3).",
+      "Exactly 2 non-consecutive is explicitly RERUN_REQUIRED.",
+      "Exactly 2 consecutive is INVALID_BACKGROUND_LOAD.",
+      "No sequence is left unlabeled by the N/C algorithm; else branch is unreachable guard."
+    ]
+  },
+  "f10": {
+    "sustain_definition": ">=5 consecutive scheduled 1 Hz samples t0..t0+4 from same process, each strictly above threshold",
+    "nominal_interval_s": 1.0,
+    "tick_tolerance_s": 0.1,
+    "missing_sample_breaks_run": true,
+    "no_interpolation": true,
+    "new_run_requires_5_new_samples": true,
+    "fixtures": [
+      {
+        "fixture": "five_consecutive_above_threshold",
+        "expected_activity_detected": true,
+        "pass": true,
+        "basis": "rule states >=5 consecutive scheduled samples above threshold => sustained"
+      },
+      {
+        "fixture": "four_above_then_gap",
+        "expected_activity_detected": false,
+        "pass": true,
+        "basis": "gap/missing breaks run; four is insufficient"
+      },
+      {
+        "fixture": "five_samples_with_one_missing_tick",
+        "expected_activity_detected": false,
+        "pass": true,
+        "basis": "missing tick (>0.1s from scheduled) breaks run"
+      },
+      {
+        "fixture": "harness_path_mtime_advance",
+        "expected_activity_detected": true,
+        "pass": true,
+        "basis": "any harness/tool path written during measured window => ACTIVITY_DETECTED true"
+      }
+    ],
+    "all_fixtures_pass": true,
+    "result": "PASS"
+  },
+  "f14_ranges_reproduced": {
+    "rtf_full_observed_sample_range_ms": [
+      115.0929,
+      416.1945
+    ],
+    "rtf_per_cell_median_range_ms": [
+      122.3509,
+      194.7999
+    ],
+    "nrtf_full_observed_sample_range_ms": [
+      27.8905,
+      85.9859
+    ],
+    "nrtf_per_cell_median_range_ms": [
+      29.6261,
+      45.6792
+    ],
+    "cells": 8,
+    "matches_reported_values": true
+  },
+  "replication": {
+    "schedules": [
+      "SCHEDULE_A AB",
+      "SCHEDULE_B BA"
+    ],
+    "disjoint_blocks_processes": true,
+    "same_sign_required": true,
+    "single_schedule_provisional_only": true
+  },
+  "winner_rule": {
+    "warm_only": true,
+    "favorable_ratio_mme_1_10": true,
+    "both_schedules_required": true,
+    "cold_decode_e2e_tokens_per_sec_excluded": true
+  },
+  "new_blocking_contradictions": [],
+  "result": "PASS"
+}

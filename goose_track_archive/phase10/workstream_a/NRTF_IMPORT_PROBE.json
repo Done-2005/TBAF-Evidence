@@ -1,0 +1,44 @@
+{
+  "generated": "2026-12-04T21:44:24.145897+05:30",
+  "probe": "nrtf_probe4.py",
+  "cwd": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+  "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+  "nrtf_aww_cleanroom.__file__": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "nrtf_aww_cleanroom.__version__": "0.1.0",
+  "dist_name": "nrtf-aww-cleanroom-prototype",
+  "dist_version": "0.1.0",
+  "direct_url": {
+    "archive_info": {
+      "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+    },
+    "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+  },
+  "sys_path_first8": [
+    "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312",
+    "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom",
+    "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages"
+  ],
+  "tokenizer_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\tokenizer.py",
+  "smoke": {
+    "fit_corpus": [
+      "Hello world 123",
+      "hello world",
+      "tokenizer test"
+    ],
+    "encode_input": "Hello world 123",
+    "encode_output": [
+      4,
+      8,
+      3,
+      2
+    ],
+    "decode_output": "Hello world 123",
+    "vocab_size": 9,
+    "determinism_same_process": true,
+    "status": "PASS_MINIMAL_NONBENCHMARK"
+  }
+}

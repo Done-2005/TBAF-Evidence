@@ -1,0 +1,35 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.test_coverage_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "PARTIAL",
+  "observed": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0
+  },
+  "adequate_for_claimed_scope": "PARTIAL",
+  "covers": [
+    "Per-schedule independent CI/MME gates (A6.2/A10.4) including pass case, A-fail/B-pass, B-fail/A-pass, both favorable point but one CI includes 1.0, pooled would pass but one schedule fails (no compensation), opposite directions, missing schedule hard-fail, malformed schedule hard-fail, exact boundary CI lower==1.0 fails, MME below 1.10 fails",
+    "No p-value/Holm winner gate; config rejects p_value_winner_gate true; no holm_adjust call in analyze_run",
+    "CV uses block-level medians and method recorded; CV zero-mean fail-closed",
+    "Unknown top-level config field rejected",
+    "Probe spacing inconsistency hard-fails",
+    "Missing timer_ticks when required hard-fails",
+    "Missing drift fallback hard-fails",
+    "Runner --execute refused; dry-run validate required for input; synthetic dry-run accepted",
+    "Retained C-R3.3 regression tests (20) all pass"
+  ],
+  "missing_or_weak": [
+    "No test proving pooled top-level descriptive fields cannot be mistaken by downstream code (they are present but not gates).",
+    "No test for duplicated pair IDs / non-monotonic pair IDs across schedules.",
+    "No test for non-finite observations (NaN/inf) at observation level.",
+    "No test for r_max/probe_interval_n full semantic consistency beyond spacing check.",
+    "No nested unknown-field config rejection test.",
+    "No CV exact 10% boundary pass/fail test and no opposite-old-vs-new CV semantic case.",
+    "No explicit test that a schedule cannot inherit another schedule passing result (indirectly covered by per-schedule gate tests).",
+    "No manifest/plan-lock integrity tests in pytest suite (packaging verified by script/artifact).",
+    "AMB-001/AMB-002 remain unresolved (correctly blocked) - tests only confirm non-fabrication/non-gate."
+  ],
+  "would_detect_c_r3_3_pooled_ci_regression": "YES - pooled-compensation and per-schedule-fail tests would fail under old pooled-gate behavior."
+}

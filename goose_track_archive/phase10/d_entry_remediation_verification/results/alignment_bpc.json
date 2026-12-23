@@ -1,0 +1,51 @@
+{
+  "schema": "verification.alignment_bpc.v1",
+  "inputs": {
+    "corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "nrtf_encoded_sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+    "rtf_encoded_sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+    "corpus_all_ascii": true
+  },
+  "nrtf": {
+    "docs": 360,
+    "exact": 360,
+    "charged": 13191,
+    "chars": 13191,
+    "tiling": 360,
+    "failures": []
+  },
+  "rtf": {
+    "docs": 360,
+    "exact": 360,
+    "charged": 13191,
+    "chars": 13191,
+    "tiling": 360,
+    "failures": []
+  },
+  "rtf_unclassified_vocab": [],
+  "rtf_distinct_tokens": 34,
+  "bpc": {
+    "nrtf": {
+      "n_test_sequences": 55,
+      "test_supervised_tokens": 469,
+      "test_loss_nats_per_token": 1.1490413426078459,
+      "total_bits": 777.468919728909,
+      "test_source_chars": 2103,
+      "bpc_bits_per_source_char": 0.36969515916733664
+    },
+    "rtf": {
+      "n_test_sequences": 55,
+      "test_supervised_tokens": 1459,
+      "test_loss_nats_per_token": 0.6280892442707812,
+      "total_bits": 1322.060066161978,
+      "test_source_chars": 2103,
+      "bpc_bits_per_source_char": 0.6286543348368893
+    }
+  },
+  "ranking": {
+    "per_token_lower_loss": "rtf",
+    "lower_bpc": "nrtf"
+  },
+  "alignment_lossless_both": true,
+  "common_source_chars_equal": true
+}

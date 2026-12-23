@@ -1,0 +1,44 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.assessment.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REFS_EXIST",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "count": 22
+      }
+    },
+    {
+      "id": "DECISION_PENDING",
+      "pass": true,
+      "detail": "pending"
+    },
+    {
+      "id": "NO_ROUTE_SELECTED",
+      "pass": true,
+      "detail": "assessment contains recommendation but no selection; scope files marked not selected"
+    },
+    {
+      "id": "ROUTE_A_NOT_SELECTED",
+      "pass": true,
+      "detail": "PROPOSAL_ONLY_NOT_IMPLEMENTED_NOT_SELECTED"
+    },
+    {
+      "id": "ROUTE_B_NOT_SELECTED",
+      "pass": true,
+      "detail": "PROPOSAL_ONLY_NOT_ACCEPTED_NOT_SELECTED"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": "present"
+    }
+  ],
+  "overall": "PASS"
+}

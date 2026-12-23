@@ -1,0 +1,176 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.statistical_validity_assessment.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "STATISTICAL_VALIDITY_ASSESSMENT.json",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "reviewed_verdict": "C_R2_AMENDMENT_READY_FOR_INDEPENDENT_REVIEW",
+  "review_verdict": "C_R2_REVISION_REQUIRED",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "scope": "Independent assessment of AMD-01, AMD-02, AMD-03, AMD-07, AMD-08 and the controlling STATISTICAL_DESIGN.md against the original BENCHMARK_PROTOCOL.md, BENCHMARK_PROTOCOL_LOCK.json and the C-R1 remediation evidence. This artifact does not authorize execution.",
+  "verified_source_facts": {
+    "c_r1_cv_failures": {
+      "warm_cells_failing_locked_10pct_cv": "108/108",
+      "cold_cells_failing_locked_10pct_cv": "52/64",
+      "source": "workstream_c_remediation_review/CV_FAILURE_ANALYSIS.json"
+    },
+    "c_r1_between_process_variance": {
+      "worst_eta_squared": 0.9696,
+      "rtf_10mb_between_block_ratio": "1.63x",
+      "rtf_longform_between_block_ratio": "2.43x",
+      "rtf_10mb_within_block_cv_pct": 3.761,
+      "source": "workstream_c_remediation_review/WARM_PROCESS_VARIANCE.json"
+    },
+    "c_r1_design_limitation": "run_001 warm cells had only 3 process blocks (2 for large cells), so the process random effect was estimated from very few levels.",
+    "original_protocol_floor": "At least 30 measured repetitions for micro/meso after 5 warmups; at least 10 measured repetitions for large cold runs; interleaved AB/BA or randomized blocked schedule.",
+    "original_cv_rule": "CV > 10% is INCONCLUSIVE_FOR_PERFORMANCE_CLAIM, applied to each key metric in the original protocol; no aggregate pass percentage exists in the locked protocol."
+  },
+  "reviewer_interpretations": {
+    "core_statistical_claim": "The amendment correctly identifies pseudoreplication as the root defect. Treating the worker process as a random block and resampling blocks is the right inferential move, and the design explicitly acknowledges that within-process repetition cannot reduce tau-squared.",
+    "principal_remaining_risk": "The block floors (5 micro/meso, 8 large) are design heuristics, not a power calculation. Without a preflight estimate of tau-squared and sigma-squared, the 10% CI half-width target may be unreachable at the declared cap, and the amendment would systematically produce UNDERPOWERED cells.",
+    "estimand_gap": "Precision is defined per tokenizer per metric, but the winner decision is a cross-tokenizer ratio. The ratio estimand, the AB/BA block pairing and the paired bootstrap are not specified, so the decision rule is not yet executable."
+  },
+  "dimensions": [
+    {
+      "id": "S-01",
+      "dimension": "measurement_units_and_batching",
+      "status": "PASS_WITH_CONDITIONS",
+      "evidence": "STATISTICAL_DESIGN.md sections 1-2; AMD-01 AC-01a..AC-01f.",
+      "assessment": "Defining a timed unit of K identical calls with a 50 ms target is technically sound. It reduces the relative weight of fixed dispatch and timer overhead while preserving the tokenizer work and the identical input. The per-call derivation from unit_start_ns, unit_end_ns and call_count is auditable. Preflight-only calibration of K is the correct safeguard against a result-dependent knob. The 10 ms hard floor and the COARSE label are appropriate invalidation rules.",
+      "finding_ids": ["F-02", "F-03"],
+      "required_correction": "The batching unit is acceptable, but the 80% aggregate in AC-01e and the missing minimum measured-unit count must be corrected."
+    },
+    {
+      "id": "S-02",
+      "dimension": "process_level_replication",
+      "status": "PASS_WITH_CONDITIONS",
+      "evidence": "STATISTICAL_DESIGN.md sections 1, 3.1-3.4; AMD-02 AC-02a..AC-02f; WARM_PROCESS_VARIANCE.json eta-squared up to 0.9696.",
+      "assessment": "The design genuinely addresses between-process variance rather than merely increasing within-process repetitions. The block is defined as one independent worker process, b_i is a random effect, and the block bootstrap resamples processes. The design explicitly states that more repetitions inside one process cannot reduce tau-squared. This is a direct and correct response to the C-R1 evidence. The weakness is that B is not derived from a pilot variance decomposition, so the number of independent processes may be too small to estimate tau-squared or meet the CI target.",
+      "finding_ids": ["F-15", "F-03"],
+      "required_correction": "Add a preflight pilot that estimates tau-squared and sigma-squared and computes B per cell class; treat 5 and 8 as absolute minima only."
+    },
+    {
+      "id": "S-03",
+      "dimension": "confidence_intervals",
+      "status": "PASS_WITH_CONDITIONS",
+      "evidence": "STATISTICAL_DESIGN.md sections 3.3, 5.1; AMD-02 AC-02d.",
+      "assessment": "Using block-resampling bootstrap CIs with 10,000 resamples, a fixed seed (20261205) and a 95% percentile interval is correct for the one-sample per-tokenizer model. Reporting the CI half-width as a fraction of the block-level median is an interpretable precision target. The missing piece is the cross-tokenizer ratio CI: the design never states whether it is a ratio of medians or means, whether tokenizers are matched by AB/BA block pair, and whether the bootstrap resamples matched pairs jointly.",
+      "finding_ids": ["F-04"],
+      "required_correction": "Specify and freeze the cross-tokenizer ratio estimand and its paired block-bootstrap CI, including the resampling scheme and seeds."
+    },
+    {
+      "id": "S-04",
+      "dimension": "minimum_observations",
+      "status": "REVISION_REQUIRED",
+      "evidence": "BENCHMARK_PROTOCOL.md requires 30/10 measured repetitions; AMD-01 removes that floor; AMD-02 sets block minima of 5/8/10 but no within-block unit minimum; AMD-01 AC-01a..f.",
+      "assessment": "The amendment replaces the original repetition floor with block floors but does not state a minimum number of measured timed units per block. A single long timed unit per block could satisfy the 50 ms target while leaving sigma-squared unidentifiable and making the block mean depend on one observation. The block floors are also not tied to a pilot. This is a substantive specification gap, not a documentation issue.",
+      "finding_ids": ["F-03", "F-15"],
+      "required_correction": "Add a frozen minimum measured timed-unit count per block and per cell (or a pilot-based rule guaranteeing a within-block variance estimate), and derive B from a preflight variance decomposition."
+    },
+    {
+      "id": "S-05",
+      "dimension": "variability_thresholds",
+      "status": "REVISION_REQUIRED",
+      "evidence": "BENCHMARK_PROTOCOL.md CV rule; AMD-01 AC-01e; STATISTICAL_DESIGN.md section 5.1; AMD-07 AC-07a.",
+      "assessment": "Moving the 10% CV rule from pooled per-repetition values to the block-level estimate is correct and is the central statistical repair. However AC-01e adds an 80% aggregate pass across key directly comparable metrics. That allows up to 20% of key metrics to fail the uncertainty target while the run is still treated as passing. This is a relaxation of a locked per-metric rule, and it conflicts with the package's stated principle that nothing is silently relaxed. The per-metric gate in section 5.1 is correct; AC-01e is the inconsistent artifact.",
+      "finding_ids": ["F-02"],
+      "required_correction": "Remove AC-01e as a gate. Apply PASS/INCONCLUSIVE per key directly comparable metric. If retained, the 80% figure must be explicitly descriptive and non-gating, and the winner rule must consume only per-metric PASS classifications."
+    },
+    {
+      "id": "S-06",
+      "dimension": "outlier_handling",
+      "status": "PASS",
+      "evidence": "STATISTICAL_DESIGN.md section 7.",
+      "assessment": "No default outlier removal; primary aggregates are computed on all valid units; a Tukey-fence view is secondary only. Invalid units (below 10 ms, wrong call_count, timeout, network-guard trip, non-zero exit) are retained and flagged, not spliced. Missing cells are NOT_AVAILABLE, not imputed. This is statistically conservative and consistent with the preservation principle.",
+      "finding_ids": [],
+      "required_correction": null
+    },
+    {
+      "id": "S-07",
+      "dimension": "warm_state_and_drift",
+      "status": "PASS_WITH_CONDITIONS",
+      "evidence": "STATISTICAL_DESIGN.md sections 4.1-4.3; AMD-03 AC-03a..f; OPEN_DECISIONS_AND_BLOCKERS.json OD-05.",
+      "assessment": "Separating STEADY_STATE_WARM from FRESH_PROCESS_WARM is the right response to the 1.63x and 2.43x between-block differences. The fixed reference-call probe is a sound drift detector because it does not depend on the tokenizer under test. Mode as a fixed factor with an explicit no-mixing rule is correct. The numeric drift threshold, R_max and probe interval are not frozen, and the primary-mode choice (OD-05) is marked non-blocking even though it changes the reported number.",
+      "finding_ids": ["F-06"],
+      "required_correction": "Freeze the drift threshold, R_max, probe interval and primary mode in the plan lock; reclassify OD-05 as blocking for lock readiness."
+    },
+    {
+      "id": "S-08",
+      "dimension": "cold_design",
+      "status": "PASS",
+      "evidence": "STATISTICAL_DESIGN.md section 8; AMD-08 AC-08a..d.",
+      "assessment": "COLD_FRESH_PROCESS is correctly defined as one fresh process per repetition with a stated page-cache caveat, and COLD_DISK is separated as a different estimand requiring its own preregistered procedure. A minimum of 10 fresh-process repetitions with block-level median and bootstrap CI is appropriate. run_001 is not reclassified. No statistical defect was found.",
+      "finding_ids": [],
+      "required_correction": null
+    },
+    {
+      "id": "S-09",
+      "dimension": "cross_tokenizer_ratio_estimand",
+      "status": "REVISION_REQUIRED",
+      "evidence": "AMD-07 AC-07d; STATISTICAL_DESIGN.md sections 5.4, 6; BENCHMARK_PLAN_LOCK.json AB/BA schedule.",
+      "assessment": "The winner rule depends on a block-level ratio CI that excludes 1.0, but the package never defines the ratio estimand, the pairing of the two tokenizers, or the joint bootstrap. The one-sample hierarchical model is per tokenizer and does not by itself produce a cross-tokenizer interval. Because the original design used an interleaved AB/BA schedule, a matched-pair block ratio is the natural estimand; an unpaired ratio can differ materially in width and conclusion. The rule is therefore not executable or reproducible as written.",
+      "finding_ids": ["F-04"],
+      "required_correction": "Define the cross-tokenizer estimand (ratio of block-level medians or means), state the AB/BA or other pairing rule, resample matched block pairs jointly, fix the confidence level and seed, and report any unpaired result only as sensitivity."
+    },
+    {
+      "id": "S-10",
+      "dimension": "winner_policy_replication",
+      "status": "REVISION_REQUIRED",
+      "evidence": "AMD-07 AC-07d; STATISTICAL_DESIGN.md section 5.4 condition 3; OPEN_DECISIONS_AND_BLOCKERS.json BLK-05.",
+      "assessment": "The winner rule requires consistency in '>= 2 independent schedules or runs' without defining the replication unit. The package authorizes only run_002 and forbids execution. It is therefore unclear whether run_002 alone can ever declare a winner, or whether a separate run_003 authorization is required. Leaving this open after results would create post-hoc discretion, which is exactly what a preregistered winner policy must prevent.",
+      "finding_ids": ["F-05"],
+      "required_correction": "Name the replication unit explicitly: either two preregistered independent schedules inside run_002 with a stated analysis, or a separate authorized run_003 with run_002 declared provisional. Freeze the interpretation before execution."
+    },
+    {
+      "id": "S-11",
+      "dimension": "multiplicity_control",
+      "status": "PASS_WITH_CONDITIONS",
+      "evidence": "STATISTICAL_DESIGN.md section 5.3; AMD-07 AC-07b.",
+      "assessment": "Holm-Bonferroni over the directly comparable cell x metric family at family-wise alpha 0.05 is appropriate and conservative. Excluding tokenizer-native metrics from the family is correct. The family membership is described but not enumerated cell-by-cell, and the interaction with AC-01e's aggregate pass could let a metric enter or leave the family ambiguously. Once the aggregate gate is removed, the family definition is adequate if frozen explicitly.",
+      "finding_ids": ["F-02"],
+      "required_correction": "Enumerate the Holm family exactly (which cells and metrics enter) and freeze it in the plan lock after removing the aggregate acceptance gate."
+    },
+    {
+      "id": "S-12",
+      "dimension": "historical_pooling_prohibition",
+      "status": "PASS",
+      "evidence": "STATISTICAL_DESIGN.md sections 3.2, 11; AMD-02 AC-02f; HISTORICAL_COMPARABILITY_ASSESSMENT.md section 6.",
+      "assessment": "The design explicitly forbids pooling run_001 and run_002 blocks, cells or repetitions, and forbids re-batching or re-scaling run_001. run_001 remains WORKSTREAM_C_INCONCLUSIVE and the winner remains NOT_DECLARED. This is correct and sufficient.",
+      "finding_ids": [],
+      "required_correction": null
+    }
+  ],
+  "between_process_variance_verdict": {
+    "question": "Does the design genuinely address the observed between-process variance rather than merely increasing within-process repetitions?",
+    "answer": "YES, CONCEPTUALLY, WITH CONDITIONS",
+    "basis": [
+      "The block is an independent worker process and is the inference unit.",
+      "The hierarchical model includes a between-block random effect tau-squared.",
+      "The block bootstrap resamples blocks, not repetitions.",
+      "The design explicitly states that within-process repetition cannot reduce tau-squared.",
+      "Mode is a fixed factor and mixing is forbidden."
+    ],
+    "conditions": [
+      "B must be derived from a preflight tau-squared/sigma-squared estimate rather than the fixed 5/8 floors.",
+      "A minimum measured timed-unit count per block is required so sigma-squared is identifiable.",
+      "The primary warm mode and drift threshold must be frozen before measurement."
+    ],
+    "finding_ids": ["F-03", "F-15", "F-06"]
+  },
+  "overall_assessment": {
+    "status": "REVISION_REQUIRED",
+    "summary": "The statistical direction is correct and is a genuine repair of run_001's pseudoreplication. It is not yet lock-ready because it relaxes the per-metric CV gate (AC-01e), omits a minimum measured-unit count, leaves the cross-tokenizer ratio estimand and block pairing unspecified, leaves the winner replication unit ambiguous, and sets block floors without a pilot variance decomposition.",
+    "major_findings": ["F-02", "F-03", "F-04", "F-05", "F-15"],
+    "moderate_findings": [],
+    "conditions_for_acceptance": [
+      "Remove AC-01e as a gate and apply the 10% CV / 10% CI half-width target per key directly comparable metric.",
+      "Add a minimum measured timed-unit count per block and per cell, or a pilot-based equivalent.",
+      "Specify the cross-tokenizer ratio estimand, AB/BA block pairing and paired bootstrap CI.",
+      "Define the winner replication unit as two schedules within run_002 or a separate authorized run_003.",
+      "Derive B from a preflight tau-squared/sigma-squared pilot; treat 5/8 as absolute minima.",
+      "Freeze the Holm family enumeration and the primary warm mode in the plan lock."
+    ]
+  },
+  "execution_authorization": "NONE. This assessment is read-only and does not authorize run_002, a smoke test, a download, a package change or an environment change."
+}

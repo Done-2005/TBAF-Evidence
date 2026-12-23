@@ -1,0 +1,116 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.evidence_reuse_register.v1",
+  "policy": "Reuse previously verified/unchanged evidence by hash; no broad re-audit. Newly created successor review reused as current-session evidence.",
+  "items": [
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256",
+      "sha256": "e762a569e0731a1ba917b0a0c12b36f9b57718b98f7f01d737dfc1f7f986edb8",
+      "bytes": 1619,
+      "reuse": "REUSED",
+      "basis": "hash unchanged; accepted controlling package manifest",
+      "verified_hash": "e762a569e0731a1ba917b0a0c12b36f9b57718b98f7f01d737dfc1f7f986edb8",
+      "verified_bytes": 1619,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "bytes": 13849,
+      "reuse": "REUSED",
+      "basis": "hash unchanged; controlling plan-lock",
+      "verified_hash": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "verified_bytes": 13849,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json",
+      "sha256": "453e21e6daa21f88229edebb0b53d02cbe74e54e0973a3a917b9af29a71ffd7e",
+      "bytes": 2283,
+      "reuse": "REUSED",
+      "basis": "hash unchanged; blocker source of record",
+      "verified_hash": "453e21e6daa21f88229edebb0b53d02cbe74e54e0973a3a917b9af29a71ffd7e",
+      "verified_bytes": 2283,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "7c5a7cba416f0708a99ed4c4347e9dd3b84b1d1b03f89ff85102f9502ec240ab",
+      "bytes": 1020,
+      "reuse": "REUSED_NEWLY_CREATED_THIS_SESSION",
+      "basis": "independent review completed this session; accepted with conditions",
+      "verified_hash": "7c5a7cba416f0708a99ed4c4347e9dd3b84b1d1b03f89ff85102f9502ec240ab",
+      "verified_bytes": 1020,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+      "sha256": "dc851cc385cf054e44679059a52512893380163fcab91cceca1dcb5d33753089",
+      "bytes": 6359,
+      "reuse": "REUSED_NEWLY_CREATED_THIS_SESSION",
+      "basis": "verdict C_R3_9_CONSOLIDATED_PLAN_LOCK_ACCEPTED_WITH_CONDITIONS",
+      "verified_hash": "dc851cc385cf054e44679059a52512893380163fcab91cceca1dcb5d33753089",
+      "verified_bytes": 6359,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+      "bytes": 7861,
+      "reuse": "REUSED",
+      "basis": "base lock unchanged; previously verified",
+      "verified_hash": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+      "verified_bytes": 7861,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/OD05_NUMERIC_FIELD_RESOLUTION.json",
+      "sha256": "62cb94aebad1f97cdf4d0cef1e5a96a421d8fa9ecbbb9b673370a9a55d8963e4",
+      "bytes": 4169,
+      "reuse": "REUSED",
+      "basis": "OD-05 classification evidence; no numeric values invented",
+      "verified_hash": "62cb94aebad1f97cdf4d0cef1e5a96a421d8fa9ecbbb9b673370a9a55d8963e4",
+      "verified_bytes": 4169,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/OD05_PRIMARY_WARM_VARIANT_DECISION.md",
+      "sha256": "d235dff4457a5a6b15ba3ec6e142ab4279ea1af88508361bfa6978e57bced2d9",
+      "bytes": 3922,
+      "reuse": "REUSED",
+      "basis": "OD-05 decision context; primary warm variant selected, numeric caps not fixed",
+      "verified_hash": "d235dff4457a5a6b15ba3ec6e142ab4279ea1af88508361bfa6978e57bced2d9",
+      "verified_bytes": 3922,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/DRIFT_AND_BACKGROUND_LOAD_ASSESSMENT.json",
+      "sha256": "9990d54436cb86771859b864a1a6923074084d2464395581ee41fb8a22592271",
+      "bytes": 4612,
+      "reuse": "REUSED",
+      "basis": "documents that quiet-window/background-load evidence is missing (assessment finding, not closure)",
+      "verified_hash": "9990d54436cb86771859b864a1a6923074084d2464395581ee41fb8a22592271",
+      "verified_bytes": 4612,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/EXECUTION_BOUNDARY_VALIDATION.json",
+      "sha256": "9d5e5e69ac1ef6cdaa603f551b5cec9e7d181af25257be82d336f8003555d4e3",
+      "bytes": 1227,
+      "reuse": "REUSED",
+      "basis": "default-deny execution boundary evidence",
+      "verified_hash": "9d5e5e69ac1ef6cdaa603f551b5cec9e7d181af25257be82d336f8003555d4e3",
+      "verified_bytes": 1227,
+      "hash_match": true
+    },
+    {
+      "artifact": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/SYNTHETIC_TEST_RESULTS.json",
+      "sha256": "5c52511129e43a510208bf71736a2f9a750c9c2cc59e89bada0c922843e38b40",
+      "bytes": 1309,
+      "reuse": "REUSED",
+      "basis": "bounded synthetic validation evidence (80 passed)",
+      "verified_hash": "5c52511129e43a510208bf71736a2f9a750c9c2cc59e89bada0c922843e38b40",
+      "verified_bytes": 1309,
+      "hash_match": true
+    }
+  ]
+}

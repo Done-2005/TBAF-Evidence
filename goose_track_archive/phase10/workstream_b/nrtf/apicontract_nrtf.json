@@ -1,0 +1,77 @@
+{
+  "adapter": "nrtf_cleanroom",
+  "kind": "atomic_whole_word",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "version_attr": "0.1.0",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "class_qualname": "nrtf_aww_cleanroom.tokenizer.AwwCleanroomTokenizer",
+  "methods": {
+    "fit": {
+      "signature": "(self, texts: 'Iterable[str]') -> \"'AwwCleanroomTokenizer'\"",
+      "doc_first_line": ""
+    },
+    "encode": {
+      "signature": "(self, text: 'str', add_eos: 'bool' = True) -> 'List[int]'",
+      "doc_first_line": ""
+    },
+    "decode": {
+      "signature": "(self, ids: 'Sequence[int]', skip_special: 'bool' = True, stop_at_eos: 'bool' = True) -> 'str'",
+      "doc_first_line": ""
+    },
+    "save": {
+      "signature": "(self, path: 'str | Path') -> 'None'",
+      "doc_first_line": ""
+    },
+    "load": {
+      "signature": "(path: 'str | Path') -> \"'AwwCleanroomTokenizer'\"",
+      "doc_first_line": ""
+    }
+  },
+  "probe": {
+    "text": "Hello world 123",
+    "ids": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "ids_type": "list",
+    "decoded_type": "str",
+    "decoded_preview": "",
+    "vocab_size": 37,
+    "specials": {
+      "PAD": 0,
+      "UNK": 1,
+      "EOS": 2
+    }
+  },
+  "unfitted_call": {
+    "type": "AttributeError",
+    "message": "'NoneType' object has no attribute 'encode'"
+  },
+  "documented_contract": {
+    "raw_text_fit_api": "AwwCleanroomTokenizer.fit(texts)",
+    "encode": "encode(str, add_eos=True) -> list[int]; whitespace-delimited words; OOV -> <unk> under policy 'unk'",
+    "decode": "decode(ids, skip_special=True, stop_at_eos=True) -> str",
+    "roundtrip": "NFC + whitespace-normalized raw text; OOV words are dropped per documented UNK policy"
+  },
+  "provenance": {
+    "sys_executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "dist_name": "nrtf-aww-cleanroom-prototype",
+    "dist_version": "0.1.0",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+        "hashes": {
+          "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+    }
+  },
+  "worker_wall_seconds": 0.01526,
+  "peak_rss_bytes": 26038272,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

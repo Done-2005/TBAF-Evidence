@@ -1,0 +1,97 @@
+{
+  "schema": "phase10.workstream_b.summary.v1",
+  "generated": "2026-12-05T05:24:30+05:30",
+  "verdict": "WORKSTREAM_B_VERIFIED",
+  "scope": "Workstream B functional correctness execution only",
+  "authorized_workstreams": ["B"],
+  "not_authorized": ["C", "D", "E", "Goose five-seed campaign"],
+  "campaign_status": "NOT_AUTHORIZED",
+  "fixtures": {
+    "path": "fixtures/FIXTURES.json",
+    "case_count": 70,
+    "sha256": "020c7bff919262c6e2954a3d72b8683a48fa73144026b219becd358161c399f0",
+    "frozen_before_execution": true,
+    "corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc"
+  },
+  "packages": {
+    "rtf": {
+      "name": "relational-token-framework",
+      "version": "0.2.2rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "class": "rtf.canonical.tokenizer.CanonicalTokenizer",
+      "functional": {
+        "executed": 70, "passed": 68, "failed": 0,
+        "contract_not_applicable": 2, "other_nonpassing": 0
+      },
+      "regression": {"baseline": "58/58", "observed": "58/58", "deltas": 0},
+      "suite_wall_seconds": 46.703,
+      "max_observed_peak_rss_bytes": 171069440
+    },
+    "nrtf": {
+      "name": "nrtf-aww-cleanroom-prototype",
+      "version": "0.1.0",
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "class": "nrtf_aww_cleanroom.tokenizer.AwwCleanroomTokenizer",
+      "functional": {
+        "executed": 70, "passed": 68, "failed": 1,
+        "contract_not_applicable": 1, "other_nonpassing": 0
+      },
+      "regression": {"baseline": "58/58", "observed": "58/58", "deltas": 0},
+      "suite_wall_seconds": 35.787,
+      "max_observed_peak_rss_bytes": 48263168
+    }
+  },
+  "categories_executed": ["B-01", "B-02", "B-03", "B-04", "B-05", "B-06", "B-07", "B-08", "B-09", "B-10", "B-11", "B-12"],
+  "findings": [
+    {
+      "id": "F-01",
+      "adapter": "rtf",
+      "topic": "CanonicalTokenizer.fit ValueError",
+      "classification": "PROBE_MISUSE",
+      "is_tokenizer_defect": false,
+      "silent_corruption": false,
+      "evidence": "rtf_failure/RTF_FIT_ERROR_ATTRIBUTION.json",
+      "note": "fit() expects structured (tag, dom, desc) tables; fit_texts() is the raw-text API and succeeds."
+    },
+    {
+      "id": "F-02",
+      "adapter": "nrtf",
+      "topic": "B08_idempotence_unicode",
+      "classification": "CONTRACT_LIMITED_LOSSY_OOV_ROUNDTRIP",
+      "is_tokenizer_defect": false,
+      "silent_corruption": false,
+      "evidence": "nrtf/NRTF_B08_IDEMPOTENCE_ATTRIBUTION.json",
+      "note": "All words OOV under unknown_policy='unk'; decode(skip_special=True) drops <unk>. Covered-text control is idempotent; error policy raises explicitly."
+    }
+  ],
+  "unresolved_failures": 0,
+  "timeouts": 0,
+  "memory_limit_breaches": 0,
+  "skipped_cases": 0,
+  "unavailable_cases": 0,
+  "contract_not_applicable": [
+    {"adapter": "rtf", "case_id": "B04_invalid_utf8_bytes", "reason": "str-only API; bytes rejected"},
+    {"adapter": "nrtf", "case_id": "B04_invalid_utf8_bytes", "reason": "str-only API; bytes rejected"},
+    {"adapter": "rtf", "case_id": "B11_invalid_config", "reason": "no user-facing config object"}
+  ],
+  "mandatory_rtf_investigation": {
+    "status": "COMPLETED",
+    "classification": "PROBE_MISUSE",
+    "tokenizer_defect": false,
+    "evidence": "rtf_failure/RTF_FIT_ERROR_ATTRIBUTION.json"
+  },
+  "boundaries": {
+    "source_changes": false,
+    "package_rebuild_or_replacement": false,
+    "workstream_a_evidence_modified": false,
+    "benchmarks_or_training": false,
+    "git_or_publication": false,
+    "workstreams_c_d_e_executed": false
+  },
+  "manifest": {
+    "name": "WORKSTREAM_B_MANIFEST.sha256",
+    "self_excluded": true
+  },
+  "stop_after": "WORKSTREAM_B",
+  "next_decision": "Separate Workstream C authorization decision required; not taken here."
+}

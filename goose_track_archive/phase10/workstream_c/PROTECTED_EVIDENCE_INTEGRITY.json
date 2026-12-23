@@ -1,0 +1,44 @@
+{
+  "schema": "phase10.workstream_c.protected_evidence_integrity.v1",
+  "generated": "2026-12-05T06:16:24+0530",
+  "note": "Read-only re-verification of prior Workstream A/B and planning evidence against their own manifests.",
+  "manifests": {
+    "workstream_a": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_a\\WORKSTREAM_A_MANIFEST.sha256",
+      "entries": 11,
+      "ok": 11,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    },
+    "workstream_b": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\WORKSTREAM_B_MANIFEST.sha256",
+      "entries": 326,
+      "ok": 326,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    },
+    "pre_execution_locks": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\planning\\pre_execution_locks\\PRE_EXECUTION_LOCKS_MANIFEST.sha256",
+      "entries": 6,
+      "ok": 6,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    },
+    "planning_review": {
+      "manifest": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\reviews\\PHASE10_PLANNING_INDEPENDENT_REVIEW\\PHASE10_PLANNING_INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "entries": 5,
+      "ok": 5,
+      "missing": 0,
+      "mismatch": 0,
+      "intact": true,
+      "failures": []
+    }
+  },
+  "all_intact": true
+}

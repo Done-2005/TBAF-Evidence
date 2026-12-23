@@ -1,0 +1,42 @@
+{
+  "generated": "2026-12-04T08:19:24.300337+05:30",
+  "phase": "remediation_cycle3_post",
+  "artifacts": {
+    "aww_original_wheel": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_OPTIMIZER_POC\\artifacts\\nrtf_aww_experiment-0.1.0-py3-none-any.whl",
+      "exists": true,
+      "sha256": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+      "expected": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+      "ok": true
+    },
+    "rtf_022rc1_wheel": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "exists": true,
+      "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "expected": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "ok": true
+    },
+    "rtf_022rc1_sdist": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1.tar.gz",
+      "exists": true,
+      "sha256": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+      "expected": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+      "ok": true
+    },
+    "nrtf_cleanroom_wheel": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001\\dist\\nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl",
+      "exists": true,
+      "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "expected": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "ok": true
+    },
+    "rtf_021_wheel": {
+      "path": "C:\\Users\\Done m s\\RTF-V5\\distribution\\rtf-tokenizer\\releases\\relational_token_framework-0.2.1-py3-none-any.whl",
+      "exists": true,
+      "sha256": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+      "expected": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+      "ok": true
+    }
+  },
+  "all_core_ok": true
+}

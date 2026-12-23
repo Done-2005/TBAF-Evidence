@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-04T08:33:03.680468+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Recovered from supplied Cycle 3 review findings; not previously persisted; not a fresh re-execution.",
+  "artifacts_present": {
+    "class": "Directly inspected evidence",
+    "ok": true
+  },
+  "fixed_five_seeds": {
+    "class": "Directly inspected evidence",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "ok": true
+  },
+  "ten_unique_run_slots": {
+    "class": "Directly inspected evidence",
+    "count": 10,
+    "ok": true
+  },
+  "matched_budget_separation": {
+    "class": "Directly inspected evidence",
+    "primary": "matched_source_bytes_chars",
+    "secondary": "matched_token_budget",
+    "ok": true
+  },
+  "unresolved_blocking_fields": {
+    "class": "Findings carried forward",
+    "count": 9,
+    "examples": [
+      "goose_executable_identity_version_sha256",
+      "model_initialization",
+      "evaluation_cadence_procedure",
+      "primary_endpoint",
+      "hardware",
+      "parallelism",
+      "determinism_controls",
+      "rtf_interchange_authority",
+      "lr_schedule/checkpoint as decisions needed"
+    ]
+  },
+  "overall": {
+    "class": "Findings carried forward",
+    "verdict": "DESIGN_COMPLETE_BUT_NOT_EXECUTION_READY",
+    "campaign": "NOT_AUTHORIZED"
+  }
+}

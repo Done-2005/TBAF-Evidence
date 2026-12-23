@@ -1,0 +1,13 @@
+{
+  "name": "02_int_arith",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\02_int_arith.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\02_int_arith.goose"
+  ],
+  "rc": 0,
+  "expect_rc": 0,
+  "seconds": 0.042669057846069336,
+  "stdout": "10,4,21,2,1\n",
+  "stderr": ""
+}

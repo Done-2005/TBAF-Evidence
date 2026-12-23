@@ -1,0 +1,7 @@
+{
+  "name": "xor_train_run2",
+  "rc": 0,
+  "seconds": 0.10014605522155762,
+  "stdout": "init_loss=0.6936196260055882\nstep=1 loss=0.6936196260055882\nstep=10 loss=0.6930582694349241\nstep=100 loss=0.683635679446184\nstep=500 loss=0.01729295179551284\nstep=1000 loss=0.005875746264370398\nstep=2000 loss=0.0023363736121712756\nstep=5000 loss=0.0006948186754676354\nfinal_preds=\n  in=0.0,0.0 target=0.0 pred=0.00015361094253203515\n  in=0.0,1.0 target=1.0 pred=0.999158439270712\n  in=1.0,0.0 target=1.0 pred=0.9993007092833195\n  in=1.0,1.0 target=0.0 pred=0.0010828866338704513\ncorrect=4/4\nparam_checksum=-21.204765358828457\n",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_b\\experiments\\stage_b\\xor\\xor_train.goose:199: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n    return op_sum(a) / (a.n as f64);\n                        ^~~~~~~~~~\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_b\\experiments\\stage_b\\xor\\xor_train.goose:245: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n    let s = grad_out_scalar / (a.n as f64);\n                               ^~~~~~~~~~\n"
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "B02_boundary_262k",
+  "category": "B-02",
+  "op": "encode_decode",
+  "input": {
+    "kind": "repeat_to_chars",
+    "base": "the cat holds a map because a bird likes the key. ",
+    "chars": 262144
+  },
+  "note": ""
+}

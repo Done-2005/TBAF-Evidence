@@ -1,0 +1,24 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.readiness_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "c_r3_2_documentary_package": "NOT_ACCEPTED_REVISION_REQUIRED",
+  "static_synthetic_validation": "PASS_SYNTHETIC_ONLY",
+  "statistical_correctness": "NOT_ACCEPTED",
+  "drift_background_load_enforcement": "ACCEPTABLE_FOR_STATIC_SCOPE_WITH_CONDITIONS",
+  "config_execution_boundary": "ACCEPTABLE_FOR_STATIC_SCOPE_WITH_CONDITIONS",
+  "execution_readiness": "BLOCKED",
+  "pilot_readiness": "BLOCKED",
+  "blocking_reasons": [
+    "C-R3.2-IR-F-001 plan-lock hash mismatch (finding closure)",
+    "C-R3.2-IR-F-002 non-protocol sign-test/Holm p-value gate",
+    "C-R3.2-IR-F-003 CV computed on wrong quantity vs C-R2.2 A7",
+    "C-R3.2-IR-F-005 tests do not prove protocol-semantic correctness",
+    "OD-05 numeric prelaunch fields unresolved (probe_interval_n,r_max,wall_time_cap_s,B_micro_meso,B_large,seed_A,seed_B,washout_duration_s,k_values,unit_budget)",
+    "No PILOT_VARIANCE_AND_BUDGET.json; COND-02-02/AT-15 unresolved",
+    "Runtime/env/tool/interpreter/package hashes and instrumentation/quiet-window/corpus prelaunch evidence unresolved",
+    "Drift inferential p-value method PENDING_VALIDATED_METHOD_REQUIRED and not execution-usable",
+    "Separate pilot and run_002 authorization required"
+  ],
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

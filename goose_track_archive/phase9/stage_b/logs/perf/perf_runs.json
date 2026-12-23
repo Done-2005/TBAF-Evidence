@@ -1,0 +1,38 @@
+[
+  {
+    "run": 1,
+    "seconds": 0.14910292625427246,
+    "rc": 0,
+    "stdout_tail": [
+      "matmul16x16_reps=200",
+      "matmul32x32_reps=50",
+      "elem4096_reps=500",
+      "softmax128_reps=1000",
+      "fwd_bwd_16_reps=200"
+    ]
+  },
+  {
+    "run": 2,
+    "seconds": 0.08231782913208008,
+    "rc": 0,
+    "stdout_tail": [
+      "matmul16x16_reps=200",
+      "matmul32x32_reps=50",
+      "elem4096_reps=500",
+      "softmax128_reps=1000",
+      "fwd_bwd_16_reps=200"
+    ]
+  },
+  {
+    "run": 3,
+    "seconds": 0.07763338088989258,
+    "rc": 0,
+    "stdout_tail": [
+      "matmul16x16_reps=200",
+      "matmul32x32_reps=50",
+      "elem4096_reps=500",
+      "softmax128_reps=1000",
+      "fwd_bwd_16_reps=200"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "case_id": "B07_contract_doc_1",
+  "category": "B-07",
+  "op": "roundtrip",
+  "input": {
+    "kind": "corpus_doc",
+    "doc_id": "doc_0346"
+  },
+  "note": ""
+}

@@ -1,0 +1,24 @@
+{
+  "generated": "2026-12-04T08:30:38.409749+05:30",
+  "status": "PROPOSED_REQUIRES_APPROVAL",
+  "historical_interchange": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\rtf_encoded.json",
+    "exists": true,
+    "sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+    "provenance_verified": false,
+    "classification": "HISTORICAL_UNPROVENANCED_QUARANTINED"
+  },
+  "cycle2_revalidated": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\results\\cycle2\\rtf_revalidation\\rtf_interchange_cycle2.json",
+    "exists": true,
+    "sha256": "0c166bd23550038780906a1ba2eb49914f852cd80066c864028bcc7be4252e8b",
+    "manifest_sha256": "5760623f8933e34799ac7e492be20d1deb5bbae6404446f3dc18a0b29ef92be4",
+    "provenance_verified": true,
+    "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+  },
+  "semantic_equivalence_to_historical": "NOT_VERIFIED",
+  "decision": "PROPOSED: treat Cycle 2 provenance-verified RTF revalidation/interchange artifacts as authoritative RTF evidence for future campaign design; retain historical stage_d RTF interchange as preserved but unprovenanced/quarantined. Do not claim semantic equivalence without read-only diff audit.",
+  "blocks": [
+    "Any campaign config freeze that cites RTF interchange without explicit authority decision"
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "STC-001",
+    "component": "TFParams struct",
+    "repro": "TFParams with multiple Tensor fields",
+    "expected": "compile",
+    "actual": "resizable field must be final",
+    "root_cause": "Goose single-resizable-field rule",
+    "severity": "medium",
+    "fix": "Flattened all params into single f64[>..] buffer with offsets",
+    "regression": "tf_smoke2 pass",
+    "evidence": "logs/tf_smoke/tf_smoke.out.json"
+  },
+  {
+    "id": "STC-002",
+    "component": "AttnCache struct",
+    "repro": "multiple f64[>..] fields",
+    "expected": "compile",
+    "actual": "resizable field must be final",
+    "root_cause": "Goose rule",
+    "severity": "medium",
+    "fix": "Flattened to single buf with offsets",
+    "regression": "attn_smoke pass",
+    "evidence": "logs/attn_smoke/attn_smoke.out.json"
+  },
+  {
+    "id": "STC-003",
+    "component": "tf_backward",
+    "repro": "used d_ff variable name not in scope; added attn dx to g_x instead of g_ln1; incomplete LN1 backprop",
+    "expected": "correct grads",
+    "actual": "compile error / wrong grad routing",
+    "root_cause": "refactor errors during flat-buffer rewrite",
+    "severity": "high",
+    "fix": "used cfg.d_ff/dff consistently; routed dx_att to g_ln1 then LN1 backward to g_x; added embedding backprop",
+    "regression": "grad_check ALL_GRAD_PASS",
+    "evidence": "logs/grad_check/grad_check.out.json"
+  },
+  {
+    "id": "STC-004",
+    "component": "Goose IO",
+    "repro": "attempt os_open/read_file",
+    "expected": "file IO",
+    "actual": "unknown function in Goose std",
+    "root_cause": "Goose stdlib limitation in this runtime",
+    "severity": "low",
+    "fix": "checkpoint emitted as stdout and parsed by Python harness; documented",
+    "regression": "infer_reload pass",
+    "evidence": "logs/probes/probe_io*.stderr.txt"
+  }
+]

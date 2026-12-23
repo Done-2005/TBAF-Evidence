@@ -1,0 +1,46 @@
+{
+  "schema": "phase10.workstream_c.summary.v1",
+  "generated": "2026-12-05T06:16:37+0530",
+  "workstream": "C",
+  "verdict": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_declared": false,
+  "winner_reason": "No numeric winner threshold was preregistered; token semantics and output work differ. Evidence is descriptive only.",
+  "run_id": "run_001",
+  "commands": 256,
+  "invalid_commands": 0,
+  "run_wall_seconds": 812.13,
+  "warm_workloads": 18,
+  "cold_workloads": 8,
+  "scaling_tiers": 8,
+  "inconclusive_cell_metric_count": 108,
+  "unavailable_scope": [
+    "natural_language_NL_small",
+    "natural_language_NL_medium_10_100MB",
+    "independent_multilingual_sources"
+  ],
+  "natural_language_claim": "NOT_SUPPORTED (approved corpus synthetic; NL-medium/multilingual NOT_AVAILABLE)",
+  "cpu": {
+    "primary": "psutil NOT_AVAILABLE",
+    "fallback": "windows_GetProcessTimes",
+    "tokenizer_isolated": "NOT_AVAILABLE"
+  },
+  "memory": {
+    "method": "windows_GetProcessMemoryInfo PeakWorkingSetSize",
+    "tokenizer_isolated": "NOT_AVAILABLE"
+  },
+  "packages": {
+    "rtf": {
+      "version": "0.2.2rc1",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+    },
+    "nrtf": {
+      "version": "0.1.0",
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+    }
+  },
+  "approved_corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+  "plan_lock_sha256": "11f380ec777a258f00bc624dbbbb09b16a5a7ecca076bb85942cdc0012927d17",
+  "protected_evidence_intact": true,
+  "next_workstream_authorized": false,
+  "stop": "Stopped after Workstream C; Workstream D requires separate decision."
+}

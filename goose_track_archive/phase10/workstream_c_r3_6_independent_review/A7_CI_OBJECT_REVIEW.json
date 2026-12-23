@@ -1,0 +1,13 @@
+{
+  "schema": "phase10.c_r3_6.independent_review.a7_ci_object_review.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "verdict": "DOCUMENTARY_REMEDIATION_ACCEPTED_DECISION_UNRESOLVED",
+  "frozen_a7_text": "CI95_halfwidth(block-level median) / block-level median <= 0.10 AND block-level CV <= 0.10 (A7/AC-07a-R).",
+  "c_r3_4_actual": "run002_analysis.py computes per_metric_pass using paired_bootstrap_ratio_ci halfwidth_pct (paired ratio exp(median(log(m_rtf/m_nrtf)))) ; CV uses per-side block-level medians pooled across schedules, max side, ddof=1.",
+  "c_r3_6_assessment": "C-R3.6 correctly distinguishes OBJ-A7-1 (per-side block-level median CI), OBJ-A7-2 (paired ratio CI, matches C-R3.4/A5 estimand), OBJ-A7-3 (median of paired ratios). It correctly notes non-equivalence and C-R3.4 compatibility. Options A7-CI-A/B/C are statistically coherent, neutral, and all PROPOSED_NOT_APPROVED. No option selected.",
+  "gaps": [
+    "Owner decision still required.",
+    "CI object/denominator/aggregation/per-schedule rule not frozen."
+  ],
+  "option_approval_leak": false
+}

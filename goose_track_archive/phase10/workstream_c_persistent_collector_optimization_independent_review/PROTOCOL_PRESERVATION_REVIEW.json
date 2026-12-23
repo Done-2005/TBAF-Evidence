@@ -1,0 +1,26 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_OPTIMIZATION_INDEPENDENT_REVIEW_001",
+  "status": "PASS_WITH_OBSERVATIONS",
+  "controlling_plan_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "checks": {
+    "c_r3_9_controlling_plan_lock_unchanged": true,
+    "a7_paired_log_ratio_bootstrap_unchanged": true,
+    "cv_a_per_side_per_schedule_unchanged": true,
+    "p_value_holm_acceptance_gate_removed_unchanged": true,
+    "four_eligible_warm_inferential_metrics_unchanged": true,
+    "per_schedule_acceptance_unchanged": true,
+    "descriptive_only_fields_unchanged": true,
+    "max_tick_delta_s_0_100s_unchanged": true,
+    "calibration_p95_le_50ms_unchanged": true,
+    "calibration_max_le_100ms_unchanged": true,
+    "zero_evaluator_resets_for_evaluator_eligible_quiet_window_pass_unchanged": true,
+    "od05_unset": true,
+    "default_deny_authorization_behavior_unchanged": true,
+    "run002_drift_py_unchanged": true,
+    "pilot_authorization_not_granted_preserved": true,
+    "run_002_authorization_none_preserved": true
+  },
+  "observations": [
+    "collect_sample() retains existing normalized_cpu_pct=0.0 placeholder for unusable CPU with evaluator_reset_event=true; coordinator inherits this pre-existing behavior without changing evaluator semantics."
+  ]
+}

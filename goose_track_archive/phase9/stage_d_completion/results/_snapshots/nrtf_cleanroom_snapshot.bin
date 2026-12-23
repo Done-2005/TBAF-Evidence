@@ -1,0 +1,51 @@
+{
+  "config": {
+    "normalization": "NFC",
+    "unknown_policy": "unk"
+  },
+  "format": "nrtf-aww-cleanroom-snapshot",
+  "integrity": {
+    "algo": "sha256",
+    "value": "22711d8d4cb558777f28bc3210b3cb5ceee18244b0de0b0229785e918b85a2e0"
+  },
+  "version": 1,
+  "vocab": {
+    "<eos>": 2,
+    "<pad>": 0,
+    "<unk>": 1,
+    "a": 3,
+    "ball": 4,
+    "ball,": 5,
+    "ball.": 6,
+    "because": 7,
+    "bird": 8,
+    "book": 9,
+    "book,": 10,
+    "book.": 11,
+    "carefully.": 12,
+    "cat": 13,
+    "child": 14,
+    "cup": 15,
+    "cup,": 16,
+    "cup.": 17,
+    "dog": 18,
+    "finds": 19,
+    "holds": 20,
+    "key": 21,
+    "key,": 22,
+    "key.": 23,
+    "likes": 24,
+    "map": 25,
+    "map,": 26,
+    "map.": 27,
+    "moves": 28,
+    "nearby.": 29,
+    "quickly.": 30,
+    "robot": 31,
+    "sees": 32,
+    "slowly.": 33,
+    "the": 34,
+    "today.": 35,
+    "when": 36
+  }
+}

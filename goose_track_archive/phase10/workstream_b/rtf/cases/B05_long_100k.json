@@ -1,0 +1,11 @@
+{
+  "case_id": "B05_long_100k",
+  "category": "B-05",
+  "op": "encode_decode",
+  "input": {
+    "kind": "repeat_to_chars",
+    "base": "the robot holds a cup because a child likes the book. ",
+    "chars": 105000
+  },
+  "note": ""
+}

@@ -1,0 +1,59 @@
+{
+  "diagnostic": "rtf_fit_value_error_attribution",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "package_version_attr": "0.2.2-rc1",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "input_probe": [
+    "Hello world 123",
+    "hello world",
+    "tokenizer test"
+  ],
+  "fit_signature": "(self, defs=None, relations=None, procedural=None) -> \"'CanonicalTokenizer'\"",
+  "fit_texts_signature": "(self, texts, languages=None, *, filenames=None) -> \"'CanonicalTokenizer'\"",
+  "reproduction": {
+    "raised": true,
+    "exception_type": "ValueError",
+    "exception_message": "too many values to unpack (expected 3)",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\tools\\diag_rtf_fit_error.py\", line 34, in <module>\n    CanonicalTokenizer().fit(texts)\n  File \"C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\canonical\\tokenizer.py\", line 70, in fit\n    self._records = build_records(defs, relations, procedural)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\canonical\\encoder.py\", line 69, in build_records\n    for tag, dom, desc in defs:\n        ^^^^^^^^^^^^^^\nValueError: too many values to unpack (expected 3)\n"
+  },
+  "correct_raw_text_path": {
+    "raised": false,
+    "fit_texts_ok": true,
+    "vocab_size": 18,
+    "sample_ids": [
+      11,
+      5,
+      12,
+      8,
+      7,
+      13,
+      9,
+      13,
+      17,
+      13,
+      4,
+      6,
+      8,
+      3
+    ],
+    "note": "fit_texts(texts) is the documented raw-text API"
+  },
+  "structured_default_fit": {
+    "raised": false,
+    "vocab_size": 153,
+    "note": "fit() with defaults uses packaged DEFS/RELATIONS/PROCEDURAL"
+  },
+  "schema_contract": {
+    "fit_defs_row": "(tag, dom, desc) per rtf/canonical/encoder.build_records",
+    "fit_relations_row": "(subj, rel, obj)",
+    "fit_procedural_row": "(tag, category, question, plain_answer, rtf_answer, content) - 6 fields",
+    "probe_rows_are_strings": true,
+    "first_probe_row_len": 15
+  },
+  "classification": {
+    "category": "PROBE_MISUSE",
+    "is_tokenizer_defect": false,
+    "summary": "CanonicalTokenizer.fit(defs, relations, procedural) is the structured-table builder, not a raw-text API. Passing a list of strings as defs makes build_records iterate each string expecting a 3-tuple, raising ValueError('too many values to unpack (expected 3)'). The documented raw-text entry point is fit_texts(texts), which succeeds on the same input.",
+    "remediation": "None required for package correctness. Documentation/usage note: callers who mean raw-text fitting must call fit_texts(); fit() requires the structured (defs, relations, procedural) tables. No package change authorized or made in Workstream B."
+  }
+}

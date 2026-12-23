@@ -1,0 +1,22 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.downstream_consumer_bindings.v1",
+  "consumers": [
+    "run_002 dry-run validation",
+    "pilot evidence package generation (if later separately authorized)",
+    "run_002 analysis/reporting pipeline",
+    "independent review of consolidated lock",
+    "future execution-authorization review (if ever separately requested)"
+  ],
+  "required_application_order": [
+    "Apply this consolidated successor lock as the single controlling protocol artifact.",
+    "If successor is independently accepted later, use accepted successor; until then no execution authorization is implied.",
+    "Do not manually merge C-R3.8 base + C-R3.9 addendum for execution decisions once successor is accepted; use successor."
+  ],
+  "must_not": [
+    "treat pooled_descriptive_only.* or enumerated legacy mirror/CV pooled fields as gates",
+    "treat holm_alpha/holm_family as present/required",
+    "treat pooled A+B A7 as pass/fail input",
+    "treat this artifact as execution/pilot/run_002 authorization",
+    "start Workstream D/E"
+  ]
+}

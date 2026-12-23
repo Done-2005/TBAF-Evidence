@@ -1,0 +1,13 @@
+{
+  "name": "08_matrix_index_v2",
+  "src": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index_v2.goose",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\smoke\\08_matrix_index_v2.goose"
+  ],
+  "rc": 0,
+  "expect_rc": 0,
+  "seconds": 0.05908489227294922,
+  "stdout": "75,60",
+  "stderr": ""
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.condition_remediation.finding_disposition.v1",
+  "finding": "BLK-SCHEMA-HARDENING-R39-IR-002 / R39-IR-002 / F-CONSREV-003 / F-C38-IR-006",
+  "prior_review_verdict": "R39_IR_002_ROUTE_A_ACCEPTED_WITH_CONDITIONS",
+  "conditions": {
+    "COND-RA-001": {
+      "status": "REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+      "detail": "build_report now requires canonical C-R3.9 analysis fields and rejects missing/malformed canonical shapes; legacy minimal non-canonical dict no longer accepted as canonical analysis result."
+    },
+    "COND-RA-002": {
+      "status": "REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+      "detail": "New package contains final captured passing outputs (27 targeted, 107 regression) with exit files; original inconsistent historical output preserved unchanged in prior package."
+    },
+    "COND-RA-003": {
+      "status": "ADDRESSED_AS_EXPLICIT_LIMITATION",
+      "detail": "No-exhaustive-fuzzing/property-testing and no-closure limitations explicitly recorded."
+    }
+  },
+  "disposition": "CONDITIONS_REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+  "closure_claim": "NOT_CLOSED",
+  "authorization": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  }
+}

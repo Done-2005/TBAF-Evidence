@@ -1,0 +1,53 @@
+{
+  "mode": "cold",
+  "adapter": "rtf_canonical",
+  "kind": "canonical_typed_atom",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "provenance": {
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c",
+    "dist_name": "relational-token-framework",
+    "dist_version": "0.2.2rc1",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "hashes": {
+          "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+    }
+  },
+  "network_guard": "PROCESS_SOCKET_BLOCK",
+  "workload_id": "derived_medium_10mb",
+  "workload_sha256": "c1141c826a4866807f1fcc6dddcbbd55a28841fed498f70d611c401a225edb61",
+  "snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+  "n_docs": 100,
+  "total_chars": 10242194,
+  "total_utf8_bytes": 10242194,
+  "import_ns": 242687700,
+  "load_ns": 1326000,
+  "first_encode_ns": 9862736600,
+  "first_decode_ns": 1490947700,
+  "worker_total_ns": 11597698000,
+  "token_count": 5114786,
+  "decoded_chars": 13136066,
+  "cpu_user_s": 11.234375,
+  "cpu_system_s": 0.140625,
+  "working_set_start_bytes": 29749248,
+  "working_set_end_bytes": 123834368,
+  "peak_rss_bytes": 123834368,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+  "cpu_source": "windows_GetProcessTimes_user_and_kernel",
+  "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+  "tokenizer_isolated_memory": "NOT_AVAILABLE",
+  "timer": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "worker_process_wall_ns": 12854311000
+}

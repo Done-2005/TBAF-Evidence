@@ -1,0 +1,290 @@
+{
+  "schema": "phase10.workstream_c.preflight.corpus_provenance_license_review_record.v1",
+  "status": "DRAFT_REVIEW_REQUIRED_NOT_LEGALLY_CLEARED_NOT_FROZEN",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "source_inventory": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json",
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "WORKSTREAM_D": "NOT_STARTED",
+    "WORKSTREAM_E": "NOT_STARTED"
+  },
+  "existing_manifest_declaration": {
+    "manifest_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json",
+    "manifest_sha256_observed_in_runtime_inventory": "0db0bef304ff193f14ff592d1646cc0e028ad36a722cbd4e5a36e5b552a3cea0",
+    "manifest_sha256_observed_in_corpus_inventory": "2d292c1cc0968e42e4794c82da31264016c685257e090607b841f3d884771d6c",
+    "manifest_sidecar_sha256_observed_in_inventory": "2d292c1cc0968e42e4794c82da31264016c685257e090607b841f3d884771d6c",
+    "note": "Inventory report states manifest hash matched sidecar (2d292c...). Runtime inventory listed 0db0bef...; discrepancy must be resolved by re-hash before freeze. Do not treat either as frozen without re-verification.",
+    "declared_corpus_name": "stage_d_synth_research_corpus_v1",
+    "declared_license_or_origin": "locally generated deterministic synthetic research corpus; no external source",
+    "declared_note": "Deterministic synthetic research corpus; NOT representative natural-language benchmark. Created for controlled tokenizer/model pipeline comparison."
+  },
+  "verified_file_presence_and_hashes": {
+    "approved_source_corpus": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus.json",
+      "declared_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "actual_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "bytes": 39462,
+      "hash_match": true,
+      "present": true
+    },
+    "workloads_total_declared": 18,
+    "workloads_present": 18,
+    "workloads_missing": [],
+    "all_declared_workload_hashes_match": true,
+    "workloads": [
+      {
+        "workload_id": "nl_train_251",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/nl_train_251.json",
+        "declared_file_sha256": "4b7a91abfe7e548efe93a43eaf6a543eb5d14d43fb5ef7d53caab8d7fd1ebe9c",
+        "declared_content_sha256": "2b1b4398600922a33a6ad12509ca9a9d2acb1b7bf50b452d6479df4791114fab",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "nl_all_360",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/nl_all_360.json",
+        "declared_file_sha256": "483eaccc5c54eb1041d9941424bb675bf4b621c2755224fdd7744e3dcb553963",
+        "declared_content_sha256": "eb3ed36e9c8362c762401006b703c7cfcde61690bf6955b980ea6ba739e0d65a",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "len_short",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/len_short.json",
+        "declared_file_sha256": "b9304dc9d32b0a683c91c600395ff18ce69f483fbea53f11ed4ed6b4a9ecb754",
+        "declared_content_sha256": "aea737e80ba2f624b232a696a2919d08c595aed66ac51a3f09fd663c846fc7fd",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "len_medium",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/len_medium.json",
+        "declared_file_sha256": "50b16dd23ff796120d5508de96aa1c3d72c50cc4f2044ca44931bd31333d2903",
+        "declared_content_sha256": "c4afaa1515d8163de36295d97265384d9740774e06ed838f1e8023a0fbe135aa",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "len_long",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/len_long.json",
+        "declared_file_sha256": "b35a06e749f85a251dc79d82a2d45fb9a1d6fe42a2b753c46df37f835beba845",
+        "declared_content_sha256": "e0f4760c82df39a244a7be8cdc6d122f7136ff5c8f885e714121b93e9dcf1799",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "longform_100x10k",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/longform_100x10k.json",
+        "declared_file_sha256": "9bd2d73c881c12254ea30e82814b8ce6068267af4e182c464c2cb4c0fb727a0d",
+        "declared_content_sha256": "f61a86e8c6d09f105492ca4ff9cee287b338cdf03e21510729b6550cac6ef5ef",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "derived_medium_10mb",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/derived_medium_10mb.json",
+        "declared_file_sha256": "c1141c826a4866807f1fcc6dddcbbd55a28841fed498f70d611c401a225edb61",
+        "declared_content_sha256": "425e44c58af6b62000c451c1f252ff4df673bad04996b8fddb1baa24d1db6997",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "multilingual_11docs",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/multilingual_11docs.json",
+        "declared_file_sha256": "a8e99fb2a3c714d3d43e6ef7e87eda559f427cd082695d5b909d9e1950cd741b",
+        "declared_content_sha256": "e9d913b78cf9acbe1e6fe6cd73b85b8c14beca6fcf4efebfcafac5e7c84095f7",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "code_mixed_1mb",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/code_mixed_1mb.json",
+        "declared_file_sha256": "2d49cd25656b2cc86dedafd07713e208c2ec100b28b707f8ee92517d8c55eb4d",
+        "declared_content_sha256": "3240010eabcc51f9e094ed0fc46d5ca80adba422fd89d23be43f8538c13dae68",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "adversarial_boundary",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/adversarial_boundary.json",
+        "declared_file_sha256": "829ffdf732b82bc17d53cee8e85bfca9e3a52728e840bc272f5ffb27ad911553",
+        "declared_content_sha256": "73ca5f8c44def2f03328a0b9850bed43ea423fe511f350c827f5bf77d84b08a4",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_64",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_64.json",
+        "declared_file_sha256": "37ffbabdaccdfb5853418a2f48a955180f712669752566eecae46032cbc76cc3",
+        "declared_content_sha256": "951e7b7a7b8dda060ce51491c60778641f07e40a4ca0cbd334593eb2a4276b93",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_256",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_256.json",
+        "declared_file_sha256": "4473c7079feb22fa436cfb3d22bd280c8a504e08f1c576790b1731844752d632",
+        "declared_content_sha256": "dd654c23a8558268457431a9266da13a6eb381753560c57f4de6ffca5eaad1a0",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_1024",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_1024.json",
+        "declared_file_sha256": "8d347f0035161ab53d674798a9714453b885e0a06c65d157fd3abf3ad679eab8",
+        "declared_content_sha256": "907481ec65374cd98e71787e30511d3ddd18e42b229c0be5964dcd1853567fad",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_4096",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_4096.json",
+        "declared_file_sha256": "e1f818defc1933b99153b3c1114e56bc0d372a70f5cadd59009b915d927a854e",
+        "declared_content_sha256": "24c3cbd0bdd28adfa764c1da31111599c6cf64a154e42b9b914c44138502f515",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_16384",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_16384.json",
+        "declared_file_sha256": "a38fab7c2c42fd299668bfb242d7e05a546040e63a27e972e09956e4da860bff",
+        "declared_content_sha256": "0b5369187e283d493738eb270b2cc71ac10f1fc2909a109cca712cca0913f087",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_65536",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_65536.json",
+        "declared_file_sha256": "1d75f84ddbec0e69a968eb87eb21937ec696f0abce4a25bef1d03d5c17dd1915",
+        "declared_content_sha256": "70ee2441e9bc6ebc54935f377c99b9aab4049f60ee408943b3d71173931355eb",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_262144",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_262144.json",
+        "declared_file_sha256": "ce420e35bee80245005672106f4d82ad3e5edd9d616536c4a5dff276144a57a5",
+        "declared_content_sha256": "a960f83fd5e53838eb466a58de1a1c79e6c308ccab13263ac9f14423c6e788ae",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      },
+      {
+        "workload_id": "scaling_1048576",
+        "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/workloads/scaling_1048576.json",
+        "declared_file_sha256": "7a9b9fcf333f58f59d28d17e08dd94d5e44b6c0bd48859bcd84e913a316ffe29",
+        "declared_content_sha256": "1d6dbaa6c41e0845de331336f031885aafcbf729acea45a4ffe31cd6f245558f",
+        "inventory_verified_present": true,
+        "inventory_verified_hash_match": true,
+        "verification_method": "Raw-byte SHA-256 recomputed during read-only inventory; compared to manifest-declared file_sha256.",
+        "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_read_only_prelaunch_inventory/CORPUS_WORKLOAD_INVENTORY.json"
+      }
+    ]
+  },
+  "provenance_assessment": {
+    "self_declared_synthetic_corpus_origin": {
+      "status": "DECLARED_IN_MANIFEST",
+      "value": "locally generated deterministic synthetic research corpus; no external source",
+      "evidence_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/CORPUS_MANIFEST.json",
+      "verification_method": "Read manifest field; no external provenance artifact."
+    },
+    "independently_evidenced_provenance": {
+      "status": "NOT_ESTABLISHED",
+      "detail": "No independent creation log, author attestation record, or external provenance artifact was found beyond the manifest self-declaration."
+    },
+    "workload_provenance": {
+      "status": "PARTIALLY_DECLARED",
+      "detail": "Manifest records source_class/path/recipe/origin per workload; builder script hash recorded (0bbff782e4e89b70c256d130c74652d5fdc5036e1b170dc8ff4f667dd6908e6a). No independent review of builder output."
+    }
+  },
+  "license_status": {
+    "license_identified": {
+      "status": "NOT_ESTABLISHED",
+      "detail": "No license identifier (e.g. SPDX) or license text artifact found."
+    },
+    "permission_to_use": {
+      "status": "NOT_REVIEWED",
+      "detail": "Self-declared local synthetic origin suggests low third-party risk, but no legal/protocol-owner review record exists."
+    },
+    "permission_to_redistribute": {
+      "status": "NOT_REVIEWED",
+      "detail": "No redistribution/terms review record found. Presence on disk does not grant redistribution permission."
+    },
+    "legal_approval_record": {
+      "status": "NOT_ESTABLISHED"
+    }
+  },
+  "immutability_and_change_control": {
+    "manifest_hashes_present": true,
+    "frozen_version_id": {
+      "status": "NOT_ESTABLISHED"
+    },
+    "immutable_storage_location": {
+      "status": "NOT_ESTABLISHED"
+    },
+    "change_control_owner": {
+      "status": "NOT_ESTABLISHED"
+    },
+    "change_control_procedure": {
+      "status": "DRAFT_SEE_CORPUS_FREEZE_CONTROL_PROCEDURE_MD"
+    }
+  },
+  "human_decisions_required": [
+    "Protocol owner/legal reviewer to confirm corpus origin and acceptable-use basis.",
+    "Confirm whether self-declared synthetic origin is sufficient for intended internal research use (and under what conditions).",
+    "Confirm redistribution/publication permissions (if any) before any publish/release.",
+    "Assign freeze owner and immutable storage location.",
+    "Approve freeze manifest/version ID."
+  ],
+  "conditions_before_corpus_workload_freeze": [
+    "All 18 workload files and source corpus remain hash-matched to approved manifest (re-verify raw-byte SHA-256).",
+    "License/provenance review decision recorded (approve or block) by authorized owner.",
+    "Freeze owner, version ID, storage location, and change-control procedure approved.",
+    "Freeze manifest created with raw-byte SHA-256 and self-excluding manifest rule where applicable.",
+    "No corpus download/regeneration/modification performed without new versioned manifest and review."
+  ],
+  "explicit_non_claims": [
+    "No legal clearance granted.",
+    "No redistribution permission granted.",
+    "No freeze declared complete.",
+    "No corpus modified/downloaded/regenerated."
+  ]
+}

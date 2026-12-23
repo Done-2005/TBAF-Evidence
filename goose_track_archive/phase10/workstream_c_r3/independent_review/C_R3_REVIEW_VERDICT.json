@@ -1,0 +1,15 @@
+{
+  "schema": "phase10.c_r3.independent_review.verdict.v1",
+  "review_id": "C-R3-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "verdict": "C_R3_ACCEPTED_WITH_CONDITIONS",
+  "acceptance_scope": "Documentary plan-lock package only. Not execution authorization. Not run_002 authorization.",
+  "conditions_for_full_acceptance": [
+    "Issue versioned lock revision freezing numeric probe_interval_n, r_max, wall_time_cap_s consistently across OD05/lock fields.",
+    "Mark run_001 scripts as NONCOMPLIANT_FOR_RUN_002 reference artifacts (structured status) and require revised C-R2.2-compliant runner/worker/analysis/report before execution.",
+    "Bind OD05/OD08/BLK07/closure artifact hashes in lock provenance_bindings (or equivalent versioned lock binding).",
+    "Resolve labeling ambiguity for COND-02-03/10-03/10-05 so \"closed\" is not misread as execution-satisfied."
+  ],
+  "execution_readiness": "BLOCKED",
+  "run_002_authorization": "NONE"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "B04_invalid_utf8_bytes",
+  "category": "B-04",
+  "op": "bytes_contract",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "bbed439438ba4147d42c0f22fe192bfaec140b9829a5293a21f194c3492a65d2",
+  "input_len_bytes": 5,
+  "input_len_chars": 5,
+  "encode_ok": false,
+  "decode_ok": false,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "str_only_api_bytes_rejected",
+  "token_count": null,
+  "output_sha256": null,
+  "exception_type": "TypeError",
+  "exception_message_redacted": "cannot use a string pattern on a bytes-like object",
+  "duration_ms": 0.137,
+  "repeat_index": null,
+  "details": {
+    "note": "bytes case: API accepts str only; bounded rejection is expected"
+  },
+  "status": "CONTRACT_NOT_APPLICABLE",
+  "worker_wall_seconds": 0.122424,
+  "peak_rss_bytes": 28827648,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

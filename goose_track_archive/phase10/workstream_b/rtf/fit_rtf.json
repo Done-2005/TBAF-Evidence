@@ -1,0 +1,39 @@
+{
+  "adapter": "rtf_canonical",
+  "kind": "canonical_typed_atom",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2rc1",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "version_attr": "0.2.2-rc1",
+  "train_doc_count": 251,
+  "fit_seconds": 0.012056,
+  "vocab_size": 37,
+  "vocab_sha256": "ab0e3286212cd5892f979bc4ce2dd1e1d68bae945c013bfcfd587a831fcc17c7",
+  "specials": {
+    "PAD": 0,
+    "UNK": 1,
+    "SEP": 2,
+    "EOS": 3
+  },
+  "snapshot_path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b\\rtf\\snapshot_rtf.json",
+  "snapshot_sha256": "731e7389b67deb0946301f988bce761ea2f34060d3bd3c5427d59a140edb7ef5",
+  "provenance": {
+    "sys_executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "dist_name": "relational-token-framework",
+    "dist_version": "0.2.2rc1",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "hashes": {
+          "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+    }
+  },
+  "ok": true,
+  "worker_wall_seconds": 0.598064,
+  "peak_rss_bytes": 29032448,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

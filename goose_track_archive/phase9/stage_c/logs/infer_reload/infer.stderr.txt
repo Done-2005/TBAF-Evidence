@@ -1,0 +1,18 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_c\logs\infer_reload\infer.goose:199: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    return op_sum(a) / (a.n as f64);
+                        ^~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_c\logs\infer_reload\infer.goose:245: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    let s = grad_out_scalar / (a.n as f64);
+                               ^~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_c\logs\infer_reload\infer.goose:776: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+        m=m/(d as f64);
+             ^~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_c\logs\infer_reload\infer.goose:779: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+        v=v/(d as f64);
+             ^~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_c\logs\infer_reload\infer.goose:4624: warning: redundant `as i64`: gtok.len is already i64
+        let cg,okg = tf_forward(gtok, gtok.len as i64, cfg, p);
+                                      ^~~~~~~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_c\logs\infer_reload\infer.goose:4625: warning: redundant `as i64`: gtok.len is already i64
+        let nx = argmax_logits(cg, (gtok.len as i64)-1, 32);
+                                    ^~~~~~~~~~~~~~~

@@ -1,0 +1,28 @@
+{
+  "generated": "2026-12-04T07:38:50.611972+05:30",
+  "platform": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "python": {
+    "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+  },
+  "cpu_count": 12,
+  "memory_bytes": {
+    "rc": 0,
+    "stdout": "16869146624",
+    "stderr": ""
+  },
+  "goose": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "sha256": "7461be2d7417bfac6c6fe7abb05a14be5edaca3322e4d8c2dc8b57424f13dc01"
+  },
+  "psutil_available": false,
+  "notes": [
+    "psutil unavailable in host Python; RSS/CPU isolation may be unavailable or approximated via subprocess counters."
+  ]
+}

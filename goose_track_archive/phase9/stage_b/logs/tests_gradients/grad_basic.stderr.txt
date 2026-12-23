@@ -1,0 +1,6 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\tests_gradients\grad_basic.goose:199: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    return op_sum(a) / (a.n as f64);
+                        ^~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\stage_b\logs\tests_gradients\grad_basic.goose:245: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    let s = grad_out_scalar / (a.n as f64);
+                               ^~~~~~~~~~

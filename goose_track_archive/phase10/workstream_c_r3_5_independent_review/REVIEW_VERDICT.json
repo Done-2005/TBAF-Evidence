@@ -1,0 +1,19 @@
+{
+  "schema": "phase10.c_r3_5.independent_review.verdict.v1",
+  "review_id": "C-R3.5-IR-01",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5",
+  "author_verdict_reviewed": "C_R3_5_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R3_5_REVISION_REQUIRED",
+  "blocking_findings": [
+    "C-R3.5-IR-F-001",
+    "C-R3.5-IR-F-002"
+  ],
+  "non_blocking_findings": [
+    "C-R3.5-IR-F-003",
+    "C-R3.5-IR-F-004"
+  ],
+  "summary": "C-R3.5 is evidence-traceable and preserves boundaries, but it is not acceptable as a clarification package because it omits the material A7 CI-halfwidth object ambiguity and its recommended AMB-001-A sign-test proposal is statistically under-specified/misaligned. AMB-001/AMB-002 remain unresolved and unapproved.",
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

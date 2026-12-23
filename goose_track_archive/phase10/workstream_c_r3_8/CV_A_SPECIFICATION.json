@@ -1,0 +1,56 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.cv_a_spec.v1",
+  "decision": "DEC-C-R3.7-AMB002-CV",
+  "status": "APPROVED_BY_PROTOCOL_OWNER",
+  "option": "CV-A",
+  "definition": {
+    "population": "valid block-level medians for one side/tokenizer in one schedule",
+    "formula": "CV_percent=(sample_std(ddof=1)/abs(mean))*100",
+    "ddof": 1
+  },
+  "required_combinations": [
+    [
+      "SCHEDULE_A",
+      "RTF"
+    ],
+    [
+      "SCHEDULE_A",
+      "NRTF"
+    ],
+    [
+      "SCHEDULE_B",
+      "RTF"
+    ],
+    [
+      "SCHEDULE_B",
+      "NRTF"
+    ]
+  ],
+  "pass_conditions": {
+    "min_n": 2,
+    "abs_mean_gt_0": true,
+    "finite": true,
+    "cv_percent_lte": 10.0
+  },
+  "forbidden": [
+    "pooling_across_schedules",
+    "cv_on_paired_ratios",
+    "max_side_aggregate_substitute_as_rule"
+  ],
+  "fail_closed": {
+    "on": [
+      "missing",
+      "malformed",
+      "non_finite",
+      "zero_mean",
+      "insufficient_n",
+      "schedule_error"
+    ],
+    "reason_codes": [
+      "CV_INVALID",
+      "CV_GT_10PCT",
+      "CV_SCHEDULE_ERROR"
+    ]
+  },
+  "a7_acceptance": "CI_HALF_WIDTH_PASS AND CV_PASS required per eligible warm cell-metric and schedule (all 4 CV combos pass)."
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "B08_idempotence_ascii",
+  "category": "B-08",
+  "op": "idempotence",
+  "input": {
+    "kind": "literal",
+    "text": "a bird likes the book."
+  },
+  "note": ""
+}

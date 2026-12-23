@@ -1,0 +1,11 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204_C4_V3",
+  "generated": "2026-12-04T10:14:40.282512+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "amendment_file": "cycle4/reports/CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V1.json",
+  "ir_c4_001_status_in_amendment": "REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+  "historical_register_preserved": true,
+  "historical_register_file": "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+  "historical_ir_c4_001_present": false,
+  "assessment": "IR-C4-001 is recorded as REMEDIATED_PENDING_INDEPENDENT_REVIEW in versioned amendment; historical defect register was not rewritten. V3 resolves original V2 scope-closure defect for its declared point-in-time boundary and includes the 5 remediation artifacts, but current tree now contains this review package created after V3; closure is acceptable for IR-C4-001 as V3 snapshot-boundary remediation if review states boundary explicitly."
+}

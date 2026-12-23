@@ -1,0 +1,26 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204",
+  "generated": "2026-12-04T09:29:37.966868+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "source": "cycle4/reports/CYCLE4_STATIC_VALIDATION.json",
+  "recorded": {
+    "total": 51,
+    "passed": 50,
+    "failed": 1
+  },
+  "expected": {
+    "total": 51,
+    "passed": 50,
+    "failed": 1
+  },
+  "matches_expected": true,
+  "failure_checks": [
+    {
+      "check": "manifest:c4_v1:hashes_ok",
+      "detail": "{'count': 130, 'ordering': True, 'dups': False, 'missing': [], 'mism': ['cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.json', 'cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.md'], 'self_excluded': True}"
+    }
+  ],
+  "traceability": "Failure is manifest:c4_v1:hashes_ok for two post-V1-updated IR_C3_001_MANIFEST_REMEDIATION files; consistent with C4 completion report and V1 audit.",
+  "claims_supported": true,
+  "limitations": "Static validation is a preserved artifact; this review did not rerun all checks, but independently recomputed key manifest/protected-hash facts."
+}

@@ -1,0 +1,373 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.review_finding_traceability.v1",
+  "remediation_id": "C-R2.1",
+  "parent_amendment": "C-R2",
+  "parent_review_id": "C-R2-IR-01",
+  "parent_review_verdict": "C_R2_REVISION_REQUIRED",
+  "parent_findings_register": "evidence/phase10/workstream_c_protocol_amendment/independent_review/FINDINGS_REGISTER.json",
+  "parent_findings_register_manifest_sha256": "f3342996d6c4dbcfb38b2df21cfd943bcc58b67037949e7e8680a46c5c1c0679",
+  "parent_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "generated": "2026-12-05T07:12:00+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "One-to-one traceability from every finding in the C-R2 independent review to its exact remediation location, rationale, testable acceptance test, required closure evidence, dependencies and re-review requirement. Finding IDs and severities are preserved exactly. No finding is renamed, merged or dropped.",
+  "closure_state_vocabulary": {
+    "ENCODED_PENDING_REVIEW": "The correction is written into the C-R2.1 package and becomes closed only when the required independent review confirms the encoding.",
+    "PENDING_LOCK_RESOLUTION": "The rule and its acceptance test are defined, but concrete values must still be chosen and frozen in the amended plan lock.",
+    "PENDING_PREFLIGHT": "The rule is defined, but a live preflight must produce the evidence that demonstrates it.",
+    "PENDING_EXECUTION": "The rule is defined, but only an authorized run can produce the closure evidence.",
+    "RECORDED_NO_CHANGE": "Informational finding; no C-R2.1 code or text change is required."
+  },
+  "finding_traceability": [
+    {
+      "finding_id": "F-01",
+      "original_severity": "MAJOR",
+      "original_category": "DISPOSITION_COMPLETENESS",
+      "original_title": "The four conditional dispositions do not contain an explicit, structured conditions field",
+      "original_requirement": "Add a conditions array to each conditional amendment with unique IDs, an exact predicate, required evidence, the owner and the failure consequence; keep acceptance criteria separate; freeze the conditions in the plan lock.",
+      "affected_amendments": ["AMD-03", "AMD-04", "AMD-05", "AMD-06"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-03].conditions, amendments[AMD-04].conditions, amendments[AMD-05].conditions, amendments[AMD-06].conditions", "change": "Each conditional amendment now has explicit conditions with stable COND-* IDs and all required fields."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "package_conditions[COND-PKG-01]", "change": "Adds the package-level structural completeness condition covering all eight conditional amendments."},
+        {"artifact": "AMD_01_TO_10_REVISED_DISPOSITION.json", "location": "amendments[*].condition_ids", "change": "Every conditional amendment cites its condition IDs; no conditional acceptance is shown as unconditional."}
+      ],
+      "proposed_correction": "Introduce structured conditions arrays for AMD-01, AMD-02, AMD-03, AMD-04, AMD-05, AMD-06, AMD-07 and AMD-10. Each condition carries a unique COND-* ID, an exact binary predicate, a closure test, an evidence artifact, a blocking scope, a failure consequence, remaining dependencies, an owner and whether a new independent review is required.",
+      "technical_rationale": "A conditional acceptance without a machine-readable condition cannot be frozen in a plan lock or independently audited. Separating conditions from acceptance criteria prevents a verification check from being mistaken for the normative condition.",
+      "acceptance_test_id": "AT-01",
+      "evidence_required_to_demonstrate_closure": ["AMENDMENT_CONDITIONS.json with 45 uniquely identified conditions", "AMD_01_TO_10_REVISED_DISPOSITION.json condition cross-references", "Independent review confirming structural completeness"],
+      "remaining_dependencies": ["Independent re-review"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-02",
+      "original_severity": "MAJOR",
+      "original_category": "STATISTICAL_ACCEPTANCE_RELAXATION",
+      "original_title": "AC-01e introduces an 80% aggregate pass that relaxes the original per-metric 10% CV rule",
+      "original_requirement": "Remove AC-01e as an acceptance gate. Apply the 10% CV / 10% CI half-width target to each key directly comparable metric. Report the 80% figure only as descriptive, if at all. The winner rule must consume only per-metric PASS classifications.",
+      "affected_amendments": ["AMD-01", "AMD-07"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§2 Timed units and minimum observation budget; §7 Per-metric acceptance", "change": "AC-01e is marked WITHDRAWN and replaced by AC-01e-R, a per-metric gate; no aggregate percentage is a gate."},
+        {"artifact": "AMD_01_TO_10_REVISED_DISPOSITION.json", "location": "amendments[AMD-01].acceptance_criteria_revision", "change": "AC-01e retired; AC-01e-R adopted; all other AC-01 criteria preserved."},
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§10 Winner decision rule", "change": "The winner rule consumes only per-metric PASS flags; an aggregate can never satisfy the gate."}
+      ],
+      "proposed_correction": "Retire AC-01e. Each key directly comparable cell-metric is classified PASS only if the block-level 95% CI half-width <= 10% of the block-level median AND the block-level CV <= 10%. The 80% figure may appear only in a descriptive table labelled non-gating and is absent from every decision path.",
+      "technical_rationale": "AC-01e allowed up to 20% of key metrics to fail the locked uncertainty target while the run still passed, which is a relaxation of the original per-metric CV rule and contradicts the preservation principle.",
+      "acceptance_test_id": "AT-02",
+      "evidence_required_to_demonstrate_closure": ["STATISTICAL_DESIGN_REVISION.md showing AC-01e withdrawn", "Decision-rule text consuming per-metric PASS only", "Independent review of the acceptance path"],
+      "remaining_dependencies": ["Independent re-review"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-03",
+      "original_severity": "MAJOR",
+      "original_category": "MEASUREMENT_REPLICATION",
+      "original_title": "AMD-01 replaces the 30/10 repetition minimum with no explicit minimum timed-unit count",
+      "original_requirement": "Add a minimum measured timed-unit count per block and per cell, or a pilot-based rule that guarantees a within-block variance estimate. Freeze the rule in the plan lock. Label a cell below the minimum UNDERPOWERED and exclude it from the winner family.",
+      "affected_amendments": ["AMD-01", "AMD-02"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§2 Timed units and minimum observation budget", "change": "Adds min_units_per_block (10 micro/meso, 5 large), min_within_block_df = 20 per cell and the UNDERPOWERED rule."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-01].conditions[COND-01-02]", "change": "Encodes the minimum-unit and degrees-of-freedom predicate with a closure test."},
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§9 Reporting", "change": "Every cell must report achieved units per block, achieved df and the UNDERPOWERED label."}
+      ],
+      "proposed_correction": "Require at least 10 measured timed units per block for micro/meso cells and at least 5 for large cells, with at least 20 within-block degrees of freedom per cell. A cell below any floor is UNDERPOWERED and excluded from the winner family.",
+      "technical_rationale": "Without a within-block unit floor, a single long unit per block satisfies the 50 ms target but leaves sigma-squared unidentifiable, making the hierarchical model inestimable and the block mean depend on one observation.",
+      "acceptance_test_id": "AT-03",
+      "evidence_required_to_demonstrate_closure": ["STATISTICAL_DESIGN_REVISION.md unit floors", "Plan-lock fields min_units_per_block and min_within_block_df", "Per-cell achieved-unit reporting schema"],
+      "remaining_dependencies": ["Independent re-review", "Plan-lock freeze"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-04",
+      "original_severity": "MAJOR",
+      "original_category": "STATISTICAL_INFERENCE",
+      "original_title": "The cross-tokenizer ratio estimator, confidence interval and block pairing are not specified",
+      "original_requirement": "Specify the cross-tokenizer estimand (ratio of block-level medians or means), the pairing rule (matched AB/BA block pairs), the bootstrap procedure (resample block pairs jointly), the confidence level and the seed; pre-register it and report the unpaired result only as sensitivity.",
+      "affected_amendments": ["AMD-02", "AMD-07"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§5 Paired cross-tokenizer ratio", "change": "Defines the per-pair log-ratio, the ratio-of-medians estimand, joint pair resampling, 10,000 resamples, seed 20261205 and a 95% percentile CI; unpaired is sensitivity only."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-02].conditions[COND-02-01] and amendments[AMD-07].conditions[COND-07-01]", "change": "Encodes the paired-ratio closure test and the winner-rule dependency."},
+        {"artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md", "location": "§4 Paired ratio and direction", "change": "States the direction convention and the matched-pair requirement."}
+      ],
+      "proposed_correction": "For each directly comparable cell-metric, form matched AB/BA pairs. For pair p define d_p = log(median_RTF,p) - log(median_NRTF,p). The estimand is exp(median_p d_p), the ratio of block-level medians. Resample matched pairs jointly with replacement 10,000 times using seed 20261205 and form a 95% percentile CI. A ratio-of-means analysis and an unpaired analysis are sensitivity only and cannot drive acceptance.",
+      "technical_rationale": "The one-sample hierarchical model is per tokenizer and does not produce a cross-tokenizer interval. Because the original design uses interleaved AB/BA scheduling, matched-pair resampling preserves the induced dependence and is the correct basis for a ratio CI.",
+      "acceptance_test_id": "AT-04",
+      "evidence_required_to_demonstrate_closure": ["STATISTICAL_DESIGN_REVISION.md §5 formula and algorithm", "Raw schema carrying pair_id", "Independent recomputation of one cell ratio and CI"],
+      "remaining_dependencies": ["Independent re-review"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-05",
+      "original_severity": "MAJOR",
+      "original_category": "WINNER_POLICY",
+      "original_title": "The winner replication rule is ambiguous and may be unexecutable with only run_002 authorized",
+      "original_requirement": "Define the replication unit explicitly: either two pre-registered independent schedules inside run_002 with a stated analysis, or a separate authorized run_003 with run_002 declared provisional. Freeze the interpretation before execution.",
+      "affected_amendments": ["AMD-02", "AMD-07"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§6 Replication unit and two-schedule design", "change": "Defines SCHEDULE_A (AB) and SCHEDULE_B (BA) inside run_002 with disjoint blocks, independent seeds and a washout; a single schedule is PROVISIONAL only."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-07].conditions[COND-07-02]", "change": "Encodes the two-schedule consistency predicate and the disjointness closure test."},
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§10 Winner decision rule", "change": "A winner requires same-sign, CI-excludes-1.0 consistency in both schedules; no run_003 is required."}
+      ],
+      "proposed_correction": "Adopt the two-schedule design inside run_002. SCHEDULE_A and SCHEDULE_B each contain their own disjoint worker processes and blocks, independent seeds (seed_A, seed_B), opposite starting order and a preregistered washout. A winner requires the per-metric paired ratio CI to exclude 1.0 in both schedules with the same sign. A single schedule can produce only a PROVISIONAL directional statement, never a winner. No separate run_003 is needed, and no schedule interpretation may be chosen after seeing results.",
+      "technical_rationale": "Naming the replication unit removes the post-hoc discretion of deciding after results whether two schedules or a second run were required, and makes the winner rule executable within the only authorized run.",
+      "acceptance_test_id": "AT-05",
+      "evidence_required_to_demonstrate_closure": ["STATISTICAL_DESIGN_REVISION.md §6 two-schedule definition", "Plan-lock seed_A, seed_B and pair assignments", "Raw block keys proving disjoint schedules"],
+      "remaining_dependencies": ["Independent re-review", "Plan-lock freeze"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-06",
+      "original_severity": "MAJOR",
+      "original_category": "READINESS_CLASSIFICATION",
+      "original_title": "OD-05 and OD-08 are marked non-blocking although they are prerequisites for locking AMD-01, AMD-02 and AMD-03",
+      "original_requirement": "Reclassify OD-05 and OD-08 as blocking for plan-lock readiness. Resolve the primary mode, R_max, probe interval, drift threshold, block budget, unit budget and wall-time cap before the amended plan lock is frozen. Keep execution blocked independently by BLK-01/02/03/05.",
+      "affected_amendments": ["AMD-01", "AMD-02", "AMD-03"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "OPEN_DECISIONS_AND_BLOCKERS.json", "location": "open_decisions[OD-05] and open_decisions[OD-08]", "change": "Both now have blocking=true and blocking_scope=PRE_LAUNCH_LOCK with explicit required plan-lock fields."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "COND-02-05, COND-03-03, COND-03-04, COND-PKG-03", "change": "Encodes the lock-readiness predicates for the warm mode and the block/unit budget."},
+        {"artifact": "C_R2_1_READINESS_VERDICT.json", "location": "lock_readiness", "change": "Adds a distinct lock-readiness status that is blocked until OD-05 and OD-08 are resolved and frozen."}
+      ],
+      "proposed_correction": "Split readiness into review readiness, lock readiness and execution readiness. Reclassify OD-05 (primary warm mode) and OD-08 (block/unit budget and wall-time cap) as PRE_LAUNCH_LOCK blockers. Require their values to be frozen before the amended plan lock.",
+      "technical_rationale": "A plan lock cannot be frozen with a null primary mode or an unfrozen block budget; these values determine the reported number and its precision, so they are lock inputs rather than optional execution details.",
+      "acceptance_test_id": "AT-06",
+      "evidence_required_to_demonstrate_closure": ["OPEN_DECISIONS_AND_BLOCKERS.json blocking flags and scopes", "C_R2_1_READINESS_VERDICT.json three-way readiness split", "Independent review confirming the classification"],
+      "remaining_dependencies": ["Independent re-review", "Phase-owner decision to resolve OD-05 and OD-08"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-07",
+      "original_severity": "MAJOR",
+      "original_category": "TRACEABILITY",
+      "original_title": "The traceability matrix overclaims full coverage of the original protocol requirements",
+      "original_requirement": "Add explicit preservation rows for every original requirement not changed by AMD-01..AMD-10, and correct unmapped_requirements. At minimum trace clean venv/process separation, seed and corpus order, interleaved/randomized schedule, repetition equality, timeout policy, environment capture fields, error/timeout reporting and the required evidence outputs. Alternatively state the inheritance rule and cite the exact preserved sections.",
+      "affected_amendments": ["AMD-01", "AMD-02", "AMD-05", "AMD-07", "AMD-09", "AMD-10"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "AMD_01_TO_10_REVISED_DISPOSITION.json", "location": "protocol_preservation_matrix", "change": "Enumerates every original protocol requirement as an amendment row or a preservation row, with destination and frozen-value requirement; unmapped_requirements is replaced by an explicit zero-count derived from the matrix."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "COND-PKG-02, COND-02-04, COND-05-03, COND-10-04", "change": "Encodes preservation of seed/order, schedule, equal units, timeout policy, environment capture, error/timeout reporting and required evidence outputs."},
+        {"artifact": "C_R2_1_REMEDIATION_REPORT.md", "location": "§4 Traceability correction", "change": "Narrates the inheritance rule and the corrected coverage claim."}
+      ],
+      "proposed_correction": "Replace the unsupported claim that unmapped_requirements is empty with a complete preservation matrix. Each original protocol bullet receives exactly one destination: an amendment row (if changed) or a preservation row (if unchanged), with the destination artifact and a frozen-value requirement. The coverage check is recomputed from the matrix rather than asserted.",
+      "technical_rationale": "A formal amendment must preserve everything not deliberately changed. An overclaimed traceability matrix can hide a silent omission, which is the failure mode the amendment exists to prevent.",
+      "acceptance_test_id": "AT-07",
+      "evidence_required_to_demonstrate_closure": ["AMD_01_TO_10_REVISED_DISPOSITION.json preservation matrix covering all protocol bullets", "Recomputed coverage counts", "Independent review of the mapping"],
+      "remaining_dependencies": ["Independent re-review"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-08",
+      "original_severity": "MAJOR",
+      "original_category": "ENVIRONMENT_CONTROL",
+      "original_title": "High Performance is accepted as a fixed-frequency plan, which it does not guarantee",
+      "original_requirement": "Require either a genuinely fixed-frequency plan or, if High Performance is used, record effective clock, turbo/boost state and throttle events during a preflight window and during the run with a preregistered stability tolerance. If the tolerance is not met, mark the run DESCRIPTIVE_ONLY. A High Performance plan alone must not yield a PASS.",
+      "affected_amendments": ["AMD-04"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "ENVIRONMENT_CONTROL_REVISION.md", "location": "§2 Frequency and power-state gate", "change": "Defines the stability predicate and the required telemetry fields; High Performance alone is NOT PASS."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-04].conditions[COND-04-01]", "change": "Encodes the frequency-stability closure test."},
+        {"artifact": "ENVIRONMENT_CONTROL_REVISION.md", "location": "§5 Revised ENV criteria", "change": "Replaces ENV-05 with ENV-05R and adds ENV-12 frequency telemetry."}
+      ],
+      "proposed_correction": "ENV-05R passes only if a genuinely fixed-frequency plan is verified, or High Performance is accompanied by effective-clock telemetry with preflight and during-run CV <= 2%, max-minus-min <= 5% of the median, recorded turbo/boost state and zero thermal or power throttle events in measured windows. The record must include frequency samples, stability statistics and a binary gate result.",
+      "technical_rationale": "High Performance changes the power policy but does not pin the clock, disable turbo or prevent thermal throttling. Without frequency telemetry a gate PASS can be issued on a frequency-unstable host, reintroducing the variance the amendment is meant to control.",
+      "acceptance_test_id": "AT-08",
+      "evidence_required_to_demonstrate_closure": ["ENVIRONMENT_CONTROL_REVISION.md §2 predicate", "ENVIRONMENT_ACCEPTANCE_RECORD schema with frequency telemetry", "Independent recomputation of the stability result"],
+      "remaining_dependencies": ["Independent re-review", "Authorized environment preflight"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-09",
+      "original_severity": "MODERATE",
+      "original_category": "ENVIRONMENT_CONTROL",
+      "original_title": "The during-run CPU ceiling is looser than the pre-launch gate",
+      "original_requirement": "Align the during-run mean ceiling with the pre-launch mean (<= 5.0%), or pre-register a justified band and require the run to be DESCRIPTIVE_ONLY if the band is exceeded. Do not let the during-run standard be weaker without a stated statistical justification.",
+      "affected_amendments": ["AMD-04"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "ENVIRONMENT_CONTROL_REVISION.md", "location": "§3 During-run CPU ceiling", "change": "During-run mean <= 5.0%, p95 <= 8.0%, max <= 10.0%, identical to pre-launch; explicit violation and response table."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-04].conditions[COND-04-02]", "change": "Encodes the aligned ceiling and the recomputable violation label."},
+        {"artifact": "ENVIRONMENT_CONTROL_REVISION.md", "location": "§5 Revised ENV criteria", "change": "Replaces AC-04e with the aligned AC-04e-R."}
+      ],
+      "proposed_correction": "Apply one eligibility standard: each 60 s during-run window, excluding benchmark worker processes, must have mean <= 5.0%, p95 <= 8.0% and max <= 10.0% normalized over all logical CPUs. One breaching window marks the affected cells DESCRIPTIVE_ONLY; two consecutive or more than three total breaching windows mark the run INVALID_BACKGROUND_LOAD.",
+      "technical_rationale": "A host that passes pre-launch at 4% but runs the measured window at 9% has roughly doubled its background load, which can reintroduce the variance the gate exists to remove.",
+      "acceptance_test_id": "AT-09",
+      "evidence_required_to_demonstrate_closure": ["ENVIRONMENT_CONTROL_REVISION.md §3 ceiling", "Retained 1 s CPU series and violation table", "Independent recomputation of window labels"],
+      "remaining_dependencies": ["Independent re-review", "Authorized run and preflight"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-10",
+      "original_severity": "MODERATE",
+      "original_category": "ENVIRONMENT_CONTROL",
+      "original_title": "Harness, antivirus and sync activity detection has no measurable threshold",
+      "original_requirement": "Define the detection method (process-name inventory, per-process CPU sampling, file-write mtimes or a dedicated quiet-window monitor), the numeric thresholds and the pass/fail consequence. The audit record must contain a timestamped activity series and a recomputable binary result.",
+      "affected_amendments": ["AMD-04"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "ENVIRONMENT_CONTROL_REVISION.md", "location": "§4 Background-activity detection", "change": "Defines 1 Hz per-process sampling, the process-name inventory, harness-path mtime monitoring and numeric thresholds."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-04].conditions[COND-04-03]", "change": "Encodes the recomputable ACTIVITY_DETECTED predicate."},
+        {"artifact": "ENVIRONMENT_CONTROL_REVISION.md", "location": "§5 Revised ENV criteria", "change": "Replaces ENV-09 with ENV-09R and a retained BACKGROUND_ACTIVITY_AUDIT."}
+      ],
+      "proposed_correction": "Require a preregistered process-name inventory, 1 Hz per-process CPU sampling and harness-path mtime monitoring. ACTIVITY_DETECTED is true if any excluded process exceeds 1.0% normalized CPU for >= 5 s, any unlisted process exceeds 2.0% for >= 5 s, or any harness-path file is written during a measured window. The audit stores the timestamped series and a binary result that an independent reviewer recomputes.",
+      "technical_rationale": "An 'audit for harness activity' with no detection method or threshold is not enforceable and cannot demonstrate that the 88.95 s agent overlap is absent in run_002.",
+      "acceptance_test_id": "AT-10",
+      "evidence_required_to_demonstrate_closure": ["ENVIRONMENT_CONTROL_REVISION.md §4 thresholds", "BACKGROUND_ACTIVITY_AUDIT.json schema with series and binary result", "Independent recomputation against a fixture"],
+      "remaining_dependencies": ["Independent re-review", "Authorized preflight"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-11",
+      "original_severity": "MODERATE",
+      "original_category": "INSTRUMENTATION",
+      "original_title": "Secondary instrumentation may contaminate primary timing and the 5% overhead allowance is too loose",
+      "original_requirement": "Require secondary instrumentation in a separate diagnostic pass or separate process. If interleaving is unavoidable, set the overhead tolerance to <= 1% and demonstrate it on the exact cell. Pre-register the method.",
+      "affected_amendments": ["AMD-06"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "INSTRUMENTATION_ISOLATION_REVISION.md", "location": "§2 Primary timed path; §3 Separate-pass rule; §4 Interleaving exception", "change": "Prohibits secondary calls inside the primary timed unit; defines the exact-cell <= 1% paired test."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-06].conditions[COND-06-02] and [COND-06-03]", "change": "Encodes the separation and exact-cell overhead predicates."},
+        {"artifact": "INSTRUMENTATION_ISOLATION_REVISION.md", "location": "§6 Revised acceptance criteria", "change": "AC-06b is split into AC-06b-R (separate pass) and AC-06b-I (<= 1% interleaving exception)."}
+      ],
+      "proposed_correction": "The primary timed run contains only perf_counter_ns calls and minimal bookkeeping. No tracemalloc, process_time_ns or RSS-delta call occurs inside a primary timed unit. Secondary metrics are collected in a separate diagnostic pass or separate process on identical inputs. If interleaving is unavoidable, a 30-paired-unit test on the exact cell must show a median overhead ratio <= 1% with a 95% CI upper bound <= 1%; otherwise the secondary metric is NOT_AVAILABLE. The secondary-instrumentation feature flag is frozen false for the primary run.",
+      "technical_rationale": "A 5% overhead allowance on a 50 ms unit is about 2.5 ms, which is not negligible for a per-call estimate. The separate-pass rule removes the contamination path entirely.",
+      "acceptance_test_id": "AT-11",
+      "evidence_required_to_demonstrate_closure": ["INSTRUMENTATION_ISOLATION_REVISION.md separation rule", "Executed primary worker source with no secondary calls in the timed path", "INSTRUMENTATION_VALIDATION.json overhead test"],
+      "remaining_dependencies": ["Independent re-review", "Authorized validation preflight"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-12",
+      "original_severity": "MODERATE",
+      "original_category": "TOOL_PROVENANCE",
+      "original_title": "The provenance gate does not cover the analysis script after the run",
+      "original_requirement": "Add a pre-analysis hash gate (or freeze the analysis environment) and preserve the exact executed analysis script with the statistical outputs. Recompute the tool hashes immediately before analysis and include the result in the run manifest.",
+      "affected_amendments": ["AMD-10"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md", "location": "§3 Three-gate model; §4 Analysis manifest; §5 Post-analysis verification", "change": "Adds the pre-analysis hash gate, the analysis manifest and the post-analysis verification."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-10].conditions[COND-10-01], [COND-10-02], [COND-10-03], [COND-10-06]", "change": "Encodes the gate, the preserved executed analysis source, the interpreter/wheel inventory and the three gate logs."},
+        {"artifact": "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md", "location": "§7 Plan-lock additions", "change": "Adds analysis_manifest_sha256 as a required plan-lock field."}
+      ],
+      "proposed_correction": "Add a pre-analysis hash gate that recomputes every analysis-file hash after the post-run gate and before analysis, compares to ANALYSIS_MANIFEST.sha256 and the plan-lock analysis_manifest_sha256, and hard-STOPs on any mismatch. Preserve the exact executed analysis source in analysis_executed/ and verify its hash again after STATISTICAL_SUMMARY.json is produced; a mismatch withdraws the result. A post-lock edit to any analysis file invalidates the analysis and requires a full re-freeze.",
+      "technical_rationale": "The analysis script determines acceptance and the winner outcome, so its provenance must be at least as strong as the measurement tools. The two-sided gate currently stops before analysis, leaving an unprotected edit window.",
+      "acceptance_test_id": "AT-12",
+      "evidence_required_to_demonstrate_closure": ["TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md three-gate model", "Analysis manifest and plan-lock field", "Gate-log fixtures and post-analysis verification"],
+      "remaining_dependencies": ["Independent re-review", "Plan-lock freeze", "Authorized run"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-13",
+      "original_severity": "MINOR",
+      "original_category": "CORPUS_SPECIFICATION",
+      "original_title": "The NL-longform slice has an inconsistent size and document-regime specification",
+      "original_requirement": "State the longform requirements as a conjunction that is mathematically consistent, for example at least 100 documents, each at least 10 KB, with a total of at least 10 MB and a stated mean/minimum document length. Freeze the definition in the corpus manifest specification.",
+      "affected_amendments": ["AMD-05"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "C_R2_1_REMEDIATION_REPORT.md", "location": "Corpus requirements addendum", "change": "Defines NL_LONGFORM_V2 as >= 100 docs, each >= 10 KB, total >= 10 MB, mean doc length 50-500 KB."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-05].conditions[COND-05-02]", "change": "Encodes a satisfiable/unsatisfiable fixture pair as the closure test."}
+      ],
+      "proposed_correction": "NL_LONGFORM_V2 requires at least 100 documents, each at least 10 KB, a total of at least 10 MB and a documented mean document length between 50 KB and 500 KB. A worked example (120 docs x 100 KB = 12 MB) passes, while 100 docs x 10 KB = 1 MB fails the total-size predicate.",
+      "technical_rationale": "The original predicates could jointly hold only if the mean document were about 100 KB, which was never stated, so an implementer could satisfy the document count and fail the size or vice versa.",
+      "acceptance_test_id": "AT-13",
+      "evidence_required_to_demonstrate_closure": ["Consistent longform predicate", "Manifest-verifier checks for every predicate", "Worked pass/fail example"],
+      "remaining_dependencies": ["Independent re-review"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-14",
+      "original_severity": "MINOR",
+      "original_category": "HISTORICAL_COMPARABILITY",
+      "original_title": "The permitted historical cold-import ranges are slightly imprecise",
+      "original_requirement": "Use the exact observed ranges (RTF 122.4-194.8 ms, NRTF 29.6-45.7 ms) or state rounded ranges that contain them (for example RTF 120-200 ms, NRTF 30-46 ms). Label the statement as order-of-magnitude only.",
+      "affected_amendments": ["AMD-07"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md", "location": "§6 Historical directional statements", "change": "Uses exact observed ranges RTF 122.4-194.8 ms and NRTF 29.6-45.7 ms, with containing rounded ranges 120-200 ms and 30-46 ms labelled order-of-magnitude only."},
+        {"artifact": "C_R2_1_REMEDIATION_REPORT.md", "location": "Historical comparability addendum", "change": "Records the corrected ranges and their source cell/workloads."}
+      ],
+      "proposed_correction": "Replace the imprecise ranges with the exact observed ranges or containing rounded ranges, cite the source cold table, and label the statement order-of-magnitude and directionally comparable only.",
+      "technical_rationale": "Historical statements must be exactly reproducible from the preserved evidence; a reader checking the run_001 cold table would find values outside the previously stated ranges.",
+      "acceptance_test_id": "AT-14",
+      "evidence_required_to_demonstrate_closure": ["CROSS_TOKENIZER_COMPARABILITY_REVISION.md corrected ranges", "Citation to the preserved run_001 cold table", "Independent range check"],
+      "remaining_dependencies": ["Independent re-review"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-15",
+      "original_severity": "MAJOR",
+      "original_category": "STATISTICAL_POWER",
+      "original_title": "The block-count floors are not derived from a pilot variance decomposition",
+      "original_requirement": "Add a preflight pilot (on a small number of blocks, not measured cells) that estimates tau^2 and sigma^2, then compute the B needed for the 10% CI half-width target. Freeze B, the cap and the stopping rule. Treat the 5/8 floors as absolute minima only.",
+      "affected_amendments": ["AMD-01", "AMD-02"],
+      "disposition": "RESOLVED_IN_REVISION",
+      "exact_amendment_locations": [
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§4 Pilot variance decomposition and block budget", "change": "Defines the pilot (>= 5 blocks per class), the 2,000-dataset Monte Carlo, the 90% precision criterion and the smallest-B rule."},
+        {"artifact": "AMENDMENT_CONDITIONS.json", "location": "amendments[AMD-02].conditions[COND-02-02] and [COND-02-03]", "change": "Encodes the pilot-derived B predicate and the plan-lock freeze."},
+        {"artifact": "STATISTICAL_DESIGN_REVISION.md", "location": "§3 Hierarchical model; §9 Reporting", "change": "Requires tau^2, sigma^2, ICC and ICC intervals to be reported with uncertainty."}
+      ],
+      "proposed_correction": "Run a preflight pilot with at least 5 blocks per cell class, estimate tau^2 and sigma^2, and choose the smallest B for which at least 90% of 2,000 simulated runs meet the 10% CI half-width target. The 5/8 block counts are absolute minima only. No data-dependent stopping is permitted; B, the cap and the stopping rule are frozen before measurement.",
+      "technical_rationale": "With 5-8 blocks the estimate of tau^2 and the block bootstrap are unstable. Without a pilot the design may be systematically underpowered at the declared cap, making UNDERPOWERED the norm rather than the exception.",
+      "acceptance_test_id": "AT-15",
+      "evidence_required_to_demonstrate_closure": ["STATISTICAL_DESIGN_REVISION.md §4 pilot algorithm", "PILOT_VARIANCE_AND_BUDGET.json with estimates and simulation", "Independent recomputation of B"],
+      "remaining_dependencies": ["Independent re-review", "Authorized pilot execution", "Plan-lock freeze"],
+      "new_independent_review_required": true,
+      "closure_state": "ENCODED_PENDING_REVIEW"
+    },
+    {
+      "finding_id": "F-16",
+      "original_severity": "INFO",
+      "original_category": "SOURCE_CONSISTENCY",
+      "original_title": "The C-R1 register's within-block CV values differ from the C-R1 analysis file used by C-R2",
+      "original_requirement": "No change required to C-R2. For historical clarity, annotate the C-R1 register in a future maintenance record without altering the frozen C-R1 package. Do not edit the frozen C-R1 evidence.",
+      "affected_amendments": [],
+      "disposition": "RECORDED_NO_CHANGE",
+      "exact_amendment_locations": [
+        {"artifact": "C_R2_1_REMEDIATION_REPORT.md", "location": "Maintenance note", "change": "Records the discrepancy and explicitly defers it to a future maintenance note without editing frozen C-R1 evidence."}
+      ],
+      "proposed_correction": "None to C-R2 or C-R2.1 technical content. Record that the C-R1 register lists 5.2%/2.3% within-block CV for the 10 MB RTF cell while WARM_PROCESS_VARIANCE.json reports 3.761%; C-R2 and C-R2.1 correctly cite the analysis file. Do not edit the frozen C-R1 package.",
+      "technical_rationale": "The discrepancy is a historical annotation issue and does not affect the C-R2 or C-R2.1 technical case, because both cite the controlling analysis file.",
+      "acceptance_test_id": "AT-16",
+      "evidence_required_to_demonstrate_closure": ["C_R2_1_REMEDIATION_REPORT.md maintenance note", "Confirmation that frozen C-R1 evidence is unchanged"],
+      "remaining_dependencies": [],
+      "new_independent_review_required": false,
+      "closure_state": "RECORDED_NO_CHANGE"
+    }
+  ],
+  "summary": {
+    "total_findings": 16,
+    "major": 9,
+    "moderate": 4,
+    "minor": 2,
+    "info": 1,
+    "required_before_acceptance": 13,
+    "addressed_in_revision": 13,
+    "minor_also_addressed": 2,
+    "recorded_no_change": 1,
+    "renamed_findings": 0,
+    "merged_findings": 0,
+    "dropped_findings": 0,
+    "new_independent_review_required": 15,
+    "review_not_required": ["F-16"],
+    "finding_id_preservation": "All 16 IDs from the parent FINDINGS_REGISTER.json are present exactly once, with their original severities."
+  },
+  "execution_authorization": "NONE. This traceability record is documentation only and does not authorize run_002, a smoke test, a download, a package change, an environment change, a Git operation or publication."
+}

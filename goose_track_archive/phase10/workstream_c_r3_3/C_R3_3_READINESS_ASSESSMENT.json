@@ -1,0 +1,20 @@
+{
+  "schema": "phase10.c_r3_3.readiness_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "author_preparation_verdict": "C_R3_3_READY_FOR_INDEPENDENT_REVIEW",
+  "independent_acceptance": "NOT_CLAIMED",
+  "execution_readiness": "BLOCKED",
+  "pilot_readiness": "BLOCKED",
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE",
+  "blocking_reasons": [
+    "AMB-001 adjusted-p source for COND-07-04 not frozen",
+    "AMB-002 A7 CV formula/aggregation confirmation needed",
+    "OD-05 numeric prelaunch fields unresolved",
+    "No PILOT_VARIANCE_AND_BUDGET.json",
+    "Runtime/env/tool/interpreter/package hashes unresolved",
+    "Instrumentation/quiet-window/corpus/prelaunch evidence unresolved",
+    "Drift inferential p-value method pending/not execution-usable",
+    "Separate pilot and run_002 authorizations required"
+  ]
+}

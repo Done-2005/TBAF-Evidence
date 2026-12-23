@@ -1,0 +1,78 @@
+{
+  "schema": "phase10.workstream_c.prelaunch.od05_numeric_ceiling_template.v1",
+  "status": "TEMPLATE_ONLY_VALUES_UNSET_NO_MEASUREMENTS",
+  "controlling_lock_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "assessment_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_prelaunch_readiness_assessment/PRELAUNCH_READINESS_REPORT.md",
+  "existing_classification_ref": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/OD05_NUMERIC_FIELD_RESOLUTION.json",
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "execution_authorized": false
+  },
+  "instruction": "Do not invent values. Fill only from authorized preflight/environment characterization evidence. Freeze before pre_launch gate and before any measured RUN_002/pilot execution. No post-result mutation.",
+  "fields": {
+    "probe_interval_n": {
+      "value": null,
+      "status": "UNSET_REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "numeric_type": "integer",
+      "unit": "measured_units (as defined by controlling protocol/harness; record exact unit)",
+      "constraints": [
+        "must be integer >= 1",
+        "must be frozen before pre_launch gate",
+        "must not be altered after observing benchmark results"
+      ],
+      "derivation_methodology": "Derive from authorized preflight/environment characterization on target execution machine; document sampling rationale and linkage to warm steady-state drift probe definition.",
+      "evidence_references": [],
+      "environment_characterization_references": [],
+      "approval_required": true,
+      "frozen": false
+    },
+    "r_max": {
+      "value": null,
+      "status": "UNSET_REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "numeric_type": "integer",
+      "unit": "consecutive_steady_state_probe_passes",
+      "constraints": [
+        "must be integer >= 1",
+        "must be frozen before pre_launch gate",
+        "must not be altered after observing benchmark results"
+      ],
+      "derivation_methodology": "Derive from authorized preflight/environment characterization; document rationale for consecutive-pass stability criterion.",
+      "evidence_references": [],
+      "environment_characterization_references": [],
+      "approval_required": true,
+      "frozen": false
+    },
+    "wall_time_cap_s": {
+      "value": null,
+      "status": "UNSET_REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+      "numeric_type": "number",
+      "unit": "seconds",
+      "constraints": [
+        "must be > 0",
+        "must be frozen before pre_launch gate",
+        "must not be altered after observing benchmark results"
+      ],
+      "derivation_methodology": "Derive from authorized preflight/environment characterization and budget constraints; document safety/termination rationale.",
+      "evidence_references": [],
+      "environment_characterization_references": [],
+      "approval_required": true,
+      "frozen": false
+    }
+  },
+  "validation_rules": [
+    "All three fields must be non-null before any pilot/RUN_002 execution authorization review.",
+    "probe_interval_n and r_max must be integers >= 1.",
+    "wall_time_cap_s must be a finite number > 0.",
+    "Each field must cite derivation evidence and environment characterization references.",
+    "Each field must be marked frozen=true only in a final prelaunch lock after approval.",
+    "No value may be copied from examples or invented; absence of evidence => remain UNSET.",
+    "Any change after freeze requires a new versioned artifact and invalidates prior execution-readiness claims."
+  ],
+  "freeze_record": {
+    "frozen_by": null,
+    "freeze_date": null,
+    "freeze_artifact": null,
+    "approval_record": null
+  }
+}

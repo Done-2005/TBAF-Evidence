@@ -1,0 +1,37 @@
+{
+  "schema": "phase10.c_r3_6.independent_review.protocol_impact_review.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "verdict": "PASS_WITH_BLOCKING_DECISIONS",
+  "checks": [
+    {
+      "id": "P-01",
+      "result": "PASS",
+      "detail": "Maps frozen requirements, C-R3.4 impl, C-R3.5 proposals/IR findings, C-R3.6 clarifications, required decisions, impl/tests/independent verification."
+    },
+    {
+      "id": "P-02",
+      "result": "PASS",
+      "detail": "Distinguishes interpretation, clarification, and formal amendment."
+    },
+    {
+      "id": "P-03",
+      "result": "PASS",
+      "detail": "No option/candidate presented as approved; no recommendation bias."
+    },
+    {
+      "id": "P-04",
+      "result": "PASS",
+      "detail": "A7 CI-halfwidth object ambiguity explicitly included (F-001 remediated)."
+    },
+    {
+      "id": "P-05",
+      "result": "PASS",
+      "detail": "AMB-001 unsafe sign-test rejected as written; no p-value fabricated."
+    },
+    {
+      "id": "P-06",
+      "result": "BLOCKED",
+      "detail": "Holm family/adjusted-p plan-lock freeze missing; AMB-001/AMB-002/A7 CI object remain unresolved."
+    }
+  ]
+}

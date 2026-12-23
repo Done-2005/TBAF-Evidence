@@ -1,0 +1,117 @@
+{
+  "adapter": "rtf_canonical",
+  "kind": "canonical_typed_atom",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2rc1",
+  "version_attr": "0.2.2-rc1",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "class_qualname": "rtf.canonical.tokenizer.CanonicalTokenizer",
+  "methods": {
+    "fit": {
+      "signature": "(self, defs=None, relations=None, procedural=None) -> \"'CanonicalTokenizer'\"",
+      "doc_first_line": "Build canonical records from the source tables and the union Enc."
+    },
+    "fit_texts": {
+      "signature": "(self, texts, languages=None, *, filenames=None) -> \"'CanonicalTokenizer'\"",
+      "doc_first_line": "Fit a canonical tokenizer from raw texts using the 5-domain atom"
+    },
+    "encode": {
+      "signature": "(self, stream) -> 'list[int]'",
+      "doc_first_line": "Typed symbol stream -> ids. Unknown symbols map to the <unk> id"
+    },
+    "encode_text": {
+      "signature": "(self, text: 'str', language: 'str | None' = None, *, filename: 'str | None' = None) -> 'list[int]'",
+      "doc_first_line": "Encode a raw text into typed atoms."
+    },
+    "encode_report": {
+      "signature": "(self, stream) -> 'dict'",
+      "doc_first_line": "Additive OOV observability (OA-07). Default encode() unchanged."
+    },
+    "decode": {
+      "signature": "(self, ids) -> 'list[str]'",
+      "doc_first_line": ""
+    },
+    "decode_triples": {
+      "signature": "(self, ids) -> 'list[tuple[str, str, str]]'",
+      "doc_first_line": "Decode a typed stream back to (prefix, value, kind) triples."
+    },
+    "deserialize": {
+      "signature": "(self, atoms: 'list[str]') -> 'str'",
+      "doc_first_line": "Typed stream -> readable text."
+    },
+    "save": {
+      "signature": "(self, path) -> 'str'",
+      "doc_first_line": ""
+    },
+    "load": {
+      "signature": "(path) -> \"'CanonicalTokenizer'\"",
+      "doc_first_line": ""
+    },
+    "vocab": {
+      "signature": "(self) -> 'dict[str, int]'",
+      "doc_first_line": ""
+    },
+    "validate": {
+      "signature": "(self) -> 'list[dict]'",
+      "doc_first_line": "Run the canonical permanent safety checks over the fitted state."
+    }
+  },
+  "probe": {
+    "text": "Hello world 123",
+    "ids": [
+      10,
+      6,
+      11,
+      9,
+      8,
+      12,
+      1,
+      12,
+      1,
+      12,
+      1,
+      7,
+      9,
+      3
+    ],
+    "ids_type": "list",
+    "decoded_type": "list",
+    "decoded_preview": "Q : T: ENGLISH E V: <unk> V: <unk> V: <unk> ASK ENGLISH <eos>",
+    "vocab_size": 37,
+    "specials": {
+      "PAD": 0,
+      "UNK": 1,
+      "SEP": 2,
+      "EOS": 3
+    }
+  },
+  "unfitted_call": {
+    "type": "AttributeError",
+    "message": "'NoneType' object has no attribute 'encode_text'"
+  },
+  "documented_contract": {
+    "raw_text_fit_api": "CanonicalTokenizer.fit_texts(texts)",
+    "structured_fit_api": "CanonicalTokenizer.fit(defs, relations, procedural) -- NOT a raw-text API",
+    "encode": "encode_text(str) -> list[int]; EOS appended; OOV -> <unk> silently",
+    "decode": "decode(ids) -> list[str] typed canonical symbol stream",
+    "roundtrip": "canonical token-stream/ids idempotence; raw-text equality is not contractual"
+  },
+  "provenance": {
+    "sys_executable": "C:\\Users\\DONEMS~1\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_b",
+    "dist_name": "relational-token-framework",
+    "dist_version": "0.2.2rc1",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+        "hashes": {
+          "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+    }
+  },
+  "worker_wall_seconds": 0.470106,
+  "peak_rss_bytes": 29089792,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

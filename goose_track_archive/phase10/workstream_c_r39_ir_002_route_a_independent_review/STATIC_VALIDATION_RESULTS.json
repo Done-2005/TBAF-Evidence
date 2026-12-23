@@ -1,0 +1,55 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a_independent_review.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REMEDIATION_MANIFEST_VERIFIED",
+      "pass": true,
+      "detail": {
+        "entries": 38,
+        "bad": [],
+        "manifest_sha256": "8e0e50c668719f8dd570ea8d60d96f851b56b935b557bcef16acfeba508bd470"
+      }
+    },
+    {
+      "id": "ASSESSMENT_MANIFEST_VERIFIED",
+      "pass": true,
+      "detail": {
+        "entries": 6,
+        "bad": [],
+        "manifest_sha256": "fe72d23299f25b2c3ac9e0e365138670bf5e6f1159f214323631a31fdaed2496"
+      }
+    },
+    {
+      "id": "CONTROLLING_LOCK_HASH",
+      "pass": true,
+      "detail": {
+        "observed": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+      }
+    },
+    {
+      "id": "INDEPENDENT_RERUN",
+      "pass": true,
+      "detail": "105 passed, 0 failed (synthetic tests only)"
+    },
+    {
+      "id": "NO_SOURCE_MODS",
+      "pass": true,
+      "detail": "reviewer did not modify source/tests/historical evidence"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE",
+        "workstream_d_e": "NOT_STARTED"
+      }
+    }
+  ],
+  "overall": "PASS"
+}

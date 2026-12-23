@@ -1,0 +1,27 @@
+{
+  "status": "OBSERVED_NOT_CALIBRATION",
+  "clock": "time.perf_counter / time.monotonic",
+  "measurements": {
+    "responder_startup_ms": 9.320100070908666,
+    "ping_request_response_ms": 137.75440002791584,
+    "multiple_request_elapsed_ms": {
+      "ping": 0.2980999415740371,
+      "collect_disk": 0.19779999274760485,
+      "collect_gpu": 0.9347000159323215
+    },
+    "timeout_observation_ms": 62.354099936783314,
+    "restart_ms": 401.74370002932847,
+    "process_first_collector_ms": 91.84940007980913,
+    "process_second_collector_ms": 2.0237999269738793,
+    "async_request_handoff_ms": 0.02289994154125452,
+    "gpu_nvidia_smi_query_ms": 1770.1693999115378,
+    "responder_shutdown_ms": 0.13910001143813133,
+    "json_serialization_parsing": "Not separately instrumented; included in request/response observations, not inferred separately.",
+    "result_handoff": "Async request handoff measured; completion/collector duration recorded in process snapshot metadata.",
+    "disk_collector_execution": "Unavailable/not measured",
+    "ipc": "Included in request/response observations; not separately instrumented",
+    "cal_005_cal_007": "NOT_CLAIMED"
+  },
+  "units": "milliseconds unless otherwise stated",
+  "synthetic_values_used_to_fill_live_measurements": false
+}

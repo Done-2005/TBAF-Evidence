@@ -1,0 +1,301 @@
+{
+  "schema_version": "c_r3_5.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5",
+  "scope": "DOCUMENTARY_STATIC_ONLY",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "source_refs": {
+    "STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "bytes": 22494
+    },
+    "AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "bytes": 73072
+    },
+    "TRACEABILITY": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3",
+      "bytes": 22971
+    },
+    "C_R2_2_REMEDIATION_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_REMEDIATION_REPORT.md",
+      "sha256": "2aa0777bf2afd87338b654dbd8263fc77694db9a9c4fb74cc857e4473d76d8bd",
+      "bytes": 15150
+    },
+    "C_R2_2_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9",
+      "bytes": 2601
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "bytes": 12622
+    },
+    "C_R3_4_FINDING_CLOSURE": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_FINDING_CLOSURE.json",
+      "sha256": "4cbeee8aa70cd8f74a1482d914a59a715cb01d08a7cab3035a6c0f7b4e46e18e",
+      "bytes": 3953
+    },
+    "C_R3_4_READINESS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_READINESS_ASSESSMENT.json",
+      "sha256": "5fb55dae74359e3dbd5b9ddc0ae30571d632295682feb4e370021c6ed69858b9",
+      "bytes": 775
+    },
+    "C_R3_4_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "bytes": 12044
+    },
+    "C_R3_4_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+      "sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+      "bytes": 2749
+    },
+    "C_R3_4_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_REMEDIATION_REPORT.md",
+      "sha256": "e5734af3a3619c27560427ee54e1d4b95e920c82edae83035e45bf09f10aef08",
+      "bytes": 1733
+    },
+    "C_R3_4_AMB001_PROPOSAL": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_AMB_001_CLARIFICATION_PROPOSAL.md",
+      "sha256": "8d186e794a8d691230cc7ac61384c2549db7e6438dec2659c8e8513a19c4b5c4",
+      "bytes": 2454
+    },
+    "C_R3_4_AMB002_PROPOSAL": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_AMB_002_CLARIFICATION_PROPOSAL.md",
+      "sha256": "18d1310df984873ba7c8a8b90f001663a00c05a4f94188522ac001fc0ef2cb34",
+      "bytes": 1841
+    },
+    "C_R3_4_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b61ed6d01ee8b9d3167e753183e2bbe8f8472aca34103b10b4bd9faa705c8365",
+      "bytes": 1160
+    },
+    "C_R3_4_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/FINDINGS.json",
+      "sha256": "55e06c6465da72e3c7da3e2ee8657d11ab548ac8443f63edefbb0d6daa7891d6",
+      "bytes": 5544
+    },
+    "C_R3_4_IR_AMB001": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/AMB_001_HOLM_ASSESSMENT.json",
+      "sha256": "8d3c6982e44205dce7ee137fbe60453a5786eb52adfd4d050236f086018ab100",
+      "bytes": 2677
+    },
+    "C_R3_4_IR_AMB002": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/AMB_002_CV_ASSESSMENT.json",
+      "sha256": "9a3d417947a54b6bb533b8b25b4555d61671c8656511d5cd8cbeee2477a99f01",
+      "bytes": 2618
+    },
+    "C_R3_4_IR_READINESS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/WORKSTREAM_READINESS_ASSESSMENT.json",
+      "sha256": "99ce428af7a3b577a27ad512df94db4e11e4201b46f91a21d86c6cc9d694d495",
+      "bytes": 1407
+    },
+    "C_R3_4_IR_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "fdf25e0c28df72597eacdc43efee72db6f9c499cbadf41d41351cee1caed8c1d",
+      "bytes": 1554
+    },
+    "RUN002_ANALYSIS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "bytes": 28819
+    },
+    "RUN002_STATS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    "RUN002_CONFIG": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "bytes": 8314
+    }
+  },
+  "schema": "phase10.c_r3_5.amb_001_holm_clarification_options.v1",
+  "ambiguity_id": "AMB-001",
+  "title": "COND-07-04 Holm multiple-comparison requirement",
+  "status": "UNRESOLVED_PENDING_FORMAL_PROTOCOL_OWNER_DECISION",
+  "frozen_by_existing_protocol": {
+    "family_definition": "Holm family is the enumerated set of directly comparable cell-metric comparisons in the combined analysis (COND-07-04 exact predicate).",
+    "alpha": 0.05,
+    "adjusted_p_sequence_required": "Exact list, alpha 0.05 and the adjusted-p sequence are frozen in the plan lock (COND-07-04).",
+    "tokenizer_native_excluded": true,
+    "warm_winner_family_members": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "cold_metrics_excluded_from_winner_family": true,
+    "a10_winner_rule_has_no_p_value_gate": true,
+    "a10_frozen_gates": [
+      "per-metric PASS (A7) for both schedules",
+      "MME favorable_ratio >= 1.10 point and CI lower bound",
+      "same-sign CI excludes 1.0 in both schedules (A6.2/A10.4)",
+      "all environment/corpus/provenance/uncertainty gates pass",
+      "warm winner-eligible metric only"
+    ],
+    "sources": [
+      "STATISTICAL_DESIGN_REVISION.md #1/#6/#7/#10",
+      "AMENDMENT_CONDITIONS.json COND-07-04/COND-07-03/COND-07-05"
+    ]
+  },
+  "unspecified_or_ambiguous": [
+    "What statistical test/statistic supplies p-values for each family member (COND-07-04 names adjusted-p sequence but no p-value source/statistic).",
+    "Whether Holm adjusted-p values are reporting-only, a decision gate, or both.",
+    "How Holm interacts with A10 (A10 contains no p-value/Holm gate; COND-07-04 requires adjusted-p sequence frozen in plan lock).",
+    "How missing/invalid/non-comparable family members are treated (excluded from family vs hard-fail vs NOT_DECLARED).",
+    "Exact per-schedule vs combined-schedule p-value construction (family is \"combined analysis\" but winner requires both schedules).",
+    "Whether p-values are computed on paired ratio, paired differences, sign test, or another test; and what the null is."
+  ],
+  "options": [
+    {
+      "option_id": "AMB-001-A",
+      "label": "PROPOSED ? NOT APPROVED: Reporting-only Holm over frozen warm combined-analysis family; no winner gate",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "summary": "Keep A10 winner rule unchanged (no p-value gate). Define Holm as reporting-only multiplicity control over the frozen 4-metric warm directly-comparable family using a specified p-value source computed on the pre-registered combined-analysis paired-ratio/per-pair difference statistic; adjusted-p sequence reported in plan lock/statistical summary but not used for winner decision.",
+      "p_value_source": "PROPOSED: two-sided exact sign-test p-value on paired block-level favorable-direction differences per family metric in the combined analysis (using only valid matched warm blocks that pass A7 and drift/gate prerequisites). This reuses existing helper semantics but only as reporting, not a decision gate.",
+      "family": [
+        "encode_chars_per_s",
+        "encode_bytes_per_s",
+        "encode_docs_per_s",
+        "encode_latency_ms_per_input"
+      ],
+      "alpha": 0.05,
+      "adjusted_p_sequence": "Holm step-down adjusted p-values over the 4 family members; full sequence reported in order of raw p ascending.",
+      "role": "REPORTING_ONLY_NOT_A_WINNER_GATE",
+      "missing_invalid_handling": "If any family member is missing/non-comparable/invalid, report adjusted-p as NOT_COMPUTABLE for affected members and mark Holm reporting INCOMPLETE; winner decision remains governed only by frozen A10/A6.2/A7 gates. No fabricated p-values.",
+      "protocol_text_affected": [
+        "AMENDMENT_CONDITIONS.json COND-07-04 (clarify role as reporting-only and name p-value source)",
+        "STATISTICAL_DESIGN_REVISION.md A10 (explicitly state no Holm/p-value winner gate) or add note; #5/analysis reporting section",
+        "Plan-lock schema (add Holm p-value source/statistic/role and adjusted-p sequence fields)"
+      ],
+      "new_or_changed_requirements": [
+        "Name exact p-value statistic/source.",
+        "State reporting-only role explicitly.",
+        "Define missing/invalid handling.",
+        "Freeze adjusted-p sequence field names/ordering in lock/report schema."
+      ],
+      "statistical_implications": "Preserves existing A10 decision behavior; adds conservative multiplicity reporting. Sign-test is low-power but assumption-light; may disagree with CI-based direction/magnitude evidence.",
+      "implementation_implications": "Minimal: compute/report raw+Holm-adjusted p-values for 4-family combined analysis; do not wire into winner_candidate. Requires schema/report updates and tests for non-decision use.",
+      "required_tests": [
+        "Unit tests for raw p-value computation on known fixtures",
+        "Holm adjustment ordering/monotonicity",
+        "Missing/invalid member => NOT_COMPUTABLE (no fabrication)",
+        "Winner decision unchanged when adjusted-p would reject/not reject",
+        "Family excludes tokenizer-native/cold metrics"
+      ],
+      "formal_protocol_owner_approval_required": true,
+      "changes_original_protocol": "Clarifies ambiguity but adds an explicit p-value source/role not stated in A10; therefore requires formal protocol-owner approval (likely clarification/amendment).",
+      "risks": [
+        "Sign-test may be considered mismatched to ratio estimand.",
+        "Reporting-only may be seen as weakening COND-07-04 if owner expected decision gate."
+      ]
+    },
+    {
+      "option_id": "AMB-001-B",
+      "label": "PROPOSED ? NOT APPROVED: Decision-gate Holm over frozen warm family using pre-registered p-value source",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "summary": "Make Holm adjusted-p a mandatory winner gate in addition to existing A10 gates. Define p-value source and require every family member relevant to winner to pass Holm-adjusted alpha 0.05 in the declared favorable direction.",
+      "p_value_source": "PROPOSED: two-sided exact sign-test p-value on paired block-level favorable-direction differences per metric in combined analysis, converted to one-sided/favorable-direction as pre-registered; then Holm-adjusted. (Source must be explicitly frozen.)",
+      "family": [
+        "encode_chars_per_s",
+        "encode_bytes_per_s",
+        "encode_docs_per_s",
+        "encode_latency_ms_per_input"
+      ],
+      "alpha": 0.05,
+      "adjusted_p_sequence": "Holm step-down adjusted p-values over 4 family members; winner requires adjusted_p <= 0.05 for all family members included in winner claim (or all four, per owner decision).",
+      "role": "DECISION_GATE_AND_REPORTING",
+      "missing_invalid_handling": "Any missing/invalid/non-computable family p-value => Holm gate FAIL / NOT_DECLARED for affected decision (fail-closed).",
+      "protocol_text_affected": [
+        "STATISTICAL_DESIGN_REVISION.md A10 (add Holm gate)",
+        "AMENDMENT_CONDITIONS.json COND-07-04 (name p-value source/statistic and decision role)",
+        "Plan-lock/report schemas",
+        "Runner/analysis decision logic"
+      ],
+      "new_or_changed_requirements": [
+        "Add Holm as winner gate.",
+        "Define p-value statistic and sidedness.",
+        "Define fail-closed behavior.",
+        "Update decision/report schema."
+      ],
+      "statistical_implications": "Stricter than current A10; can block winners that pass CI/MME gates. Introduces possible inconsistency between CI-based estimand and sign-test p-value statistic unless carefully aligned.",
+      "implementation_implications": "Code change to winner_candidate/decision path, config/schema, reports, and tests; C-R3.4 implementation would need revision.",
+      "required_tests": [
+        "Winner blocked when any adjusted-p > 0.05",
+        "Winner allowed only when all required adjusted-p pass and existing A10 gates pass",
+        "Missing/invalid p-value blocks decision",
+        "No fabrication of p-values",
+        "Adversarial cases where CI passes but Holm fails and vice versa"
+      ],
+      "formal_protocol_owner_approval_required": true,
+      "changes_original_protocol": "YES - materially changes A10 decision rule by adding a p-value gate not present in A10. Requires formal protocol amendment and re-review.",
+      "risks": [
+        "High: changes winner semantics; may conflict with A10 as accepted.",
+        "Risk of mixing estimands (ratio CI vs sign test)."
+      ]
+    },
+    {
+      "option_id": "AMB-001-C",
+      "label": "PROPOSED ? NOT APPROVED: Remove/replace Holm adjusted-p lock requirement via formal amendment (if no p-value source is acceptable)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "summary": "If protocol owner cannot define an acceptable p-value source for the frozen family, formally amend COND-07-04 to remove adjusted-p-sequence lock requirement and retain A10 CI/MME/per-schedule gates as sole multiplicity/decision controls, with explicit rationale.",
+      "p_value_source": "NONE (explicitly removed by amendment).",
+      "family": [
+        "encode_chars_per_s",
+        "encode_bytes_per_s",
+        "encode_docs_per_s",
+        "encode_latency_ms_per_input"
+      ],
+      "alpha": 0.05,
+      "adjusted_p_sequence": "Not required after amendment.",
+      "role": "REMOVED_BY_AMENDMENT",
+      "missing_invalid_handling": "Not applicable after amendment; A10 missing/invalid evidence rules remain fail-closed.",
+      "protocol_text_affected": [
+        "AMENDMENT_CONDITIONS.json COND-07-04",
+        "Any plan-lock template fields requiring adjusted-p sequence",
+        "C-R3.x implementation/report fields that mark BLOCKED pending p-value source"
+      ],
+      "new_or_changed_requirements": [
+        "Formal amendment text removing adjusted-p sequence requirement.",
+        "Replace with explicit \"no p-value multiplicity gate; A10 CI/MME gates govern\" statement if intended."
+      ],
+      "statistical_implications": "No multiplicity-adjusted p-values; relies on effect-size/CI/MME and per-schedule replication gates already frozen. Changes auditability expectations around COND-07-04.",
+      "implementation_implications": "Remove BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE placeholders after amendment; update schemas/reports/tests/docs/plan-lock expectations.",
+      "required_tests": [
+        "Schema/report no longer require adjusted-p sequence",
+        "Winner path unaffected and still enforces A10/A6.2/A7",
+        "Docs/manifests updated"
+      ],
+      "formal_protocol_owner_approval_required": true,
+      "changes_original_protocol": "YES - removes an existing condition predicate. Requires formal protocol amendment and independent review.",
+      "risks": [
+        "May be perceived as weakening multiplicity control.",
+        "Requires clear justification and supersession record."
+      ]
+    }
+  ],
+  "recommendation": {
+    "recommended_option": "AMB-001-A",
+    "recommendation_status": "PROPOSED_NOT_APPROVED",
+    "rationale": "A preserves A10 frozen decision semantics (no p-value gate), resolves the missing p-value source/role ambiguity explicitly, makes reporting reproducible, and avoids inventing a new winner gate. B changes winner semantics and conflicts with A10. C is viable only if owner explicitly abandons COND-07-04 adjusted-p requirement.",
+    "tradeoffs": [
+      "A: may be criticized as weaker than a decision gate but is consistent with A10.",
+      "B: strongest multiplicity control but invasive and potentially estimand-inconsistent.",
+      "C: cleanest if multiplicity p-values are unwanted, but is a formal rollback/removal."
+    ]
+  },
+  "implementation_impact_on_c_r3_4": [
+    "C-R3.4 is compatible with A only after adding reporting-only p-value computation/report fields and tests; winner logic can remain unchanged.",
+    "C-R3.4 is NOT compatible with B without decision-path changes.",
+    "C-R3.4 would need doc/schema/report cleanup under C.",
+    "In all cases no change is authorized until formal owner approval; C-R3.4 remains execution-blocked."
+  ]
+}

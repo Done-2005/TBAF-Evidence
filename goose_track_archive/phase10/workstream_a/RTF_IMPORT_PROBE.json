@@ -1,0 +1,46 @@
+{
+  "generated": "2026-12-04T21:44:24.145897+05:30",
+  "probe": "rtf_probe.py/rtf_probe5.py",
+  "cwd": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+  "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Scripts\\python.exe",
+  "rtf.__file__": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "rtf.__version__": "0.2.2-rc1",
+  "dist_name": "relational-token-framework",
+  "dist_version": "0.2.2rc1",
+  "direct_url": {
+    "archive_info": {
+      "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+    },
+    "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+  },
+  "sys_path_first8": [
+    "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+    "C:\\Users\\Done m s\\AppData\\Local\\Programs\\Python\\Python312",
+    "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1",
+    "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages"
+  ],
+  "canonical_tokenizer_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\canonical\\tokenizer.py",
+  "rtf_tokenizer_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\tokenizer.py",
+  "smoke": {
+    "canonical_encode_text_unfitted": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "tokenizer is not fitted"
+    },
+    "canonical_encode_unfitted": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "tokenizer is not fitted"
+    },
+    "canonical_fit_minimal_probe": {
+      "ok": false,
+      "error_type": "ValueError",
+      "error": "too many values to unpack (expected 3)"
+    },
+    "status": "IMPORT_AND_IDENTITY_VERIFIED_SMOKE_LIMITED"
+  },
+  "note": "No debug/repair attempted. Full fit/encode/decode contract to be established in Workstream B using A4 interface identity."
+}

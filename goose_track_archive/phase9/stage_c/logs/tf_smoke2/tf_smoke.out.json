@@ -1,0 +1,6 @@
+{
+  "rc": 0,
+  "seconds": 0.18307209014892578,
+  "stdout": "true\n4,16,32\ntrue\n",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\tf_smoke2\\tf_smoke.goose:199: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n    return op_sum(a) / (a.n as f64);\n                        ^~~~~~~~~~\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\tf_smoke2\\tf_smoke.goose:245: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n    let s = grad_out_scalar / (a.n as f64);\n                               ^~~~~~~~~~\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\tf_smoke2\\tf_smoke.goose:776: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n        m=m/(d as f64);\n             ^~~~~~~~\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\tf_smoke2\\tf_smoke.goose:779: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n        v=v/(d as f64);\n             ^~~~~~~~\n"
+}

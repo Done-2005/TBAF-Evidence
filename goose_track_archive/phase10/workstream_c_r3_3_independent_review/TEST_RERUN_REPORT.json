@@ -1,0 +1,22 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.test_rerun_report.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "command": "python -m pytest -q run_002_impl/tests",
+  "isolated_copy": "C:\\\\Users\\\\Done m s\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\c_r3_3_ind_review_final (non-modifying copy of run_002_impl only)",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "pytest": "9.2.0"
+  },
+  "exit_code": 0,
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "summary": "20 passed in 1.16s",
+  "stdout_tail": "﻿....................                                                     [100%]\n20 passed in 1.16s",
+  "notes": [
+    "Reran in isolated temp copy; no C-R3.3 package files modified.",
+    "Synthetic only; no real workloads/pilot/benchmark/training/inference; no --execute."
+  ],
+  "verdict": "PASS_SYNTHETIC_ONLY"
+}

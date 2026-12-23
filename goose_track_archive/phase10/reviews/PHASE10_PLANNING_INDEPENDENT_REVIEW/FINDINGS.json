@@ -1,0 +1,68 @@
+{
+  "review_id": "PHASE10_PLANNING_INDEPENDENT_REVIEW_20261204",
+  "generated": "2026-12-04T21:20:02.141480+05:30",
+  "verdict": "PHASE10_PLAN_ACCEPTED",
+  "finding_count": 6,
+  "findings": [
+    {
+      "id": "P10-REV-001",
+      "severity": "LOW",
+      "workstream": "B",
+      "type": "ambiguity",
+      "title": "Timeout/resource limits not numerically fixed",
+      "evidence": "FUNCTIONAL_TEST_SPEC.md B-02/B-04/B-05/B-12 require no hang/timeout but no numeric timeout values or max memory ceiling are preregistered.",
+      "impact": "Execution could use inconsistent timeouts making runs non-comparable.",
+      "recommendation": "At execution-plan-lock time, set explicit per-case timeout (e.g., seconds) and max RSS/heap ceiling; record in FUNCTIONAL_TEST_PLAN_LOCK.json."
+    },
+    {
+      "id": "P10-REV-002",
+      "severity": "LOW",
+      "workstream": "C",
+      "type": "ambiguity",
+      "title": "CPU sampling method not specified",
+      "evidence": "BENCHMARK_PROTOCOL.md requires CPU utilization sampled (method recorded) but does not nominate primary tool/method (psutil/resource.getrusage/perf counters).",
+      "impact": "Different tools may produce non-comparable CPU metrics.",
+      "recommendation": "Pre-register primary and fallback CPU measurement method and sampling interval; mark unavailable if not supported."
+    },
+    {
+      "id": "P10-REV-003",
+      "severity": "LOW",
+      "workstream": "C",
+      "type": "missing_requirement",
+      "title": "Network/isolation constraint not explicit in benchmark run rules",
+      "evidence": "Corpus manifest says no mutable online fetch during benchmark runs; protocol does not explicitly require network-disabled/idle-system verification step.",
+      "impact": "Background network/update activity could add variance.",
+      "recommendation": "Add explicit pre-run idle check and network-isolation/no-download rule for benchmark execution window."
+    },
+    {
+      "id": "P10-REV-004",
+      "severity": "INFO",
+      "workstream": "A",
+      "type": "clarification",
+      "title": "sdist hash verification scope",
+      "evidence": "A verifies sdist hash and metadata; install step states wheel first then sdist verification as separate step but does not state sdist build must be no-network/offline-wheelhouse if used.",
+      "impact": "sdist install may fetch deps and contaminate provenance.",
+      "recommendation": "Require sdist verification in isolated no-network environment with pinned deps or verify metadata-only unless dependency set is controlled."
+    },
+    {
+      "id": "P10-REV-005",
+      "severity": "INFO",
+      "workstream": "D",
+      "type": "clarification",
+      "title": "N seeds not fixed in planning (appropriately deferred)",
+      "evidence": "REAL_MODEL_VALIDATION_PROTOCOL.md proposes 2 tokenizers x N seeds (N preregistered) and notes 5-seed campaign remains blocked.",
+      "impact": "None at planning stage; execution would need fixed N.",
+      "recommendation": "Keep deferred; require N/seed list in execution authorization record."
+    },
+    {
+      "id": "P10-REV-006",
+      "severity": "LOW",
+      "workstream": "C",
+      "type": "ambiguity",
+      "title": "Comparability normalization for tokens/sec needs explicit adapter contract lock",
+      "evidence": "Protocol includes tokens/sec with contract caveat and depends on B adapter; but no explicit rule that tokens/sec is non-comparable unless same token definition.",
+      "impact": "Readers may compare token throughput across different token semantics.",
+      "recommendation": "Add hard rule: cross-tokenizer tokens/sec reported only as tokenizer-native metric, not normalized winner metric unless tokenization contract equivalent (currently not established)."
+    }
+  ]
+}

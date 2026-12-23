@@ -1,0 +1,318 @@
+{
+  "schema": "verification.seed_patch.v1",
+  "files": {
+    "nrtf": {
+      "orig_sha256": "3e82f126a7af2351db82aad4343e57a5c31912f02a31e9ac5dd5e8748765dca3",
+      "patched_sha256": "02ac9aac52d011a5d3007d3dd0753f76a736d2ac08cc1652304500944bd10a79",
+      "patch_reverses_to_original": true,
+      "changed_lines": [
+        "+import os;",
+        "-    var p = tf_init_params(cfg, 42);",
+        "+    var seed:i64 = 42;",
+        "+    let a = args();",
+        "+    if a.len > 1 { let s, ok = parse_int(a[1]); if ok { seed = s; } }",
+        "+    print(\"SEED_USED=\", seed);",
+        "+    var p = tf_init_params(cfg, seed);"
+      ],
+      "changed_line_count": 7,
+      "orig_scan": [
+        {
+          "line": 117,
+          "text": "// Deterministic seeded LCG for reproducible init. Values in [-1,1)."
+        },
+        {
+          "line": 118,
+          "text": "fn t_seeded(rank:i64,s0:i64,s1:i64,s2:i64,seed:i64) -> Tensor {"
+        },
+        {
+          "line": 120,
+          "text": "var state:i64 = seed;"
+        },
+        {
+          "line": 684,
+          "text": "fn tf_init_params(cfg: TFConfig&, seed:i64) -> TFParams {"
+        },
+        {
+          "line": 708,
+          "text": "fn fill_seeded(p2: TFParams&, off:i64, n:i64, seed2:i64, scale:f64) {"
+        },
+        {
+          "line": 709,
+          "text": "var st = seed2; if st==0 { st=1234567; }"
+        },
+        {
+          "line": 717,
+          "text": "fill_seeded(p,p.off_tok,v*d,seed+1,sc);"
+        },
+        {
+          "line": 718,
+          "text": "fill_seeded(p,p.off_pos,s*d,seed+2,sc);"
+        },
+        {
+          "line": 720,
+          "text": "fill_seeded(p,p.off_wq,d*d,seed+3,sc);"
+        },
+        {
+          "line": 721,
+          "text": "fill_seeded(p,p.off_wk,d*d,seed+4,sc);"
+        },
+        {
+          "line": 722,
+          "text": "fill_seeded(p,p.off_wv,d*d,seed+5,sc);"
+        },
+        {
+          "line": 723,
+          "text": "fill_seeded(p,p.off_wo,d*d,seed+6,sc);"
+        },
+        {
+          "line": 725,
+          "text": "fill_seeded(p,p.off_w1,f*d,seed+7,sc);"
+        },
+        {
+          "line": 726,
+          "text": "fill_seeded(p,p.off_w2,d*f,seed+8,sc);"
+        },
+        {
+          "line": 728,
+          "text": "fill_seeded(p,p.off_wvocab,v*d,seed+9,sc);"
+        }
+      ],
+      "patched_scan": [
+        {
+          "line": 118,
+          "text": "// Deterministic seeded LCG for reproducible init. Values in [-1,1)."
+        },
+        {
+          "line": 119,
+          "text": "fn t_seeded(rank:i64,s0:i64,s1:i64,s2:i64,seed:i64) -> Tensor {"
+        },
+        {
+          "line": 121,
+          "text": "var state:i64 = seed;"
+        },
+        {
+          "line": 685,
+          "text": "fn tf_init_params(cfg: TFConfig&, seed:i64) -> TFParams {"
+        },
+        {
+          "line": 709,
+          "text": "fn fill_seeded(p2: TFParams&, off:i64, n:i64, seed2:i64, scale:f64) {"
+        },
+        {
+          "line": 710,
+          "text": "var st = seed2; if st==0 { st=1234567; }"
+        },
+        {
+          "line": 718,
+          "text": "fill_seeded(p,p.off_tok,v*d,seed+1,sc);"
+        },
+        {
+          "line": 719,
+          "text": "fill_seeded(p,p.off_pos,s*d,seed+2,sc);"
+        },
+        {
+          "line": 721,
+          "text": "fill_seeded(p,p.off_wq,d*d,seed+3,sc);"
+        },
+        {
+          "line": 722,
+          "text": "fill_seeded(p,p.off_wk,d*d,seed+4,sc);"
+        },
+        {
+          "line": 723,
+          "text": "fill_seeded(p,p.off_wv,d*d,seed+5,sc);"
+        },
+        {
+          "line": 724,
+          "text": "fill_seeded(p,p.off_wo,d*d,seed+6,sc);"
+        },
+        {
+          "line": 726,
+          "text": "fill_seeded(p,p.off_w1,f*d,seed+7,sc);"
+        },
+        {
+          "line": 727,
+          "text": "fill_seeded(p,p.off_w2,d*f,seed+8,sc);"
+        },
+        {
+          "line": 729,
+          "text": "fill_seeded(p,p.off_wvocab,v*d,seed+9,sc);"
+        },
+        {
+          "line": 5127,
+          "text": "var seed:i64 = 42;"
+        },
+        {
+          "line": 5129,
+          "text": "if a.len > 1 { let s, ok = parse_int(a[1]); if ok { seed = s; } }"
+        },
+        {
+          "line": 5130,
+          "text": "print(\"SEED_USED=\", seed);"
+        },
+        {
+          "line": 5131,
+          "text": "var p = tf_init_params(cfg, seed);"
+        }
+      ],
+      "has_extra_seed_print": true
+    },
+    "rtf": {
+      "orig_sha256": "d2760c5dd71633205a7c8042987b6758b828207b709beb3bb86a0b57d4b262ce",
+      "patched_sha256": "2cebd64d72f5e9a001eca2c9b140b7c9f194b942b327e29ac959661573976868",
+      "patch_reverses_to_original": true,
+      "changed_lines": [
+        "+import os;",
+        "-    var p = tf_init_params(cfg, 42);",
+        "+    var seed:i64 = 42;",
+        "+    let a = args();",
+        "+    if a.len > 1 { let s, ok = parse_int(a[1]); if ok { seed = s; } }",
+        "+    print(\"SEED_USED=\", seed);",
+        "+    var p = tf_init_params(cfg, seed);"
+      ],
+      "changed_line_count": 7,
+      "orig_scan": [
+        {
+          "line": 117,
+          "text": "// Deterministic seeded LCG for reproducible init. Values in [-1,1)."
+        },
+        {
+          "line": 118,
+          "text": "fn t_seeded(rank:i64,s0:i64,s1:i64,s2:i64,seed:i64) -> Tensor {"
+        },
+        {
+          "line": 120,
+          "text": "var state:i64 = seed;"
+        },
+        {
+          "line": 684,
+          "text": "fn tf_init_params(cfg: TFConfig&, seed:i64) -> TFParams {"
+        },
+        {
+          "line": 708,
+          "text": "fn fill_seeded(p2: TFParams&, off:i64, n:i64, seed2:i64, scale:f64) {"
+        },
+        {
+          "line": 709,
+          "text": "var st = seed2; if st==0 { st=1234567; }"
+        },
+        {
+          "line": 717,
+          "text": "fill_seeded(p,p.off_tok,v*d,seed+1,sc);"
+        },
+        {
+          "line": 718,
+          "text": "fill_seeded(p,p.off_pos,s*d,seed+2,sc);"
+        },
+        {
+          "line": 720,
+          "text": "fill_seeded(p,p.off_wq,d*d,seed+3,sc);"
+        },
+        {
+          "line": 721,
+          "text": "fill_seeded(p,p.off_wk,d*d,seed+4,sc);"
+        },
+        {
+          "line": 722,
+          "text": "fill_seeded(p,p.off_wv,d*d,seed+5,sc);"
+        },
+        {
+          "line": 723,
+          "text": "fill_seeded(p,p.off_wo,d*d,seed+6,sc);"
+        },
+        {
+          "line": 725,
+          "text": "fill_seeded(p,p.off_w1,f*d,seed+7,sc);"
+        },
+        {
+          "line": 726,
+          "text": "fill_seeded(p,p.off_w2,d*f,seed+8,sc);"
+        },
+        {
+          "line": 728,
+          "text": "fill_seeded(p,p.off_wvocab,v*d,seed+9,sc);"
+        }
+      ],
+      "patched_scan": [
+        {
+          "line": 118,
+          "text": "// Deterministic seeded LCG for reproducible init. Values in [-1,1)."
+        },
+        {
+          "line": 119,
+          "text": "fn t_seeded(rank:i64,s0:i64,s1:i64,s2:i64,seed:i64) -> Tensor {"
+        },
+        {
+          "line": 121,
+          "text": "var state:i64 = seed;"
+        },
+        {
+          "line": 685,
+          "text": "fn tf_init_params(cfg: TFConfig&, seed:i64) -> TFParams {"
+        },
+        {
+          "line": 709,
+          "text": "fn fill_seeded(p2: TFParams&, off:i64, n:i64, seed2:i64, scale:f64) {"
+        },
+        {
+          "line": 710,
+          "text": "var st = seed2; if st==0 { st=1234567; }"
+        },
+        {
+          "line": 718,
+          "text": "fill_seeded(p,p.off_tok,v*d,seed+1,sc);"
+        },
+        {
+          "line": 719,
+          "text": "fill_seeded(p,p.off_pos,s*d,seed+2,sc);"
+        },
+        {
+          "line": 721,
+          "text": "fill_seeded(p,p.off_wq,d*d,seed+3,sc);"
+        },
+        {
+          "line": 722,
+          "text": "fill_seeded(p,p.off_wk,d*d,seed+4,sc);"
+        },
+        {
+          "line": 723,
+          "text": "fill_seeded(p,p.off_wv,d*d,seed+5,sc);"
+        },
+        {
+          "line": 724,
+          "text": "fill_seeded(p,p.off_wo,d*d,seed+6,sc);"
+        },
+        {
+          "line": 726,
+          "text": "fill_seeded(p,p.off_w1,f*d,seed+7,sc);"
+        },
+        {
+          "line": 727,
+          "text": "fill_seeded(p,p.off_w2,d*f,seed+8,sc);"
+        },
+        {
+          "line": 729,
+          "text": "fill_seeded(p,p.off_wvocab,v*d,seed+9,sc);"
+        },
+        {
+          "line": 11472,
+          "text": "var seed:i64 = 42;"
+        },
+        {
+          "line": 11474,
+          "text": "if a.len > 1 { let s, ok = parse_int(a[1]); if ok { seed = s; } }"
+        },
+        {
+          "line": 11475,
+          "text": "print(\"SEED_USED=\", seed);"
+        },
+        {
+          "line": 11476,
+          "text": "var p = tf_init_params(cfg, seed);"
+        }
+      ],
+      "has_extra_seed_print": true
+    }
+  },
+  "all_only_seed_interface": true
+}

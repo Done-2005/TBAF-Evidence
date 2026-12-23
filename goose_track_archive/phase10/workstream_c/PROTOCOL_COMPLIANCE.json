@@ -1,0 +1,769 @@
+{
+  "schema": "phase10.workstream_c.protocol_compliance.v1",
+  "run_id": "run_001",
+  "generated": "2026-12-05T06:16:24+0530",
+  "verdict_driver": "WORKSTREAM_C_INCONCLUSIVE",
+  "checks": [
+    {
+      "check": "Frozen inputs hash-verified before run",
+      "status": "PASS",
+      "evidence": "approved corpus 869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc; 18 workloads + 2 snapshots + 2 wheels verified"
+    },
+    {
+      "check": "RTF/NRTF run independently, no cross-import",
+      "status": "PASS",
+      "evidence": "separate clean venv per tokenizer; separate worker process per cell; module_file recorded per run"
+    },
+    {
+      "check": "Exact verified packages (no rebuild/replace)",
+      "status": "PASS",
+      "evidence": "RTF wheel e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64; NRTF wheel ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+    },
+    {
+      "check": "Network isolation in worker",
+      "status": "PASS",
+      "evidence": "256 workers, guard distribution {'PROCESS_SOCKET_BLOCK': 256}; each worker monkeypatches socket.connect/connect_ex/create_connection to raise; no network I/O performed"
+    },
+    {
+      "check": "Power mode fixed and recorded",
+      "status": "PASS",
+      "evidence": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+    },
+    {
+      "check": "60s idle observation before run",
+      "status": "PASS",
+      "evidence": "mean 23.004% / min 16.234% / max 35.609% over 60 samples"
+    },
+    {
+      "check": "CPU primary method (psutil)",
+      "status": "NOT_AVAILABLE",
+      "evidence": "psutil not pre-installed in either authorized venv; installing was not permitted; fallback used"
+    },
+    {
+      "check": "CPU fallback method",
+      "status": "PASS_WITH_CAVEAT",
+      "evidence": "Windows GetProcessTimes (per process user+system) at 1.0 s process sampling; GetSystemTimes for idle check; process-wide, not tokenizer-isolated"
+    },
+    {
+      "check": "Tokenizer-isolated CPU",
+      "status": "NOT_AVAILABLE",
+      "evidence": "no validated per-call isolation; process-wide CPU not attributed to tokenizer"
+    },
+    {
+      "check": "Tokenizer-isolated memory",
+      "status": "NOT_AVAILABLE",
+      "evidence": "process-wide GetProcessMemoryInfo WorkingSetSize/PeakWorkingSetSize recorded; not labelled tokenizer-isolated"
+    },
+    {
+      "check": "Warm/cold separation",
+      "status": "PASS",
+      "evidence": "warm = warmup 5 discarded then measured reps in one process; cold = fresh process per repetition"
+    },
+    {
+      "check": "Cold definition honesty",
+      "status": "PASS_WITH_CAVEAT",
+      "evidence": "OS page/file cache NOT cleared; 'cold' means fresh process, not cold disk"
+    },
+    {
+      "check": "Preregistered schedule / reps",
+      "status": "PASS",
+      "evidence": "alternating AB/BA blocks per cell; counts fixed in BENCHMARK_PLAN_LOCK.json before execution"
+    },
+    {
+      "check": "No default outlier removal",
+      "status": "PASS",
+      "evidence": "primary aggregates use all repetitions; Tukey-fence sensitivity reported only"
+    },
+    {
+      "check": "CV > 10% handling",
+      "status": "PASS",
+      "evidence": "108 cell-metrics flagged INCONCLUSIVE_FOR_PERFORMANCE_CLAIM"
+    },
+    {
+      "check": "Interruption handling",
+      "status": "PASS",
+      "evidence": "0 invalid/interrupted commands; raw retained; no splicing"
+    },
+    {
+      "check": "No downloads / package installs",
+      "status": "PASS",
+      "evidence": "no pip install, no index access, no git, no URL fetch during run"
+    },
+    {
+      "check": "No source changes / no rebuild",
+      "status": "PASS",
+      "evidence": "only measurement tooling under workstream_c/tools was authored; packages untouched"
+    },
+    {
+      "check": "Protected/historical evidence unchanged",
+      "status": "PASS",
+      "evidence": "re-verified own manifests at report time (workstream_a 11/11; workstream_b 326/326; pre_execution_locks 6/6; planning_review 5/5); see PROTECTED_EVIDENCE_INTEGRITY.json"
+    },
+    {
+      "check": "tokens/sec restriction",
+      "status": "PASS",
+      "evidence": "tokens/sec reported tokenizer-native only, never as cross-tokenizer ranking"
+    }
+  ],
+  "summary": {
+    "pass": 15,
+    "pass_with_caveat": 2,
+    "not_available": 3,
+    "fail_or_interrupted": 0
+  },
+  "unavailable_scope": [
+    "natural_language_NL_small",
+    "natural_language_NL_medium_10_100MB",
+    "independent_multilingual_sources"
+  ],
+  "inconclusive_cell_metrics": [
+    {
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 91.447
+    },
+    {
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 62.441
+    },
+    {
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 75.273
+    },
+    {
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 24.09
+    },
+    {
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 35.659
+    },
+    {
+      "workload_id": "adversarial_boundary",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 23.236
+    },
+    {
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 21.027
+    },
+    {
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 23.245
+    },
+    {
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 21.892
+    },
+    {
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 18.466
+    },
+    {
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 32.277
+    },
+    {
+      "workload_id": "code_mixed_1mb",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 17.437
+    },
+    {
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 28.2
+    },
+    {
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 30.211
+    },
+    {
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 29.054
+    },
+    {
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 25.653
+    },
+    {
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 25.715
+    },
+    {
+      "workload_id": "derived_medium_10mb",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 25.595
+    },
+    {
+      "workload_id": "len_long",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 95.42
+    },
+    {
+      "workload_id": "len_long",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 79.631
+    },
+    {
+      "workload_id": "len_long",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 80.859
+    },
+    {
+      "workload_id": "len_long",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 50.269
+    },
+    {
+      "workload_id": "len_long",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 76.983
+    },
+    {
+      "workload_id": "len_long",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 50.33
+    },
+    {
+      "workload_id": "len_medium",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 62.399
+    },
+    {
+      "workload_id": "len_medium",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 51.876
+    },
+    {
+      "workload_id": "len_medium",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 55.041
+    },
+    {
+      "workload_id": "len_medium",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 63.835
+    },
+    {
+      "workload_id": "len_medium",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 89.723
+    },
+    {
+      "workload_id": "len_medium",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 62.917
+    },
+    {
+      "workload_id": "len_short",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 95.243
+    },
+    {
+      "workload_id": "len_short",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 69.052
+    },
+    {
+      "workload_id": "len_short",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 75.43
+    },
+    {
+      "workload_id": "len_short",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 62.171
+    },
+    {
+      "workload_id": "len_short",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 74.69
+    },
+    {
+      "workload_id": "len_short",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 60.903
+    },
+    {
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 40.418
+    },
+    {
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 23.797
+    },
+    {
+      "workload_id": "longform_100x10k",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 24.136
+    },
+    {
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 62.832
+    },
+    {
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 65.202
+    },
+    {
+      "workload_id": "longform_100x10k",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 61.348
+    },
+    {
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 13.875
+    },
+    {
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 46.165
+    },
+    {
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 22.296
+    },
+    {
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 43.15
+    },
+    {
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 47.214
+    },
+    {
+      "workload_id": "multilingual_11docs",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 42.575
+    },
+    {
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 40.339
+    },
+    {
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 35.625
+    },
+    {
+      "workload_id": "nl_all_360",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 34.963
+    },
+    {
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 71.104
+    },
+    {
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 81.141
+    },
+    {
+      "workload_id": "nl_all_360",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 68.954
+    },
+    {
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 56.914
+    },
+    {
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 41.263
+    },
+    {
+      "workload_id": "nl_train_251",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 45.148
+    },
+    {
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 81.95
+    },
+    {
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 80.164
+    },
+    {
+      "workload_id": "nl_train_251",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 81.04
+    },
+    {
+      "workload_id": "scaling_1024",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 77.854
+    },
+    {
+      "workload_id": "scaling_1024",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 111.657
+    },
+    {
+      "workload_id": "scaling_1024",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 97.137
+    },
+    {
+      "workload_id": "scaling_1024",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 65.455
+    },
+    {
+      "workload_id": "scaling_1024",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 65.235
+    },
+    {
+      "workload_id": "scaling_1024",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 63.38
+    },
+    {
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 45.764
+    },
+    {
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 42.144
+    },
+    {
+      "workload_id": "scaling_1048576",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 29.712
+    },
+    {
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 15.575
+    },
+    {
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 23.236
+    },
+    {
+      "workload_id": "scaling_1048576",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 14.485
+    },
+    {
+      "workload_id": "scaling_16384",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 74.171
+    },
+    {
+      "workload_id": "scaling_16384",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 82.993
+    },
+    {
+      "workload_id": "scaling_16384",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 78.901
+    },
+    {
+      "workload_id": "scaling_16384",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 33.951
+    },
+    {
+      "workload_id": "scaling_16384",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 34.913
+    },
+    {
+      "workload_id": "scaling_16384",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 33.252
+    },
+    {
+      "workload_id": "scaling_256",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 40.584
+    },
+    {
+      "workload_id": "scaling_256",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 35.498
+    },
+    {
+      "workload_id": "scaling_256",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 37.725
+    },
+    {
+      "workload_id": "scaling_256",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 45.283
+    },
+    {
+      "workload_id": "scaling_256",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 77.894
+    },
+    {
+      "workload_id": "scaling_256",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 44.884
+    },
+    {
+      "workload_id": "scaling_262144",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 27.188
+    },
+    {
+      "workload_id": "scaling_262144",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 15.435
+    },
+    {
+      "workload_id": "scaling_262144",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 16.781
+    },
+    {
+      "workload_id": "scaling_262144",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 37.927
+    },
+    {
+      "workload_id": "scaling_262144",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 31.142
+    },
+    {
+      "workload_id": "scaling_262144",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 34.973
+    },
+    {
+      "workload_id": "scaling_4096",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 94.985
+    },
+    {
+      "workload_id": "scaling_4096",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 91.271
+    },
+    {
+      "workload_id": "scaling_4096",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 88.343
+    },
+    {
+      "workload_id": "scaling_4096",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 60.037
+    },
+    {
+      "workload_id": "scaling_4096",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 69.68
+    },
+    {
+      "workload_id": "scaling_4096",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 59.241
+    },
+    {
+      "workload_id": "scaling_64",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 37.019
+    },
+    {
+      "workload_id": "scaling_64",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 37.94
+    },
+    {
+      "workload_id": "scaling_64",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 35.685
+    },
+    {
+      "workload_id": "scaling_64",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 78.182
+    },
+    {
+      "workload_id": "scaling_64",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 86.415
+    },
+    {
+      "workload_id": "scaling_64",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 78.504
+    },
+    {
+      "workload_id": "scaling_65536",
+      "tokenizer": "nrtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 50.53
+    },
+    {
+      "workload_id": "scaling_65536",
+      "tokenizer": "nrtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 46.711
+    },
+    {
+      "workload_id": "scaling_65536",
+      "tokenizer": "nrtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 44.738
+    },
+    {
+      "workload_id": "scaling_65536",
+      "tokenizer": "rtf",
+      "metric": "encode_latency_ms",
+      "cv_pct": 33.094
+    },
+    {
+      "workload_id": "scaling_65536",
+      "tokenizer": "rtf",
+      "metric": "decode_latency_ms",
+      "cv_pct": 47.394
+    },
+    {
+      "workload_id": "scaling_65536",
+      "tokenizer": "rtf",
+      "metric": "e2e_latency_ms",
+      "cv_pct": 32.208
+    }
+  ]
+}

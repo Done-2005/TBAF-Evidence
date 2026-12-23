@@ -1,0 +1,1158 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.amendment_conditions.v1",
+  "remediation_id": "C-R2.2",
+  "parent_remediation": "C-R2.1",
+  "parent_amendment": "C-R2",
+  "parent_review": "C-R2.1-IR-01",
+  "parent_review_verdict": "C_R2_1_REVISION_REQUIRED",
+  "generated": "2026-12-05T22:36:42+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "C-R2.2 condition inventory. All 45 C-R2.1 condition IDs are preserved. Requirements, predicates, closure tests and references are retained unless a documented correction is required by F-03, F-04, F-07, F-09, F-10, F-12, F-01 or COND-02-02. No pending condition is represented as satisfied.",
+  "condition_status_vocabulary": {
+    "SATISFIED_IN_REVISION_PENDING_REVIEW": "The revised package text encodes the predicate. It becomes closed only after a fresh independent review confirms the encoding.",
+    "PENDING_LOCK_RESOLUTION": "The rule is defined, but a concrete value must be chosen and frozen in the amended plan lock before launch.",
+    "PENDING_EXECUTION": "The condition can only be demonstrated by a separately authorized pilot or run. It blocks execution readiness, not amendment acceptance, and is never marked satisfied in C-R2.2.",
+    "RECORDED_NO_CHANGE": "Informational finding; no change is required."
+  },
+  "blocking_scope_vocabulary": {
+    "AMENDMENT_ACCEPTANCE": "Must be closed before the revision can be accepted for pre-launch locking.",
+    "PRE_LAUNCH_LOCK": "Must be resolved and frozen in the amended plan lock before any launch.",
+    "CORPUS_AVAILABILITY": "Must be resolved before any corpus-dependent claim or run.",
+    "ENVIRONMENT_READINESS": "Must be demonstrated on the chosen host before any decision-grade run.",
+    "EXECUTION_READINESS": "Requires a separately authorized execution or pilot; no review or remediation authorizes it."
+  },
+  "preservation": {
+    "condition_ids_total": 45,
+    "condition_ids_preserved": 45,
+    "condition_ids_added": 0,
+    "condition_ids_removed": 0,
+    "documented_changes": [
+      "COND-PKG-02: predicate/closure now use the 46 bullets + 6 table rows = 52 source-unit extraction rule.",
+      "COND-01-02: cold cells are descriptive-only; the df floor applies only to winner-eligible warm cells.",
+      "COND-02-01: throughput direction is explicit and non-invertible; latency direction is stated separately.",
+      "COND-02-02: reclassified from SATISFIED_IN_REVISION to PENDING_EXECUTION; no pilot artifact is created.",
+      "COND-04-02: all breach counts and sequences now have exactly one classification.",
+      "COND-04-03: 'sustained for >=5 s' is operationalized as five consecutive 1 Hz samples.",
+      "COND-10-02: the STATISTICAL_SUMMARY.json hash field is named.",
+      "COND-10-06: four gate entries, not three.",
+      "Evidence paths point to C-R2.2 artifacts; inherited instrumentation evidence remains the preserved C-R2.1 file."
+    ]
+  },
+  "package_conditions": [
+    {
+      "condition_id": "COND-PKG-01",
+      "title": "Structured conditions exist for every conditional amendment",
+      "finding_ids": [
+        "F-01"
+      ],
+      "exact_predicate": "AMD-01, AMD-02, AMD-03, AMD-04, AMD-05, AMD-06, AMD-07 and AMD-10 each have at least one condition with a unique COND-* ID, a binary predicate, a closure test and an evidence artifact; AMD-08 and AMD-09 remain ACCEPT with no conditions. The C-R2.2 conditions file has 45 unique IDs.",
+      "closure_test": "Parse AMENDMENT_CONDITIONS.json and assert that every amendment with reviewer_verdict ACCEPT_WITH_CONDITIONS has a non-empty conditions array, every condition_id is unique, every condition has all required fields, and the count is exactly 45. Assert the file hash matches AMENDMENT_CONDITIONS_BINDING.json.",
+      "evidence_artifact": "c_r2_2_remediation/AMENDMENT_CONDITIONS.json; c_r2_2_remediation/AMENDMENT_CONDITIONS_BINDING.json",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "failure_consequence": "The conditional disposition is not reviewable and the package remains at C_R2_REVISION_REQUIRED.",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true,
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "owner": "amendment author",
+      "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/AMENDMENT_CONDITIONS.json; c_r2_2_remediation/AMENDMENT_CONDITIONS_BINDING.json"
+    },
+    {
+      "condition_id": "COND-PKG-02",
+      "title": "Every protocol source unit is mapped exactly once",
+      "finding_ids": [
+        "F-07"
+      ],
+      "exact_predicate": "Every source unit of BENCHMARK_PROTOCOL.md under the C-R2.2 extraction rule maps exactly once to an amendment or preservation row: 46 dash bullets (BP-B01..BP-B46) plus 6 corpus-table data rows (BP-T01..BP-T06) = 52 units. Each row carries a stable source-unit ID, verbatim source text, disposition, destination and quotation type. No unsupported complete-coverage claim remains.",
+      "closure_test": "Run validate_c_r2_2.py: parse BENCHMARK_PROTOCOL.md with PRESERVATION_MATRIX_REVISION.json#extraction_rule; assert 46 dash bullets + 6 table rows = 52 units; assert the matrix has 52 rows with unique IDs and the exact same set; assert no duplicate, missing or phantom unit; assert every destination is non-empty; assert all six BP-Txx rows are individual rows.",
+      "evidence_artifact": "c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "failure_consequence": "The amendment may hide a dropped requirement; the package remains at C_R2_REVISION_REQUIRED.",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true,
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "owner": "amendment author",
+      "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json"
+    },
+    {
+      "condition_id": "COND-PKG-03",
+      "title": "OD-05 and OD-08 are lock-readiness blockers",
+      "finding_ids": [
+        "F-06"
+      ],
+      "exact_predicate": "OD-05 and OD-08 have blocking=true and blocking_scope PRE_LAUNCH_LOCK in OPEN_CONDITIONS_AND_BLOCKERS.json; C_R2_2_REMEDIATION_SUMMARY.json separates review readiness, lock readiness and execution readiness, and does not claim amendment acceptance.",
+      "closure_test": "Assert both IDs have blocking=true and the correct scope; assert the summary contains three distinct readiness statuses and that amendment acceptance is not granted.",
+      "evidence_artifact": "c_r2_2_remediation/OPEN_CONDITIONS_AND_BLOCKERS.json; c_r2_2_remediation/C_R2_2_REMEDIATION_SUMMARY.json#readiness_split",
+      "blocking_scope": [
+        "AMENDMENT_ACCEPTANCE"
+      ],
+      "failure_consequence": "The plan lock could be frozen with an unresolved mode or budget; the package remains at C_R2_REVISION_REQUIRED.",
+      "remaining_dependencies": [
+        "Independent re-review"
+      ],
+      "new_independent_review_required": true,
+      "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "owner": "phase owner",
+      "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+      "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/OPEN_CONDITIONS_AND_BLOCKERS.json; c_r2_2_remediation/C_R2_2_REMEDIATION_SUMMARY.json#readiness_split"
+    }
+  ],
+  "amendments": [
+    {
+      "amendment_id": "AMD-01",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-01-01",
+          "title": "AC-01e aggregate gate withdrawn; per-metric gate preserved",
+          "finding_ids": [
+            "F-02"
+          ],
+          "exact_predicate": "AC-01e is marked WITHDRAWN. For every key directly comparable metric, PASS requires the block-level 95% CI half-width <= 10% of the block-level median AND block-level CV <= 10%. No aggregate percentage can satisfy the gate.",
+          "closure_test": "Inspect STATISTICAL_DESIGN_REVISION.md and the summary; assert AC-01e is absent from every gating criterion; assert the winner rule consumes only per-metric PASS classifications; assert cold metrics are absent from the winner family and labelled DESCRIPTIVE_ONLY_COLD.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#7-per-metric-acceptance",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A locked per-metric rule is relaxed; the amendment cannot be accepted.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#7-per-metric-acceptance"
+        },
+        {
+          "condition_id": "COND-01-02",
+          "title": "Warm-cell timed-unit floors plus cold descriptive separation",
+          "finding_ids": [
+            "F-03"
+          ],
+          "exact_predicate": "For inferentially eligible warm cells the plan requires at least 10 measured timed units per block for micro/meso and at least 5 for large, `df_within_cell = sum_i(n_i - 1) >= 20`, and at least 5/8 blocks. A warm cell below any floor is UNDERPOWERED and excluded from the winner family. Cold cells (COLD_FRESH_PROCESS) are descriptive-only: one fresh-process timed unit per block, 10 blocks, no within-cell df claim, never labelled UNDERPOWERED, reported as DESCRIPTIVE_ONLY_COLD, and excluded from winner eligibility.",
+          "closure_test": "Parse the plan lock and STATISTICAL_SUMMARY.json: assert the warm floors and 5/8 block minima; assert every cold cell has 10 blocks and one fresh-process unit per block; assert every cold cell is labelled DESCRIPTIVE_ONLY_COLD and absent from winner_family; assert no cold df is used for inference; assert UNDERPOWERED is applied only to warm cells.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#2-timed-units-and-minimum-observation-budget; c_r2_2_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md#1-partition-and-labels",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "sigma-squared may be unidentifiable; the hierarchical model is not estimable.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#2-timed-units-and-minimum-observation-budget; c_r2_2_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md#1-partition-and-labels"
+        },
+        {
+          "condition_id": "COND-01-03",
+          "title": "K, unit target, unit floor, cap and unit budget frozen",
+          "finding_ids": [
+            "F-03",
+            "F-15"
+          ],
+          "exact_predicate": "Before launch the amended plan lock contains the calibrated K per cell, the 50 ms unit target, the 10 ms hard floor, the measured-unit floors, the wall-time cap and the unit budget; no value is null.",
+          "closure_test": "Parse the frozen plan lock and assert all fields are present and non-null; recompute K from the preflight medians and assert equality.",
+          "evidence_artifact": "Amended BENCHMARK_PLAN_LOCK (future) plus c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "K could be tuned after seeing results; the run is not lock-compliant.",
+          "remaining_dependencies": [
+            "Execution authorization for the preflight",
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "benchmark tooling author",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: Amended BENCHMARK_PLAN_LOCK (future) plus c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    },
+    {
+      "amendment_id": "AMD-02",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-02-01",
+          "title": "Paired cross-tokenizer ratio with a non-invertible direction convention",
+          "finding_ids": [
+            "F-04"
+          ],
+          "exact_predicate": "The plan defines `d_p = log(median_RTF,p) - log(median_NRTF,p)` and `ratio_hat = exp(median_p d_p)` on matched AB/BA pairs, with 10,000 joint paired bootstrap resamples, seed 20261205, and a 95% percentile CI. For throughput metrics (higher is better), ratio_hat > 1 means RTF has higher throughput and is faster; ratio_hat < 1 means RTF is slower; ratio_hat = 1 means equal throughput. For latency metrics (lower is better), ratio_hat < 1 means RTF is faster; ratio_hat > 1 means RTF is slower. The direction is explicit per metric and the unpaired analysis is sensitivity only.",
+          "closure_test": "Recompute a synthetic throughput fixture (RTF 120 MB/s, NRTF 100 MB/s -> ratio 1.2, RTF faster) and its reverse (100/120 -> 0.833, RTF slower); recompute a latency fixture (RTF 80 ms, NRTF 100 ms -> ratio 0.8, RTF faster); assert the winner predicate uses the declared direction and rejects the inverted label. A numeric end-to-end fixture additionally requires the analysis script (BLK-07).",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#5-paired-cross-tokenizer-ratio; c_r2_2_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md#4-paired-ratio-and-direction",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The winner rule is not executable or reproducible.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#5-paired-cross-tokenizer-ratio; c_r2_2_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md#4-paired-ratio-and-direction"
+        },
+        {
+          "condition_id": "COND-02-02",
+          "title": "Pilot-derived block budget (design encoded; pilot not authorized)",
+          "finding_ids": [
+            "F-15"
+          ],
+          "exact_predicate": "The design rule is encoded: a preflight pilot with at least 5 blocks per cell class estimates tau-squared and sigma-squared; B is chosen by a 2,000-dataset Monte Carlo of the paired-ratio statistic so that at least 90% of simulated runs meet the 10% CI half-width target; 5/8 block counts are absolute minima only; data-dependent stopping is prohibited. The evidence component is not satisfied: the pilot has not been separately authorized or executed, and PILOT_VARIANCE_AND_BUDGET.json does not exist.",
+          "closure_test": "PENDING. After separate pilot authorization and completion: inspect PILOT_VARIANCE_AND_BUDGET.json; recompute B_req from the recorded pilot estimates and the paired-ratio simulation settings; assert the frozen B equals the documented result and no opportunistic stop rule exists. No closure is claimed in C-R2.2.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#4-pilot-variance-decomposition-and-block-budget; PILOT_VARIANCE_AND_BUDGET.json (future, not created)",
+          "blocking_scope": [
+            "EXECUTION_READINESS",
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "The block budget cannot be frozen; pre-launch lock readiness remains blocked. The design rule may be reviewed, but the condition is not satisfied.",
+          "remaining_dependencies": [
+            "Separate explicit pilot authorization",
+            "Completed preflight pilot",
+            "PILOT_VARIANCE_AND_BUDGET.json",
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "statistical author",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#4-pilot-variance-decomposition-and-block-budget; PILOT_VARIANCE_AND_BUDGET.json (future, not created)"
+        },
+        {
+          "condition_id": "COND-02-03",
+          "title": "Pilot estimates and chosen B frozen in the plan lock",
+          "finding_ids": [
+            "F-15",
+            "F-06"
+          ],
+          "exact_predicate": "The amended plan lock records tau-squared, sigma-squared, their uncertainty bounds, B per cell class, the cap and the simulation seed; all values are non-null.",
+          "closure_test": "Parse the frozen plan lock and assert the pilot block is present and internally consistent with PILOT_VARIANCE_AND_BUDGET.json.",
+          "evidence_artifact": "Amended BENCHMARK_PLAN_LOCK (future)",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "B is not reproducible and the design is not lock-compliant.",
+          "remaining_dependencies": [
+            "Authorized pilot execution",
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "benchmark tooling author",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: Amended BENCHMARK_PLAN_LOCK (future)"
+        },
+        {
+          "condition_id": "COND-02-04",
+          "title": "Preservation rows for seed, order, schedule, equal units and timeout",
+          "finding_ids": [
+            "F-07"
+          ],
+          "exact_predicate": "The preservation matrix contains explicit rows for the fixed randomization seed and identical corpus order, the preregistered interleaved/randomized schedule, equal measured-unit counts per block across tokenizers, and the identical timeout policy.",
+          "closure_test": "Inspect the preservation matrix and assert each row has a destination and a frozen-value requirement.",
+          "evidence_artifact": "c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A fairness requirement could be silently dropped.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "amendment author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json"
+        },
+        {
+          "condition_id": "COND-02-05",
+          "title": "OD-08 reclassified as a pre-launch lock blocker",
+          "finding_ids": [
+            "F-06"
+          ],
+          "exact_predicate": "OD-08 has blocking=true, blocking_scope PRE_LAUNCH_LOCK, and covers B, the unit budget, the wall-time cap and the stop rule.",
+          "closure_test": "Assert OD-08 fields in OPEN_DECISIONS_AND_BLOCKERS.json and the readiness verdict's lock_readiness status.",
+          "evidence_artifact": "c_r2_2_remediation/OPEN_CONDITIONS_AND_BLOCKERS.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The plan lock could be frozen with an unfrozen budget.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "phase owner",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/OPEN_CONDITIONS_AND_BLOCKERS.json"
+        },
+        {
+          "condition_id": "COND-02-06",
+          "title": "Variance components reported with uncertainty",
+          "finding_ids": [
+            "F-15"
+          ],
+          "exact_predicate": "Every cell and metric reports tau-squared, sigma-squared, ICC and a bootstrap interval for ICC; point estimates alone are insufficient.",
+          "closure_test": "Inspect STATISTICAL_SUMMARY.json for a non-empty variance_components object with intervals for every cell and metric.",
+          "evidence_artifact": "run_002 STATISTICAL_SUMMARY.json (future)",
+          "blocking_scope": [
+            "EXECUTION_READINESS"
+          ],
+          "failure_consequence": "The precision of the variance decomposition is unauditable.",
+          "remaining_dependencies": [
+            "Authorized run"
+          ],
+          "new_independent_review_required": false,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "statistical author",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: run_002 STATISTICAL_SUMMARY.json (future)"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    },
+    {
+      "amendment_id": "AMD-03",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-03-01",
+          "title": "Explicit conditions array for the warm-state amendment",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "AMD-03 has at least one enumerated condition with a stable ID, a binary predicate, a closure test and an evidence artifact, separate from AC-03a..AC-03f.",
+          "closure_test": "Parse AMENDMENT_CONDITIONS.json and assert AMD-03 conditions are non-empty and structurally complete.",
+          "evidence_artifact": "c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The conditional disposition is not auditable.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "amendment author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/AMENDMENT_CONDITIONS.json"
+        },
+        {
+          "condition_id": "COND-03-02",
+          "title": "Numeric drift decision rule defined",
+          "finding_ids": [
+            "F-01",
+            "F-06"
+          ],
+          "exact_predicate": "STATE_DRIFT is flagged when the reference-call slope is statistically distinguishable from zero at alpha 0.05 OR the fitted change from first to last probe exceeds 10%; a flagged cell invalidates the steady-state estimate and uses the fresh-process estimate.",
+          "closure_test": "Apply the rule to a synthetic probe series with a known 12% drift and assert STATE_DRIFT; apply to a flat series and assert no flag.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#8-warm-state-and-drift",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The drift rule is not testable and the mode choice is arbitrary.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#8-warm-state-and-drift"
+        },
+        {
+          "condition_id": "COND-03-03",
+          "title": "Primary warm mode, R_max, probe interval, threshold and cap frozen",
+          "finding_ids": [
+            "F-06",
+            "F-01"
+          ],
+          "exact_predicate": "The amended plan lock records primary_mode per cell class, R_max, probe_interval_n, drift_threshold_pct and wall_time_cap_s; no value is null.",
+          "closure_test": "Parse the frozen plan lock and assert all five fields are present and consistent with OD-05.",
+          "evidence_artifact": "Amended BENCHMARK_PLAN_LOCK (future)",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "The reported warm number is not reproducible.",
+          "remaining_dependencies": [
+            "OD-05 resolution",
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "phase owner",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: Amended BENCHMARK_PLAN_LOCK (future)"
+        },
+        {
+          "condition_id": "COND-03-04",
+          "title": "OD-05 reclassified as a pre-launch lock blocker",
+          "finding_ids": [
+            "F-06"
+          ],
+          "exact_predicate": "OD-05 has blocking=true and blocking_scope PRE_LAUNCH_LOCK; the recommended resolution selects one primary mode per cell class and a drift fallback.",
+          "closure_test": "Assert the OD-05 fields and the readiness verdict's lock_readiness status.",
+          "evidence_artifact": "c_r2_2_remediation/OPEN_CONDITIONS_AND_BLOCKERS.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The plan lock could be frozen without a primary warm mode.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "phase owner",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/OPEN_CONDITIONS_AND_BLOCKERS.json"
+        },
+        {
+          "condition_id": "COND-03-05",
+          "title": "Both warm modes reported where feasible; no mixing",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "Every state-sensitive large cell reports both modes where the cap allows; no mean, median, CV or CI combines steady-state and fresh-process units; mode is a fixed factor in every table.",
+          "closure_test": "Inspect the reporting schema and assert a mode field is mandatory and no aggregate spans modes.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#8-warm-state-and-drift",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "Mode conflation would bias the warm estimate.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#8-warm-state-and-drift"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    },
+    {
+      "amendment_id": "AMD-04",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-04-01",
+          "title": "Measured frequency and power-state stability replaces the High Performance assumption",
+          "finding_ids": [
+            "F-08"
+          ],
+          "exact_predicate": "ENV-05 passes only if a genuinely fixed-frequency plan is verified OR High Performance is accompanied by effective-clock telemetry with preflight and during-run CV <= 2%, max-min <= 5% of median, turbo/boost state recorded, and zero thermal or power throttle events in measured windows. High Performance alone is not a PASS.",
+          "closure_test": "Inspect ENVIRONMENT_ACCEPTANCE_RECORD.json; assert frequency_telemetry exists, the stability predicate is evaluated, and a High Performance plan without telemetry is rejected.",
+          "evidence_artifact": "c_r2_2_remediation/ENVIRONMENT_CONTROL_REVISION.md#2-frequency-and-power-state-gate",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A gate PASS could be issued on a frequency-unstable host.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "environment operator",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/ENVIRONMENT_CONTROL_REVISION.md#2-frequency-and-power-state-gate"
+        },
+        {
+          "condition_id": "COND-04-02",
+          "title": "Deterministic during-run breach classification",
+          "finding_ids": [
+            "F-09"
+          ],
+          "exact_predicate": "Every 60 s during-run window, excluding benchmark workers, has mean <= 5.0%, p95 <= 8.0% and max <= 10.0% normalized over all logical CPUs. The violation table assigns exactly one classification to every breach sequence: 0 = ELIGIBLE; exactly 1 = AFFECTED_CELLS_DESCRIPTIVE_ONLY; exactly 2 consecutive = INVALID_BACKGROUND_LOAD; exactly 2 non-consecutive = RERUN_REQUIRED; exactly 3 total = INVALID_BACKGROUND_LOAD; more than 3 total = INVALID_BACKGROUND_LOAD. The table does not interrupt the run; it classifies the completed run.",
+          "closure_test": "Recompute the window statistics from the retained 1 s series. Build fixtures for 0, 1, 2 consecutive, 2 non-consecutive, 3 total in each arrangement, and >3 breaches; assert each fixture yields exactly one label and that the label matches the table. Assert no input sequence is unlabelled.",
+          "evidence_artifact": "c_r2_2_remediation/ENVIRONMENT_CONTROL_REVISION.md#3-during-run-cpu-ceiling",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A host could run at nearly double the pre-launch load and still pass.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "environment operator",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/ENVIRONMENT_CONTROL_REVISION.md#3-during-run-cpu-ceiling"
+        },
+        {
+          "condition_id": "COND-04-03",
+          "title": "Background-activity detection with an operational sustain rule",
+          "finding_ids": [
+            "F-10"
+          ],
+          "exact_predicate": "A preregistered process-name inventory, 1 Hz per-process CPU sampling, and harness-path mtime monitoring are required. A process is sustained for >= 5 s only if at least five consecutive scheduled 1 Hz samples (t0..t0+4) from the same process are each strictly above threshold; the nominal sample interval is 1.0 s and a sample more than 0.1 s from its scheduled tick is missing and breaks the run; missing samples are not interpolated; a new run needs five new consecutive samples. ACTIVITY_DETECTED is true if an excluded process > 1.0% or an unlisted process > 2.0% meets that rule, or a harness/tool path is written during a measured window.",
+          "closure_test": "Recompute ACTIVITY_DETECTED from BACKGROUND_ACTIVITY_AUDIT.json for synthetic fixtures: five consecutive samples above threshold -> true; four above plus a gap -> false; five samples with one missing tick -> false; a harness-path mtime advance -> true. Assert the recorded gate outcome matches.",
+          "evidence_artifact": "c_r2_2_remediation/ENVIRONMENT_CONTROL_REVISION.md#4-background-activity-detection",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The 23% idle and 88.95 s agent-overlap confounders cannot be shown absent.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "environment operator",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/ENVIRONMENT_CONTROL_REVISION.md#4-background-activity-detection"
+        },
+        {
+          "condition_id": "COND-04-04",
+          "title": "Explicit conditions array for the environment amendment",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "AMD-04 has at least one enumerated condition with a stable ID, a binary predicate, a closure test and an evidence artifact, separate from AC-04a..AC-04g.",
+          "closure_test": "Parse AMENDMENT_CONDITIONS.json and assert AMD-04 conditions are non-empty and structurally complete.",
+          "evidence_artifact": "c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The conditional disposition is not auditable.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "amendment author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/AMENDMENT_CONDITIONS.json"
+        },
+        {
+          "condition_id": "COND-04-05",
+          "title": "Host selected and quiet-window preflight passed",
+          "finding_ids": [
+            "F-08",
+            "F-09",
+            "F-10"
+          ],
+          "exact_predicate": "OD-04 is resolved, ENV-01..ENV-11 all pass on the chosen host, and the signed ENVIRONMENT_ACCEPTANCE_RECORD and BACKGROUND_ACTIVITY_AUDIT are frozen and hashed before launch.",
+          "closure_test": "Independently rerun the preflight parser on the retained samples and reproduce every PASS/FAIL and the overall eligibility label.",
+          "evidence_artifact": "run_002 ENVIRONMENT_ACCEPTANCE_RECORD.json and BACKGROUND_ACTIVITY_AUDIT.json (future)",
+          "blocking_scope": [
+            "ENVIRONMENT_READINESS"
+          ],
+          "failure_consequence": "No decision-grade absolute throughput claim is permitted.",
+          "remaining_dependencies": [
+            "BLK-03",
+            "Execution authorization"
+          ],
+          "new_independent_review_required": false,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "environment operator",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: run_002 ENVIRONMENT_ACCEPTANCE_RECORD.json and BACKGROUND_ACTIVITY_AUDIT.json (future)"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    },
+    {
+      "amendment_id": "AMD-05",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-05-01",
+          "title": "Explicit conditions array for the corpus amendment",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "AMD-05 has at least one enumerated condition with a stable ID, a binary predicate, a closure test and an evidence artifact, separate from AC-05a..AC-05g.",
+          "closure_test": "Parse AMENDMENT_CONDITIONS.json and assert AMD-05 conditions are non-empty and structurally complete.",
+          "evidence_artifact": "c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The conditional disposition is not auditable.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "amendment author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/AMENDMENT_CONDITIONS.json"
+        },
+        {
+          "condition_id": "COND-05-02",
+          "title": "Longform predicates made mathematically consistent",
+          "finding_ids": [
+            "F-13"
+          ],
+          "exact_predicate": "NL_LONGFORM_V2 requires >= 100 documents, each >= 10 KB, total >= 10 MB, and a documented mean document length between 50 KB and 500 KB; all predicates can hold simultaneously.",
+          "closure_test": "Evaluate the predicates on a synthetic example (for example 120 docs x 100 KB = 12 MB) and assert PASS; evaluate 100 docs x 10 KB = 1 MB and assert FAIL on total size.",
+          "evidence_artifact": "c_r2_2_remediation/C_R2_2_REMEDIATION_REPORT.md#corpus-slices",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The corpus acceptance rule is ambiguous and can be gamed.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "corpus author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/C_R2_2_REMEDIATION_REPORT.md#corpus-slices"
+        },
+        {
+          "condition_id": "COND-05-03",
+          "title": "Same-provenance, same-input and corpus-order preservation rows",
+          "finding_ids": [
+            "F-07"
+          ],
+          "exact_predicate": "The preservation matrix contains explicit rows for NL-small/NL-medium same-provenance class, identical frozen inputs for both tokenizers, and a fixed corpus order with a frozen seed.",
+          "closure_test": "Inspect the preservation matrix and assert the three rows have destinations and frozen-value requirements.",
+          "evidence_artifact": "c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "Corpus scaling or ordering could be confounded.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "amendment author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json"
+        },
+        {
+          "condition_id": "COND-05-04",
+          "title": "Licence register approved before any download",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "A licence register lists every source, SPDX identifier, licence URL, approval status and approver; no source is downloaded before approval.",
+          "closure_test": "Inspect the licence register and assert every intended source is approved or explicitly rejected; assert no acquisition predates approval.",
+          "evidence_artifact": "CORPUS_LICENCE_REGISTER (future)",
+          "blocking_scope": [
+            "CORPUS_AVAILABILITY"
+          ],
+          "failure_consequence": "An unlicensed or NC/ND source could enter the benchmark.",
+          "remaining_dependencies": [
+            "OD-02",
+            "BLK-01",
+            "BLK-02"
+          ],
+          "new_independent_review_required": false,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "phase owner plus licence reviewer",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: CORPUS_LICENCE_REGISTER (future)"
+        },
+        {
+          "condition_id": "COND-05-05",
+          "title": "CORPUS_MANIFEST v2 and hashes frozen before launch",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "CORPUS_MANIFEST v2 lists every file with path, origin, version, licence, acquisition date, SHA-256, bytes, chars, docs, class, language and script; the aggregate manifest hash is frozen in the plan lock and verified before and after the run.",
+          "closure_test": "Recompute every per-file SHA-256 and the aggregate manifest hash; assert 100% match and plan-lock equality.",
+          "evidence_artifact": "run_002 CORPUS_MANIFEST v2 and SHA256SUMS (future)",
+          "blocking_scope": [
+            "CORPUS_AVAILABILITY",
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "Corpus substitution or drift would be undetected.",
+          "remaining_dependencies": [
+            "OD-02",
+            "OD-03",
+            "BLK-01",
+            "BLK-02"
+          ],
+          "new_independent_review_required": false,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "corpus author",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: run_002 CORPUS_MANIFEST v2 and SHA256SUMS (future)"
+        },
+        {
+          "condition_id": "COND-05-06",
+          "title": "NOT_AVAILABLE policy preserved; substitution prohibited",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "Any missing slice is declared NOT_AVAILABLE and removed from claims; no synthetic or derived substitution is permitted.",
+          "closure_test": "Inspect the results summary and assert every missing slice is NOT_AVAILABLE and every claim names a covered slice.",
+          "evidence_artifact": "run_002 BENCHMARK_LIMITATIONS.md and STATISTICAL_SUMMARY.json (future)",
+          "blocking_scope": [
+            "EXECUTION_READINESS"
+          ],
+          "failure_consequence": "An unsupported NL or multilingual claim could be issued.",
+          "remaining_dependencies": [
+            "Authorized run"
+          ],
+          "new_independent_review_required": false,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "phase owner",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: run_002 BENCHMARK_LIMITATIONS.md and STATISTICAL_SUMMARY.json (future)"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    },
+    {
+      "amendment_id": "AMD-06",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-06-01",
+          "title": "Explicit conditions array for the instrumentation amendment",
+          "finding_ids": [
+            "F-01"
+          ],
+          "exact_predicate": "AMD-06 has at least one enumerated condition with a stable ID, a binary predicate, a closure test and an evidence artifact, separate from AC-06a..AC-06f.",
+          "closure_test": "Parse AMENDMENT_CONDITIONS.json and assert AMD-06 conditions are non-empty and structurally complete.",
+          "evidence_artifact": "c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The conditional disposition is not auditable.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "amendment author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/AMENDMENT_CONDITIONS.json"
+        },
+        {
+          "condition_id": "COND-06-02",
+          "title": "Secondary instrumentation runs in a separate pass or process",
+          "finding_ids": [
+            "F-11"
+          ],
+          "exact_predicate": "The primary timed run contains only perf_counter_ns() around the timed unit and minimal bookkeeping. No tracemalloc, process_time_ns or RSS-delta call occurs inside a primary timed unit. Secondary metrics are collected in a separate diagnostic pass or separate process on identical inputs.",
+          "closure_test": "Inspect the executed primary worker source and raw schema; assert zero secondary-instrumentation calls in the primary timed-unit path.",
+          "evidence_artifact": "c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "Primary timing could be biased by the secondary layer.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "instrumentation author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md"
+        },
+        {
+          "condition_id": "COND-06-03",
+          "title": "Interleaving prohibited unless a <= 1% exact-cell overhead test passes",
+          "finding_ids": [
+            "F-11"
+          ],
+          "exact_predicate": "If interleaving is unavoidable, a 30-paired-unit test on the exact cell must show a median overhead ratio <= 1% with a 95% CI upper bound <= 1%; otherwise the secondary metric is NOT_AVAILABLE and no interleaved data are collected.",
+          "closure_test": "Recompute the paired overhead ratio and CI from INSTRUMENTATION_VALIDATION.json; assert the pass/fail label matches.",
+          "evidence_artifact": "c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md#4-interleaving-exception",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A 5% allowance could hide a material timing bias.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "instrumentation author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md#4-interleaving-exception"
+        },
+        {
+          "condition_id": "COND-06-04",
+          "title": "Validation report and feature flag frozen before the primary run",
+          "finding_ids": [
+            "F-11"
+          ],
+          "exact_predicate": "INSTRUMENTATION_VALIDATION.json is complete and hashed, and the secondary_instrumentation_enabled flag is frozen false for the primary run; no flag change is permitted after the plan lock.",
+          "closure_test": "Parse the plan lock and validation manifest; assert the flag is false and the validation hash is embedded.",
+          "evidence_artifact": "Amended BENCHMARK_PLAN_LOCK and INSTRUMENTATION_VALIDATION.json (future)",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "Secondary instrumentation could be enabled after validation.",
+          "remaining_dependencies": [
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "instrumentation author",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: Amended BENCHMARK_PLAN_LOCK and INSTRUMENTATION_VALIDATION.json (future)"
+        },
+        {
+          "condition_id": "COND-06-05",
+          "title": "Secondary metrics excluded from acceptance and the winner family",
+          "finding_ids": [
+            "F-11"
+          ],
+          "exact_predicate": "No secondary metric appears in a PASS/INCONCLUSIVE decision or in the Holm family; all secondary tables carry the required attributed-signal label and call boundary.",
+          "closure_test": "Inspect the decision script and STATISTICAL_SUMMARY.json; assert the winner family contains only directly comparable primary metrics.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md and INSTRUMENTATION_ISOLATION_REVISION.md",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A secondary signal could be mistaken for a decision-grade result.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md and INSTRUMENTATION_ISOLATION_REVISION.md"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    },
+    {
+      "amendment_id": "AMD-07",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-07-01",
+          "title": "Paired ratio CI is the winner estimand",
+          "finding_ids": [
+            "F-04"
+          ],
+          "exact_predicate": "The winner rule consumes the paired block-level ratio and its paired bootstrap CI from STATISTICAL_DESIGN_REVISION.md; no independently bootstrapped per-tokenizer median ratio can satisfy the rule.",
+          "closure_test": "Recompute one cell from a synthetic paired fixture and assert the winner predicate evaluates the paired ratio only.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#5-paired-cross-tokenizer-ratio",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The winner could be declared on an unspecified estimand.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#5-paired-cross-tokenizer-ratio"
+        },
+        {
+          "condition_id": "COND-07-02",
+          "title": "Replication unit is two independent schedules within run_002",
+          "finding_ids": [
+            "F-05"
+          ],
+          "exact_predicate": "A winner requires SCHEDULE_A and SCHEDULE_B inside run_002, each with disjoint blocks and processes, independent seeds, opposite starting order, a pre-registered washout, and the same sign and CI exclusion of 1.0 in both schedules. A single schedule can only produce a provisional directional result, never a winner.",
+          "closure_test": "Inspect the schedule definition and raw block keys; assert disjoint pair_ids and process_ids across schedules and evaluate the consistency predicate on a synthetic fixture.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#6-replication-unit-and-two-schedule-design",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "The winner rule is ambiguous or unexecutable.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#6-replication-unit-and-two-schedule-design"
+        },
+        {
+          "condition_id": "COND-07-03",
+          "title": "Per-metric uncertainty gate only",
+          "finding_ids": [
+            "F-02"
+          ],
+          "exact_predicate": "The winner rule requires every contributing directly comparable cell-metric to be individually PASS on CI half-width <= 10% and block-level CV <= 10%; no aggregate percentage can substitute.",
+          "closure_test": "Inspect the decision script and assert an aggregate gate is absent; assert every family member has its own PASS flag.",
+          "evidence_artifact": "c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#7-per-metric-acceptance",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A winner could be declared on a subset with failed metrics.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md#7-per-metric-acceptance"
+        },
+        {
+          "condition_id": "COND-07-04",
+          "title": "Holm family enumerated and frozen",
+          "finding_ids": [
+            "F-02",
+            "F-04"
+          ],
+          "exact_predicate": "The Holm family is the enumerated set of directly comparable cell-metric comparisons in the combined analysis; the exact list, alpha 0.05 and the adjusted-p sequence are frozen in the plan lock; tokenizer-native metrics are excluded.",
+          "closure_test": "Parse the frozen plan lock and STATISTICAL_SUMMARY.json; assert the family list is identical and complete.",
+          "evidence_artifact": "Amended BENCHMARK_PLAN_LOCK and run_002 STATISTICAL_SUMMARY.json (future)",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "Multiplicity control is undefined for some comparisons.",
+          "remaining_dependencies": [
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "statistical author",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: Amended BENCHMARK_PLAN_LOCK and run_002 STATISTICAL_SUMMARY.json (future)"
+        },
+        {
+          "condition_id": "COND-07-05",
+          "title": "Default NOT_DECLARED and tokenizer-native non-ranking preserved",
+          "finding_ids": [
+            "F-02"
+          ],
+          "exact_predicate": "NOT_DECLARED is the default whenever any gate fails; decode throughput, end-to-end latency and tokens-per-second are never in the family and never ranked.",
+          "closure_test": "Inspect the decision table and every comparative table; assert no tokenizer-native metric appears in a ranking or winner statement.",
+          "evidence_artifact": "c_r2_2_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A tokenizer-native metric could be misreported as a speed winner.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "statistical author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/CROSS_TOKENIZER_COMPARABILITY_REVISION.md"
+        },
+        {
+          "condition_id": "COND-07-06",
+          "title": "Schedule seeds and assignments frozen before launch",
+          "finding_ids": [
+            "F-05",
+            "F-07"
+          ],
+          "exact_predicate": "The amended plan lock records seed_A, seed_B, the AB/BA assignment for every pair in both schedules, the washout duration and the schedule independence criteria.",
+          "closure_test": "Parse the frozen plan lock and assert the full assignment can be regenerated from the recorded seeds.",
+          "evidence_artifact": "Amended BENCHMARK_PLAN_LOCK (future)",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "The two schedules may not be independent or reproducible.",
+          "remaining_dependencies": [
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "benchmark tooling author",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: Amended BENCHMARK_PLAN_LOCK (future)"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    },
+    {
+      "amendment_id": "AMD-08",
+      "reviewer_verdict": "ACCEPT",
+      "conditions": [],
+      "c_r2_1_disposition": "ACCEPT",
+      "c_r2_2_disposition": "ACCEPT"
+    },
+    {
+      "amendment_id": "AMD-09",
+      "reviewer_verdict": "ACCEPT",
+      "conditions": [],
+      "c_r2_1_disposition": "ACCEPT",
+      "c_r2_2_disposition": "ACCEPT"
+    },
+    {
+      "amendment_id": "AMD-10",
+      "reviewer_verdict": "ACCEPT_WITH_CONDITIONS",
+      "conditions": [
+        {
+          "condition_id": "COND-10-01",
+          "title": "Pre-analysis hash gate closes the analysis-script window",
+          "finding_ids": [
+            "F-12"
+          ],
+          "exact_predicate": "A pre-analysis gate runs after the post-run gate and before analysis: it recomputes every analysis-file hash, compares to ANALYSIS_MANIFEST.sha256 and to the plan-lock analysis_manifest_sha256, and hard-STOPs on any mismatch. The COMMAND_LOG.json chain has four entries: pre_launch, post_run, pre_analysis, post_analysis.",
+          "closure_test": "Execute the gate against a fixture with one modified analysis file; assert STOP and INVALID_ANALYSIS_PROVENANCE; execute against an unmodified fixture and assert PASS.",
+          "evidence_artifact": "c_r2_2_remediation/GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json#gate-chain",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "An analysis edit after the post-run gate would go undetected.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "provenance author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json#gate-chain"
+        },
+        {
+          "condition_id": "COND-10-02",
+          "title": "Executed analysis source preserved and verified after analysis",
+          "finding_ids": [
+            "F-12"
+          ],
+          "exact_predicate": "The exact executed analysis source is copied to analysis_executed/ with the same SHA-256. STATISTICAL_SUMMARY.json carries `analysis_provenance.executed_source_sha256` (a path-to-SHA-256 map) and `analysis_provenance.analysis_manifest_sha256`; the post-analysis gate recomputes both after the summary is produced and withdraws the result on any mismatch.",
+          "closure_test": "Compare analysis_executed/ hashes to ANALYSIS_MANIFEST.sha256 and to `analysis_provenance.executed_source_sha256`; recompute `analysis_provenance.analysis_manifest_sha256`; canonicalize the summary without `analysis_provenance.summary_payload_sha256`; assert the recorded summary payload hash matches; recompute the summary from preserved source and frozen raw data.",
+          "evidence_artifact": "run_002 analysis_executed/ and STATISTICAL_SUMMARY.json (future); c_r2_2_remediation/GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json#statistical-summary",
+          "blocking_scope": [
+            "EXECUTION_READINESS"
+          ],
+          "failure_consequence": "The reported analysis is not reproducible.",
+          "remaining_dependencies": [
+            "Authorized run"
+          ],
+          "new_independent_review_required": false,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "statistical author",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: run_002 analysis_executed/ and STATISTICAL_SUMMARY.json (future); c_r2_2_remediation/GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json#statistical-summary"
+        },
+        {
+          "condition_id": "COND-10-03",
+          "title": "Interpreter, wheels and shims are in the exact tool inventory",
+          "finding_ids": [
+            "F-12"
+          ],
+          "exact_predicate": "TOOL_MANIFEST.sha256 includes the Python interpreter, every installed wheel used by measurement or analysis, and every patch or shim, with path, size, mtime and SHA-256.",
+          "closure_test": "Parse TOOL_MANIFEST.sha256 and assert interpreter and wheel entries exist and match the venv freeze.",
+          "evidence_artifact": "run_002 TOOL_MANIFEST.sha256 and venv freeze (future)",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "An untracked interpreter or wheel could affect results.",
+          "remaining_dependencies": [
+            "BLK-07",
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "benchmark tooling author",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: run_002 TOOL_MANIFEST.sha256 and venv freeze (future)"
+        },
+        {
+          "condition_id": "COND-10-04",
+          "title": "Original required evidence outputs restated or explicitly inherited",
+          "finding_ids": [
+            "F-07"
+          ],
+          "exact_predicate": "The revised package restates the original evidence-output list or cites the exact preserved protocol section, including raw per-tokenizer JSON, AGGREGATE_RESULTS.csv, STATISTICAL_SUMMARY.json, BENCHMARK_LIMITATIONS.md, WORKSTREAM_C_SUMMARY.md and the environment inventory.",
+          "closure_test": "Inspect the preservation matrix and the run package specification; assert every original output has a destination.",
+          "evidence_artifact": "c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json",
+          "blocking_scope": [
+            "AMENDMENT_ACCEPTANCE"
+          ],
+          "failure_consequence": "A required output could be silently omitted.",
+          "remaining_dependencies": [
+            "Independent re-review"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "owner": "amendment author",
+          "current_disposition": "SATISFIED_IN_REVISION_PENDING_REVIEW",
+          "required_evidence_for_closure": "Independent re-review confirms the encoded predicate; evidence: c_r2_2_remediation/PRESERVATION_MATRIX_REVISION.json"
+        },
+        {
+          "condition_id": "COND-10-05",
+          "title": "Tool, corpus, environment and analysis manifests frozen in the plan lock",
+          "finding_ids": [
+            "F-12",
+            "F-07"
+          ],
+          "exact_predicate": "The amended plan lock embeds tool_manifest_sha256, corpus_manifest_sha256, environment_record_sha256 and analysis_manifest_sha256; all are non-null and verified.",
+          "closure_test": "Parse the frozen plan lock and recompute each embedded hash; assert equality.",
+          "evidence_artifact": "Amended BENCHMARK_PLAN_LOCK (future)",
+          "blocking_scope": [
+            "PRE_LAUNCH_LOCK"
+          ],
+          "failure_consequence": "One provenance chain could be unverified.",
+          "remaining_dependencies": [
+            "BLK-07",
+            "Plan-lock freeze"
+          ],
+          "new_independent_review_required": true,
+          "status_after_revision": "PENDING_LOCK_RESOLUTION",
+          "owner": "benchmark tooling author",
+          "current_disposition": "PENDING_LOCK_RESOLUTION",
+          "required_evidence_for_closure": "Frozen amended plan lock containing the required non-null fields; evidence: Amended BENCHMARK_PLAN_LOCK (future)"
+        },
+        {
+          "condition_id": "COND-10-06",
+          "title": "Four gate entries are recorded",
+          "finding_ids": [
+            "F-12"
+          ],
+          "exact_predicate": "COMMAND_LOG.json contains four gate entries with timestamps, counts, plan-lock hash, manifest hash and PASS/FAIL: pre_launch, post_run, pre_analysis and post_analysis. Mismatches map to STOP or INVALID_ANALYSIS_PROVENANCE as specified in GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json.",
+          "closure_test": "Inspect the four gate logs and recompute each result from the preserved files; assert all four entries exist and no gate entry is silent or duplicated.",
+          "evidence_artifact": "run_002 COMMAND_LOG.json (future); c_r2_2_remediation/GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json#gate-chain",
+          "blocking_scope": [
+            "EXECUTION_READINESS"
+          ],
+          "failure_consequence": "The provenance chain is unauditable.",
+          "remaining_dependencies": [
+            "Authorized run"
+          ],
+          "new_independent_review_required": false,
+          "status_after_revision": "PENDING_EXECUTION",
+          "owner": "benchmark tooling author",
+          "current_disposition": "PENDING_EXECUTION",
+          "required_evidence_for_closure": "Separately authorized execution/pilot evidence; no artifact is created by C-R2.2; evidence: run_002 COMMAND_LOG.json (future); c_r2_2_remediation/GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json#gate-chain"
+        }
+      ],
+      "c_r2_1_disposition": "ACCEPT_WITH_CONDITIONS",
+      "c_r2_2_disposition": "ACCEPT_WITH_CONDITIONS"
+    }
+  ],
+  "summary": {
+    "amendments_total": 10,
+    "accept": 2,
+    "accept_with_conditions": 8,
+    "reject": 0,
+    "insufficient_evidence": 0,
+    "package_conditions": 3,
+    "amendment_conditions": 42,
+    "conditions_total": 45,
+    "conditions_satisfied_in_revision_pending_review": 29,
+    "conditions_pending_lock_resolution": 8,
+    "conditions_pending_execution": 8,
+    "false_satisfied_conditions": 0,
+    "unique_condition_ids": 45,
+    "missing_required_fields": 0,
+    "unresolved_condition_references": 0,
+    "note": "29 conditions encode a rule and await independent review; 8 await plan-lock values; 8 await separately authorized execution or pilot evidence. COND-02-02 is pending, not satisfied."
+  },
+  "execution_authorization": "NONE"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS_FOR_PRESERVED_PROTOCOL_ITEMS",
+  "run002_drift_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+  "max_tick_delta_s": 0.1,
+  "calibration_thresholds_preserved": {
+    "p95_ms": 50,
+    "max_ms": 100,
+    "not_claimed_by_smoke": true
+  },
+  "one_second_schedule_preserved": true,
+  "thirty_second_process_snapshot_design_preserved": true,
+  "four_warm_inferential_metrics_preserved": true,
+  "per_schedule_acceptance_preserved": true,
+  "a7_cv_a_holm_c_descriptive_only_preserved": true,
+  "zero_evaluator_resets_rule_preserved": true,
+  "od05": "UNSET",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "controlling_lock_sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+  "source_changes": false
+}

@@ -1,0 +1,49 @@
+{
+  "generated": "2026-12-04T08:10:03.217145+05:30",
+  "manifest": {
+    "experiment_id": "RTF-REVAL-C2-001",
+    "provenance": {
+      "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+      "module_version_attr": "0.2.2-rc1",
+      "dist_name": "relational-token-framework",
+      "dist_version": "0.2.2rc1",
+      "direct_url": {
+        "archive_info": {
+          "hash": "sha256=e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+          "hashes": {
+            "sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64"
+          }
+        },
+        "url": "file:///C:/Users/Done%20m%20s/RTF-V5/RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001/dist_phase8/relational_token_framework-0.2.2rc1-py3-none-any.whl"
+      },
+      "in_site_packages": true,
+      "wheel_path": "C:\\Users\\Done m s\\RTF-V5\\RTF_NRTF_PHASE7_RTF_IMPLEMENTATION_001\\dist_phase8\\relational_token_framework-0.2.2rc1-py3-none-any.whl",
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "wheel_sha256_ok": true,
+      "ok": true
+    },
+    "files": {
+      "rtf_d1_api_inventory_cycle2.json": "504175b7a1c42b763385a36e5de68ba1f6c7065a1beb9c98f77ec64ed678d251",
+      "rtf_diagnostics_cycle2.json": "872c935aeefe898c912d1337c344ed990963244a794e32630957c858d0d83c4f",
+      "rtf_interchange_cycle2.json": "0c166bd23550038780906a1ba2eb49914f852cd80066c864028bcc7be4252e8b"
+    }
+  },
+  "manifest_files_hash_verified": true,
+  "api_inventory": {
+    "provenance_ok": true,
+    "wheel_sha256_ok": true,
+    "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+    "dist_version": "0.2.2rc1",
+    "module_version_attr": "0.2.2-rc1",
+    "has_encode_report": true,
+    "has_encode_text_report": false
+  },
+  "interchange": {
+    "experiment_id": "RTF-REVAL-C2-001",
+    "vocab_size": 37,
+    "encoded_count": 360,
+    "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+    "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\rtf_frozen\\Lib\\site-packages\\rtf\\__init__.py",
+    "dist_version": "0.2.2rc1"
+  }
+}

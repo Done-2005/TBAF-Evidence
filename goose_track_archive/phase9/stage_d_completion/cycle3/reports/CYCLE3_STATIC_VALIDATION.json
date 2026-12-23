@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-04T08:19:24.300337+05:30",
+  "checks": [
+    {
+      "name": "json_syntax:campaign_design/CAMPAIGN_CONFIG_V1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json_syntax:campaign_design/EXPERIMENT_REGISTRY_TEMPLATE.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json_syntax:campaign_design/SEED_REGISTRY_V1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json_syntax:reports/IR_C2_001_INTEGRITY_REMEDIATION_REPORT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json_syntax:machine/protected_hashes_cycle3_pre.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json_syntax:machine/cycle3_pre_snapshot.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "exactly_5_seeds",
+      "ok": true,
+      "detail": "[42, 43, 44, 45, 46]"
+    },
+    {
+      "name": "seed_registry_5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "seed_registry_10_runs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "seed_registry_unique_ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "template_has_required_fields",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "config_not_authorized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_contradictory_auth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_manifest_hashes",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "campaign_manifest_self_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corrected_evidence_manifest_hashes",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "corrected_evidence_manifest_self_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:CAMPAIGN_PROTOCOL_V1.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:CAMPAIGN_CONFIG_V1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:SEED_REGISTRY_V1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:EXPERIMENT_REGISTRY_TEMPLATE.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:STATISTICAL_ANALYSIS_PLAN_V1.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:DATASET_LEAKAGE_CONTROL_V1.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:TOKENIZER_COMPARABILITY_POLICY_V1.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:GOOSE_TELEMETRY_REQUIREMENTS_V1.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:FAILURE_STOP_EXCLUSION_POLICY_V1.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:CAMPAIGN_GO_NO_GO_CHECKLIST_V1.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign_file_exists:CAMPAIGN_DESIGN_MANIFEST.sha256",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0
+  }
+}

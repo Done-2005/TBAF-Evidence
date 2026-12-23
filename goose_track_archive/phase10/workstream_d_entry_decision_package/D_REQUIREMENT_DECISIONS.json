@@ -1,0 +1,245 @@
+{
+  "schema": "phase10.workstream_d_entry_decision_package.requirement_decisions.v1",
+  "date": "2026-12-12",
+  "status": "PREPARED_FOR_OWNER_REVIEW",
+  "execution_authorization_granted": false,
+  "owner_approvals_granted": false,
+  "requirements": [
+    {
+      "id": "D-REQ-001",
+      "gate_requirement": "Both tokenizers have verified package provenance and functional status.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_EXECUTION_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/LOCK_MANIFEST_VERIFICATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/REGRESSION_RESULTS.json"
+      ],
+      "evidence_summary": "A VERIFIED (2026-12-04): RTF 0.2.2rc1 wheel e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64; NRTF cleanroom 0.1.0 wheel ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17; clean-venv provenance; lock manifest all_ok. B VERIFIED (2026-12-05): 68/70 pass each; regressions 58/58 both; no unresolved failures/timeouts/memory breaches; RTF fit probe PROBE_MISUSE (not defect); NRTF B08 unicode CONTRACT_LIMITED_LOSSY_OOV_ROUNDTRIP (not defect, no silent corruption).",
+      "can_be_satisfied_with_existing_evidence": true,
+      "proposed_decision": "ACCEPT for D-entry (technical). Owner confirms acceptance of B contract-limited observations as non-defects for D scope.",
+      "minimum_additional_decision": "Owner sign-off line in OWNER_DECISION_REGISTER.md.",
+      "risks_limitations": [
+        "B NRTF unicode idempotence is contract-limited lossy OOV behavior (documented). RTF fit probe misuse was not a package defect but indicates API contract must be used correctly in D adapter."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "acceptance_confirmation"
+    },
+    {
+      "id": "D-REQ-002",
+      "gate_requirement": "Workstream B evidence has been reviewed.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_EXECUTION_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256"
+      ],
+      "evidence_summary": "B evidence exists and is internally consistent (VERIFIED). No explicit D-entry review/acceptance record found.",
+      "can_be_satisfied_with_existing_evidence": true,
+      "proposed_decision": "Owner reviews B summary/report and records ACCEPT/REJECT with note. Recommendation: ACCEPT for D-entry given 58/58 regressions, no unresolved defects, documented non-defect observations.",
+      "minimum_additional_decision": "Single owner review record referencing B summary hash/evidence.",
+      "risks_limitations": [
+        "C and D use different risk profiles; B functional pass does not imply training comparability."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "review_acceptance"
+    },
+    {
+      "id": "D-REQ-003",
+      "gate_requirement": "Workstream C evidence has been reviewed or an explicit waiver is recorded.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/WORKSTREAM_C_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/WORKSTREAM_C_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_exit_assessment_2026-12-11/WORKSTREAM_C_EXIT_ASSESSMENT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_exit_assessment_2026-12-11/BLOCKER_ACTION_MATRIX.json"
+      ],
+      "evidence_summary": "C is WORKSTREAM_C_INCONCLUSIVE (descriptive only, no winner, 108 inconclusive cell-metrics, natural-language claim NOT_SUPPORTED, 0 invalid commands). Exit assessment complete. D protocol allows 'reviewed or explicit waiver recorded'. C blockers relevant to calibration/RUN_002/pilot are separate tracks.",
+      "can_be_satisfied_with_existing_evidence": true,
+      "proposed_decision": "Recommend EXPLICIT WAIVER FOR D-ENTRY SCOPE (not waiver of C defects): accept C as descriptive/inconclusive evidence reviewed; waive C-as-performance-decision requirement for D entry because D is a separate controlled training-validation protocol with its own endpoint/estimand. Alternatively owner may record 'reviewed and accepted as sufficient'.",
+      "minimum_additional_decision": "Owner records REVIEWED_ACCEPTED_FOR_D_SCOPE or WAIVED_FOR_D_SCOPE with rationale.",
+      "risks_limitations": [
+        "C inconclusive means no tokenizer performance winner established; D must not assume performance superiority. C measurement limitations (CPU/memory not tokenizer-isolated) remain disclosed."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "review_or_waiver"
+    },
+    {
+      "id": "D-REQ-004",
+      "gate_requirement": "All campaign and configuration blockers have been dispositioned.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/UPDATED_BLOCKER_MATRIX.json"
+      ],
+      "evidence_summary": "D-relevant unresolved: IR-C2-011 (semantic equivalence NOT_VERIFIED), CAM-ENDPOINT (UNRESOLVED_BLOCKING), CAM-RTF-AUTH (PROPOSED_REQUIRES_APPROVAL), CAM-GOOSE-IDENT (REQUIRES_ADDITIONAL_EVIDENCE), CAM-HW (REQUIRES_ADDITIONAL_EVIDENCE), CAM-DET (REQUIRES_ADDITIONAL_EVIDENCE). C-only calibration/RUN_002/pilot blockers are separate tracks and must not be imported into D.",
+      "can_be_satisfied_with_existing_evidence": false,
+      "proposed_decision": "Owner dispositions each D-relevant blocker in OWNER_DECISION_REGISTER.md (resolve/approve/scope-out/accept-risk). Recommended dispositions provided per blocker below.",
+      "minimum_additional_decision": "Owner decision per D-relevant blocker; no new measurement required for disposition except choices that require selecting model/config/artifacts.",
+      "risks_limitations": [
+        "Scoping out interchange/equivalence limits D claims. Missing model identity means no execution possible until fixed."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "blocker_disposition",
+      "blocker_dispositions": [
+        {
+          "blocker": "IR-C2-011 semantic equivalence historical vs regenerated interchange",
+          "current": "NOT_VERIFIED",
+          "recommendation": "SCOPE_OUT_OF_D unless RTF interchange artifacts are actually used; if scoped out, D cannot make interchange-equivalence claims.",
+          "owner_action": "scope out OR require verification before D"
+        },
+        {
+          "blocker": "CAM-ENDPOINT primary endpoint/estimand",
+          "current": "UNRESOLVED_BLOCKING",
+          "recommendation": "Fix per ENDPOINT_AND_ESTIMAND_PROPOSAL.md Option A (loss/perplexity on fixed eval split) as primary descriptive endpoint unless owner prefers task metric.",
+          "owner_action": "approve endpoint/estimand"
+        },
+        {
+          "blocker": "CAM-RTF-AUTH RTF interchange authority",
+          "current": "PROPOSED_REQUIRES_APPROVAL",
+          "recommendation": "SCOPE_OUT_OF_D for initial validation (use verified packaged tokenizers only; no interchange artifact authority needed).",
+          "owner_action": "approve scope-out OR approve exact artifact set"
+        },
+        {
+          "blocker": "CAM-GOOSE-IDENT model executable identity/version/SHA-256",
+          "current": "REQUIRES_ADDITIONAL_EVIDENCE",
+          "recommendation": "Cannot be resolved from existing evidence. Owner must name exact model artifact/version/hash to be used (or declare none selected).",
+          "owner_action": "provide/fix model identity"
+        },
+        {
+          "blocker": "CAM-HW hardware/runtime lock",
+          "current": "REQUIRES_ADDITIONAL_EVIDENCE",
+          "recommendation": "Use current machine as declared target with captured runtime record + explicit gap acceptance (no immutable image, no CUDA toolkit hash beyond driver).",
+          "owner_action": "accept runtime policy/gaps"
+        },
+        {
+          "blocker": "CAM-DET determinism controls",
+          "current": "REQUIRES_ADDITIONAL_EVIDENCE",
+          "recommendation": "Fix determinism policy in RUNTIME_AND_DETERMINISM_DECISION.md; accept residual non-determinism risk on Windows/CUDA if GPU used.",
+          "owner_action": "approve determinism policy"
+        }
+      ]
+    },
+    {
+      "id": "D-REQ-005",
+      "gate_requirement": "Primary endpoint and estimand are fixed and approved.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md"
+      ],
+      "evidence_summary": "No endpoint/estimand lock exists. Gate marks UNRESOLVED_BLOCKING.",
+      "can_be_satisfied_with_existing_evidence": false,
+      "proposed_decision": "Adopt proposal in ENDPOINT_AND_ESTIMAND_PROPOSAL.md (owner must approve). Recommendation: primary endpoint = eval cross-entropy loss (and perplexity derived) on fixed held-out split, per seed, per tokenizer; estimand = paired within-seed difference (NRTF-RTF) on same data/model/config/hardware, descriptive only for small N.",
+      "minimum_additional_decision": "Owner approves endpoint/estimand record or substitutes alternative.",
+      "risks_limitations": [
+        "Loss/perplexity may not capture downstream task quality. Small N means descriptive, not confirmatory."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "technical_approval"
+    },
+    {
+      "id": "D-REQ-006",
+      "gate_requirement": "Model identity and complete training configuration are fixed.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md"
+      ],
+      "evidence_summary": "No model identity or training config record exists. This is an execution-design input the owner/project must provide; cannot be invented.",
+      "can_be_satisfied_with_existing_evidence": false,
+      "proposed_decision": "Owner must supply/fix model identity and training config. A template/proposal structure is provided in MODEL_AND_TRAINING_CONFIGURATION_PROPOSAL.md with UNSET fields.",
+      "minimum_additional_decision": "Owner fills/fixes model name/version/artifact/hash and full training config; or selects a specific existing model artifact already in workspace (none identified as D-ready).",
+      "risks_limitations": [
+        "Without fixed model/config, D cannot be authorized. Any model choice affects compute budget, determinism, and comparability."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "technical_input_and_approval"
+    },
+    {
+      "id": "D-REQ-007",
+      "gate_requirement": "Hardware, runtime and determinism policy are recorded.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/RUNTIME_FREEZE_RECORD.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/UPDATED_BLOCKER_MATRIX.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md"
+      ],
+      "evidence_summary": "Partial runtime evidence exists (MSI Thin 15 B13UDX, Win11 26300, i5-13420H 8C/12T, 16GB RAM, RTX 3050 6GB Laptop GPU driver 32.0.16.2114, Intel UHD 32.0.101.6078, Python 3.12.10, torch 2.13.0+cu130, pip freeze 21 packages). Missing: lockfile/immutable image/wheel hashes/CUDA toolkit capture/thermal-AC state/freeze approval. No determinism policy recorded.",
+      "can_be_satisfied_with_existing_evidence": "PARTIALLY",
+      "proposed_decision": "Adopt RUNTIME_AND_DETERMINISM_DECISION.md as proposed policy: single machine (this MSI), Windows 11 26300, Python 3.12.10 venv, torch 2.13.0+cu130, max 1 concurrent run, fixed seeds, deterministic flags where feasible, log all nondeterminism controls; accept gaps (no immutable image, no CUDA toolkit version beyond driver, no thermal lock) as bounded limitations.",
+      "minimum_additional_decision": "Owner approves runtime target + gap acceptance + determinism policy.",
+      "risks_limitations": [
+        "Windows laptop thermal throttling and background load can affect timing (not correctness) and may affect GPU nondeterminism. No immutable image means environment drift possible."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "policy_approval"
+    },
+    {
+      "id": "D-REQ-008",
+      "gate_requirement": "RTF interchange authority covers the exact artifact set.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/ARTIFACT_INVENTORY_AND_HASHES.json"
+      ],
+      "evidence_summary": "No RTF interchange authority approval record found. A verified RTF wheel exists (e1ffdb9...) and NRTF wheel (ce475cd...) as packaged tokenizers. 'Interchange' artifacts (separate interchange format artifacts) are not identified as D inputs; D protocol tests tokenizer package/encoding pipeline.",
+      "can_be_satisfied_with_existing_evidence": "PARTIALLY (artifact identity known; authority/intent not recorded)",
+      "proposed_decision": "Recommend SCOPE FOR D: use only the two A-verified package wheels as the exact tokenizer artifact set; no separate RTF interchange artifact set required for D unless owner intends interchange-format validation. If interchange artifacts are intended, owner must name exact paths+hashes and grant authority.",
+      "minimum_additional_decision": "Owner chooses: (A) scope D to A-verified tokenizer wheels only (recommended), or (B) name exact interchange artifact set + grant authority.",
+      "risks_limitations": [
+        "Option A avoids IR-C2-011 but also means D does not validate interchange artifacts. Option B requires unresolved semantic-equivalence handling."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "scope_and_authority"
+    },
+    {
+      "id": "D-REQ-009",
+      "gate_requirement": "Historical versus regenerated interchange semantic equivalence is resolved or explicitly scoped out.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json"
+      ],
+      "evidence_summary": "IR-C2-011 is NOT_VERIFIED. No resolution/scope-out record. If D uses only A-verified tokenizer packages (not historical/regenerated interchange artifacts), equivalence can be explicitly scoped out.",
+      "can_be_satisfied_with_existing_evidence": true,
+      "proposed_decision": "Recommend SCOPE OUT for D if D uses A-verified tokenizer wheels only (Option A in D-REQ-008). Record that historical-vs-regenerated interchange semantic equivalence is NOT VERIFIED and not claimed by D.",
+      "minimum_additional_decision": "Owner records scope-out decision (or orders verification work under separate authorization).",
+      "risks_limitations": [
+        "Scoping out means no claim about interchange equivalence; any future use of interchange artifacts remains blocked by IR-C2-011."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "scope_out_or_verify"
+    },
+    {
+      "id": "D-REQ-010",
+      "gate_requirement": "Fixed experiment count and seeds are established.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md"
+      ],
+      "evidence_summary": "No N/seed list fixed. Gate requires fixed N/seeds in separate explicit D execution authorization.",
+      "can_be_satisfied_with_existing_evidence": false,
+      "proposed_decision": "Recommend smallest defensible pilot-grade D design: N=3 seeds per tokenizer (6 runs total), seeds [42, 1337, 20261212] (fixed), max 1 concurrent run, 1 infra-failure rerun max per cell not counted as independent seed. Owner may choose N=5 only if compute/runtime budget approved.",
+      "minimum_additional_decision": "Owner approves N and seed list.",
+      "risks_limitations": [
+        "N=3 is small; results descriptive only, no confirmatory statistical claim. N=5 gives more stability but higher cost/runtime."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "parameter_approval"
+    },
+    {
+      "id": "D-REQ-011",
+      "gate_requirement": "Separate human Workstream D execution authorization exists.",
+      "existing_evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/EXECUTION_AUTHORIZATION_BOUNDARIES.md"
+      ],
+      "evidence_summary": "No D execution authorization exists. Gate/protocol require separate explicit human authorization naming approved config, endpoint, seeds, hardware, runtime, tokenizer artifacts, data manifests, stop criteria, reviewer.",
+      "can_be_satisfied_with_existing_evidence": false,
+      "proposed_decision": "PREPARE ONLY. Do not grant. After owner resolves D-REQ-002..010, owner issues a separate D execution authorization record.",
+      "minimum_additional_decision": "Separate explicit owner authorization after all other D requirements are resolved.",
+      "risks_limitations": [
+        "This package does not constitute authorization."
+      ],
+      "owner_decision_required": true,
+      "owner_decision_type": "execution_authorization"
+    }
+  ]
+}

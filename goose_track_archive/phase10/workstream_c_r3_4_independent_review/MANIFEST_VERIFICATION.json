@@ -1,0 +1,215 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.manifest_verification.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "reviewed_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+  "manifest_sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+  "entry_count": 28,
+  "all_hashes_match": true,
+  "hash_mismatches": [],
+  "self_excluding": true,
+  "missing_from_manifest": [],
+  "extra_in_manifest": [],
+  "temp_or_cache_artifacts_found": [],
+  "entries": [
+    {
+      "path": "C_R3_4_AMB_001_CLARIFICATION_PROPOSAL.md",
+      "expected_sha256": "8d186e794a8d691230cc7ac61384c2549db7e6438dec2659c8e8513a19c4b5c4",
+      "actual_sha256": "8d186e794a8d691230cc7ac61384c2549db7e6438dec2659c8e8513a19c4b5c4",
+      "match": true,
+      "bytes": 2454
+    },
+    {
+      "path": "C_R3_4_AMB_002_CLARIFICATION_PROPOSAL.md",
+      "expected_sha256": "18d1310df984873ba7c8a8b90f001663a00c05a4f94188522ac001fc0ef2cb34",
+      "actual_sha256": "18d1310df984873ba7c8a8b90f001663a00c05a4f94188522ac001fc0ef2cb34",
+      "match": true,
+      "bytes": 1841
+    },
+    {
+      "path": "C_R3_4_ANALYSIS_INVENTORY.json",
+      "expected_sha256": "de3da5ee8f663d10ee06977b6ebc7a70778537de75c750661b659745d0125afa",
+      "actual_sha256": "de3da5ee8f663d10ee06977b6ebc7a70778537de75c750661b659745d0125afa",
+      "match": true,
+      "bytes": 513
+    },
+    {
+      "path": "C_R3_4_CONFIGURATION_SCHEMA.json",
+      "expected_sha256": "5a5de791321732bf6b329223beb4077d0206980d8e8268be827781eab241babe",
+      "actual_sha256": "5a5de791321732bf6b329223beb4077d0206980d8e8268be827781eab241babe",
+      "match": true,
+      "bytes": 746
+    },
+    {
+      "path": "C_R3_4_FINDING_CLOSURE.json",
+      "expected_sha256": "4cbeee8aa70cd8f74a1482d914a59a715cb01d08a7cab3035a6c0f7b4e46e18e",
+      "actual_sha256": "4cbeee8aa70cd8f74a1482d914a59a715cb01d08a7cab3035a6c0f7b4e46e18e",
+      "match": true,
+      "bytes": 3953
+    },
+    {
+      "path": "C_R3_4_IMPLEMENTATION_INVENTORY.json",
+      "expected_sha256": "a537bf60c3e2c7d77345d26f7c5fa8f759d90b0e9fd7fba6f0221dfb7c90598a",
+      "actual_sha256": "a537bf60c3e2c7d77345d26f7c5fa8f759d90b0e9fd7fba6f0221dfb7c90598a",
+      "match": true,
+      "bytes": 550
+    },
+    {
+      "path": "C_R3_4_IMPLEMENTATION_SPEC.md",
+      "expected_sha256": "637f30a943c1c1163a940f2dbb429f1d1c5542c861772ab27561b94df37553de",
+      "actual_sha256": "637f30a943c1c1163a940f2dbb429f1d1c5542c861772ab27561b94df37553de",
+      "match": true,
+      "bytes": 1025
+    },
+    {
+      "path": "C_R3_4_PACKAGING_VERIFICATION.json",
+      "expected_sha256": "2487c9741ceb4e5ce94b0cf9037a0580f3ea22b2597c6e70a1337b7f730c74a0",
+      "actual_sha256": "2487c9741ceb4e5ce94b0cf9037a0580f3ea22b2597c6e70a1337b7f730c74a0",
+      "match": true,
+      "bytes": 1475
+    },
+    {
+      "path": "C_R3_4_PLAN_LOCK.json",
+      "expected_sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "actual_sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "match": true,
+      "bytes": 12044
+    },
+    {
+      "path": "C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "expected_sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "actual_sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "match": true,
+      "bytes": 12622
+    },
+    {
+      "path": "C_R3_4_READINESS_ASSESSMENT.json",
+      "expected_sha256": "5fb55dae74359e3dbd5b9ddc0ae30571d632295682feb4e370021c6ed69858b9",
+      "actual_sha256": "5fb55dae74359e3dbd5b9ddc0ae30571d632295682feb4e370021c6ed69858b9",
+      "match": true,
+      "bytes": 775
+    },
+    {
+      "path": "C_R3_4_REMEDIATION_REPORT.md",
+      "expected_sha256": "e5734af3a3619c27560427ee54e1d4b95e920c82edae83035e45bf09f10aef08",
+      "actual_sha256": "e5734af3a3619c27560427ee54e1d4b95e920c82edae83035e45bf09f10aef08",
+      "match": true,
+      "bytes": 1733
+    },
+    {
+      "path": "C_R3_4_REPORT_SCHEMA.json",
+      "expected_sha256": "9340cdc8e24a763c0bc4007923adb3757196ebafb30646705b56305100200f9d",
+      "actual_sha256": "9340cdc8e24a763c0bc4007923adb3757196ebafb30646705b56305100200f9d",
+      "match": true,
+      "bytes": 715
+    },
+    {
+      "path": "C_R3_4_REVIEW_REQUEST.md",
+      "expected_sha256": "3ed85aa272ccf6dc95bd84400d2d15ea831735b2bd54a884ed42f516fe7d53d8",
+      "actual_sha256": "3ed85aa272ccf6dc95bd84400d2d15ea831735b2bd54a884ed42f516fe7d53d8",
+      "match": true,
+      "bytes": 474
+    },
+    {
+      "path": "C_R3_4_STATIC_TEST_SPEC.md",
+      "expected_sha256": "ffaa2b512e08c4bbb05cd41dffdf8b78fe69682ad96c9b31a35fd36f7d20db1f",
+      "actual_sha256": "ffaa2b512e08c4bbb05cd41dffdf8b78fe69682ad96c9b31a35fd36f7d20db1f",
+      "match": true,
+      "bytes": 1419
+    },
+    {
+      "path": "C_R3_4_STATIC_VALIDATION_REPORT.json",
+      "expected_sha256": "9004093b6b77269bfe17f401c70d9aea79ebf2253c6a025e87288ddab1f5559e",
+      "actual_sha256": "9004093b6b77269bfe17f401c70d9aea79ebf2253c6a025e87288ddab1f5559e",
+      "match": true,
+      "bytes": 858
+    },
+    {
+      "path": "C_R3_4_TOOL_INVENTORY.json",
+      "expected_sha256": "8fb65496db1236f0e36c80456feacce693cfadf657037841eab7e259540b52fa",
+      "actual_sha256": "8fb65496db1236f0e36c80456feacce693cfadf657037841eab7e259540b52fa",
+      "match": true,
+      "bytes": 365
+    },
+    {
+      "path": "run_002_impl/__init__.py",
+      "expected_sha256": "1fa3242173f0c62e67c21a34686c49fabd06ffff4f1029d3cb141031d8cd1293",
+      "actual_sha256": "1fa3242173f0c62e67c21a34686c49fabd06ffff4f1029d3cb141031d8cd1293",
+      "match": true,
+      "bytes": 207
+    },
+    {
+      "path": "run_002_impl/run002_analysis.py",
+      "expected_sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "actual_sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "match": true,
+      "bytes": 28819
+    },
+    {
+      "path": "run_002_impl/run002_config.py",
+      "expected_sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "actual_sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "match": true,
+      "bytes": 8314
+    },
+    {
+      "path": "run_002_impl/run002_drift.py",
+      "expected_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "actual_sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "match": true,
+      "bytes": 4664
+    },
+    {
+      "path": "run_002_impl/run002_report.py",
+      "expected_sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "actual_sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "match": true,
+      "bytes": 830
+    },
+    {
+      "path": "run_002_impl/run002_runner.py",
+      "expected_sha256": "59b05d1c23b2a3fb72f2da7961e2ac5870d9989052833b2d997a4219b4c53152",
+      "actual_sha256": "59b05d1c23b2a3fb72f2da7961e2ac5870d9989052833b2d997a4219b4c53152",
+      "match": true,
+      "bytes": 2982
+    },
+    {
+      "path": "run_002_impl/run002_stats.py",
+      "expected_sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "actual_sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "match": true,
+      "bytes": 5684
+    },
+    {
+      "path": "run_002_impl/tests/__init__.py",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true,
+      "bytes": 0
+    },
+    {
+      "path": "run_002_impl/tests/helpers.py",
+      "expected_sha256": "fe55e0b85798c340961e2b4e3a0224e1a790e70e326b8b9617f453364fa52ab9",
+      "actual_sha256": "fe55e0b85798c340961e2b4e3a0224e1a790e70e326b8b9617f453364fa52ab9",
+      "match": true,
+      "bytes": 4754
+    },
+    {
+      "path": "run_002_impl/tests/test_c_r3_3.py",
+      "expected_sha256": "234383d29cd9778865e7e4607d19c1076b8a14d3974130e3c6156a55b8b78ede",
+      "actual_sha256": "234383d29cd9778865e7e4607d19c1076b8a14d3974130e3c6156a55b8b78ede",
+      "match": true,
+      "bytes": 9359
+    },
+    {
+      "path": "run_002_impl/tests/test_c_r3_4.py",
+      "expected_sha256": "2a43b98c0c31a7719a31d931373a760a0681dfba579c303ef5e7d72ad66a9b9f",
+      "actual_sha256": "2a43b98c0c31a7719a31d931373a760a0681dfba579c303ef5e7d72ad66a9b9f",
+      "match": true,
+      "bytes": 11706
+    }
+  ],
+  "notes": [
+    "All 28 manifest entries verified against raw bytes; no mismatches/missing/extra. Manifest is self-excluding and includes C_R3_4_PACKAGING_VERIFICATION.json. No temp/cache/pytest artifacts found."
+  ],
+  "verdict": "PASS"
+}

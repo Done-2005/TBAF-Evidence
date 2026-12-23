@@ -1,0 +1,107 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.findings.v1",
+  "review_id": "C-R3.4-IR-01",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "author_verdict_reviewed": "C_R3_4_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R3_4_ACCEPTED_WITH_CONDITIONS",
+  "counts": {
+    "CRITICAL": 0,
+    "MAJOR": 2,
+    "MODERATE": 1,
+    "MINOR": 1,
+    "OBSERVATION": 2
+  },
+  "findings": [
+    {
+      "finding_id": "C-R3.4-IR-F-001",
+      "severity": "MAJOR",
+      "title": "AMB-001 (COND-07-04 Holm adjusted-p sequence/statistic) unresolved",
+      "evidence": [
+        "AMENDMENT_CONDITIONS.json COND-07-04 requires adjusted-p sequence frozen in plan lock; no p-value statistic defined in A10/frozen sources",
+        "C-R3.4 sets holm_adjusted_p_values_status=BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE; no fabrication; no p-value gate"
+      ],
+      "verification": "Inspected COND-07-04/A10 sources and C-R3.4 analysis/config/proposal.",
+      "impact": "COND-07-04 closure cannot be claimed; execution/pilot blocked pending formal accepted clarification/amendment.",
+      "required_action": "Obtain formal protocol clarification/amendment defining p-value statistic/source for Holm family or revising COND-07-04; then implement/report accordingly.",
+      "blocks_documentary_acceptance": false,
+      "blocks_pilot_readiness": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-002",
+      "severity": "MAJOR",
+      "title": "AMB-002 (A7 CV formula/aggregation) unresolved",
+      "evidence": [
+        "A7 specifies block-level CV<=0.10 but not ddof, side aggregation, cross-schedule pooling, zero-mean handling",
+        "C-R3.4 uses ddof=1, per-side pooled across schedules, max(side CV), zero-mean raises; records AMB_002_UNRESOLVED"
+      ],
+      "verification": "Inspected A7 source and run002_stats.py/run002_analysis.py.",
+      "impact": "Strict protocol-conformance closure for A7 CV blocked; execution blocked.",
+      "required_action": "Obtain formal A7 clarification (ddof, aggregation, side handling, zero/near-zero rule).",
+      "blocks_documentary_acceptance": false,
+      "blocks_pilot_readiness": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-003",
+      "severity": "MODERATE",
+      "title": "Malformed-input handling remains scope-limited (nested/schema gaps)",
+      "evidence": [
+        "run002_config.py rejects unknown top-level fields only; nested unknown fields not fully schema-closed",
+        "probe_interval_n spacing checked but r_max/semantic cross-checks incomplete",
+        "timer_ticks enforced only when timer_ticks_required true"
+      ],
+      "verification": "Code inspection of run002_config.py/run002_analysis.py and test coverage review.",
+      "impact": "Some malformed/contradictory inputs could bypass validation; not shown to produce winner candidate in tested paths but not fully proven safe.",
+      "required_action": "Add strict nested schema validation / explicit unknown-field rejection for nested config; enforce timer-tick/probe metadata completeness per frozen protocol; add adversarial tests.",
+      "blocks_documentary_acceptance": false,
+      "blocks_pilot_readiness": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-004",
+      "severity": "MINOR",
+      "title": "Pooled descriptive top-level fields remain alongside descriptive-only object",
+      "evidence": [
+        "run002_analysis.py emits pooled_descriptive_only but also top-level ratio_hat/favorable_ratio/ci fields from pooled combined bootstrap"
+      ],
+      "verification": "Code inspection.",
+      "impact": "Could confuse downstream readers; not used in winner_candidate gate.",
+      "required_action": "Label or remove top-level pooled decision-like duplicates; keep only clearly descriptive fields.",
+      "blocks_documentary_acceptance": false,
+      "blocks_pilot_readiness": false,
+      "blocks_execution": false
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-005",
+      "severity": "OBSERVATION",
+      "title": "A6.2/A10.4 per-schedule CI gate and pooled-non-compensation remediated",
+      "evidence": [
+        "Per-schedule bootstrap CI/MME computed independently; per_schedule_ci_ok/per_schedule_mme_ok_all required; pooled_descriptive_only not used as gate",
+        "Adversarial tests include pooled-pass/one-schedule-fail case and pass."
+      ],
+      "verification": "Code inspection and isolated pytest rerun (42 passed).",
+      "impact": "C-R3.3-IR-F-002 core defect remediated.",
+      "required_action": "None.",
+      "blocks_documentary_acceptance": false,
+      "blocks_pilot_readiness": false,
+      "blocks_execution": false
+    },
+    {
+      "finding_id": "C-R3.4-IR-F-006",
+      "severity": "OBSERVATION",
+      "title": "Manifest/plan-lock/package integrity verified",
+      "evidence": [
+        "Manifest 28 entries, all hashes match, missing=0 extra=0, self-excluding, includes packaging verification",
+        "Plan lock 36 bound entries all match raw SHA-256+size; no self/manifest refs; pending markers preserved",
+        "No temp/cache artifacts found."
+      ],
+      "verification": "Independent raw-byte hash verification.",
+      "impact": "C-R3.3-IR-F-001/F-007 remediated.",
+      "required_action": "None.",
+      "blocks_documentary_acceptance": false,
+      "blocks_pilot_readiness": false,
+      "blocks_execution": false
+    }
+  ]
+}

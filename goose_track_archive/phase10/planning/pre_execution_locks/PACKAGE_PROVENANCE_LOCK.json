@@ -1,0 +1,49 @@
+{
+  "lock_id": "PHASE10_PACKAGE_PROVENANCE_LOCK_V1",
+  "generated": "2026-12-04T21:27:51.711015+05:30",
+  "status": "LOCKED_FOR_FUTURE_EXECUTION_AUTHORIZATION",
+  "scope": "Workstream A package/provenance lock (planning-only; does not authorize execution)",
+  "resolves_findings": [
+    "P10-REV-004"
+  ],
+  "sdist_verification": {
+    "objective": "Verify sdist identity/provenance without silently acquiring changing dependencies.",
+    "primary_path": {
+      "name": "metadata_only_no_build",
+      "steps": [
+        "Record sdist SHA-256 and compare to protected/declared hash.",
+        "Extract sdist contents in read-only temp dir and record file list with hashes.",
+        "Read PKG-INFO/pyproject.toml/setup.cfg metadata; record Name/Version/Requires-Python/dependencies.",
+        "Do not build/install from sdist unless dependency set is fully pinned and locally available.",
+        "Result: VERIFIED_METADATA_ONLY when hash+metadata match; does not claim installability beyond metadata."
+      ],
+      "network": "No network required/prohibited."
+    },
+    "secondary_path_if_build_install_required": {
+      "name": "isolated_no_network_pinned_build",
+      "preconditions": [
+        "Separate explicit execution authorization includes sdist build/install.",
+        "Complete pinned dependency list with versions and SHA-256 hashes is available locally.",
+        "Local wheelhouse/sdists for all build and runtime deps are pre-staged and hash-verified.",
+        "Build environment uses --no-index --find-links=<local-wheelhouse> only.",
+        "No public package index URL configured (PIP_NO_INDEX=1, no --extra-index-url)."
+      ],
+      "steps": [
+        "Create fresh venv; record Python/pip versions.",
+        "Verify wheelhouse manifest hashes before install.",
+        "Install build deps from local wheelhouse only: pip install --no-index --find-links=<wheelhouse> <pinned build deps>.",
+        "Build/install sdist: pip install --no-index --find-links=<wheelhouse> <sdist>.",
+        "Capture pip freeze/show, module path, import provenance, smoke probe.",
+        "If any dependency is missing/unpinned/unhashed, STOP and record BLOCKED_UNPINNED_DEPENDENCY."
+      ],
+      "network": "No network allowed; any network/download attempt is BLOCKING."
+    },
+    "fallback_when_pins_unavailable": "Use primary metadata-only path and record build-install as NOT_EXECUTED_DEPENDENCY_PINS_UNAVAILABLE. Do not guess dependencies."
+  },
+  "wheel_verification_rule": "Wheel remains primary installable artifact for A/B/C unless separately authorized. Wheel install also uses --no-index when deps are required and must be recorded.",
+  "prohibited": [
+    "No install/build during planning",
+    "No dependency download",
+    "No unpinned sdist build"
+  ]
+}

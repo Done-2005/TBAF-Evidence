@@ -1,0 +1,44 @@
+{
+  "name": "DOWNSTREAM_MODEL_BEHAVIOUR_AND_LEARNING_QUALITY",
+  "status": "planned",
+  "independent_runs_per_tokenizer_target": 5,
+  "seed_set": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "training": {
+    "steps": 300,
+    "batch": "1 sequence/step deterministic cycling",
+    "optimizer": "sgd_momentum",
+    "lr": 0.03,
+    "momentum": 0.9,
+    "grad_clip": 1.0,
+    "d_model": 16,
+    "n_heads": 2,
+    "d_ff": 32,
+    "seq": 48,
+    "block": 1,
+    "dtype": "f64"
+  },
+  "comparability": {
+    "token_level_metrics": "reported separately, not cross-tokenizer comparable",
+    "normalized_bpb_bpc": "only if mathematically valid; otherwise unavailable"
+  },
+  "generated": "2026-12-04T07:38:50.611972+05:30",
+  "phase": "C",
+  "pipelines": {
+    "nrtf_cleanroom": {
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "package": "nrtf-aww-cleanroom-prototype==0.1.0",
+      "env": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/envs/nrtf_cleanroom"
+    },
+    "rtf_frozen": {
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "package": "relational_token_framework==0.2.2rc1",
+      "env": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/envs/rtf_frozen"
+    }
+  }
+}

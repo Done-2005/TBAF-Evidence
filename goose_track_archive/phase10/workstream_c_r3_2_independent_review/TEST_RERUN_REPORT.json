@@ -1,0 +1,20 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.test_rerun_report.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "command": "python -m pytest -q run_002_impl/tests",
+  "isolated_copy": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\c_r3_2_ind_review_final (non-modifying copy of run_002_impl only)",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "pytest": "9.2.0",
+    "cwd": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\c_r3_2_ind_review_final"
+  },
+  "exit_code": 0,
+  "passed": 42,
+  "failed": 0,
+  "skipped": 0,
+  "summary": "42 passed in 2.30s",
+  "stdout_tail": "﻿..........................................                               [100%]\n42 passed in 2.30s",
+  "unexpected_artifacts_observed": "__pycache__ may be created by Python during test run in isolated temp copy (not in package); no package files modified.",
+  "verdict": "PASS_SYNTHETIC_ONLY"
+}

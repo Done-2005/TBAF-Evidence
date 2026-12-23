@@ -1,0 +1,127 @@
+{
+  "schema": "phase10.calibration_spec_material_difference.scientific_impact.v1",
+  "generated_utc": "2026-12-11T00:00:00Z",
+  "verification": {
+    "both_hashes_match_expected": true,
+    "spec_a_sha256": "7834c1bd34aaab012eb565f2cbdf844ab528bd71fa8078fe446b11fe4d187cbe",
+    "spec_b_sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570"
+  },
+  "overall": "MATERIAL_DIFFERENCES_ESTABLISHED",
+  "differences": [
+    {
+      "id": "D-001",
+      "section": "Experimental design / run structure",
+      "impact": "CALIBRATION_SCOPE_IMPACT",
+      "evidence": [
+        "A sec 3/13: 10 min active window, min 180 samples @1s; no run-count structure.",
+        "B sec 3: Standard 3 runs x 120 samples x 1.0s = 360 samples; 4th only if CAL-008 invalidated with cause; reduced-confidence 2x60 only with owner pre-approval and never PASS."
+      ],
+      "why": "Defines different evidence volume and completion criteria; same campaign cannot satisfy both definitions without choosing one."
+    },
+    {
+      "id": "D-002",
+      "section": "Sampling procedures",
+      "impact": "CALIBRATION_SCOPE_IMPACT",
+      "evidence": [
+        "A sec 3: optional 0.5s stress probe (60 samples) only if overhead within budget and owner-approved.",
+        "B sec 3/4/8: no 0.5s probe; fixed 1.0s per tick; process snapshots start/end/every 30s >=5/run >=15 standard; raw per-sample records for all series."
+      ],
+      "why": "A permits an extra stress probe absent from B; B mandates per-run/process snapshot minimums and raw per-series records. Different procedures and artifact sets."
+    },
+    {
+      "id": "D-003",
+      "section": "Statistical/evidence interpretation",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 4/16: no pass/fail thresholds self-approved.",
+        "B sec 3/10/14: 3x120 minimum evidence not formal power claim; 2x60 reduced confidence never PASS/never authorizes launch; confidence class required."
+      ],
+      "why": "B creates explicit evidence-confidence classes and prohibits launch-governance claims from reduced/invalidated runs; A leaves criteria unapproved/undefined."
+    },
+    {
+      "id": "D-004",
+      "section": "Estimators/summary statistics",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 4/10/12: median/p95/max jitter; p95/max overhead; counts/rates.",
+        "B sec 6/7/10: min/max/mean/median/p95/stddev for tick deltas and per-collector duration/overhead where applicable; missing/timeout/gap/invalidation/restart counts."
+      ],
+      "why": "Different required statistics may affect comparability and whether a report is considered complete."
+    },
+    {
+      "id": "D-005",
+      "section": "Missing-sample/gap/clock thresholds",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 4/5: gap >2s or negative delta after monotonic check = clock anomaly; >5 consecutive missing or >10% missing => invalidates evidence.",
+        "B sec 5/9/14: 0 missing clock timestamps; 0 negative deltas; gap if abs(tick_delta_s-1.0)>0.100s; <=1 gap/run only if abs<=0.250s and cause recorded; 0 consecutive missing."
+      ],
+      "why": "Same observed data could be PASS/INVALID under different specs (e.g., 1.5s gap invalid under B but not by A's >2s rule; one missing timestamp invalid under B but may be below A's 10% threshold). This can change experimental outcome classification."
+    },
+    {
+      "id": "D-006",
+      "section": "Overhead/failure handling",
+      "impact": "STATISTICAL_METHOD_IMPACT",
+      "evidence": [
+        "A sec 10/11: overhead <=5% of 1s (50ms) and <=200ms absolute per collection cycle; overage => INVALID; timeout/hang beyond bounded limit => stop; no rerun without owner review.",
+        "B sec 7/9/11/14: overhead p95<=200ms max<=500ms per collector per tick; max 1 timeout/restart per collector per run, 0 consecutive missing; restart only once with cause; >1 timeout/restart => INVALID_ABORTED."
+      ],
+      "why": "Different numeric limits and restart policy materially change pass/invalid handling."
+    },
+    {
+      "id": "D-007",
+      "section": "Resource/runtime limits",
+      "impact": "IMPLEMENTATION_IMPACT",
+      "evidence": [
+        "A sec 13: 10 min active sampling window; <=30 min attended; >=180 samples@1s; evidence output <=500 MB; CPU/RSS/GPU temp limits.",
+        "B sec 11: 10 min/run, <=45 min total; max 3 standard + 1 invalidated replacement = 4 runs; 360 valid + up to 120 invalidated; payload <=256 MB total, <=64 MB/run, single raw log <=16 MB; disk free >=10 GB before and >=5 GB remaining; sustained GPU >=95% >60s or unsafe temp/throttle => INVALID/ABORT."
+      ],
+      "why": "Operational constraints differ (storage caps, run caps, disk free space, GPU-high-util abort). Can affect whether a run is permitted/valid."
+    },
+    {
+      "id": "D-008",
+      "section": "Instrumentation/schema artifacts",
+      "impact": "IMPLEMENTATION_IMPACT",
+      "evidence": [
+        "A sec 2/6-12: required logs/manifest/summary/failure log/SHA-256; fields described generally.",
+        "B sec 6-10: explicit raw schema fields (perf_counter_ns, expected_tick_index, tick_delta_s, per-collector durations etc.), per-series raw logs, overhead log, raw-vs-summary consistency check output, stop-condition log, CAL-001..CAL-008 per-item pass/fail/invalid in summary."
+      ],
+      "why": "B requires more specific artifacts/fields; an implementation satisfying A may be insufficient for B without schema/report changes."
+    },
+    {
+      "id": "D-009",
+      "section": "Approval/authorization gates",
+      "impact": "EXECUTION_AUTHORIZATION_IMPACT",
+      "evidence": [
+        "A sec 1/16: approval of spec + CAL-001..008 and explicit live-calibration authorization; owner-approved thresholds/bindings; runtime immutable/freshness decided.",
+        "B sec 0/12/15/16: explicit CAL-SPEC approval by hash/version, CAL-001..008, runtime freeze/accepted-risk, resource/budget, final prelaunch bindings/scope-limited calibration authorization, corpus freeze/change-control owner + legal clearance, bounded live calibration authorization; post-approval execution boundary section."
+      ],
+      "why": "B adds more explicit blocking gates (budget, final prelaunch bindings, corpus freeze/change-control owner/legal clearance, spec hash/version). Neither grants authorization now, but B changes the documented authorization preconditions."
+    },
+    {
+      "id": "D-010",
+      "section": "Prohibitions (QW/OD-05/RUN_002/benchmark/optimization/training/inference)",
+      "impact": "NO_MATERIAL_IMPACT",
+      "evidence": [
+        "A sec 0/15/16.",
+        "B sec 1/12/16."
+      ],
+      "why": "Both prohibit QW/OD-05/RUN_002/benchmark/stress-optimization/training/inference and deny authorization."
+    },
+    {
+      "id": "D-011",
+      "section": "Purpose/scope wording and provenance references",
+      "impact": "DOCUMENTATION_ONLY",
+      "evidence": [
+        "A references C-R3.9, calibration decision package, runtime/corpus evidence; titled 'execution specification'.",
+        "B references same evidence plus protocol-owner decision register and reconciliation package; titled 'spec draft'; states 'No new benchmark logic was authored for this draft'."
+      ],
+      "why": "Different framing/traceability detail; no execution-scope expansion."
+    }
+  ],
+  "invalidates_comparison_with_previous_results_risk": [
+    "Yes, materially: different missing/gap/overhead/restart thresholds (D-005/D-006) can classify the same raw run differently.",
+    "Yes, materially: different run structure/sample volume/confidence class (D-001/D-003) means prior or hypothetical evidence collected under A's looser structure may not satisfy B.",
+    "Yes for reporting completeness: B requires schema/consistency-check artifacts absent from A (D-008)."
+  ]
+}

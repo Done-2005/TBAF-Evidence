@@ -1,0 +1,75 @@
+{
+  "schema": "phase10.c_r3_5.independent_review.manifest_verification.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "reviewed_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5/C_R3_5_MANIFEST.sha256",
+  "manifest_sha256": "fc444d9c1ffaabc01105afbcd21bd4490588ec448d5fc32e9bfa355ef9a3fba9",
+  "entry_count": 8,
+  "all_hashes_match": true,
+  "hash_mismatches": [],
+  "self_excluding": true,
+  "missing_from_manifest": [],
+  "extra_in_manifest": [],
+  "temp_or_cache_artifacts_found": [],
+  "entries": [
+    {
+      "path": "_SOURCE_REFS.json",
+      "expected_sha256": "87c573c18a8c6d17ad7c393a20d0256b0b2c6d9298d63e41a8ebbd19a79349f2",
+      "actual_sha256": "87c573c18a8c6d17ad7c393a20d0256b0b2c6d9298d63e41a8ebbd19a79349f2",
+      "match": true,
+      "bytes": 5725
+    },
+    {
+      "path": "AMB_001_HOLM_CLARIFICATION_OPTIONS.json",
+      "expected_sha256": "f8e74ba263c8a580c0f84b92f00c5c7e952b2b1b80be289f18c0f57209351467",
+      "actual_sha256": "f8e74ba263c8a580c0f84b92f00c5c7e952b2b1b80be289f18c0f57209351467",
+      "match": true,
+      "bytes": 18620
+    },
+    {
+      "path": "AMB_002_CV_CLARIFICATION_OPTIONS.json",
+      "expected_sha256": "6f4db3bac724bd0193940dc9f0e6c2c5e58019d37eb7c9cb90fe79ac1384c1b2",
+      "actual_sha256": "6f4db3bac724bd0193940dc9f0e6c2c5e58019d37eb7c9cb90fe79ac1384c1b2",
+      "match": true,
+      "bytes": 15177
+    },
+    {
+      "path": "AUTHORIZATION_READINESS_ASSESSMENT.json",
+      "expected_sha256": "157f063e2c8b1e35664b7b086fca89c271ee2bab74b53d5968704aaf66409bf2",
+      "actual_sha256": "157f063e2c8b1e35664b7b086fca89c271ee2bab74b53d5968704aaf66409bf2",
+      "match": true,
+      "bytes": 12666
+    },
+    {
+      "path": "C_R3_5_PROTOCOL_CLARIFICATION_REPORT.md",
+      "expected_sha256": "fbb328a8cd8fb83e61528bbaeadc0cc2caf113c2f16692816eee68e4238f3940",
+      "actual_sha256": "fbb328a8cd8fb83e61528bbaeadc0cc2caf113c2f16692816eee68e4238f3940",
+      "match": true,
+      "bytes": 10010
+    },
+    {
+      "path": "OUTSTANDING_BLOCKER_REGISTER.json",
+      "expected_sha256": "55da5141527ea63972c5954ca917d38d0607f66e68d2462eee61c7650de094d7",
+      "actual_sha256": "55da5141527ea63972c5954ca917d38d0607f66e68d2462eee61c7650de094d7",
+      "match": true,
+      "bytes": 10514
+    },
+    {
+      "path": "PROTOCOL_CHANGE_IMPACT_MATRIX.json",
+      "expected_sha256": "3b9fb364aa1acf219595a7632edbb6134dbb4ee0f45dbd3c46f3591a49caa3d3",
+      "actual_sha256": "3b9fb364aa1acf219595a7632edbb6134dbb4ee0f45dbd3c46f3591a49caa3d3",
+      "match": true,
+      "bytes": 13960
+    },
+    {
+      "path": "REVIEW_REQUIREMENTS.md",
+      "expected_sha256": "d7476b74cb72f32c31dcc171ec940bf7c2527f8168940e262a534f27aacdecc2",
+      "actual_sha256": "d7476b74cb72f32c31dcc171ec940bf7c2527f8168940e262a534f27aacdecc2",
+      "match": true,
+      "bytes": 2119
+    }
+  ],
+  "notes": [
+    "All 8 manifest entries verified against raw bytes; no mismatches/missing/extra. Manifest is self-excluding. No temp/cache/pytest artifacts found. _SOURCE_REFS.json is included."
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "B07_contract_whitespace",
+  "category": "B-07",
+  "op": "roundtrip",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "fe953ac7d977153fa9a251a1ed200289049079258ad1f7f67e2ebf636c62322d",
+  "input_len_bytes": 30,
+  "input_len_chars": 30,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 6,
+  "output_sha256": "7d9638729e6e85bef19a4c4be0ea28893bff977730e96f01d313680fe682c297",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.421,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": true,
+      "coverage_complete": true,
+      "oov_terms_preview": [],
+      "oov_term_count": 0,
+      "expected_decode_preview": "the robot finds a cup.",
+      "decoded_preview": "the robot finds a cup."
+    },
+    "oov": {
+      "oov_term_count": 0,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.055795,
+  "peak_rss_bytes": 26046464,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

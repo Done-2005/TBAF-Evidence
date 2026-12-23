@@ -1,0 +1,25 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.condition_remediation.regression_test_results.v1",
+  "command": "$env:PYTHONPATH=\"NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r39_ir_002_condition_remediation\\run_002_impl\"; python -m pytest -q .../tests/test_c_r3_9.py .../tests/test_c_r3_8.py .../tests/test_c_r3_3.py .../tests/test_c_r3_4.py .../tests/test_c_r3_9_route_a.py",
+  "environment": {
+    "python": "3.12.10",
+    "python_full": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "pytest": "9.2.0",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5",
+    "command_shell": "powershell"
+  },
+  "exit_code": 0,
+  "passed": 107,
+  "failed": 0,
+  "summary": "107 passed in 15.87s",
+  "output_file": "TEST_OUTPUTS/regression_pytest.txt",
+  "exit_file": "TEST_OUTPUTS/regression_pytest.exit",
+  "notes": [
+    "Full relevant synthetic regression suite passed after COND-RA-001 correction.",
+    "Includes C-R3.9, C-R3.8 (updated report contract test to canonical shape), C-R3.3, C-R3.4, and C-R3.9 Route A targeted suite.",
+    "No real workload/benchmark/pilot/RUN_002/training/inference executed."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.historical_test_change_review.v1",
+  "result": "PASS_WITH_OBSERVATIONS",
+  "changed_files": [
+    {
+      "file": "run_002_impl/tests/test_c_r3_3.py",
+      "changes": [
+        "HOLM-C expectation updated from BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE to REMOVED_BY_C_R3_7_AMEND_01_HOLM_C and added computed=false assertions.",
+        "CV test updated to CV-A per-side/per-schedule ddof=1 all-four-required assertions."
+      ],
+      "assessment": "Aligned with approved amendment; no execution/safety assertions removed. Minor loss of explicit legacy pooled CV field assertions."
+    },
+    {
+      "file": "run_002_impl/tests/test_c_r3_4.py",
+      "changes": [
+        "HOLM-C expectation/status updated to REMOVED/not-applicable and computed=false assertions.",
+        "CV test updated to CV-A structure.",
+        "Runner subprocess invocation adapted to copied impl dir path."
+      ],
+      "assessment": "Aligned and necessary for copy layout; refusal/dry-run safety tests preserved."
+    }
+  ],
+  "historical_originals_preserved": true,
+  "note": "C-R3.4 originals remain unchanged under workstream_c_r3_4/run_002_impl/tests."
+}

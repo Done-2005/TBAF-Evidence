@@ -1,0 +1,54 @@
+[
+  {
+    "id": "STB-001",
+    "date": "2026-12-03",
+    "component": "tensor struct layout",
+    "repro": "Define Tensor with resizable data not last",
+    "expected": "Struct compiles",
+    "actual": "Goose error: resizable field must be final",
+    "root_cause": "Goose language rule",
+    "severity": "medium",
+    "fix": "Moved data: f64[>..] to final field",
+    "regression_test": "stage_b tensor smoke/tests",
+    "evidence": "logs/probes/probe_struct_dyn.stderr.txt"
+  },
+  {
+    "id": "STB-002",
+    "date": "2026-12-03",
+    "component": "tensor nested dynamic arrays",
+    "repro": "Declare f64[>..][>..]",
+    "expected": "Nested dynamic array",
+    "actual": "Goose error: array elements may not be resizable",
+    "root_cause": "Goose type system restriction",
+    "severity": "medium",
+    "fix": "Used flat f64[>..] with explicit shape/strides",
+    "regression_test": "tensor tests",
+    "evidence": "logs/probes/probe_nested_dyn.stderr.txt"
+  },
+  {
+    "id": "STB-003",
+    "date": "2026-12-03",
+    "component": "layernorm cache",
+    "repro": "LNCache with xhat not final",
+    "expected": "Compile",
+    "actual": "Resizable field must be final",
+    "root_cause": "Goose struct rule",
+    "severity": "low",
+    "fix": "Reordered LNCache fields; made xhat last",
+    "regression_test": "grad_adv",
+    "evidence": "logs/tests_gradients2/grad_adv.stderr.txt"
+  },
+  {
+    "id": "STB-004",
+    "date": "2026-12-03",
+    "component": "layernorm backward API",
+    "repro": "Pass LNCache by value",
+    "expected": "Implicit copy",
+    "actual": "Goose error: not fixed-size and not copied implicitly",
+    "root_cause": "Resizable struct copy semantics",
+    "severity": "low",
+    "fix": "Changed cache param to LNCache&",
+    "regression_test": "grad_adv",
+    "evidence": "logs/tests_gradients2/grad_adv.stderr.txt"
+  }
+]

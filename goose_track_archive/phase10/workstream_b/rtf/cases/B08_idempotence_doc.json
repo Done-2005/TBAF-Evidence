@@ -1,0 +1,10 @@
+{
+  "case_id": "B08_idempotence_doc",
+  "category": "B-08",
+  "op": "idempotence",
+  "input": {
+    "kind": "corpus_doc",
+    "doc_id": "doc_0346"
+  },
+  "note": ""
+}

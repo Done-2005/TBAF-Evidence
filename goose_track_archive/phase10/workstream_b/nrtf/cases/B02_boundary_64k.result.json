@@ -1,0 +1,45 @@
+{
+  "case_id": "B02_boundary_64k",
+  "category": "B-02",
+  "op": "encode_decode",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "405743681fecdfa87e493934dd339e616cd489cc8a7844a12c27ea45d1992d6f",
+  "input_len_bytes": 65536,
+  "input_len_chars": 65536,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 14419,
+  "output_sha256": "fda4131be98ab03e12d5615427efd9c5fe297379cf36749722ce4ffcb8b852f2",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 25.074,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": false,
+      "coverage_complete": false,
+      "oov_terms_preview": [
+        "do"
+      ],
+      "oov_term_count": 1,
+      "expected_decode_preview": "the robot finds a cup because the dog sees a cup. the robot finds a cup because the dog sees a cup. the robot finds a cup because the dog sees a cup. the robot finds a cup because the dog sees a cup. ",
+      "decoded_preview": "the robot finds a cup because the dog sees a cup. the robot finds a cup because the dog sees a cup. the robot finds a cup because the dog sees a cup. the robot finds a cup because the dog sees a cup. "
+    },
+    "oov": {
+      "oov_term_count": 1,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.038772,
+  "peak_rss_bytes": 27295744,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.verdict.v1",
+  "review_id": "C-R3.3-IR-01",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3",
+  "author_verdict_reviewed": "C_R3_3_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R3_3_REVISION_REQUIRED",
+  "summary": "C-R3.3 makes real progress: unfrozen sign-test/Holm p-value winner gate removed; CV now uses block-level medians (not per-pair ratios); key malformed inputs hard-fail; runner boundary tightened; 20 synthetic tests pass in isolated rerun. Not accepted. Blocking issues: manifest incomplete (verification json missing from manifest; temp pytest artifact packaged) indicating F-001/F-006 recurrence; A10/A6.2 requires both schedules to have CI excluding 1.0 with same sign but implementation uses combined pooled CI plus all-diffs sign heuristic (no per-schedule CI check); AMB-001/AMB-002 remain unresolved protocol ambiguities (correctly exposed, but blocking execution/pilot and AMB-001 affects COND-07-04 closure); F-005 tests do not catch the A6.2/CI gap. AMB-001/AMB-002 are not concealed but they remain blocking for execution and relevant closure.",
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

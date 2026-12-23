@@ -1,0 +1,61 @@
+{
+  "schema": "phase10.workstream_c.comparability.v1",
+  "run_id": "run_001",
+  "rule": "RTF emits a typed canonical atom stream with EOS; NRTF emits whole-word ids with EOS. Output work and token semantics differ, so decode/e2e/tokens-per-second are not cross-tokenizer speed rankings.",
+  "directly_comparable": {
+    "metrics": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_doc",
+      "cold_import_time",
+      "cold_snapshot_load_time"
+    ],
+    "note": "Same input text, same machine, same process discipline; encode-side throughput and cold import/load are the cleanest cross-tokenizer comparisons."
+  },
+  "tokenizer_native_only": {
+    "metrics": [
+      "decode throughput on own id stream",
+      "end-to-end encode+decode latency",
+      "tokens_per_second"
+    ],
+    "reason": "Decode work and token semantics differ; not a cross-tokenizer speed ranking.",
+    "tokens_per_sec_label": "tokenizer-native, non-comparable across differing token semantics"
+  },
+  "output_work_evidence": {
+    "nl_train_251": {
+      "nrtf": {
+        "token_count_median": 2259.0,
+        "decoded_chars_median": 8978.0
+      },
+      "rtf": {
+        "token_count_median": 6638.0,
+        "decoded_chars_median": 18628.0
+      }
+    },
+    "nl_all_360": {
+      "nrtf": {
+        "token_count_median": 3301.0,
+        "decoded_chars_median": 13191.0
+      },
+      "rtf": {
+        "token_count_median": 9646.0,
+        "decoded_chars_median": 27096.0
+      }
+    },
+    "longform_100x10k": {
+      "nrtf": {
+        "token_count_median": 222823.0,
+        "decoded_chars_median": 1026113.0
+      },
+      "rtf": {
+        "token_count_median": 513170.0,
+        "decoded_chars_median": 1318560.0
+      }
+    }
+  },
+  "winner": {
+    "declared": false,
+    "reason": "No numeric winner threshold was preregistered; token semantics and output work differ. Evidence is descriptive only."
+  }
+}

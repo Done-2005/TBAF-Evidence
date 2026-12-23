@@ -1,0 +1,83 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.test_rerun_report.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "command": "python -m pytest -q run_002_impl/tests",
+  "isolated_copy": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\c_r3_4_ind_review_final",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "pytest": "9.2.0"
+  },
+  "exit_code": 0,
+  "passed": 42,
+  "failed": 0,
+  "skipped": 0,
+  "stdout_tail": "..........................................                               [100%]\n42 passed in 2.78s",
+  "source_and_test_hashes": {
+    "C_R2_2_STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030"
+    },
+    "C_R2_2_AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e"
+    },
+    "C_R2_2_TRACEABILITY": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3"
+    },
+    "C_R3_3_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3_independent_review/FINDINGS.json",
+      "sha256": "3f5a034b84514c77b9e57f28643608156399451691cfa7cf245c586fd4c19df2"
+    },
+    "C_R3_3_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "1ecb80183a05b659950adcec7383ad7dc94cc6dc01129cbbd54b82ab02d13100"
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77"
+    },
+    "run002_analysis": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471"
+    },
+    "run002_config": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd"
+    },
+    "run002_stats": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317"
+    },
+    "run002_drift": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70"
+    },
+    "run002_runner": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_runner.py",
+      "sha256": "59b05d1c23b2a3fb72f2da7961e2ac5870d9989052833b2d997a4219b4c53152"
+    },
+    "run002_report": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11"
+    },
+    "test_c_r3_3": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/tests/test_c_r3_3.py",
+      "sha256": "234383d29cd9778865e7e4607d19c1076b8a14d3974130e3c6156a55b8b78ede"
+    },
+    "test_c_r3_4": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/tests/test_c_r3_4.py",
+      "sha256": "2a43b98c0c31a7719a31d931373a760a0681dfba579c303ef5e7d72ad66a9b9f"
+    },
+    "helpers": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/tests/helpers.py",
+      "sha256": "fe55e0b85798c340961e2b4e3a0224e1a790e70e326b8b9617f453364fa52ab9"
+    }
+  },
+  "notes": [
+    "Reran in isolated temp copy; no C-R3.4 package files modified.",
+    "Synthetic only; no real workloads/pilot/benchmark/training/inference; no --execute."
+  ],
+  "verdict": "PASS_SYNTHETIC_ONLY"
+}

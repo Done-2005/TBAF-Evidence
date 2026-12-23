@@ -1,0 +1,135 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.gate_entry_and_hash_schema.v1",
+  "remediation_id": "C-R2.2",
+  "parent_remediation": "C-R2.1",
+  "parent_finding": "F-12",
+  "review_revision": "R-08",
+  "generated": "2026-12-05T22:42:53+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "Fix the gate-count and hash-field ambiguities in the C-R2.1 provenance revision. The chain has exactly four gate entries, and STATISTICAL_SUMMARY.json carries a named executed-source hash map, a named analysis-manifest hash and a named summary payload hash. No tool, lock or run exists yet; this is a schema definition only.",
+  "gate_chain": {
+    "count": 4,
+    "order": [
+      "pre_launch",
+      "post_run",
+      "pre_analysis",
+      "post_analysis"
+    ],
+    "entries": [
+      {
+        "gate_id": "pre_launch",
+        "timing": "immediately before launch",
+        "required": true,
+        "fields": {
+          "tools_checked": "integer >= 1",
+          "matched": "integer >= 0",
+          "mismatched": "integer >= 0",
+          "plan_lock_sha256": "hex64",
+          "tool_manifest_sha256": "hex64",
+          "corpus_manifest_sha256": "hex64",
+          "environment_record_sha256": "hex64",
+          "result": "PASS or STOP"
+        },
+        "on_mismatch": "hard STOP; do not launch; record the mismatched file and expected/actual hashes"
+      },
+      {
+        "gate_id": "post_run",
+        "timing": "immediately after the run",
+        "required": true,
+        "fields": {
+          "run_id": "string",
+          "tools_checked": "integer >= 1",
+          "matched": "integer >= 0",
+          "mismatched": "integer >= 0",
+          "plan_lock_sha256": "hex64",
+          "tool_manifest_sha256": "hex64",
+          "corpus_manifest_sha256": "hex64",
+          "environment_record_sha256": "hex64",
+          "raw_artifact_hashes": "path-to-hex64 map",
+          "result": "PASS or INVALID_PROVENANCE"
+        },
+        "on_mismatch": "record INVALID_PROVENANCE; retain raw; no claim"
+      },
+      {
+        "gate_id": "pre_analysis",
+        "timing": "after the post-run gate and before any analysis code runs",
+        "required": true,
+        "fields": {
+          "analysis_files_checked": "integer >= 1",
+          "matched": "integer >= 0",
+          "mismatched": "integer >= 0",
+          "analysis_manifest_sha256": "hex64",
+          "plan_lock_sha256": "hex64",
+          "interpreter_sha256": "hex64",
+          "wheel_hashes": "name-to-hex64 map",
+          "result": "PASS or STOP"
+        },
+        "on_mismatch": "hard STOP; do not analyze; record INVALID_ANALYSIS_PROVENANCE"
+      },
+      {
+        "gate_id": "post_analysis",
+        "timing": "after STATISTICAL_SUMMARY.json and the winner decision are produced",
+        "required": true,
+        "fields": {
+          "executed_source_sha256": "path-to-hex64 map",
+          "analysis_manifest_sha256": "hex64",
+          "summary_payload_sha256": "hex64",
+          "summary_file_sha256": "hex64",
+          "result": "PASS or WITHDRAWN"
+        },
+        "on_mismatch": "withdraw the result; record INVALID_ANALYSIS_PROVENANCE; no claim or winner"
+      }
+    ]
+  },
+  "statistical_summary_schema": {
+    "file": "STATISTICAL_SUMMARY.json",
+    "required_analysis_provenance": {
+      "analysis_provenance.executed_source_sha256": "path-to-hex64 map covering every analysis file that actually ran; every path also has a byte-identical copy under analysis_executed/",
+      "analysis_provenance.analysis_manifest_sha256": "hex64 of ANALYSIS_MANIFEST.sha256; must equal plan_lock.analysis_manifest_sha256",
+      "analysis_provenance.summary_payload_sha256": "hex64 of the canonicalized summary excluding this field; recomputed after the summary is produced",
+      "analysis_provenance.interpreter_sha256": "hex64 of the Python interpreter",
+      "analysis_provenance.wheel_hashes": "name-to-hex64 map for every analysis wheel"
+    },
+    "canonicalization": "Serialize the summary with sorted keys, UTF-8, no trailing whitespace, and with analysis_provenance.summary_payload_sha256 removed; SHA-256 the resulting bytes; then write that value back into the field.",
+    "post_analysis_verification": "Recompute executed_source_sha256, analysis_manifest_sha256 and summary_payload_sha256 after the summary is produced. Any mismatch withdraws the result."
+  },
+  "wording_corrections": {
+    "previous_three_gate_wording": "C-R2.1 §3.4 said 'COMMAND_LOG.json must contain three entries' while its own chain diagram and AC-10j described four gates. C-R2.2 uses four entries everywhere.",
+    "four_gate_wording": "COMMAND_LOG.json must contain exactly four gate entries: pre_launch, post_run, pre_analysis, post_analysis.",
+    "unnamed_summary_field": "C-R2.1 said 'the source hash is embedded in the summary' without naming the field. C-R2.2 names analysis_provenance.executed_source_sha256."
+  },
+  "plan_lock_fields": {
+    "amendment_conditions_file_sha256": "hex64 of AMENDMENT_CONDITIONS.json",
+    "amendment_conditions_binding_sha256": "hex64 of AMENDMENT_CONDITIONS_BINDING.json",
+    "analysis_manifest_sha256": "hex64 of ANALYSIS_MANIFEST.sha256",
+    "analysis_executed_dir": "analysis_executed/",
+    "interpreter": {
+      "path": "string",
+      "version": "string",
+      "sha256": "hex64"
+    },
+    "wheels": "name-to-hex64 map",
+    "gates": [
+      "pre_launch",
+      "post_run",
+      "pre_analysis",
+      "post_analysis"
+    ]
+  },
+  "acceptance_criteria_map": {
+    "AC-10g": "pre-analysis gate exists and hard-STOPs on mismatch",
+    "AC-10h": "executed analysis source preserved and re-verified after the summary",
+    "AC-10i": "TOOL_MANIFEST.sha256 includes interpreter, wheels and shims",
+    "AC-10j": "COMMAND_LOG.json records exactly four gate entries with recomputable results"
+  },
+  "boundary": {
+    "benchmark_executed": false,
+    "run_002_executed": false,
+    "analysis_script_created": false,
+    "plan_lock_created": false,
+    "tool_manifest_created": false,
+    "execution_authorized": false
+  },
+  "execution_authorization": "NONE"
+}

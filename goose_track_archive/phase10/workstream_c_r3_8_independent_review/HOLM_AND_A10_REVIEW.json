@@ -1,0 +1,33 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.holm_and_a10_review.v1",
+  "result": "PASS_WITH_MINOR_NOTE",
+  "holm_removal": {
+    "raw_p_values_removed": true,
+    "holm_adjusted_removed": true,
+    "holm_decision_removed": true,
+    "alpha_active_decision_threshold_removed_from_logic": true,
+    "residual_alpha_metadata_present": true,
+    "evidence": "analyze_run emits no p-values and sets p_values_computed/holm_adjusted_p_values_computed/alpha_decision_threshold_used/holm_procedure_used False and holm_adjusted_p_values_status REMOVED... Stats holm helpers deprecated/non-authoritative and unused by analysis. Config rejects active p-value/Holm decision controls. Residual required/emitted holm_alpha==0.05 and holm_family metadata (F-C38-IR-002)."
+  },
+  "transparency_scope": {
+    "retained_four_metrics_only": true,
+    "metrics": [
+      "encode_chars_per_s",
+      "encode_bytes_per_s",
+      "encode_docs_per_s",
+      "encode_latency_ms_per_input"
+    ],
+    "evidence": "WINNER_FAMILY fixed to 4 warm throughput/latency metrics; cold descriptive only."
+  },
+  "a10_integrity": {
+    "paired_ratio_requirement_preserved": true,
+    "mme_requirement_preserved": true,
+    "per_schedule_ci_excludes_1_preserved": true,
+    "same_sign_both_schedules_preserved": true,
+    "per_metric_pass_preserved": true,
+    "warm_cold_distinction_preserved": true,
+    "gates_and_family_completeness_preserved": true,
+    "no_new_winner_criterion_detected": true,
+    "evidence": "winner_candidate requires per_metric_pass + per-schedule MME + per-schedule CI excludes 1 + same direction both schedules + gates pass + family complete. Cold/secondary excluded."
+  }
+}

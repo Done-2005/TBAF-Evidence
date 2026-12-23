@@ -1,0 +1,155 @@
+{
+  "schema": "phase10.workstream_c_exit_assessment.blocker_action_matrix.v1",
+  "record_utc": "2026-12-11T00:00:00Z",
+  "basis": [
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_remediation_2026-12-11/ (REMEDIATION_COMPLETE documentary scope)",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/UPDATED_BLOCKER_MATRIX.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_STATUS_REGISTER.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/CONSOLIDATED_DECISION_REGISTER.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/WORKSTREAM_DEPENDENCY_MAP.md",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+    "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json"
+  ],
+  "already_resolved_not_reopened": [
+    {
+      "id": "R39-IR-002",
+      "status": "CLOSED_BOUNDED_WITH_DISCLOSED_RESIDUAL_LIMITATIONS",
+      "note": "Do not reopen; bounded hardening exists, exhaustive adversarial fuzzing not performed (disclosed)."
+    },
+    {
+      "id": "C-REMEDIATION-SPEC-BINDING",
+      "status": "RESOLVED_DOCUMENTARILY",
+      "note": "Superseding lock binds Spec B 4561... as SELECTED_TECHNICAL_BASELINE_PENDING_FORMAL_APPROVAL; Spec A 7834... preserved."
+    },
+    {
+      "id": "C-REMEDIATION-RUN002-TRACEABILITY",
+      "status": "RESOLVED_DOCUMENTARILY",
+      "note": "Superseding traceability binds run002_drift selected abe61... and historical r3_1 6520..."
+    },
+    {
+      "id": "C-REMEDIATION-APPROVAL-TERMINOLOGY",
+      "status": "RESOLVED_DOCUMENTARILY",
+      "note": "Additive clarification separates technical/provenance/legal/human/formal/authorization states; TECHNICALLY_ACCEPTED != legal/approval/authorization."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-CAL-SPEC-APPROVAL",
+      "prevents": "Any bounded live calibration execution; also blocks final prelaunch binding completeness for calibration.",
+      "classification": "owner_decision/formal_approval",
+      "evidence_already_exists": true,
+      "evidence": "Spec B selected as technical baseline (4561...) with material-difference report and superseding lock; CAL-001..008 technical recommendations exist.",
+      "minimum_action": "Owner/formal approver issues explicit approval record for Spec B by exact path+SHA-256 (or supersedes with approved spec).",
+      "blocks": "calibration"
+    },
+    {
+      "id": "BLK-CAL-DECISIONS-APPROVAL",
+      "prevents": "Bounded live calibration execution (CAL-001..CAL-008 unresolved as formal approvals).",
+      "classification": "owner_decision/formal_approval",
+      "evidence_already_exists": true,
+      "evidence": "CAL-001..CAL-008 technically accepted/recommended in decision registers; calibration spec draft exists.",
+      "minimum_action": "Owner formally approves/rejects/defers each CAL-001..CAL-008 in an authentic decision record; bind approved values.",
+      "blocks": "calibration"
+    },
+    {
+      "id": "BLK-RUNTIME-HASHES",
+      "prevents": "Runtime freeze acceptance; required before pilot/RUN_002 authorization review and before calibration execution under strict preflight.",
+      "classification": "engineering_evidence + owner_decision",
+      "evidence_already_exists": true,
+      "evidence": "Runtime identity/package inventory captured (RUNTIME_FREEZE_RECORD.json / closure package). Missing lockfile/immutable image/wheel hashes/CUDA detail/thermal-AC state/freeze approval.",
+      "minimum_action": "Produce minimal acceptable runtime freeze record: capture remaining feasible facts (pip freeze/pyproject hashes, power/thermal mode, CUDA/nvidia-smi if present) and obtain owner acceptance of residual reproducibility gaps; or declare freeze out-of-scope for non-benchmark work.",
+      "blocks": "calibration_and_RUN_002_pilot (not Workstream D planning)"
+    },
+    {
+      "id": "BLK-INSTRUMENTATION-CAL",
+      "prevents": "Calibration validity/quiet-window/OD-05 measurement confidence; required before RUN_002/pilot and before bounded live calibration.",
+      "classification": "measurement_requirement (engineering capture) + owner approval of calibration",
+      "evidence_already_exists": true,
+      "evidence": "Calibration spec/decision package exists; no calibration capture artifact/evidence.",
+      "minimum_action": "After CAL approvals + explicit bounded-calibration authorization + runtime freeze decision, execute only the approved bounded calibration and record evidence.",
+      "blocks": "calibration_then_RUN_002_pilot"
+    },
+    {
+      "id": "BLK-QUIET-WINDOW",
+      "prevents": "Valid quiet-window/background-load evidence for prelaunch; required before RUN_002/pilot per preflight design.",
+      "classification": "measurement_requirement (capture)",
+      "evidence_already_exists": true,
+      "evidence": "Quiet-window capture design/templates exist; no live capture.",
+      "minimum_action": "After instrumentation/calibration prerequisites and authorization path, perform approved quiet-window capture.",
+      "blocks": "RUN_002_pilot"
+    },
+    {
+      "id": "BLK-OD05",
+      "prevents": "Numeric derivation of probe_interval_n / r_max / wall_time_cap_s; blocks RUN_002/pilot config resolution.",
+      "classification": "measurement_requirement (authorized preflight characterization)",
+      "evidence_already_exists": true,
+      "evidence": "OD-05 procedure template exists; values remain UNSET/MEASUREMENT_REQUIRED.",
+      "minimum_action": "Run authorized preflight characterization on frozen target to derive values; record derivation worksheet; owner-approve resulting values.",
+      "blocks": "RUN_002_pilot"
+    },
+    {
+      "id": "BLK-PILOT-BUDGET",
+      "prevents": "Pilot variance/resource budget binding for RUN_002/pilot.",
+      "classification": "measurement_requirement + owner_decision",
+      "evidence_already_exists": false,
+      "evidence": "Budget template exists; no measured budget record.",
+      "minimum_action": "Measure/estimate bounded budget from approved preflight evidence; owner approves budget.",
+      "blocks": "RUN_002_pilot"
+    },
+    {
+      "id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "prevents": "Legal clearance for use/redistribution/publication and formal corpus freeze; blocks release/publication claims and any externally distributed package/repo publication. Does not by itself invalidate local technical identity checks.",
+      "classification": "legal/external_approval + owner_decision (with engineering evidence already available)",
+      "evidence_already_exists": true,
+      "evidence": "Corpus origin/provenance technically evidenced as internally generated deterministic synthetic (see CORPUS_ORIGIN_ASSESSMENT). Hashes/manifests verified. No legal license/permission/redistribution approval record; no freeze/change-control owner assignment.",
+      "minimum_action": "Owner/legal reviewer records: authorship/provenance confirmation, license determination (e.g., internal project license), research-use permission, redistribution/publication decision, freeze/change-control owner. No legal conclusion invented here.",
+      "blocks": "release/publication_and_formal_calibration_binding; not a code-engineering blocker for local analysis"
+    },
+    {
+      "id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "prevents": "Final prelaunch lock/binding completeness for RUN_002/pilot (and scope-limited calibration binding where required).",
+      "classification": "owner_decision",
+      "evidence_already_exists": true,
+      "evidence": "Prelaunch/binding templates and decision registers exist; approvals/bindings not complete.",
+      "minimum_action": "After required measurements/approvals, owner issues final prelaunch binding record referencing exact hashes.",
+      "blocks": "RUN_002_pilot (and calibration binding completeness)"
+    },
+    {
+      "id": "BLK-CAL-AUTH",
+      "prevents": "Any bounded live calibration execution.",
+      "classification": "owner_decision/execution_authorization",
+      "evidence_already_exists": true,
+      "evidence": "BOUNDED_CALIBRATION_AUTHORIZATION_TEMPLATE.json = NOT_AUTHORIZED.",
+      "minimum_action": "Owner issues explicit bounded calibration authorization only after CAL/spec/runtime/budget/bindings/legal prerequisites satisfied.",
+      "blocks": "calibration"
+    },
+    {
+      "id": "BLK-PILOT-AUTH",
+      "prevents": "Pilot execution.",
+      "classification": "owner_decision/execution_authorization",
+      "evidence_already_exists": true,
+      "evidence": "PILOT_AUTHORIZATION=NOT_GRANTED in controlling records.",
+      "minimum_action": "Separate explicit owner authorization after all pilot prelaunch gates satisfied.",
+      "blocks": "RUN_002_pilot"
+    },
+    {
+      "id": "BLK-RUN002-AUTH",
+      "prevents": "RUN_002 execution.",
+      "classification": "owner_decision/execution_authorization",
+      "evidence_already_exists": true,
+      "evidence": "RUN_002_AUTHORIZATION=NONE in controlling records.",
+      "minimum_action": "Separate explicit owner authorization after all RUN_002 prelaunch gates satisfied.",
+      "blocks": "RUN_002"
+    },
+    {
+      "id": "BLK-WORKSTREAM-D-GATE",
+      "prevents": "Real-model training validation (Workstream D) execution.",
+      "classification": "owner_decision + engineering prerequisites",
+      "evidence_already_exists": true,
+      "evidence": "WORKSTREAM_DEPENDENCY_MAP/REAL_MODEL_VALIDATION_PROTOCOL/GATE_LOCK: D requires A/B/C evidence reviewed, blocker disposition, fixed+approved endpoint/estimand, fixed hardware/runtime/determinism policy, approved RTF interchange authority for exact artifact set, semantic equivalence resolved/scoped out, separate explicit human authorization with fixed N/seeds/model/config.",
+      "minimum_action": "Make a D-specific go/no-go package: confirm A/B/C evidence sufficiency for D, resolve/record interchange/semantic-equivalence/endpoint/estimand decisions, fix config/seeds/model/hardware policy, obtain explicit D execution authorization. Do not conflate with RUN_002/pilot calibration gates.",
+      "blocks": "Workstream D execution only"
+    }
+  ]
+}

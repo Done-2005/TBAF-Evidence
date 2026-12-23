@@ -1,0 +1,24 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "date": "2026-12-10",
+  "verdict": "INDEPENDENT_REVIEW_ACCEPTED_WITH_CONDITIONS",
+  "manifest_sha256": "ba847a91a372c4e0f455cca2eeb7406c3d777101b97f1146dff70e36a67607f1",
+  "classifications": {
+    "D-001": "CLOSED_FOR_SYNTHETIC_SCOPE",
+    "D-002": "PARTIALLY_CLOSED",
+    "F-001": "PARTIALLY_CLOSED",
+    "F-002": "PARTIALLY_CLOSED",
+    "F-003": "CLOSED_FOR_SYNTHETIC_SCOPE",
+    "F-004": "PARTIALLY_CLOSED",
+    "F-005": "PARTIALLY_CLOSED"
+  },
+  "future_bounded_live_backend_integration_smoke_test_may_be_considered": "YES_WITH_CONDITIONS",
+  "recommendation_only_not_authorization": true,
+  "confirmed_defects": [],
+  "conditions": [
+    "Separately authorized bounded live-backend integration/smoke test only; no calibration/QW/pilot/RUN_002.",
+    "Inject/validate real Windows collector handlers and prove subprocess/pipe orphan+timeout cleanup on Windows.",
+    "Measure real lifecycle overhead and CAL-005/CAL-007 under later authorized calibration.",
+    "Keep OD-05 unset and default-deny/authorizations unchanged."
+  ]
+}

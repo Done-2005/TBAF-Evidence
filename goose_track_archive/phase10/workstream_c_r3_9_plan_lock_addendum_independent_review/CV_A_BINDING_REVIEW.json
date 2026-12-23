@@ -1,0 +1,37 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.cv_a_binding_review.v1",
+  "binding": "BIND-CVA-001",
+  "result": "PASS",
+  "checks": [
+    {
+      "item": "block-level median CV, ddof=1",
+      "pass": true,
+      "evidence": "run002_stats.cv_pct computes sample std with ddof=1 over values; analysis feeds per-side/per-schedule block median lists."
+    },
+    {
+      "item": "separate calculation per side and schedule; all four required",
+      "pass": true,
+      "evidence": "analysis computes A/RTF,A/NRTF,B/RTF,B/NRTF in cv_by_schedule_side and sets cv_gate_pass only when all required combos present and pass."
+    },
+    {
+      "item": "no schedule pooling / no ratio-CV / no max-side aggregate substitute as gate",
+      "pass": true,
+      "evidence": "per-combo checks used for cv_gate_pass; pooled/legacy cv_rtf_pct/cv_nrtf_pct/cv_pct are descriptive only."
+    },
+    {
+      "item": "fail-closed and CV_SCHEDULE_ERROR handling",
+      "pass": true,
+      "evidence": "missing/malformed schedule medians -> CV_SCHEDULE_ERROR; insufficient/non-finite/zero-mean -> CV_INVALID/CV_INSUFFICIENT_OBSERVATIONS; >10 -> CV_GT_10PCT."
+    },
+    {
+      "item": "legacy pooled CV fields descriptive-only",
+      "pass": true,
+      "evidence": "top-level cv_rtf_pct/cv_nrtf_pct/cv_pct remain but cv_gate_pass is based on per-combo results; addendum lists them as DESCRIPTIVE_ONLY."
+    },
+    {
+      "item": "CV-A preserved, not redesigned",
+      "pass": true,
+      "evidence": "Matches C-R3.8 base cv_a_normative and C-R3.9 CV_A_VALIDATION_AND_ERROR_HANDLING spec; no threshold/semantic change."
+    }
+  ]
+}

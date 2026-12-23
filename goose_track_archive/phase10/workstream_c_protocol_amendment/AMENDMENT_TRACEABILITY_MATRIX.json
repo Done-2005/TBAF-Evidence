@@ -1,0 +1,291 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.traceability_matrix.v1",
+  "amendment_id": "C-R2",
+  "parent_review": "C-R1",
+  "parent_review_verdict": "C_PROTOCOL_AMENDMENT_REQUIRED",
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_status_preserved": "NOT_DECLARED",
+  "generated": "2026-12-05T06:43:02+05:30",
+  "read_only_inputs": true,
+  "benchmark_executed": false,
+  "execution_authorized": false,
+  "rows": [
+    {
+      "amendment_id": "AMD-01",
+      "title": "Batch sub-millisecond cells into timed units of at least 50 ms",
+      "mandatory_area": "A_measurement_granularity",
+      "disposition": "ACCEPT",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#measurement-design/repetitions",
+        "BENCHMARK_PLAN_LOCK.json#design.statistics",
+        "BENCHMARK_PLAN_LOCK.json#cells.warm[].reps"
+      ],
+      "source_evidence_refs": [
+        "workstream_c_remediation_review/CV_FAILURE_ANALYSIS.json",
+        "workstream_c_remediation_review/CONTAMINATION_ANALYSIS.json",
+        "workstream_c/PROTOCOL_COMPLIANCE.json"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "STATISTICAL_DESIGN.md",
+        "INSTRUMENTATION_VALIDATION_SPEC.md",
+        "AMD_01_TO_10_DISPOSITION.json"
+      ],
+      "acceptance_criteria_ids": ["AC-01a", "AC-01b", "AC-01c", "AC-01d", "AC-01e", "AC-01f"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-01.implementation_and_verification"],
+      "independent_review_required": true,
+      "historical_comparability": "NOT_DIRECTLY_COMPARABLE",
+      "execution_blocking": false
+    },
+    {
+      "amendment_id": "AMD-02",
+      "title": "Block-level hierarchical statistics with explicit between-process variance",
+      "mandatory_area": "B_between_process_variance",
+      "disposition": "ACCEPT",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#statistical-treatment",
+        "BENCHMARK_PLAN_LOCK.json#design.statistics"
+      ],
+      "source_evidence_refs": [
+        "workstream_c_remediation_review/WARM_PROCESS_VARIANCE.json",
+        "workstream_c_remediation_review/CV_FAILURE_ANALYSIS.json"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "STATISTICAL_DESIGN.md",
+        "AMD_01_TO_10_DISPOSITION.json"
+      ],
+      "acceptance_criteria_ids": ["AC-02a", "AC-02b", "AC-02c", "AC-02d", "AC-02e", "AC-02f"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-02.implementation_and_verification"],
+      "independent_review_required": true,
+      "historical_comparability": "NOT_DIRECTLY_COMPARABLE",
+      "execution_blocking": false
+    },
+    {
+      "amendment_id": "AMD-03",
+      "title": "Define warm-process state and bounded call-count policy",
+      "mandatory_area": "B_between_process_variance",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#execution-modes",
+        "BENCHMARK_PLAN_LOCK.json#design.execution_modes.warm"
+      ],
+      "source_evidence_refs": [
+        "workstream_c_remediation_review/WARM_PROCESS_VARIANCE.json",
+        "workstream_c/BENCHMARK_PLAN_LOCK.json"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "STATISTICAL_DESIGN.md",
+        "ENVIRONMENT_ACCEPTANCE_SPEC.md",
+        "AMD_01_TO_10_DISPOSITION.json"
+      ],
+      "acceptance_criteria_ids": ["AC-03a", "AC-03b", "AC-03c", "AC-03d", "AC-03e", "AC-03f"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-03.implementation_and_verification"],
+      "independent_review_required": true,
+      "historical_comparability": "NOT_COMPARABLE",
+      "execution_blocking": false
+    },
+    {
+      "amendment_id": "AMD-04",
+      "title": "Environment eligibility gate: quiet window, fixed frequency, process exclusion",
+      "mandatory_area": "C_environment_eligibility",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#fairness-rules",
+        "BENCHMARK_PROTOCOL.md#environment-capture",
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls",
+        "BENCHMARK_PLAN_LOCK.json#design.cpu"
+      ],
+      "source_evidence_refs": [
+        "workstream_c/IDLE_OBSERVATION.json",
+        "workstream_c_remediation_review/CONTAMINATION_ANALYSIS.json",
+        "workstream_c/ENVIRONMENT_LOCK.json"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "ENVIRONMENT_ACCEPTANCE_SPEC.md",
+        "OPEN_DECISIONS_AND_BLOCKERS.json"
+      ],
+      "acceptance_criteria_ids": ["AC-04a", "AC-04b", "AC-04c", "AC-04d", "AC-04e", "AC-04f", "AC-04g"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-04.implementation_and_verification"],
+      "independent_review_required": true,
+      "historical_comparability": "NOT_DIRECTLY_COMPARABLE",
+      "execution_blocking": true
+    },
+    {
+      "amendment_id": "AMD-05",
+      "title": "Add license-reviewed natural-language and independent multilingual corpora",
+      "mandatory_area": "D_corpus_coverage",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#corpus-plan",
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls.dependency_download_prohibition"
+      ],
+      "source_evidence_refs": [
+        "workstream_c_remediation_review/CORPUS_COVERAGE_GAP_ANALYSIS.json",
+        "workstream_c/CORPUS_MANIFEST.json"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "CORPUS_REQUIREMENTS.md",
+        "OPEN_DECISIONS_AND_BLOCKERS.json"
+      ],
+      "acceptance_criteria_ids": ["AC-05a", "AC-05b", "AC-05c", "AC-05d", "AC-05e", "AC-05f", "AC-05g"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-05.implementation_and_verification"],
+      "independent_review_required": true,
+      "historical_comparability": "NOT_COMPARABLE",
+      "execution_blocking": true
+    },
+    {
+      "amendment_id": "AMD-06",
+      "title": "Add optional validated tokenizer-isolated instrumentation as a secondary metric",
+      "mandatory_area": "E_instrumentation",
+      "disposition": "ACCEPT_WITH_CONDITIONS",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#metrics",
+        "BENCHMARK_PROTOCOL_LOCK.json#cpu_sampling.tokenizer_isolated_cpu",
+        "BENCHMARK_PLAN_LOCK.json#design.cpu"
+      ],
+      "source_evidence_refs": [
+        "workstream_c/PROTOCOL_COMPLIANCE.json",
+        "workstream_c/ENVIRONMENT_LOCK.json"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "INSTRUMENTATION_VALIDATION_SPEC.md"
+      ],
+      "acceptance_criteria_ids": ["AC-06a", "AC-06b", "AC-06c", "AC-06d", "AC-06e", "AC-06f"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-06.implementation_and_verification"],
+      "independent_review_required": true,
+      "historical_comparability": "NOT_AVAILABLE_BOTH_RUNS",
+      "execution_blocking": false
+    },
+    {
+      "amendment_id": "AMD-07",
+      "title": "Preregister uncertainty target, multiplicity control and winner policy",
+      "mandatory_area": "F_statistical_acceptance_and_H_cross_tokenizer_comparability",
+      "disposition": "ACCEPT",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#statistical-treatment",
+        "BENCHMARK_PROTOCOL.md#prohibitions",
+        "BENCHMARK_PROTOCOL_LOCK.json#tokens_per_sec_comparison_rule",
+        "BENCHMARK_PLAN_LOCK.json#design.comparability",
+        "BENCHMARK_PLAN_LOCK.json#design.winner_policy"
+      ],
+      "source_evidence_refs": [
+        "workstream_c/WORKSTREAM_C_SUMMARY.json",
+        "workstream_c/BENCHMARK_PLAN_LOCK.json",
+        "workstream_c/COMPARABILITY_ASSESSMENT.md"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "STATISTICAL_DESIGN.md",
+        "HISTORICAL_COMPARABILITY_ASSESSMENT.md"
+      ],
+      "acceptance_criteria_ids": ["AC-07a", "AC-07b", "AC-07c", "AC-07d", "AC-07e", "AC-07f", "AC-07g"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-07.implementation_and_verification"],
+      "independent_review_required": true,
+      "historical_comparability": "PRESERVED_NOT_DECLARED",
+      "execution_blocking": false
+    },
+    {
+      "amendment_id": "AMD-08",
+      "title": "Clarify cold-cache semantics: fresh process is not cold disk",
+      "mandatory_area": "B_between_process_variance",
+      "disposition": "ACCEPT",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#execution-modes",
+        "BENCHMARK_PLAN_LOCK.json#design.execution_modes.cache_policy"
+      ],
+      "source_evidence_refs": [
+        "workstream_c/BENCHMARK_PLAN_LOCK.json",
+        "workstream_c/LIMITATIONS_AND_ANOMALY_REGISTER.md"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "HISTORICAL_COMPARABILITY_ASSESSMENT.md"
+      ],
+      "acceptance_criteria_ids": ["AC-08a", "AC-08b", "AC-08c", "AC-08d"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-08.implementation_and_verification"],
+      "independent_review_required": false,
+      "historical_comparability": "SEMANTICS_PRESERVED_LABEL_CLARIFIED",
+      "execution_blocking": false
+    },
+    {
+      "amendment_id": "AMD-09",
+      "title": "Version and retain any rerun without overwriting run_001",
+      "mandatory_area": "G_tool_provenance",
+      "disposition": "ACCEPT",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls.environment_interruption_handling",
+        "BENCHMARK_PROTOCOL.md#required-evidence-outputs"
+      ],
+      "source_evidence_refs": [
+        "workstream_c/SHA256SUMS.txt",
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "TOOL_PROVENANCE_LOCK_SPEC.md",
+        "COMMAND_LOG.json"
+      ],
+      "acceptance_criteria_ids": ["AC-09a", "AC-09b", "AC-09c", "AC-09d"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-09.implementation_and_verification"],
+      "independent_review_required": false,
+      "historical_comparability": "PRESERVED_VERSIONED",
+      "execution_blocking": false
+    },
+    {
+      "amendment_id": "AMD-10",
+      "title": "Re-freeze all tool hashes after the final edit and enforce a hard pre-launch gate",
+      "mandatory_area": "G_tool_provenance",
+      "disposition": "ACCEPT",
+      "source_requirement_refs": [
+        "BENCHMARK_PROTOCOL.md#preconditions",
+        "BENCHMARK_PROTOCOL_LOCK.json#run_window_controls.dependency_download_prohibition",
+        "BENCHMARK_PLAN_LOCK.json#tool_hashes"
+      ],
+      "source_evidence_refs": [
+        "workstream_c_remediation_review/REVIEW_INPUT_VERIFICATION.json",
+        "workstream_c_remediation_review/RERUN_FEASIBILITY_VERDICT.json"
+      ],
+      "c_r2_deliverables": [
+        "C_R2_AMENDMENT_PROPOSAL.md",
+        "TOOL_PROVENANCE_LOCK_SPEC.md",
+        "COMMAND_LOG.json"
+      ],
+      "acceptance_criteria_ids": ["AC-10a", "AC-10b", "AC-10c", "AC-10d", "AC-10e", "AC-10f"],
+      "verification_procedure_refs": ["AMD_01_TO_10_DISPOSITION.json#AMD-10.implementation_and_verification"],
+      "independent_review_required": false,
+      "historical_comparability": "RUN_001_INTERPRETABLE_NO_RECLASSIFICATION",
+      "execution_blocking": false
+    }
+  ],
+  "preservation_rows": [
+    {
+      "id": "P-01",
+      "maps_to": ["H_cross_tokenizer_comparability"],
+      "deliverables": ["HISTORICAL_COMPARABILITY_ASSESSMENT.md", "STATISTICAL_DESIGN.md"],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "P-02",
+      "maps_to": ["original_verdict_preservation"],
+      "deliverables": ["C_R2_AMENDMENT_PROPOSAL.md", "HISTORICAL_COMPARABILITY_ASSESSMENT.md", "C_R2_READINESS_VERDICT.json"],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "P-03",
+      "maps_to": ["winner_status"],
+      "deliverables": ["C_R2_AMENDMENT_PROPOSAL.md", "STATISTICAL_DESIGN.md", "C_R2_READINESS_VERDICT.json"],
+      "status": "RESOLVED"
+    }
+  ],
+  "coverage_check": {
+    "all_ten_amendments_traced": true,
+    "all_eight_mandatory_areas_mapped": true,
+    "all_required_fields_present": true,
+    "unmapped_requirements": []
+  }
+}

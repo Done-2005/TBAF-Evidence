@@ -1,0 +1,45 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.test_coverage_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "FAIL",
+  "observed": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "adequate_for_claimed_scope": "PARTIAL",
+  "covers": [
+    "no p-value/holm winner gate",
+    "config rejects p_value_winner_gate true",
+    "CV uses block-level medians and fails on variable block medians",
+    "malformed warm cell hard-fails",
+    "missing drift fallback hard-fails",
+    "runner --execute refusal and --input requires --dry-run-validate",
+    "synthetic analysis path with dry-run",
+    "CI lower below 1.10 fails when point >=1.10",
+    "MME exact boundary 1.10",
+    "opposite directions fail",
+    "secondary context excluded",
+    "missing schedule hard-fails",
+    "report marks no execution",
+    "drift N/C boundaries",
+    "drift missing tick resets (sustained_above_threshold)",
+    "run_001 contamination rejected",
+    "unresolved prelaunch rejected for execution"
+  ],
+  "missing_or_weak": [
+    "No test for per-schedule CI excludes 1.0 requirement (A6.2/A10.4) - and implementation does not enforce it",
+    "No test distinguishing sample vs population CV / zero-mean / max-side aggregation choices (AMB-002)",
+    "No test where per-pair-ratio CV would FAIL but block-level median CV would PASS (opposite-direction semantic proof)",
+    "No CV threshold boundary test at exactly 10.0% pass/fail under A7 formula",
+    "No test for cold metrics excluded from winner family / cold cannot become candidate",
+    "No test for config unknown extra fields rejection/handling",
+    "No test for timer-tick metadata absence/misalignment end-to-end",
+    "No test for probe spacing/r_max consistency with config values",
+    "No test for family completeness when one comparison missing but others present",
+    "No test proving no alternate code path can set p_value_gate_used True or inject p-value decision",
+    "No manifest/plan-lock integrity tests"
+  ],
+  "semantic_distinguishes_old_cv_bug": "PARTIAL - proves block-median CV fails on variable block medians; does not prove opposite case or exact boundary against old per-pair ratio formula."
+}

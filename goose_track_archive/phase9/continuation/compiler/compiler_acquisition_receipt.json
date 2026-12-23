@@ -1,0 +1,18 @@
+﻿{
+    "release":  "v2026.5",
+    "release_name":  "Goose v2026.5",
+    "published_at":  "2026-12-02T22:38:39Z",
+    "target_commitish":  "master",
+    "release_commit":  "master",
+    "asset_name":  "goose-v2026.5-windows-x64.zip",
+    "asset_url":  "https://github.com/aardappel/goose/releases/download/v2026.5/goose-v2026.5-windows-x64.zip",
+    "asset_api_url":  "https://api.github.com/repos/aardappel/goose/releases/assets/824427606",
+    "asset_size":  13251909,
+    "asset_digest":  "sha256:2dbf66970368896cd02c2f04c1cd0a722d4a0bd11cc30b178aff2e825c2842aa",
+    "downloaded_zip_sha256":  "2dbf66970368896cd02c2f04c1cd0a722d4a0bd11cc30b178aff2e825c2842aa",
+    "sha256sums_url":  "https://github.com/aardappel/goose/releases/download/v2026.5/SHA256SUMS",
+    "sha256sums_digest":  "sha256:78d089cd385b6a82bdad42c9988ea76916a8fbac562d57bd996ff206f5322a1d",
+    "downloaded_sha256sums_sha256":  "78d089cd385b6a82bdad42c9988ea76916a8fbac562d57bd996ff206f5322a1d",
+    "zip_path":  "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\goose-v2026.5-windows-x64.zip",
+    "sha256sums_path":  "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\SHA256SUMS"
+}

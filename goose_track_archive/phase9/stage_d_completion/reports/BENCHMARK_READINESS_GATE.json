@@ -1,0 +1,50 @@
+{
+  "generated": "2026-12-04T07:55:22.752853+05:30",
+  "gate": "PHASE9_STAGE_D_COMPLETION_READINESS",
+  "verdict": "NOT_READY_BLOCKED",
+  "protected_hashes_pre_all_core_ok": true,
+  "protected_hashes_post_all_core_ok": true,
+  "checks": {
+    "preserve_existing_evidence": {
+      "status": "PASS",
+      "detail": "Stage D untouched; preliminary stage_d_completion files snapshotted in machine/preliminary_snapshot."
+    },
+    "rtf_import_provenance": {
+      "status": "PASS",
+      "detail": "Fail-closed provenance helper verifies frozen wheel module file, dist metadata, wheel SHA across multiple cwds; shadowing mechanism reproduced and documented."
+    },
+    "rtf_claim_reconciliation": {
+      "status": "PASS_WITH_CORRECTIONS",
+      "detail": "STD-001/STD-003/D1 probe/API/import probe reconciled; original Stage D report not rewritten."
+    },
+    "tokenizer_harness_readiness": {
+      "status": "FAIL",
+      "detail": "Preliminary 63-case suite insufficient for required correctness/robustness dimensions; provenance preflight not yet integrated into every case; expansion required."
+    },
+    "efficiency_methodology_readiness": {
+      "status": "FAIL",
+      "detail": "Cold-process separation, timing boundary isolation, CPU/RSS defensibility, and statistical sufficiency not hardened."
+    },
+    "goose_runner_smoke": {
+      "status": "PASS_SMOKE_ONLY",
+      "detail": "suite3_goose_smoke.py compiles; one controlled 20-step smoke run + checkpoint + fresh-process reload inference passed per tokenizer. Full 5-seed campaign not run."
+    },
+    "statistical_fairness_controls": {
+      "status": "NOT_READY",
+      "detail": "5-seed campaign, per-run experiment IDs, leakage checks, matched-token/matched-source-byte budgets, and justified CIs/tests not yet executed."
+    },
+    "protected_hash_verification": {
+      "status": "PASS",
+      "detail": "Core protected artifacts verified pre and post readiness gate; all OK."
+    }
+  },
+  "unresolved_issues": [
+    "Suite 1 must be expanded to required correctness/robustness coverage with case-level ledger and provenance preflight.",
+    "Suite 2 must be hardened: cold-process separation, fit/encode/decode/serialization boundaries, reps/CI justification, CPU/RSS unavailable-vs-measured labeling.",
+    "RTF historical D1/D2/interchange provenance remains unproven; completion runs must regenerate or wrap with provenance records.",
+    "Full 5 independent seeds per tokenizer not executed; no multi-seed stats/CIs/convergence/generalization/budget evidence.",
+    "No approved natural-language/domain-shift external dataset; such claims remain NOT SUPPORTED without approval.",
+    "Copy-3 spec and F2 receipt hashes remain unavailable at expected paths; not modified."
+  ],
+  "next_allowed_action": "Do not launch full 5-seed-per-tokenizer campaign. First remediate Suite 1/2/harness provenance gaps, then rerun readiness checks."
+}

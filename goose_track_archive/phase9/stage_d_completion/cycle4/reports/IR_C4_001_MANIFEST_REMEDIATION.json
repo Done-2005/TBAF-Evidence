@@ -1,0 +1,87 @@
+{
+  "finding_id": "IR-C4-001",
+  "status": "REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+  "generated": "2026-12-04T09:33:50.045933+05:30",
+  "independent_reviewer_reference": "reviews/INDEPENDENT_REVIEW_20261204_C4/INDEPENDENT_REVIEW_FINDINGS.json#IR-C4-001",
+  "v2_state": {
+    "path": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+    "sha256": "679ba085f8748e622110d788b7753417c6933ea88a69d4564b4f89e9481b72ea",
+    "entries": 149,
+    "internal_hashes_match": true,
+    "format_valid": true
+  },
+  "confirmed_omitted_files_from_ir_c4_001": [
+    "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+    "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md",
+    "cycle4/reports/CYCLE4_STATIC_VALIDATION.json"
+  ],
+  "additional_omissions_discovered": [
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/CAMPAIGN_READINESS_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/CYCLE4_MANIFEST_INTEGRITY_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/DEFECT_REGISTER_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/INDEPENDENT_REVIEW_FINDINGS.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/INDEPENDENT_REVIEW_MANIFEST.sha256",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/INDEPENDENT_REVIEW_REPORT.md",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/NEXT_PHASE_RECOMMENDATION.md",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/PROTECTED_HASH_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/RECOVERED_C3_REVIEW_PROVENANCE_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/STATIC_VALIDATION_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/TOKENIZER_EVIDENCE_AUDIT.json"
+  ],
+  "all_current_missing_vs_v2_excluding_v2_self": [
+    "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+    "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md",
+    "cycle4/reports/CYCLE4_STATIC_VALIDATION.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/CAMPAIGN_READINESS_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/CYCLE4_MANIFEST_INTEGRITY_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/DEFECT_REGISTER_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/INDEPENDENT_REVIEW_FINDINGS.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/INDEPENDENT_REVIEW_MANIFEST.sha256",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/INDEPENDENT_REVIEW_REPORT.md",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/NEXT_PHASE_RECOMMENDATION.md",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/PROTECTED_HASH_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/RECOVERED_C3_REVIEW_PROVENANCE_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/STATIC_VALIDATION_AUDIT.json",
+    "reviews/INDEPENDENT_REVIEW_20261204_C4/TOKENIZER_EVIDENCE_AUDIT.json"
+  ],
+  "root_cause": "V2 was generated as a point-in-time snapshot before final C4 control artifacts and the C4 independent review package were completed. The manifest generation/closure process did not regenerate a final snapshot after creating C4 defect register, completion report, static validation, and the C4 independent review outputs. This is a snapshot-boundary/finalization sequencing defect, not a hash-formatting defect in V2 entries.",
+  "v3_snapshot_boundary": {
+    "policy": "CYCLE4_MANIFEST_POLICY_V3_FINAL_SNAPSHOT",
+    "scope": "All regular files under NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion recursively at V3 generation time.",
+    "self_exclusion": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256",
+    "exclusions": [
+      {
+        "path": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256",
+        "reason": "explicit self-exclusion"
+      }
+    ],
+    "no_silent_omission": true
+  },
+  "v3_generation_method": {
+    "hash": "SHA-256 over raw bytes",
+    "path_format": "POSIX relative to stage_d_completion root",
+    "ordering": "lexicographic ascending",
+    "line_endings": "LF + final LF",
+    "self_excluded": true
+  },
+  "independent_verification": "PENDING - this remediation was generated and statically verified by the executing agent; fresh independent review required for closure.",
+  "limitations": [
+    "V3 is a point-in-time snapshot; files created after V3 require a new versioned manifest.",
+    "IR-C4-001 remains open pending independent verification of V3.",
+    "V1/V2 preserved unchanged with documented scope/limitations."
+  ],
+  "v3_manifest": {
+    "path": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256",
+    "sha256": "bfeac418e6c10bb130c922ac47c021a7d808586dfb0c8f99f8c670286deac340",
+    "entries": 168
+  },
+  "v3_verification": {
+    "all_hashes_match": true,
+    "inventory_count_matches": true,
+    "three_known_omissions_included": true,
+    "no_additional_omissions": true,
+    "v1_hash_unchanged": true,
+    "v2_hash_unchanged": true,
+    "protected_hashes_unchanged_spotcheck": true
+  }
+}

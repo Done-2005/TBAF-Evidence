@@ -1,0 +1,263 @@
+{
+  "generated": "2026-12-04T08:35:22.983165+05:30",
+  "total": 51,
+  "passed": 50,
+  "failed": 1,
+  "checks": [
+    {
+      "check": "json_parse:cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:cycle4/reports/PROTECTED_HASH_CYCLE4_PRE_POST_COMPARE.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:cycle4/machine/protected_hashes_cycle4_pre.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:cycle4/machine/protected_hashes_cycle4_post.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/CYCLE3_INTEGRITY_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/CAMPAIGN_PROTOCOL_INDEPENDENT_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/UNRESOLVED_FIELDS_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/STATISTICAL_PLAN_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/SUITE2_LIMITATIONS_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/PROTECTED_HASH_INDEPENDENT_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/DEFECT_REGISTER_RECONCILIATION.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "json_parse:reviews/INDEPENDENT_REVIEW_20261204_C3/INDEPENDENT_REVIEW_FINDINGS.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/INDEPENDENT_REVIEW_REPORT.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/CYCLE3_INTEGRITY_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/CAMPAIGN_PROTOCOL_INDEPENDENT_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/UNRESOLVED_FIELDS_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/STATISTICAL_PLAN_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/SUITE2_LIMITATIONS_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/PROTECTED_HASH_INDEPENDENT_AUDIT.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/DEFECT_REGISTER_RECONCILIATION.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/INDEPENDENT_REVIEW_FINDINGS.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:reviews/INDEPENDENT_REVIEW_20261204_C3/INDEPENDENT_REVIEW_MANIFEST.sha256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists:cycle4/reports/PROTECTED_HASH_CYCLE4_PRE_POST_COMPARE.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c4_v1:hashes_ok",
+      "ok": false,
+      "detail": "{'count': 130, 'ordering': True, 'dups': False, 'missing': [], 'mism': ['cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.json', 'cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.md'], 'self_excluded': True}"
+    },
+    {
+      "check": "manifest:c4_v1:ordering",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c4_v1:no_dups",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c4_v1:self_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c4_v2:hashes_ok",
+      "ok": true,
+      "detail": "{'count': 149, 'ordering': True, 'dups': False, 'missing': [], 'mism': [], 'self_excluded': True}"
+    },
+    {
+      "check": "manifest:c4_v2:ordering",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c4_v2:no_dups",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c4_v2:self_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c3_recovered:hashes_ok",
+      "ok": true,
+      "detail": "{'count': 9, 'ordering': True, 'dups': False, 'missing': [], 'mism': [], 'self_excluded': True}"
+    },
+    {
+      "check": "manifest:c3_recovered:ordering",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c3_recovered:no_dups",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest:c3_recovered:self_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "seeds_preserved",
+      "ok": true,
+      "detail": "[42, 43, 44, 45, 46]"
+    },
+    {
+      "check": "run_slots_preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "primary_endpoint_unresolved_blocking",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "amendment_has_unresolved_primary_endpoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "amendment_not_authorized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sp_not_authorized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rtf_authority_proposed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "rtf_semantic_not_verified",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "protected_hash_all_match",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

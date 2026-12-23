@@ -1,0 +1,54 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8.protocol_owner_approval_record.v1",
+  "record_id": "C-R3.8-APPROVAL-RECORD",
+  "recorded_utc": "2026-12-08T00:00:00Z",
+  "record_basis": "USER_INSTRUCTION_IN_SESSION (protocol owner decision recorded as stated by user; no external signature artifact)",
+  "approval_status": "APPROVED_BY_PROTOCOL_OWNER",
+  "invented_approval_metadata": {
+    "name": null,
+    "signature": null,
+    "external_approval_artifact": null,
+    "approval_timestamp_claimed_by_agent": null,
+    "note": "No name/signature/external approval/timestamp invented. Approval is recorded only as the user's explicit in-session protocol-owner decision."
+  },
+  "decisions": [
+    {
+      "decision_id": "DEC-C-R3.7-A7-CI-OBJECT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "OBJ-A7-2",
+      "correction_applied": "A7_CI_ESTIMAND_CORRECTION",
+      "normative_rule": "ratio_hat=exp(median(log(m_rtf_p/m_nrtf_p))); paired bootstrap resamples matched block pairs jointly (B=10000, seed=20261205, 95% percentile), computes log-ratio median per resample, exponentiates CI endpoints; ci_halfwidth_pct=((CI_upper-CI_lower)/2)/ratio_hat*100; PASS iff <=10.0 per warm directly comparable cell-metric and per schedule independently (both A and B). Fail-closed on invalid/non-positive/non-finite/missing/malformed input; no silent drops.",
+      "supersedes": "Any interpretation using ratio of independent block-level medians for A7 CI point estimate."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB002-CV",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "CV-A",
+      "normative_rule": "Per schedule s in {A,B} and side t in {RTF,NRTF}, CV_percent=(sample_std(ddof=1)/abs(mean))*100 over valid block-level medians for that side/schedule. PASS requires >=2 valid finite observations, abs(mean)>0, finite CV, CV<=10.0. All four combos (A/RTF,A/NRTF,B/RTF,B/NRTF) must pass. No pooling across schedules. No CV on paired ratios. No max-side aggregate substitute as the rule. Missing/malformed/non-finite/zero-mean/insufficient observations fail closed with explicit reason codes. A7 acceptance requires CI_HALF_WIDTH_PASS AND CV_PASS per eligible warm cell-metric and schedule."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-AMB001-HOLM",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "HOLM-C",
+      "correction_applied": "HOLM_REMOVAL_CLEANUP",
+      "normative_rule": "Remove raw p-values, Holm-adjusted p-values/sequences, Holm-based winner decisions, and alpha 0.05 as an active decision threshold from C-R3.8 logic/protocol. Retain 4-metric transparency/reporting scope only (encode_chars_per_s, encode_bytes_per_s, encode_docs_per_s, encode_latency_ms_per_input) governed by approved A5/A6.2/A7/A10 only. No p-value/adjusted-p/significance/Holm decision produced. No new winner criterion. Tokenizer-native/cold excluded per frozen protocol."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-COND0704-FAMILY",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "AMEND_COND_07_04",
+      "normative_rule": "COND-07-04 is formally amended/superseded by C-R3.7-AMEND-01: Holm procedure removed; transparency/reporting scope of 4 warm throughput/latency metrics retained only; no p-values/adjusted p-values/Holm decision/alpha winner gate. Original COND-07-04 text preserved as history."
+    },
+    {
+      "decision_id": "DEC-C-R3.7-FORMAL-AMENDMENT",
+      "status": "APPROVED_BY_PROTOCOL_OWNER",
+      "selected_option": "C-R3.7-AMEND-01_FORMALIZE",
+      "normative_rule": "C-R3.7-AMEND-01 is approved as the consolidated formal protocol amendment controlling C-R3.8 implementation/test/protocol artifacts."
+    }
+  ],
+  "execution_authorization": {
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE",
+    "note": "Protocol-owner approval of these decisions does not authorize pilot execution, run_002 --execute, or any workload/benchmark/training/inference."
+  }
+}

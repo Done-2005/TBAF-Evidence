@@ -1,0 +1,30 @@
+{
+  "case_id": "B11_decode_empty",
+  "category": "B-11",
+  "op": "error",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "input_len_bytes": 4,
+  "input_len_chars": null,
+  "encode_ok": null,
+  "decode_ok": true,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "defined_empty_ids",
+  "token_count": 0,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.023,
+  "repeat_index": null,
+  "details": {
+    "behavior": "defined",
+    "output": "[]"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.49682,
+  "peak_rss_bytes": 28704768,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

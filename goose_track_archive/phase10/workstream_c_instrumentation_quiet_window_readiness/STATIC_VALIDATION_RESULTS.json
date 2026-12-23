@@ -1,0 +1,45 @@
+{
+  "schema": "phase10.workstream_c.instrumentation_quiet_window_readiness.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REQUIRED_FILES",
+      "pass": false,
+      "detail": {
+        "missing": [
+          "STATIC_VALIDATION_RESULTS.json",
+          "READINESS_MANIFEST.sha256"
+        ]
+      }
+    },
+    {
+      "id": "NO_MEASUREMENTS",
+      "pass": true,
+      "detail": "no measurements/live monitoring performed"
+    },
+    {
+      "id": "NO_SOURCE_CHANGES",
+      "pass": true,
+      "detail": "no harness/source/config changes"
+    },
+    {
+      "id": "NO_INSTALLS",
+      "pass": true,
+      "detail": "no package installs/env changes"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE",
+        "workstream_d_e": "NOT_STARTED"
+      }
+    }
+  ],
+  "overall": "FAIL"
+}

@@ -1,0 +1,1046 @@
+{
+  "generated": "2026-12-04T07:41:04+0530",
+  "meta": {
+    "adapter": "nrtf_cleanroom",
+    "package": "nrtf-aww-cleanroom-prototype",
+    "version": "0.1.0",
+    "module_file": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\envs\\nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5",
+    "fit_seconds": 0.0003289999999651627,
+    "vocab_size": 37,
+    "special_ids": {
+      "PAD": 0,
+      "UNK": 1,
+      "EOS": 2
+    }
+  },
+  "summary": {
+    "total": 63,
+    "passed": 63,
+    "failed": 0,
+    "skipped": 0
+  },
+  "by_group": {
+    "functional": {
+      "total": 39,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unicode": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "oov_vocab": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "reliability": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "robustness": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0346",
+      "description": "Encode/decode corpus doc doc_0346",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the robot finds a cup because the dog sees a cup.",
+          "decoded_normalized": "the robot finds a cup because the dog sees a cup."
+        }
+      },
+      "seconds": 3.389999983482994e-05
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0129",
+      "description": "Encode/decode corpus doc doc_0129",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat finds the book because the robot holds a map.",
+          "decoded_normalized": "the cat finds the book because the robot holds a map."
+        }
+      },
+      "seconds": 1.5800000255694613e-05
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0212",
+      "description": "Encode/decode corpus doc doc_0212",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a bird likes the key.",
+          "decoded_normalized": "a bird likes the key."
+        }
+      },
+      "seconds": 8.900000011635711e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0089",
+      "description": "Encode/decode corpus doc doc_0089",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 7,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a bird finds the key carefully.",
+          "decoded_normalized": "a bird finds the key carefully."
+        }
+      },
+      "seconds": 8.50000014906982e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0151",
+      "description": "Encode/decode corpus doc doc_0151",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a child sees the book.",
+          "decoded_normalized": "a child sees the book."
+        }
+      },
+      "seconds": 5.8999999055231456e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0095",
+      "description": "Encode/decode corpus doc doc_0095",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat moves the key because a child finds the book.",
+          "decoded_normalized": "the cat moves the key because a child finds the book."
+        }
+      },
+      "seconds": 8.299999990413198e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0302",
+      "description": "Encode/decode corpus doc doc_0302",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "when a child sees the key, the dog moves the key.",
+          "decoded_normalized": "when a child sees the key, the dog moves the key."
+        }
+      },
+      "seconds": 8.400000297115184e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0080",
+      "description": "Encode/decode corpus doc doc_0080",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a child sees a ball.",
+          "decoded_normalized": "a child sees a ball."
+        }
+      },
+      "seconds": 4.800000169780105e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0083",
+      "description": "Encode/decode corpus doc doc_0083",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "when the robot sees a cup, a child likes a map.",
+          "decoded_normalized": "when the robot sees a cup, a child likes a map."
+        }
+      },
+      "seconds": 7.699999969190685e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0125",
+      "description": "Encode/decode corpus doc doc_0125",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a child likes a ball.",
+          "decoded_normalized": "a child likes a ball."
+        }
+      },
+      "seconds": 4.70000031782547e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0142",
+      "description": "Encode/decode corpus doc doc_0142",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a bird likes a ball because a bird holds a cup.",
+          "decoded_normalized": "a bird likes a ball because a bird holds a cup."
+        }
+      },
+      "seconds": 7.3999999585794285e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0034",
+      "description": "Encode/decode corpus doc doc_0034",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the dog sees the key.",
+          "decoded_normalized": "the dog sees the key."
+        }
+      },
+      "seconds": 5.100000180391362e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0002",
+      "description": "Encode/decode corpus doc doc_0002",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the dog holds a map because the robot holds the book.",
+          "decoded_normalized": "the dog holds a map because the robot holds the book."
+        }
+      },
+      "seconds": 8.50000014906982e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0246",
+      "description": "Encode/decode corpus doc doc_0246",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 7,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the robot finds the key slowly.",
+          "decoded_normalized": "the robot finds the key slowly."
+        }
+      },
+      "seconds": 7.099999947968172e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0225",
+      "description": "Encode/decode corpus doc doc_0225",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a bird finds the key because the cat holds a cup.",
+          "decoded_normalized": "a bird finds the key because the cat holds a cup."
+        }
+      },
+      "seconds": 7.299999651877442e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0237",
+      "description": "Encode/decode corpus doc doc_0237",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the robot holds a cup because the dog moves a ball.",
+          "decoded_normalized": "the robot holds a cup because the dog moves a ball."
+        }
+      },
+      "seconds": 7.000000096013537e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0014",
+      "description": "Encode/decode corpus doc doc_0014",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "when the cat holds a cup, the cat likes a ball.",
+          "decoded_normalized": "when the cat holds a cup, the cat likes a ball."
+        }
+      },
+      "seconds": 7.200000254670158e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0118",
+      "description": "Encode/decode corpus doc doc_0118",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "when the cat holds a cup, a bird finds the book.",
+          "decoded_normalized": "when the cat holds a cup, a bird finds the book."
+        }
+      },
+      "seconds": 6.70000008540228e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0323",
+      "description": "Encode/decode corpus doc doc_0323",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat holds a cup because the robot sees the key.",
+          "decoded_normalized": "the cat holds a cup because the robot sees the key."
+        }
+      },
+      "seconds": 7.000000096013537e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0004",
+      "description": "Encode/decode corpus doc doc_0004",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "when the dog finds a map, a bird finds a map.",
+          "decoded_normalized": "when the dog finds a map, a bird finds a map."
+        }
+      },
+      "seconds": 7.999999979801942e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0258",
+      "description": "Encode/decode corpus doc doc_0258",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 7,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a bird sees a cup quickly.",
+          "decoded_normalized": "a bird sees a cup quickly."
+        }
+      },
+      "seconds": 5.4000001910026185e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0247",
+      "description": "Encode/decode corpus doc doc_0247",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat holds a map because the robot finds the key.",
+          "decoded_normalized": "the cat holds a map because the robot finds the key."
+        }
+      },
+      "seconds": 7.000000096013537e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0058",
+      "description": "Encode/decode corpus doc doc_0058",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the robot moves a cup.",
+          "decoded_normalized": "the robot moves a cup."
+        }
+      },
+      "seconds": 4.7999997150327545e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0056",
+      "description": "Encode/decode corpus doc doc_0056",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 7,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the dog likes a ball carefully.",
+          "decoded_normalized": "the dog likes a ball carefully."
+        }
+      },
+      "seconds": 5.4000001910026185e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0159",
+      "description": "Encode/decode corpus doc doc_0159",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat likes the key.",
+          "decoded_normalized": "the cat likes the key."
+        }
+      },
+      "seconds": 1.6199999663513154e-05
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0344",
+      "description": "Encode/decode corpus doc doc_0344",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 7,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "a child likes the book quickly.",
+          "decoded_normalized": "a child likes the book quickly."
+        }
+      },
+      "seconds": 5.500000042957254e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0007",
+      "description": "Encode/decode corpus doc doc_0007",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat holds a ball.",
+          "decoded_normalized": "the cat holds a ball."
+        }
+      },
+      "seconds": 4.699999863078119e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0016",
+      "description": "Encode/decode corpus doc doc_0016",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the robot moves a map.",
+          "decoded_normalized": "the robot moves a map."
+        }
+      },
+      "seconds": 4.200000148557592e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0235",
+      "description": "Encode/decode corpus doc doc_0235",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat likes the key because the dog likes a cup.",
+          "decoded_normalized": "the cat likes the key because the dog likes a cup."
+        }
+      },
+      "seconds": 6.799999937356915e-06
+    },
+    {
+      "group": "functional",
+      "id": "func_encode_decode_doc_0134",
+      "description": "Encode/decode corpus doc doc_0134",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 12,
+        "roundtrip_equal": true,
+        "roundtrip_info": {
+          "normalized_original": "the cat finds the book because the robot finds a map.",
+          "decoded_normalized": "the cat finds the book because the robot finds a map."
+        }
+      },
+      "seconds": 6.799999937356915e-06
+    },
+    {
+      "group": "functional",
+      "id": "empty_input",
+      "description": "Empty string",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "ids": [
+          2
+        ],
+        "decoded": ""
+      },
+      "seconds": 3.6999999792897142e-06
+    },
+    {
+      "group": "functional",
+      "id": "whitespace_spaces",
+      "description": "Whitespace: whitespace_spaces",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "label": "whitespace_spaces",
+        "n_ids": 1,
+        "decoded": ""
+      },
+      "seconds": 3.3000001167238224e-06
+    },
+    {
+      "group": "functional",
+      "id": "whitespace_tabs",
+      "description": "Whitespace: whitespace_tabs",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "label": "whitespace_tabs",
+        "n_ids": 1,
+        "decoded": ""
+      },
+      "seconds": 2.4000000848900527e-06
+    },
+    {
+      "group": "functional",
+      "id": "whitespace_newlines",
+      "description": "Whitespace: whitespace_newlines",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "label": "whitespace_newlines",
+        "n_ids": 1,
+        "decoded": ""
+      },
+      "seconds": 1.8000000636675395e-06
+    },
+    {
+      "group": "functional",
+      "id": "whitespace_mixed",
+      "description": "Whitespace: whitespace_mixed",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "label": "whitespace_mixed",
+        "n_ids": 1,
+        "decoded": ""
+      },
+      "seconds": 1.99999976757681e-06
+    },
+    {
+      "group": "functional",
+      "id": "repeated_whitespace",
+      "description": "Repeated whitespace/newlines/tabs",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "decoded": "the cat sees a map"
+      },
+      "seconds": 4.999999873689376e-06
+    },
+    {
+      "group": "functional",
+      "id": "punct",
+      "description": "Functional punct",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "decoded": "",
+        "roundtrip_equal": false,
+        "info": {
+          "normalized_original": "Hello, world! (test): a-b; c/d?",
+          "decoded_normalized": ""
+        }
+      },
+      "seconds": 7.999999979801942e-06
+    },
+    {
+      "group": "functional",
+      "id": "numbers",
+      "description": "Functional numbers",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 5,
+        "decoded": "",
+        "roundtrip_equal": false,
+        "info": {
+          "normalized_original": "value 12345 and 3.14159",
+          "decoded_normalized": ""
+        }
+      },
+      "seconds": 4.900000021734741e-06
+    },
+    {
+      "group": "functional",
+      "id": "mixed_alnum",
+      "description": "Functional mixed_alnum",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 4,
+        "decoded": "",
+        "roundtrip_equal": false,
+        "info": {
+          "normalized_original": "abc123 XYZ789 token2vec",
+          "decoded_normalized": ""
+        }
+      },
+      "seconds": 6.799999937356915e-06
+    },
+    {
+      "group": "unicode",
+      "id": "ascii",
+      "description": "Unicode ascii",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 10,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 7.099999947968172e-06
+    },
+    {
+      "group": "unicode",
+      "id": "utf8_accents",
+      "description": "Unicode utf8_accents",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 7,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 5.399999736255268e-06
+    },
+    {
+      "group": "unicode",
+      "id": "combining",
+      "description": "Unicode combining",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 5,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 2.6300000172341242e-05
+    },
+    {
+      "group": "unicode",
+      "id": "nfc_nfd_nfc",
+      "description": "Unicode nfc_nfd_nfc",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 4,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.900000137946336e-06
+    },
+    {
+      "group": "unicode",
+      "id": "nfc_nfd_nfd",
+      "description": "Unicode nfc_nfd_nfd",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 4,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.3000001167238224e-06
+    },
+    {
+      "group": "unicode",
+      "id": "non_latin_cyrillic",
+      "description": "Unicode non_latin_cyrillic",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 3,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.3000001167238224e-06
+    },
+    {
+      "group": "unicode",
+      "id": "non_latin_greek",
+      "description": "Unicode non_latin_greek",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 4,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.499999820633093e-06
+    },
+    {
+      "group": "unicode",
+      "id": "non_latin_arabic",
+      "description": "Unicode non_latin_arabic",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 3,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.000000106112566e-06
+    },
+    {
+      "group": "unicode",
+      "id": "non_latin_hebrew",
+      "description": "Unicode non_latin_hebrew",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 3,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.000000106112566e-06
+    },
+    {
+      "group": "unicode",
+      "id": "non_latin_devanagari",
+      "description": "Unicode non_latin_devanagari",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 3,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.1999998100218363e-06
+    },
+    {
+      "group": "unicode",
+      "id": "cjk",
+      "description": "Unicode cjk",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 4,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 3.599999672587728e-06
+    },
+    {
+      "group": "unicode",
+      "id": "emoji",
+      "description": "Unicode emoji",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 7,
+        "decoded": "robot map cat",
+        "roundtrip_equal": false
+      },
+      "seconds": 6.200000370881753e-06
+    },
+    {
+      "group": "unicode",
+      "id": "mixed_lang",
+      "description": "Unicode mixed_lang",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 6,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 4.499999704421498e-06
+    },
+    {
+      "group": "unicode",
+      "id": "unusual_unicode",
+      "description": "Unicode unusual_unicode",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "n_ids": 4,
+        "decoded": "",
+        "roundtrip_equal": false
+      },
+      "seconds": 1.0799999927257886e-05
+    },
+    {
+      "group": "unicode",
+      "id": "nfc_nfd_equivalence_observation",
+      "description": "Observe NFC vs NFD behavior",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "nfc_ids": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "nfd_ids": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "ids_equal": true,
+        "nfc_decoded": "",
+        "nfd_decoded": "",
+        "decoded_equal": true
+      },
+      "seconds": 6.9000002440589014e-06
+    },
+    {
+      "group": "oov_vocab",
+      "id": "oov_unknown_tokens",
+      "description": "Unknown token behavior",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "ids": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "decoded": "",
+        "unk_id": 1,
+        "unk_count": 3,
+        "n_ids": 4,
+        "unk_rate": 0.75
+      },
+      "seconds": 7.60000011723605e-06
+    },
+    {
+      "group": "oov_vocab",
+      "id": "vocab_utilization",
+      "description": "Vocabulary utilization on corpus",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "vocab_size": 37,
+        "used_ids": 35,
+        "utilization": 0.9459459459459459
+      },
+      "seconds": 0.000544500000160042
+    },
+    {
+      "group": "reliability",
+      "id": "determinism_20x",
+      "description": "Repeated encode/decode consistency",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "encode_all_equal": true,
+        "decode_all_equal": true
+      },
+      "seconds": 0.00010669999983292655
+    },
+    {
+      "group": "reliability",
+      "id": "snapshot_roundtrip",
+      "description": "Serialization/deserialization snapshot",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "saved": true,
+        "reload_equal": true,
+        "info": {
+          "saved": true,
+          "mode": "save_no_return"
+        }
+      },
+      "seconds": 0.021798799999942275
+    },
+    {
+      "group": "reliability",
+      "id": "corrupted_snapshot",
+      "description": "Corrupted snapshot/input handling",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "exception": "TokenizerError"
+      },
+      "seconds": 0.002453499999774067
+    },
+    {
+      "group": "reliability",
+      "id": "invalid_token_ids",
+      "description": "Invalid token IDs handling",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "cases": [
+          {
+            "ids": [
+              -1
+            ],
+            "status": "exception",
+            "exception": "TokenizerError"
+          },
+          {
+            "ids": [
+              1000000000
+            ],
+            "status": "exception",
+            "exception": "TokenizerError"
+          },
+          {
+            "ids": [
+              0,
+              1,
+              2,
+              999999
+            ],
+            "status": "no_exception",
+            "decoded": ""
+          }
+        ]
+      },
+      "seconds": 2.4599999960628338e-05
+    },
+    {
+      "group": "reliability",
+      "id": "long_input",
+      "description": "Long input handling",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "chars": 43999,
+        "n_ids": 10001,
+        "decoded_len": 43999
+      },
+      "seconds": 0.00475189999997383
+    },
+    {
+      "group": "robustness",
+      "id": "property_random_ascii_100",
+      "description": "Random ASCII property test",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "trials": 100,
+        "failures": [],
+        "n_failures": 0
+      },
+      "seconds": 0.006933499999831838
+    },
+    {
+      "group": "robustness",
+      "id": "adversarial_cases",
+      "description": "Adversarial/unusual inputs",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "cases": {
+          "null_byte": {
+            "status": "PASS",
+            "n_ids": 2
+          },
+          "rtl": {
+            "status": "PASS",
+            "n_ids": 4
+          },
+          "zalgo": {
+            "status": "PASS",
+            "n_ids": 2
+          },
+          "huge_repeat": {
+            "status": "PASS",
+            "n_ids": 2
+          },
+          "format_chars": {
+            "status": "PASS",
+            "n_ids": 2
+          },
+          "surrogate_like_text": {
+            "status": "PASS",
+            "n_ids": 2
+          }
+        },
+        "n_failures": 0
+      },
+      "seconds": 0.0002168000000892789
+    }
+  ]
+}

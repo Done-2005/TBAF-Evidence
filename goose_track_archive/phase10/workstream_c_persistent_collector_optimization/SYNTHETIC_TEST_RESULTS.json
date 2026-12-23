@@ -1,0 +1,30 @@
+{
+  "artifact_class": "synthetic_mock_test_results",
+  "execution_performed": "SYNTHETIC_MOCK_TESTS_ONLY",
+  "live_periodic_monitoring_performed": false,
+  "live_persistent_workers_started": false,
+  "commands": [
+    "python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_persistent_optimization.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_windows_collectors_capture.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9_monitoring_calibration.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_9.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_8.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_4.py NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/tests/test_c_r3_3.py"
+  ],
+  "new_persistent_optimization_tests": {
+    "passed": 8,
+    "failed": 0,
+    "errors": 0
+  },
+  "combined_regression_selected": {
+    "passed": 113,
+    "failed": 0,
+    "errors": 0
+  },
+  "cases_covered": [
+    "persistent disk worker cooked mode success and read/write separation",
+    "disk raw cumulative baseline+delta initialization",
+    "disk counter reset/rollover handling",
+    "missing counters and malformed responses",
+    "worker timeout/restart/clean shutdown",
+    "process snapshot 30s cadence and failure handling",
+    "GPU timeout/unavailable handling",
+    "slow optional collector stale data not reused and scheduler continues",
+    "evaluator compatibility (run002_drift sustained_above_threshold) after optimization"
+  ]
+}

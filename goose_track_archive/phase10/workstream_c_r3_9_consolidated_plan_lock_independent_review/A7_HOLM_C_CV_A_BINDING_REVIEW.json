@@ -1,0 +1,17 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock_independent_review.a7_holm_c_cv_a_binding_review.v1",
+  "result": "PASS",
+  "basis": "Reused prior accepted C-R3.9 implementation/addendum review evidence (hashes unchanged) plus targeted inspection of successor lock text.",
+  "A7": {
+    "pass": true,
+    "notes": "Approved estimand exp(median(log(m_rtf_p/m_nrtf_p))); independent Schedule A/B bootstrap; B=10000 seed=20261205 95% percentile; exponentiated endpoints; approved halfwidth formula; inclusive <=10%; both schedules independently mandatory; per_metric_pass requires a7_halfwidth_gate_pass AND cv_ok; pooled A+B descriptive-only/non-gating; fail-closed preserved."
+  },
+  "HOLM_C": {
+    "pass": true,
+    "notes": "holm_alpha/holm_family forbidden/absent; no raw/adjusted p-value gate; no Holm sequence/winner decision; no active alpha winner threshold; deprecated helpers non-authoritative; 4-metric transparency scope retained only (not winner criterion)."
+  },
+  "CV_A": {
+    "pass": true,
+    "notes": "Block-level median CV ddof=1; separate per-side/per-schedule; all four combos required; no pooling/ratio-CV/max-side substitute; fail-closed incl CV_SCHEDULE_ERROR; legacy pooled CV descriptive-only; no redesign."
+  }
+}

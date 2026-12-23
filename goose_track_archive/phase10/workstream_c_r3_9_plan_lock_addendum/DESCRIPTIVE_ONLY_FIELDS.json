@@ -1,0 +1,80 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.descriptive_only_fields.v1",
+  "binding_id": "BIND-DESC-001",
+  "fields": [
+    {
+      "field": "pooled_descriptive_only.ratio_hat",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py / C-R3.9 A7 spec"
+    },
+    {
+      "field": "pooled_descriptive_only.ci_lower",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py"
+    },
+    {
+      "field": "pooled_descriptive_only.ci_upper",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py"
+    },
+    {
+      "field": "pooled_descriptive_only.ci_halfwidth_pct",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py"
+    },
+    {
+      "field": "pooled_descriptive_only.ci_halfwidth_pass",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py"
+    },
+    {
+      "field": "pooled_descriptive_only.note",
+      "status": "DESCRIPTIVE_ONLY_LABEL",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py"
+    },
+    {
+      "field": "cv_rtf_pct (legacy pooled CV)",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py / CV_A_VALIDATION_AND_ERROR_HANDLING.json"
+    },
+    {
+      "field": "cv_nrtf_pct (legacy pooled CV)",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py / CV_A_VALIDATION_AND_ERROR_HANDLING.json"
+    },
+    {
+      "field": "cv_pct (legacy pooled CV)",
+      "status": "DESCRIPTIVE_ONLY",
+      "may_influence_gate": false,
+      "may_influence_winner": false,
+      "may_influence_authorization": false,
+      "source": "run002_analysis.py / CV_A_VALIDATION_AND_ERROR_HANDLING.json"
+    }
+  ],
+  "prohibition": "No descriptive-only field may be used as an acceptance input, pass/fail input, winner-candidacy input, winner-selection input, or execution-authorization input.",
+  "r39_ir_001_note": "R39-IR-001 observed pooled legacy top-level CI fields remain as descriptive mirrors (no gate/winner bypass found). They remain descriptive-only and non-authoritative; future schema cleanup may namespace them but is not required for this addendum."
+}

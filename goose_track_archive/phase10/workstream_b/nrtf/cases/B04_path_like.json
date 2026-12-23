@@ -1,0 +1,10 @@
+{
+  "case_id": "B04_path_like",
+  "category": "B-04",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "C:\\Users\\test\\..\\etc\\passwd; rm -rf /"
+  },
+  "note": ""
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.cv_a_statistical_review.v1",
+  "result": "PASS_WITH_MINOR_NOTES",
+  "checks": [
+    {
+      "check": "formula_ddof1",
+      "pass": true,
+      "evidence": "cv_pct uses sample std ddof=1: sum((x-mean)^2)/(n-1); rejects ddof!=1."
+    },
+    {
+      "check": "four_combos_required",
+      "pass": true,
+      "evidence": "A/RTF,A/NRTF,B/RTF,B/NRTF each computed; cv_gate_pass requires all pass."
+    },
+    {
+      "check": "min_n>=2",
+      "pass": true,
+      "evidence": "cv_pct rejects n<2."
+    },
+    {
+      "check": "abs_mean_gt_0_fail_closed",
+      "pass": true,
+      "evidence": "zero mean raises."
+    },
+    {
+      "check": "finite_fail_closed",
+      "pass": true,
+      "evidence": "non-finite inputs/variance/CV rejected."
+    },
+    {
+      "check": "threshold_10pct_inclusive",
+      "pass": true,
+      "evidence": "cv_v <= max (10.0)."
+    },
+    {
+      "check": "no_pooling_across_schedules_for_gate",
+      "pass": true,
+      "evidence": "per schedule/side computed separately; pooled max-side CV only descriptive legacy (not gating)."
+    },
+    {
+      "check": "no_paired_ratio_cv",
+      "pass": true,
+      "evidence": "Uses block medians per side."
+    },
+    {
+      "check": "no_max_side_aggregate_substitute",
+      "pass": true,
+      "evidence": "All 4 combos required."
+    },
+    {
+      "check": "A7_requires_CI_and_CV",
+      "pass": "PARTIAL",
+      "evidence": "per_metric_pass uses ci_halfwidth_pct <=10 and cv_ok, but CI halfwidth is pooled (F-C38-IR-001)."
+    }
+  ],
+  "independent_calculations": {
+    "vals": [
+      10.0,
+      12.0,
+      14.0
+    ],
+    "cv_pct": 16.666666666666664,
+    "boundary_cv": 10.0
+  }
+}

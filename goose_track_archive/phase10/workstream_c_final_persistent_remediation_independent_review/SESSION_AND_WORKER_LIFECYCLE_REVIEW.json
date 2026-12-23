@@ -1,0 +1,17 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "F-001/F-003/F-004",
+  "classification": "PARTIALLY_CLOSED",
+  "verified": [
+    "PersistentJsonlSubprocessSession: bounded read timeout, bounded stop with kill/terminate fallback and bounded thread joins, restart limits/window/backoff, request-id correlation ignores unrelated IDs.",
+    "PersistentWorker: bounded read/stop timeout wrappers, restart limit/window/backoff, terminal failure state.",
+    "AsyncLatestResultWorker: bounded restart attempts/window/exponential backoff cap, single loop no overlap, terminal failure after exhaustion, stale cached value retained but not marked fresh OK; failure/restart counters and last_failure_reason recorded; recovery resets failure streak.",
+    "AsyncProcessSnapshotCache: bounded shutdown, no overlap, single in-flight job."
+  ],
+  "gaps": [
+    "Timeout wrappers cannot forcibly kill blocked Python callables/threads; leaked stuck worker thread remains possible.",
+    "Late timed-out session responses are only ignored by ID mismatch; no explicit cancellation/drain policy.",
+    "Real Windows child-process orphan/pipe-hang cleanup unproven.",
+    "AsyncLatestResultWorker uses real-time sleep for poll/backoff; injected monotonic is used for timestamps/restart window but not sleep control (minor)."
+  ]
+}

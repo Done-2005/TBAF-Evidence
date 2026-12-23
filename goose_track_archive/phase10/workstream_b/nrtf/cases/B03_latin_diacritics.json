@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_latin_diacritics",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "café naïve résumé São Paulo Ångström façade"
+  },
+  "note": ""
+}

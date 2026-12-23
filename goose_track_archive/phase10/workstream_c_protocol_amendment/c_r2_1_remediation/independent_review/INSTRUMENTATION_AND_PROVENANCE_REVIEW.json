@@ -1,0 +1,47 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.instrumentation_and_provenance.v1",
+  "review_id": "C-R2.1-IR-01",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "source_artifacts": [
+    "INSTRUMENTATION_ISOLATION_REVISION.md",
+    "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md"
+  ],
+  "instrumentation_isolation": {
+    "verdict": "PASS",
+    "evidence": "Inside a primary timed unit only perf_counter_ns, the K identical tokenizer calls and minimal bookkeeping are permitted. tracemalloc, process_time_ns, RSS reads, logging, serialization, sleep, I/O, network and GC nudges are prohibited. Secondary metrics run in a separate diagnostic pass/process; secondary_instrumentation_enabled is frozen false. Interleaving is an explicit preregistered exception requiring a 30-paired-unit exact-cell test with median overhead ratio and 95% CI upper bound <=1%, else NOT_AVAILABLE."
+  },
+  "provenance_gate_chain": {
+    "verdict": "PASS_WITH_MINOR_CLARIFICATION",
+    "evidence": "Chain is pre_launch -> run -> post_run -> pre_analysis -> analysis -> post_analysis. Pre-analysis recomputes every analysis-file hash, compares ANALYSIS_MANIFEST.sha256 and plan-lock analysis_manifest_sha256, and hard-STOPs with INVALID_ANALYSIS_PROVENANCE on mismatch. Post-analysis re-hashes the executed source and withdraws the result on mismatch. Interpreter, wheel and shim inventory added to TOOL_MANIFEST.sha256."
+  },
+  "post_lock_invalidation": {
+    "verdict": "PASS",
+    "evidence": "§3.3 states any post-lock analysis edit invalidates the analysis and requires a full re-freeze plus both gates; no 'small edit' exception."
+  },
+  "exact_hashes_and_independent_verification": {
+    "verdict": "PASS",
+    "evidence": "Manifest/hash controls are specified for tool, corpus, environment and analysis artifacts; the review independently reverified all eight historical manifests and the C-R2.1 package manifest."
+  },
+  "defects": [
+    {
+      "id": "IP-D1",
+      "severity": "MINOR",
+      "finding": "F-12",
+      "location": "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md §3.2/§3.4",
+      "issue": "The field that embeds the executed-source hash in STATISTICAL_SUMMARY.json is not named; the gate-log table lists three entries plus a fourth post_analysis entry while AT-12 says three.",
+      "required_fix": "Name the summary field and make the gate-entry count consistent."
+    },
+    {
+      "id": "IP-D2",
+      "severity": "INFO",
+      "finding": "F-12",
+      "location": "BLK-07",
+      "issue": "No analysis script, tool manifest or plan lock exists yet, so AT-12 can only be statically reviewed now.",
+      "required_fix": "Execute the gate fixtures after BLK-07 is resolved."
+    }
+  ],
+  "overall": {
+    "verdict": "ACCEPTABLE_WITH_MINOR_CORRECTIONS",
+    "reason": "The instrumentation separation and three-gate provenance model close the identified contamination and edit-after-lock holes. Only naming/count clarifications remain."
+  }
+}

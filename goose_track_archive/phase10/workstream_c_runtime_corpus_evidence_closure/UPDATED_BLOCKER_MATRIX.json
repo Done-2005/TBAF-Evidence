@@ -1,0 +1,104 @@
+{
+  "schema": "phase10.workstream_c.runtime_corpus_evidence_closure.updated_blocker_matrix.v1",
+  "status": "UPDATED_READ_ONLY_EVIDENCE_CAPTURE",
+  "date_context": "2026-12-10 session (read-only capture)",
+  "controlling_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+  },
+  "r39_ir_002": {
+    "status": "CLOSED_BOUNDED_WITH_DISCLOSED_RESIDUAL_LIMITATIONS",
+    "review": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_final_independent_review/",
+    "manifest_sha256": "1ed16dc77f16200c3df8bb044d988d45d7f04ad85f20052c89436cdfa7b7b091"
+  },
+  "blockers": [
+    {
+      "id": "BLK-RUNTIME-HASHES",
+      "status": "PARTIALLY_EVIDENCED_STILL_BLOCKED",
+      "evidence_now_available": [
+        "Runtime identity captured (OS/build, CPU/GPU/driver, BIOS, machine model/RAM, power plan Balanced).",
+        "Python/pip/pytest versions and executable captured.",
+        "Installed package inventory captured (21 packages) + pip freeze lines.",
+        "Key config/input hashes re-verified (controlling lock, corpus manifest, source corpus).",
+        "No dependency lockfile found by workspace scan; pyproject files inventoried."
+      ],
+      "evidence_still_missing": [
+        "No dependency lockfile / pinned execution-environment lock for RUN_002 target.",
+        "No immutable environment image/container/VM hash.",
+        "No package wheel/sdist artifact hashes.",
+        "No CUDA toolkit/runtime version capture; no microcode/firmware verification beyond BIOS field.",
+        "No thermal/performance-mode/AC-power-state capture.",
+        "No execution-target freeze approval record."
+      ],
+      "required_human_approvals": [
+        "Human review/approval of runtime freeze record and acceptance of remaining reproducibility gaps."
+      ],
+      "independent_review_required": true,
+      "preflight_dependencies": [
+        "Resolve/accept reproducibility gaps; produce approved freeze record before pilot/RUN_002 authorization review."
+      ]
+    },
+    {
+      "id": "BLK-CORPUS-LICENSE-MANIFEST",
+      "status": "TECHNICAL_IDENTITY_VERIFIED_LEGAL_CLEARANCE_PENDING",
+      "evidence_now_available": [
+        "Source corpus + stage_d manifest + phase10 corpus manifest hashes verified (raw-byte).",
+        "All 18/18 declared workload files present and SHA-256 matched (prior verified inventory).",
+        "Builder script hash recorded.",
+        "Provenance/origin claims captured (locally generated deterministic synthetic; manual deterministic authoring).",
+        "Proposed frozen-input manifest created (technical identity only)."
+      ],
+      "evidence_still_missing": [
+        "No license file/permission record/redistribution review artifact.",
+        "No human/legal provenance/license/redistribution approval.",
+        "No formal frozen-version approval/change-control owner assignment."
+      ],
+      "required_human_approvals": [
+        "Legal/provenance review",
+        "Explicit license/permission determination",
+        "Redistribution decision (if applicable)",
+        "Freeze/change-control owner approval"
+      ],
+      "independent_review_required": true,
+      "preflight_dependencies": [
+        "Human/legal clearance and formal freeze approval before pilot/RUN_002 authorization review."
+      ]
+    }
+  ],
+  "other_blockers_unchanged": [
+    {
+      "id": "BLK-OD05",
+      "status": "OPEN (numeric ceiling unset)"
+    },
+    {
+      "id": "BLK-PILOT-BUDGET",
+      "status": "OPEN (not measured)"
+    },
+    {
+      "id": "BLK-INSTRUMENTATION-CAL",
+      "status": "OPEN (no calibration capture)"
+    },
+    {
+      "id": "BLK-QUIET-WINDOW",
+      "status": "OPEN (no live capture)"
+    },
+    {
+      "id": "BLK-FINAL-PRELAUNCH-BINDINGS",
+      "status": "OPEN"
+    },
+    {
+      "id": "BLK-PILOT-AUTH",
+      "status": "OPEN (PILOT_AUTHORIZATION=NOT_GRANTED)"
+    },
+    {
+      "id": "BLK-RUN002-AUTH",
+      "status": "OPEN (RUN_002_AUTHORIZATION=NONE)"
+    }
+  ],
+  "authorization_boundary": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  }
+}

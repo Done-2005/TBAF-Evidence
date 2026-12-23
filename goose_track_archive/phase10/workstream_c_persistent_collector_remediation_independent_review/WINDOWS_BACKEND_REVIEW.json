@@ -1,0 +1,18 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "F-002",
+  "classification": "PARTIALLY_CLOSED",
+  "verified": [
+    "run002_persistent_windows_backend.py wires session.request() ops collect_disk/collect_process_snapshot/collect_gpu and maps responses to workers.",
+    "Disk counter identities/units/initialization/failure semantics documented in module comment; read/write separated; util derived from % Idle Time marked not saturation proof.",
+    "Process worker backend wrapper strips command_line from top_cpu/top_memory rows (minimization) and sets include_command_line False in request args.",
+    "GPU backend returns explicit payload error/unavailable mapping; no fabricated OK on backend error.",
+    "No real persistent process is started by module import; command is placeholder."
+  ],
+  "gaps_or_risks": [
+    "No concrete real PowerShell/PDH collector script/endpoint exists in code; request ops assume a backend responder protocol that is not implemented here.",
+    "Backend wiring is untested against real Windows counters/process/GPU APIs; only synthetic worker semantics tested.",
+    "collect_process_snapshot/collect_gpu handlers in a real responder would still need implementation; current code would fail explicitly at runtime without it.",
+    "Disk utilization is still based on % Idle Time derivation when provided, not a separately validated saturation metric (this is documented but remains a limitation)."
+  ]
+}

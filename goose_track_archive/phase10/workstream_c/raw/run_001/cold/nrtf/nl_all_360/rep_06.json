@@ -1,0 +1,53 @@
+{
+  "mode": "cold",
+  "adapter": "nrtf_cleanroom",
+  "kind": "atomic_whole_word",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "provenance": {
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c",
+    "dist_name": "nrtf-aww-cleanroom-prototype",
+    "dist_version": "0.1.0",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+        "hashes": {
+          "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+    }
+  },
+  "network_guard": "PROCESS_SOCKET_BLOCK",
+  "workload_id": "nl_all_360",
+  "workload_sha256": "483eaccc5c54eb1041d9941424bb675bf4b621c2755224fdd7744e3dcb553963",
+  "snapshot_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+  "n_docs": 360,
+  "total_chars": 13191,
+  "total_utf8_bytes": 13191,
+  "import_ns": 53207200,
+  "load_ns": 487800,
+  "first_encode_ns": 545500,
+  "first_decode_ns": 1043100,
+  "worker_total_ns": 55283600,
+  "token_count": 3301,
+  "decoded_chars": 13191,
+  "cpu_user_s": 0.03125,
+  "cpu_system_s": 0.03125,
+  "working_set_start_bytes": 19464192,
+  "working_set_end_bytes": 22163456,
+  "peak_rss_bytes": 22163456,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+  "cpu_source": "windows_GetProcessTimes_user_and_kernel",
+  "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+  "tokenizer_isolated_memory": "NOT_AVAILABLE",
+  "timer": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "worker_process_wall_ns": 128825400
+}

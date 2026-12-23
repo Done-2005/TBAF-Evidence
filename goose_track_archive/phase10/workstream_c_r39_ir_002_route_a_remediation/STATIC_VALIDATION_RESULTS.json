@@ -1,0 +1,39 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REQUIRED_FILES",
+      "pass": false,
+      "detail": {
+        "missing": [
+          "STATIC_VALIDATION_RESULTS.json",
+          "REMEDIATION_MANIFEST.sha256"
+        ]
+      }
+    },
+    {
+      "id": "TESTS_PASS",
+      "pass": true,
+      "detail": "targeted 25 passed exit 0; regression 105 passed exit 0"
+    },
+    {
+      "id": "NO_EXECUTION",
+      "pass": true,
+      "detail": "no real workloads/pilot/run_002/training/inference executed"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE"
+      }
+    }
+  ],
+  "overall": "FAIL"
+}

@@ -1,0 +1,314 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.remediation_acceptance_tests.v1",
+  "remediation_id": "C-R2.1",
+  "parent_review": "C-R2-IR-01",
+  "generated": "2026-12-05T07:12:00+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "purpose": "Objective, reproducible acceptance tests for every C-R2 review finding. Each test names the finding, the artifact, the exact procedure, the pass criterion and the fail consequence. A test is a closure test only when an independent reviewer executes it and records the result; author-side encoding is not test passage.",
+  "status_vocabulary": {
+    "DEFINED_PENDING_INDEPENDENT_REVIEW": "The test is fully specified and its artifact exists, but no pass is claimed until an independent reviewer executes it.",
+    "DEFINED_PENDING_EXECUTION": "The test can only be executed by an authorized pilot, preflight or run; it does not block amendment acceptance.",
+    "DEFINED_PENDING_LOCK": "The test requires the amended plan lock, which is a PRE_LAUNCH_LOCK deliverable.",
+    "RECORDED_NO_TEST_REQUIRED": "Informational finding; the recorded note is the closure evidence."
+  },
+  "acceptance_tests": [
+    {
+      "test_id": "AT-01",
+      "finding_id": "F-01",
+      "required_correction": true,
+      "test_name": "Structured conditions exist for every conditional amendment",
+      "artifact": "AMENDMENT_CONDITIONS.json",
+      "steps": [
+        "Parse AMENDMENT_CONDITIONS.json as JSON.",
+        "Assert every amendment with reviewer_verdict ACCEPT_WITH_CONDITIONS has a non-empty conditions array.",
+        "Assert every condition_id is globally unique.",
+        "Assert every condition has exact_predicate, closure_test, evidence_artifact, blocking_scope, failure_consequence and status_after_revision.",
+        "Assert AMD-08 and AMD-09 have empty conditions arrays and reviewer_verdict ACCEPT."
+      ],
+      "pass_criterion": "8 conditional amendments, 34 unique conditions, all required fields present, 2 unconditional ACCEPT amendments.",
+      "fail_consequence": "The conditional disposition is not auditable; the package remains C_R2_REVISION_REQUIRED.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-02",
+      "finding_id": "F-02",
+      "required_correction": true,
+      "test_name": "AC-01e aggregate gate is withdrawn and only per-metric PASS is gating",
+      "artifact": "STATISTICAL_DESIGN_REVISION.md, AMD_01_TO_10_REVISED_DISPOSITION.json",
+      "steps": [
+        "Search the gating criteria for AC-01e; assert it appears only in the WITHDRAWN table.",
+        "Assert AC-01e-R requires both CI half-width <= 10% and block-level CV <= 10% per metric.",
+        "Inspect the winner rule and assert it consumes per-metric PASS only.",
+        "Assert the former 80% figure appears only in a non-gating descriptive context."
+      ],
+      "pass_criterion": "No aggregate percentage is an acceptance gate or winner input.",
+      "fail_consequence": "A locked per-metric rule is relaxed; the amendment cannot be accepted.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-03",
+      "finding_id": "F-03",
+      "required_correction": true,
+      "test_name": "Minimum timed-unit and degrees-of-freedom floors are defined",
+      "artifact": "STATISTICAL_DESIGN_REVISION.md §2",
+      "steps": [
+        "Assert min_units_per_block = 10 (micro/meso) and 5 (large).",
+        "Assert df_within_cell >= 20 per cell.",
+        "Assert a cell below any floor is labelled UNDERPOWERED and excluded from the winner family.",
+        "Assert the floors are listed among the plan-lock fields."
+      ],
+      "pass_criterion": "Every floor is explicit, testable and connected to the UNDERPOWERED exclusion.",
+      "fail_consequence": "sigma-squared may be unidentifiable and the hierarchical model inestimable.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-04",
+      "finding_id": "F-04",
+      "required_correction": true,
+      "test_name": "Paired cross-tokenizer ratio, pairing and bootstrap are fully specified",
+      "artifact": "STATISTICAL_DESIGN_REVISION.md §5, CROSS_TOKENIZER_COMPARABILITY_REVISION.md §4",
+      "steps": [
+        "Assert the estimand is exp(median_p d_p) with d_p = log(median_RTF) - log(median_NRTF).",
+        "Assert pairs are matched AB/BA with pair_id recorded.",
+        "Assert 10,000 joint matched-pair resamples, seed 20261205, 95% percentile CI.",
+        "Assert unpaired and ratio-of-means analyses are sensitivity only."
+      ],
+      "pass_criterion": "One cell ratio and CI can be recomputed from a synthetic paired fixture to numerical tolerance.",
+      "fail_consequence": "The winner rule is not executable or reproducible.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-05",
+      "finding_id": "F-05",
+      "required_correction": true,
+      "test_name": "Replication unit is two disjoint schedules inside run_002",
+      "artifact": "STATISTICAL_DESIGN_REVISION.md §6",
+      "steps": [
+        "Assert SCHEDULE_A (AB) and SCHEDULE_B (BA) each have disjoint blocks and processes.",
+        "Assert independent seeds seed_A and seed_B and a preregistered washout.",
+        "Assert a winner requires same-sign CI-excludes-1.0 in both schedules.",
+        "Assert a single schedule yields only PROVISIONAL_DIRECTIONAL."
+      ],
+      "pass_criterion": "The replication unit is unambiguous and executable within run_002; no run_003 is assumed.",
+      "fail_consequence": "The winner rule is ambiguous or unexecutable.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-06",
+      "finding_id": "F-06",
+      "required_correction": true,
+      "test_name": "OD-05 and OD-08 are pre-launch lock blockers and readiness is split three ways",
+      "artifact": "OPEN_DECISIONS_AND_BLOCKERS.json, C_R2_1_READINESS_VERDICT.json",
+      "steps": [
+        "Assert OD-05 and OD-08 have blocking=true and blocking_scope PRE_LAUNCH_LOCK.",
+        "Assert their required_plan_lock_fields are enumerated.",
+        "Assert BLK-01/02/03/05 remain execution/hard-scope blockers.",
+        "Assert BLK-06 status is REVIEW_PERFORMED_REVISION_REQUIRED.",
+        "Assert the verdict separates review, lock and execution readiness."
+      ],
+      "pass_criterion": "Both decisions are lock blockers, the execution blockers are preserved, and no self-acceptance is implied.",
+      "fail_consequence": "A plan lock could be frozen with an unresolved mode or budget.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-07",
+      "finding_id": "F-07",
+      "required_correction": true,
+      "test_name": "Every original protocol requirement is traced exactly once",
+      "artifact": "AMD_01_TO_10_REVISED_DISPOSITION.json#protocol_preservation_matrix",
+      "steps": [
+        "Enumerate the 52 bullets of BENCHMARK_PROTOCOL.md.",
+        "Map each bullet to exactly one preservation-matrix row.",
+        "Assert each row has a destination_type, a destination and a frozen_value_requirement.",
+        "Recompute unmapped_requirements from the mapping and assert it equals 0."
+      ],
+      "pass_criterion": "The union of row.source_bullets covers all 52 bullets with no silent omission and no double mapping.",
+      "fail_consequence": "The amendment may hide a dropped requirement.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-08",
+      "finding_id": "F-08",
+      "required_correction": true,
+      "test_name": "Frequency and power-state stability replaces the High Performance assumption",
+      "artifact": "ENVIRONMENT_CONTROL_REVISION.md §2",
+      "steps": [
+        "Assert ENV-05R passes only with a verified fixed-frequency plan or telemetry showing CV <= 2%, max-min <= 5% of median, turbo state and zero throttle events.",
+        "Assert High Performance alone is declared not a PASS.",
+        "Assert the frequency_telemetry schema retains raw samples and a binary gate result."
+      ],
+      "pass_criterion": "A High Performance host without telemetry is rejected; a stable host is accepted reproducibly.",
+      "fail_consequence": "A PASS could be issued on a frequency-unstable host.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-09",
+      "finding_id": "F-09",
+      "required_correction": true,
+      "test_name": "During-run CPU ceiling equals the pre-launch ceiling",
+      "artifact": "ENVIRONMENT_CONTROL_REVISION.md §3",
+      "steps": [
+        "Assert the during-run window ceilings are mean <= 5.0%, p95 <= 8.0%, max <= 10.0%.",
+        "Assert the benchmark workers are excluded from the statistic.",
+        "Recompute window labels from a retained 1 s series and apply the violation table.",
+        "Assert AC-04e is withdrawn and AC-04e-R adopted."
+      ],
+      "pass_criterion": "The during-run standard is identical to the pre-launch standard and the label is recomputable.",
+      "fail_consequence": "A host could run at nearly double the pre-launch load and still pass.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-10",
+      "finding_id": "F-10",
+      "required_correction": true,
+      "test_name": "Background-activity detection has a measurable threshold and binary result",
+      "artifact": "ENVIRONMENT_CONTROL_REVISION.md §4",
+      "steps": [
+        "Assert a preregistered process inventory and 1 Hz per-process sampling.",
+        "Assert thresholds: excluded > 1.0% for >= 5 s, unlisted > 2.0% for >= 5 s, harness-path write in a measured window.",
+        "Recompute ACTIVITY_DETECTED from a synthetic series and compare to the recorded gate outcome."
+      ],
+      "pass_criterion": "The binary result is reproducible from the timestamped series and thresholds alone.",
+      "fail_consequence": "The run_001 agent-overlap confounder cannot be shown absent.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-11",
+      "finding_id": "F-11",
+      "required_correction": true,
+      "test_name": "Secondary instrumentation is separated and interleaving is capped at 1%",
+      "artifact": "INSTRUMENTATION_ISOLATION_REVISION.md",
+      "steps": [
+        "Inspect the primary timed-unit path and assert zero secondary-instrumentation calls.",
+        "Assert the feature flag is frozen false for the primary run.",
+        "If interleaving is requested, recompute the 30-paired-unit exact-cell median overhead and 95% CI upper bound.",
+        "Assert both are <= 1%, otherwise the metric is NOT_AVAILABLE."
+      ],
+      "pass_criterion": "No secondary call exists in the primary path by default, and the exception bound is <= 1% on the exact cell.",
+      "fail_consequence": "Primary timing could be biased by the secondary layer.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-12",
+      "finding_id": "F-12",
+      "required_correction": true,
+      "test_name": "Three-gate provenance protects the analysis script",
+      "artifact": "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md §3",
+      "steps": [
+        "Execute the pre-analysis gate against a fixture with one modified analysis file; assert STOP and INVALID_ANALYSIS_PROVENANCE.",
+        "Execute it against an unmodified fixture; assert PASS.",
+        "Assert the executed analysis source is preserved in analysis_executed/ and re-verified after the summary.",
+        "Assert the amended plan lock embeds analysis_manifest_sha256."
+      ],
+      "pass_criterion": "A post-run analysis edit is detected before analysis and a post-analysis mismatch withdraws the result.",
+      "fail_consequence": "An analysis edit after the post-run gate would go undetected.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-13",
+      "finding_id": "F-13",
+      "required_correction": false,
+      "test_name": "NL_LONGFORM_V2 predicates are mathematically consistent",
+      "artifact": "C_R2_1_REMEDIATION_REPORT.md#corpus-requirements-addendum",
+      "steps": [
+        "Evaluate 120 documents x 100 KB = 12 MB against the conjunction; assert PASS.",
+        "Evaluate 100 documents x 10 KB = 1 MB against the conjunction; assert FAIL on total size.",
+        "Assert the mean-document-length band is 50 KB to 500 KB."
+      ],
+      "pass_criterion": "The conjunction is satisfiable and each predicate is enforced by a manifest check.",
+      "fail_consequence": "The corpus rule is ambiguous and can be gamed.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-14",
+      "finding_id": "F-14",
+      "required_correction": false,
+      "test_name": "Historical cold-import ranges match the preserved run_001 table",
+      "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §6",
+      "steps": [
+        "Read the preserved run_001 cold table.",
+        "Assert the stated RTF range is 122.4-194.8 ms and the NRTF range is 29.6-45.7 ms.",
+        "Assert the rounded ranges 120-200 ms and 30-46 ms contain the exact ranges.",
+        "Assert the order-of-magnitude, directionally-comparable-only label is present."
+      ],
+      "pass_criterion": "Every stated range is reproducible from the preserved evidence and correctly labelled.",
+      "fail_consequence": "A historical statement would contradict its own preserved evidence.",
+      "requires_execution": false,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "test_id": "AT-15",
+      "finding_id": "F-15",
+      "required_correction": true,
+      "test_name": "Block budget is derived from a pilot variance decomposition",
+      "artifact": "STATISTICAL_DESIGN_REVISION.md §4",
+      "steps": [
+        "Assert the pilot uses >= 5 blocks per cell class and estimates tau-squared and sigma-squared.",
+        "Assert B_req is the smallest B for which >= 90% of 2,000 simulated runs meet the 10% CI half-width target.",
+        "Assert 5/8 blocks are absolute minima only and data-dependent stopping is prohibited.",
+        "Recompute B_req from the recorded pilot fixture and assert the frozen B matches."
+      ],
+      "pass_criterion": "The block budget is reproducible from the pilot and the 90% precision criterion.",
+      "fail_consequence": "The design may be systematically underpowered despite a correct model.",
+      "requires_execution": true,
+      "requires_independent_review": true,
+      "status": "DEFINED_PENDING_EXECUTION"
+    },
+    {
+      "test_id": "AT-16",
+      "finding_id": "F-16",
+      "required_correction": false,
+      "test_name": "C-R1 CV discrepancy recorded without editing frozen evidence",
+      "artifact": "C_R2_1_REMEDIATION_REPORT.md (maintenance note)",
+      "steps": [
+        "Assert the report records the C-R1 register 5.2%/2.3% versus WARM_PROCESS_VARIANCE.json 3.761% discrepancy.",
+        "Assert the report states C-R2 and C-R2.1 cite the controlling analysis file.",
+        "Re-verify the frozen C-R1 manifest and assert it is unchanged."
+      ],
+      "pass_criterion": "The discrepancy is recorded, the controlling source is named, and the frozen C-R1 package is byte-identical.",
+      "fail_consequence": "A historical annotation would remain unexplained or frozen evidence would be edited.",
+      "requires_execution": false,
+      "requires_independent_review": false,
+      "status": "RECORDED_NO_TEST_REQUIRED"
+    }
+  ],
+  "summary": {
+    "total_tests": 16,
+    "required_correction_tests": 13,
+    "recommended_minor_tests": 2,
+    "informational_recorded": 1,
+    "tests_requiring_execution": 1,
+    "tests_requiring_independent_review": 15,
+    "tests_passed_by_author": 0,
+    "note": "The author encoded the artifacts and defined the tests. No test is recorded as passed by the author. An independent reviewer must execute AT-01 through AT-14 and AT-16; AT-15 requires an authorized pilot."
+  },
+  "execution_authorization": "NONE"
+}

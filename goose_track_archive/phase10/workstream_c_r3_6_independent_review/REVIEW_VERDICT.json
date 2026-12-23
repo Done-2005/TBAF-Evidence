@@ -1,0 +1,28 @@
+{
+  "schema": "phase10.c_r3_6.independent_review.verdict.v1",
+  "review_id": "C-R3.6-IR-01",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6",
+  "author_verdict_reviewed": "C_R3_6_BLOCKED_BY_MISSING_SOURCE_EVIDENCE",
+  "verdict": "C_R3_6_ACCEPTED_WITH_CONDITIONS",
+  "conditions": [
+    "AMB-001 remains unresolved: no p-value source/statistic/role approved; no Holm winner gate added; no fabrication.",
+    "Holm family/adjusted-p sequence is NOT frozen in inspected controlling plan-lock artifacts (COND-07-04 PENDING_LOCK_RESOLUTION).",
+    "AMB-002 and A7 CI-halfwidth object remain unresolved pending formal protocol-owner decision; C-R3.4 implementation choices are not frozen.",
+    "OD-05/PILOT_VARIANCE_AND_BUDGET/runtime hashes/calibration/quiet-window/corpus-workload/nested malformed-input hardening/plan-lock prelaunch completeness remain NOT_VERIFIED.",
+    "C-R3.5 clarification package remains C_R3_5_REVISION_REQUIRED; C-R3.6 requires no further documentary remediation on F-001..F-003 but does not resolve protocol-owner decisions.",
+    "Any approved clarification requires implementation/test/plan-lock/manifest updates as applicable and fresh independent review."
+  ],
+  "blocking_findings": [
+    "C-R3.6-IR-F-006",
+    "C-R3.6-IR-F-007",
+    "C-R3.6-IR-F-008",
+    "C-R3.6-IR-F-009"
+  ],
+  "non_blocking_findings": [
+    "C-R3.6-IR-F-010"
+  ],
+  "summary": "C-R3.6 is accepted as a documentary remediation package: manifest/source refs verified, hash reconciliation evidence-supported, F-001/F-002/F-003 remediated, F-004 correctly recorded as blocked/missing frozen plan-lock evidence. No protocol decisions are approved. Execution remains unauthorized.",
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

@@ -1,0 +1,95 @@
+{
+  "lock_id": "PHASE10_FUNCTIONAL_TEST_PLAN_LOCK_V1",
+  "generated": "2026-12-04T21:27:51.711015+05:30",
+  "status": "LOCKED_FOR_FUTURE_EXECUTION_AUTHORIZATION",
+  "scope": "Workstream B functional correctness execution lock (planning-only; does not authorize execution)",
+  "resolves_findings": [
+    "P10-REV-001"
+  ],
+  "environment_note": "Numeric ceilings are preregistered guardrails, not observed performance values. They are measurable on Windows/Python environments; actual environment specs must be recorded at execution time.",
+  "measurement_methods": {
+    "wall_clock_timeout": "Per-case wall-clock enforced by subprocess timeout (Python subprocess.run timeout=... or equivalent). Recorded as timeout_seconds and observed elapsed_seconds.",
+    "process_memory": "Primary: psutil.Process().memory_info().rss sampled at 250ms and at end (peak_rss_bytes). Fallback: Windows Get-Process WorkingSet64/PeakWorkingSet64 sampled at 1s. If neither available record NOT_AVAILABLE (do not fabricate).",
+    "allocation_memory_optional": "tracemalloc peak for tokenizer-isolated allocation signal where feasible; labeled tokenizer_isolated_alloc_bytes; NOT_AVAILABLE if not supported.",
+    "hang_detection": "Any case exceeding timeout is FAIL_TIMEOUT/HANG_SUSPECT; process terminated; evidence captured."
+  },
+  "numeric_ceilings": {
+    "B-01_smoke_contract": {
+      "max_wall_seconds": 10,
+      "max_process_rss_mb": 512,
+      "max_input_bytes": 65536
+    },
+    "B-02_empty_boundary": {
+      "max_wall_seconds": 10,
+      "max_process_rss_mb": 512,
+      "max_input_bytes": 262144
+    },
+    "B-03_unicode_multilingual": {
+      "max_wall_seconds": 30,
+      "max_process_rss_mb": 512,
+      "max_input_bytes": 262144
+    },
+    "B-04_malformed_adversarial": {
+      "max_wall_seconds": 30,
+      "max_process_rss_mb": 512,
+      "max_input_bytes": 262144,
+      "notes": "Invalid UTF-8/bytes cases only where API contract accepts bytes; otherwise record CONTRACT_NOT_APPLICABLE."
+    },
+    "B-05_long_form": {
+      "max_wall_seconds": 120,
+      "max_process_rss_mb": 1024,
+      "max_input_bytes": 2097152,
+      "notes": "Covers >=10KB and >=100KB fixed fixtures; 2MB cap is preregistered ceiling for this workstream, not observed value."
+    },
+    "B-06_determinism_repeat": {
+      "max_wall_seconds": 120,
+      "max_process_rss_mb": 1024,
+      "max_total_repeats_in_process": 30,
+      "max_fresh_process_runs": 5
+    },
+    "B-07_encode_decode_consistency": {
+      "max_wall_seconds": 60,
+      "max_process_rss_mb": 1024
+    },
+    "B-08_stability_idempotence": {
+      "max_wall_seconds": 60,
+      "max_process_rss_mb": 1024
+    },
+    "B-09_batch_ordering": {
+      "max_wall_seconds": 60,
+      "max_process_rss_mb": 1024,
+      "max_batch_items": 1000
+    },
+    "B-10_regression_58_58": {
+      "max_wall_seconds": 300,
+      "max_process_rss_mb": 1024,
+      "notes": "Total suite ceiling for 58 bounded cases; per-case default 10s unless case is long-form."
+    },
+    "B-11_error_handling": {
+      "max_wall_seconds": 10,
+      "max_process_rss_mb": 512
+    },
+    "B-12_resource_limits": {
+      "max_wall_seconds": 180,
+      "max_process_rss_mb": 1024,
+      "max_repeated_calls": 10000,
+      "max_line_repetition_chars": 1048576,
+      "notes": "Repetition/large-line limits are guardrails; any OOM/timeout is evidence, not silently ignored."
+    }
+  },
+  "global_limits": {
+    "default_per_case_timeout_seconds": 30,
+    "max_suite_wall_seconds": 1800,
+    "max_process_rss_mb": 1024,
+    "max_single_fixture_bytes": 2097152,
+    "on_timeout": "terminate process, record FAIL_TIMEOUT, capture stdout/stderr/partial output, mark case non-passing",
+    "on_memory_limit": "record FAIL_MEMORY_LIMIT with measured peak if available; do not continue same process"
+  },
+  "rationale": "Ceilings are conservative preregistered bounds sized above the spec's stated fixture sizes (<=100KB long-form, 30 repeats, 58 regression cases) to detect hangs/leaks while remaining measurable. They are not performance claims and not observed measurements. Execution authorization may tighten but must not loosen without a versioned lock amendment before runs.",
+  "prohibited": [
+    "No execution",
+    "No package install/build",
+    "No benchmark/training/inference",
+    "No source modification"
+  ]
+}

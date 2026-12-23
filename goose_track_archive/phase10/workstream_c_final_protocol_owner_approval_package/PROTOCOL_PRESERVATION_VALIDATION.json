@@ -1,0 +1,38 @@
+{
+  "validation_id": "WORKSTREAM_C_FINAL_APPROVAL_PACKAGE_PROTOCOL_PRESERVATION_001",
+  "controlling_plan_lock": {
+    "id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "changed": false
+  },
+  "source_packages_preserved": {
+    "workstream_c_protocol_owner_decisions_refined_manifest_sha256": "bfc7a70a23f2f38905295b89dee24514fbb457df190eaf72b66e2e671ad1d8bd",
+    "workstream_c_final_threshold_consistency_audit_manifest_sha256": "24b3a87fa83ef77918c818ebb54dfc99efbda43d5492b8251009c03a78200827",
+    "modified": false
+  },
+  "checks": {
+    "a7_bootstrap_estimand_or_ci_method_changed": false,
+    "cv_a_changed": false,
+    "holm_c_removal_changed": false,
+    "four_eligible_warm_inferential_metrics_changed": false,
+    "per_schedule_acceptance_changed": false,
+    "descriptive_only_fields_changed": false,
+    "default_deny_behavior_changed": false,
+    "pilot_authorization_changed": false,
+    "run_002_authorization_changed": false,
+    "workstream_d_e_status_changed": false,
+    "r39_ir_002_reopened": false,
+    "run002_drift_py_modified": false,
+    "source_code_changes": false,
+    "config_changes": false,
+    "plan_lock_changes": false,
+    "od05_numeric_values_set": false
+  },
+  "authorization_state": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE",
+    "WORKSTREAM_D": "NOT_STARTED",
+    "WORKSTREAM_E": "NOT_STARTED"
+  },
+  "status": "PASS"
+}

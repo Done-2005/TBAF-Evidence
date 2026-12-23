@@ -1,0 +1,19 @@
+{
+  "schema": "phase10.c_r3_6_hash_reconciliation.verdict.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "verdict": "HASH_RECONCILIATION_REPORTING_ERROR",
+  "actual_raw_byte_hashes": {
+    "C_R3_6_MANIFEST_SHA256": "c324c9ec1a4cdb6fa79dccdf6ab55de26e1e97955f5ca8c4432f657fd8100783",
+    "C_R3_6_SOURCE_REFS_JSON": "b1c4b296de8311c3deb436deb2b09f2dfb3e8aa50ec9746bdb9ac064cf019a62"
+  },
+  "actual_raw_byte_sizes": {
+    "C_R3_6_MANIFEST_SHA256": 1105,
+    "C_R3_6_SOURCE_REFS_JSON": 7898
+  },
+  "supported_pair": "PAIR_B",
+  "unsupported_pair": "PAIR_A",
+  "evidence_summary": "Raw bytes and all on-disk C-R3.6-IR artifacts (MANIFEST_VERIFICATION, SOURCE_TRACEABILITY_ASSESSMENT, INDEPENDENT_REVIEW_REPORT, REVIEW_MANIFEST reverified PASS) consistently contain/use Pair B. Pair A hashes were not found in any repository file. No evidence of multiple runs/copies/changed files within repo.",
+  "existing_independent_verdict_unchanged": "C_R3_6_ACCEPTED_WITH_CONDITIONS",
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

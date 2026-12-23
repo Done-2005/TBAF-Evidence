@@ -1,0 +1,133 @@
+{
+  "schema": "phase10.artifact_binding_forensic.run002_drift_hash_audit.v1",
+  "generated_utc": "2026-12-11T03:08:52.346987Z",
+  "known_hash_from_user": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+  "known_hash_matches_expected_controlling_copy": true,
+  "expected_controlling_copy": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+  "files_found": [
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    },
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    },
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/run_002_impl/run002_drift.py",
+      "sha256": "6520e32cd5033ed4d4101c6dd6140538ae152593c6f7545e95a92921d9f5bc35",
+      "bytes": 4036
+    },
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    },
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    },
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    },
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    },
+    {
+      "path": "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    }
+  ],
+  "distinct_hashes": {
+    "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70": [
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_condition_remediation/run_002_impl/run002_drift.py",
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r39_ir_002_route_a_remediation/run_002_impl/run002_drift.py",
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_drift.py",
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_drift.py",
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_drift.py",
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/run_002_impl/run002_drift.py",
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_drift.py"
+    ],
+    "6520e32cd5033ed4d4101c6dd6140538ae152593c6f7545e95a92921d9f5bc35": [
+      "C:/Users/Done m s/RTF-V5/NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_1/run_002_impl/run002_drift.py"
+    ]
+  },
+  "r3_1_vs_r3_9_identical": false,
+  "r3_1_line_count": 116,
+  "r3_9_line_count": 137,
+  "references": [
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/_SOURCE_REFS.json",
+      "label": "C-R3.9 source refs",
+      "mentions_abe61efb": true,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_MANIFEST.sha256",
+      "label": "C-R3.8 manifest",
+      "mentions_abe61efb": true,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/C_R3_9_MANIFEST.sha256",
+      "label": "C-R3.9 manifest",
+      "mentions_abe61efb": true,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md",
+      "label": "final technical decision review",
+      "mentions_abe61efb": true,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": true
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+      "label": "C-R3.9 controlling lock",
+      "mentions_abe61efb": false,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/SOURCE_TRACEABILITY.json",
+      "label": "C-R3.9 consolidated source traceability",
+      "mentions_abe61efb": false,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256",
+      "label": "C-R3.9 consolidated lock manifest",
+      "mentions_abe61efb": false,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": false
+    },
+    {
+      "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_formal_approval/FORMAL_APPROVAL_STATUS_REGISTER.json",
+      "label": "formal approval status register",
+      "mentions_abe61efb": false,
+      "mentions_6520e32c": false,
+      "mentions_run002_drift": false
+    }
+  ],
+  "controlling_designation": {
+    "c_r3_9_manifest_lists_run002_drift_hash": true,
+    "c_r3_9_manifest_hash": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+    "c_r3_8_manifest_lists_same_hash": true,
+    "c_r3_9_source_refs_points_to_r3_8_copy_hash_abe61": true,
+    "consolidated_lock_mentions_run002_drift_hash": false,
+    "consolidated_lock_mentions_run002_drift_name": false,
+    "notes": "Controlling C-R3.9 package manifest and _SOURCE_REFS bind run002_drift.py to abe61... (4664 bytes). Historical r3_1 copy differs (6520..., 4036 bytes). Later r3_2-r3_4,r3_8,r3_9,r39_ir_002 copies are byte-identical to abe61.... C-R3.9 controlling lock JSON contains no run002_drift hash/name; it references run002 only generically in unrelated text and relies on package/source manifests for file identity."
+  }
+}

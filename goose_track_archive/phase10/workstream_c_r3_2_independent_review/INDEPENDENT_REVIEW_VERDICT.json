@@ -1,0 +1,11 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.verdict.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "review_id": "C-R3.2-IR-01",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2",
+  "author_verdict_reviewed": "C_R3_2_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R3_2_REVISION_REQUIRED",
+  "summary": "C-R3.2 improves on C-R3.1 (end-to-end orchestration, schedule observed-direction checks, Holm application, drift fallback handling, runner default-deny, expanded synthetic tests all passing in isolated rerun). However, the package is not independently acceptable: the plan lock contains a stale hash for C_R3_2_FINDING_CLOSURE.json (F-001 unresolved in effect), the decision procedure uses a sign-test/Holm p-value gate not frozen by C-R2.2, and CV is computed on the wrong quantity versus C-R2.2 A7. Synthetic test pass does not establish protocol or real-world validity. No execution or pilot authorization granted.",
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

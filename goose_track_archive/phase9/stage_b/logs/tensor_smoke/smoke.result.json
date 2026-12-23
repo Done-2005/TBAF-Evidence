@@ -1,0 +1,11 @@
+{
+  "name": "smoke",
+  "rc": 0,
+  "seconds": 0.06862807273864746,
+  "stdout": "true,true,5.5,0.0,6,3,1\n",
+  "stderr": "",
+  "cmd": [
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_b\\logs\\tensor_smoke\\smoke.goose"
+  ]
+}

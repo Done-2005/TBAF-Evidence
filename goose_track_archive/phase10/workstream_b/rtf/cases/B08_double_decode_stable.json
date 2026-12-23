@@ -1,0 +1,10 @@
+{
+  "case_id": "B08_double_decode_stable",
+  "category": "B-08",
+  "op": "double_decode",
+  "input": {
+    "kind": "literal",
+    "text": "when the cat holds a cup, the cat likes a ball."
+  },
+  "note": ""
+}

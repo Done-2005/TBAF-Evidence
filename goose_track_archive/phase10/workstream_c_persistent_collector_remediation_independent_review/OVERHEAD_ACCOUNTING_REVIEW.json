@@ -1,0 +1,17 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "F-005",
+  "classification": "PARTIALLY_CLOSED",
+  "verified": [
+    "CPU/memory durations measured via injected perf_now in _timed_reading; recorded with measured=True and source=in_process_callable_perf_counter.",
+    "No hardcoded 0.0 for CPU/memory measured durations (actual measured dt_ms returned).",
+    "Disk/GPU sample path records cache age and worker last_duration_ms from health (background read duration) separately from in-process sample overhead.",
+    "Sample overhead/lateness still recorded by monitoring/coordinator (overhead_s, sample_collection_duration_ms, abs_schedule_error_s)."
+  ],
+  "gaps_or_risks": [
+    "Startup/IPC/serialization/restart/shutdown costs not itemized as measured totals; only worker last_duration_ms and health are exposed.",
+    "Cached disk/gpu per_collector_overhead.duration_ms is set to 0.0 for cache lookup path (marked measured/source latest_cache_nonblocking) which is reasonable but not an actual measured cache-lookup duration.",
+    "No real process lifecycle accounting; synthetic tests do not establish CAL-005/CAL-007 compliance.",
+    "Scheduler dispatch overhead not separately measured beyond sample_collection_duration_ms/overhead_s."
+  ]
+}

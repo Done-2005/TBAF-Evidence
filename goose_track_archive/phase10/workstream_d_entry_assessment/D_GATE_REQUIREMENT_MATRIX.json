@@ -1,0 +1,179 @@
+{
+  "schema": "phase10.workstream_d_entry_assessment.requirement_matrix.v1",
+  "date": "2026-12-12",
+  "verdict_input": "EXIT_ASSESSMENT_COMPLETE (workstream_c_exit_assessment_2026-12-11)",
+  "requirements": [
+    {
+      "id": "D-REQ-001",
+      "requirement": "Both tokenizers have verified package provenance and functional status.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md (prereq: Workstream A VERIFIED for both tokenizers; Workstream B evidence reviewed)",
+      "existing_evidence": "A: WORKSTREAM_A_VERIFIED (2026-12-04) for relational-token-framework 0.2.2rc1 wheel e1ffdb9... and nrtf-aww-cleanroom-prototype 0.1.0 wheel ce475cd3..., clean-venv provenance, lock manifest verified. B: WORKSTREAM_B_VERIFIED (2026-12-05), 68/70 pass per tokenizer, 58/58 regression both, no unresolved failures/timeouts/memory breaches; RTF fit probe classified PROBE_MISUSE (not defect); NRTF B08 unicode classified CONTRACT_LIMITED_LOSSY_OOV_ROUNDTRIP (not defect, no silent corruption).",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_MANIFEST.sha256",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/WORKSTREAM_A_EXECUTION_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_a/LOCK_MANIFEST_VERIFICATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_EXECUTION_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/REGRESSION_RESULTS.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/rtf_failure/RTF_FIT_ERROR_ATTRIBUTION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/nrtf/NRTF_B08_IDEMPOTENCE_ATTRIBUTION.json"
+      ],
+      "verification_result": "PASS_TECHNICAL_EVIDENCE_EXISTS",
+      "missing_action": "None for package provenance/functional evidence. Owner should confirm B non-pass observations (contract-limited) are acceptable for D entry context.",
+      "owner_approval_required": false,
+      "blocks_workstream_d": false
+    },
+    {
+      "id": "D-REQ-002",
+      "requirement": "Workstream B evidence has been reviewed.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json (hard gate) / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+      "existing_evidence": "Workstream B execution report/summary/manifests exist and are internally consistent; no explicit human review/acceptance record for D-entry purpose found in inspected phase10 evidence.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_EXECUTION_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_MANIFEST.sha256",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/reviews/COMPARATIVE_REVIEW_REPORT.md (general comparative review, not an explicit D-entry B-evidence signoff)"
+      ],
+      "verification_result": "EVIDENCE_EXISTS_REVIEW_NOT_RECORDED",
+      "missing_action": "Record explicit human review/acceptance of Workstream B evidence for Workstream D entry (can be a short signed/recorded decision note referencing B summary/report hashes).",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-003",
+      "requirement": "Workstream C evidence has been reviewed or an explicit waiver is recorded.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json (hard gate) / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+      "existing_evidence": "Workstream C evidence exists (WORKSTREAM_C_INCONCLUSIVE, run_001, descriptive only, no winner declared, natural-language claim NOT_SUPPORTED; 108 inconclusive cell-metric entries; no invalid commands). C exit assessment reviewed C state for closure (documentary). No explicit D-entry waiver/review acceptance record found.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/WORKSTREAM_C_SUMMARY.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/WORKSTREAM_C_REPORT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/BENCHMARK_PLAN_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_exit_assessment_2026-12-11/WORKSTREAM_C_EXIT_ASSESSMENT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_exit_assessment_2026-12-11/BLOCKER_ACTION_MATRIX.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/UPDATED_BLOCKER_MATRIX.json"
+      ],
+      "verification_result": "EVIDENCE_EXISTS_EXPLICIT_D_WAIVER_OR_REVIEW_NOT_RECORDED",
+      "missing_action": "Record explicit decision: either (a) review C evidence as sufficient for D entry despite INCONCLUSIVE/descriptive status, or (b) explicit waiver for D-entry purposes with scope/risk noted. Do not conflate with calibration/RUN_002 gates.",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-004",
+      "requirement": "All campaign and configuration blockers have been dispositioned.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+      "existing_evidence": "Risk register shows unresolved items: IR-C2-011 semantic equivalence NOT_VERIFIED; CAM-ENDPOINT UNRESOLVED_BLOCKING; CAM-RTF-AUTH PROPOSED_REQUIRES_APPROVAL; CAM-GOOSE-IDENT REQUIRES_ADDITIONAL_EVIDENCE; CAM-HW REQUIRES_ADDITIONAL_EVIDENCE; CAM-DET REQUIRES_ADDITIONAL_EVIDENCE. Workstream C closure also leaves BLK-RUNTIME-HASHES partially evidenced/blocked and other C blockers open (but C blockers are for calibration/RUN_002/pilot tracks; only D-relevant ones apply).",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/UPDATED_BLOCKER_MATRIX.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json"
+      ],
+      "verification_result": "NOT_DISPOSITIONED",
+      "missing_action": "Create D-scope blocker disposition record: resolve/accept/defer-with-scope each D-relevant blocker (endpoint, RTF authority, model identity/config, HW/runtime, determinism, semantic equivalence). Do not import RUN_002/OD-05/calibration-only blockers into D.",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-005",
+      "requirement": "Primary endpoint and estimand are fixed and approved.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json (UNRESOLVED_BLOCKING) / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md (CAM-ENDPOINT)",
+      "existing_evidence": "No endpoint/estimand lock file found in phase10 planning. Gate and risk register explicitly mark primary endpoint/estimand UNRESOLVED_BLOCKING.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md"
+      ],
+      "verification_result": "MISSING",
+      "missing_action": "Fix primary endpoint and estimand in a written, approved record (with definition, measurement rule, and acceptance/interpretation boundary).",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-006",
+      "requirement": "Model identity and complete training configuration are fixed.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+      "existing_evidence": "No model identity/config lock found. Gate marks model_identity and training_configuration UNRESOLVED for separate D execution authorization (exact model name/version/artifact/hash; full config: hyperparameters, optimizer, schedule, batch, precision, steps/epochs, eval cadence, checkpoint policy, hardware/runtime, determinism controls).",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md"
+      ],
+      "verification_result": "MISSING",
+      "missing_action": "Produce fixed model+training configuration record (exact model/version/artifact/hash, full training/eval/checkpoint config, deterministic settings). No training executed.",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-007",
+      "requirement": "Hardware, runtime and determinism policy are recorded.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md (CAM-HW, CAM-DET)",
+      "existing_evidence": "Machine/runtime facts exist partially from C closure (host identity, Python/pip/packages, no lockfile/container/wheel hashes/CUDA detail/thermal-AC state). Not a D-execution-grade fixed hardware/runtime/determinism policy; no determinism controls recorded.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/UPDATED_BLOCKER_MATRIX.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/RUNTIME_FREEZE_RECORD.json (if present, technical capture only)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md"
+      ],
+      "verification_result": "PARTIAL_EVIDENCE_NOT_FIXED_FOR_D",
+      "missing_action": "Record D-execution hardware/runtime/determinism policy (target machine/GPU/driver/CUDA/runtime, package/runtime freeze or acceptance of gaps, seed/determinism controls, max concurrency=1). Owner accepts residual reproducibility gaps explicitly.",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-008",
+      "requirement": "RTF interchange authority covers the exact artifact set.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md (CAM-RTF-AUTH, PROPOSED_REQUIRES_APPROVAL)",
+      "existing_evidence": "No RTF interchange authority approval record found in phase10. Risk register states RTF interchange authority not approved. No exact artifact set identified/approved for D use.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md"
+      ],
+      "verification_result": "MISSING",
+      "missing_action": "Identify exact RTF interchange artifact set (paths+hashes) intended for D and obtain explicit authority/approval for that exact set (or explicitly scope RTF interchange out of D).",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-009",
+      "requirement": "Historical versus regenerated interchange semantic equivalence is resolved or explicitly scoped out.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md (IR-C2-011 NOT_VERIFIED)",
+      "existing_evidence": "Risk register marks IR-C2-011 NOT_VERIFIED (semantic equivalence historical vs regenerated interchange not verified). No resolution/scope-out record found.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json"
+      ],
+      "verification_result": "MISSING",
+      "missing_action": "Either verify semantic equivalence for the exact interchange artifacts or explicitly scope this out of D with risk acceptance recorded.",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-010",
+      "requirement": "Fixed experiment count and seeds are established.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json (deferred fields sample_count_N, seed_list UNRESOLVED) / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+      "existing_evidence": "No fixed N/seed list found for D. Gate states sample_count_N and seed_list must be fixed in separate explicit D execution authorization.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md"
+      ],
+      "verification_result": "MISSING",
+      "missing_action": "Fix N and explicit seed list in D execution authorization/config record (smallest defensible N; max 1 concurrent run; rerun policy as per protocol).",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    },
+    {
+      "id": "D-REQ-011",
+      "requirement": "Separate human Workstream D execution authorization exists.",
+      "controlling_source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md / NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/EXECUTION_AUTHORIZATION_BOUNDARIES.md",
+      "existing_evidence": "No D execution authorization record found. Gate/protocol explicitly state planning-only/not authorized; separate explicit human authorization required.",
+      "evidence_locations": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/EXECUTION_AUTHORIZATION_BOUNDARIES.md"
+      ],
+      "verification_result": "MISSING",
+      "missing_action": "Owner issues separate explicit human Workstream D execution authorization naming approved config, endpoint, seeds, hardware, runtime, tokenizer artifacts, data manifests, stop criteria, reviewer.",
+      "owner_approval_required": true,
+      "blocks_workstream_d": true
+    }
+  ]
+}

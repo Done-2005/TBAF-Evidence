@@ -1,0 +1,62 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.prior_finding_dispositions.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "items": [
+    {
+      "original_finding": "C-R3.2-IR-F-001",
+      "original_issue": "Plan-lock hash mismatch for C_R3_2_FINDING_CLOSURE.json",
+      "c_r3_3_claim": "Remediated in C-R3.3 package (historical C-R3.2 unchanged)",
+      "verification": "Verified C-R3.3 plan lock 30/30 bound hashes match; historical mismatch accurately recorded. But C-R3.3 manifest is missing C_R3_3_LOCK_AND_MANIFEST_VERIFICATION.json present in package.",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "remaining_impact": "C-R3.3 has its own manifest completeness/sequencing defect."
+    },
+    {
+      "original_finding": "C-R3.2-IR-F-002",
+      "original_issue": "Sign-test/Holm p-value winner gate not frozen by C-R2.2",
+      "c_r3_3_claim": "Removed p-value winner gate; no unapproved replacement; AMB-001 blocked",
+      "verification": "Code inspection confirms no p-value gate in winner_candidate; config rejects p_value_winner_gate=true. However A6.2/A10.4 per-schedule CI-excludes-1.0 not enforced.",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "remaining_impact": "Unfrozen p-value gate removed, but A10/A6.2 per-schedule CI requirement still not fully implemented."
+    },
+    {
+      "original_finding": "C-R3.2-IR-F-003",
+      "original_issue": "CV computed on per-pair favorable ratios, not A7 block-level median CV",
+      "c_r3_3_claim": "CV computed from block-level medians per tokenizer side; inputs/method recorded; AMB-002 noted",
+      "verification": "Code inspection confirms block-level medians per side used; not per-pair ratios. ddof/aggregation choices remain unfrozen.",
+      "disposition": "REMEDIATED_WITH_PROTOCOL_AMBIGUITY",
+      "remaining_impact": "F-003 defect removed; AMB-002 remains execution-blocking for strict protocol closure."
+    },
+    {
+      "original_finding": "C-R3.2-IR-F-004",
+      "original_issue": "Malformed inputs excluded instead of hard-failed",
+      "c_r3_3_claim": "Scope-limited remediation; invalid warm-cell/fallback/schedule hard-fail",
+      "verification": "Code inspection confirms hard-fail for targeted cases; other malformed paths remain (timer ticks, probe spacing/r_max consistency, extra config fields).",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "remaining_impact": "Some malformed-input paths still unvalidated."
+    },
+    {
+      "original_finding": "C-R3.2-IR-F-005",
+      "original_issue": "Tests do not prove protocol-semantic correctness",
+      "c_r3_3_claim": "Partially remediated with semantic tests",
+      "verification": "20 tests pass in isolated rerun. Tests cover key F-002/F-003/F-004/F-007 regressions but miss A6.2 per-schedule CI and several boundary/malformed cases.",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "remaining_impact": "Suite not sufficient for protocol-conformance acceptance; missed A10/A6.2 gap."
+    },
+    {
+      "original_finding": "C-R3.2-IR-F-006",
+      "original_issue": "Binding sequencing/self-hash ambiguity",
+      "c_r3_3_claim": "Deterministic order documented and used",
+      "verification": "Plan lock has no self-hash and records policy; but manifest missing verification json indicates sequencing/completeness failure in actual package.",
+      "disposition": "PARTIALLY_REMEDIATED",
+      "remaining_impact": "Process defect recurred in C-R3.3 packaging."
+    },
+    {
+      "original_finding": "C-R3.2-IR-F-007",
+      "original_issue": "Execution/pilot boundaries explicit (observation)",
+      "c_r3_3_claim": "Preserved/tightened",
+      "verification": "Runner refuses --execute and requires --dry-run-validate for --input; report marks no execution; tests pass.",
+      "disposition": "REMEDIATED",
+      "remaining_impact": "None beyond existing authorization boundary."
+    }
+  ]
+}

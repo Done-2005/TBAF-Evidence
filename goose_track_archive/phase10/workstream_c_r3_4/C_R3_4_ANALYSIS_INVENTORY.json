@@ -1,0 +1,21 @@
+{
+  "schema": "phase10.c_r3_4.analysis_inventory.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "decision_gates": [
+    "per_metric_pass (A7)",
+    "per_schedule_ci_excludes_1 (A6.2/A10.4)",
+    "per_schedule_mme_ok_all (A10.3)",
+    "same_favorable_direction_both_schedules",
+    "gates_pass",
+    "family_complete"
+  ],
+  "descriptive_only": [
+    "pooled_descriptive_only",
+    "cold metrics"
+  ],
+  "blocked": [
+    "holm_adjusted_p_values_status",
+    "AMB-001",
+    "AMB-002"
+  ]
+}

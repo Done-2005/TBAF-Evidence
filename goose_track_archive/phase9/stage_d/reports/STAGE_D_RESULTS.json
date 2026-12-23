@@ -1,0 +1,236 @@
+{
+  "generated": "2026-12-04T06:13:15.445860+05:30",
+  "status": "PHASE9_STAGE_D_PARTIAL",
+  "corpus": {
+    "id": "stage_d_synth_research_corpus_v1",
+    "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+    "n_docs": 360,
+    "split": {
+      "train": 251,
+      "val": 54,
+      "test": 55
+    }
+  },
+  "pipelines": {
+    "nrtf_cleanroom": {
+      "wheel_sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "package": "nrtf-aww-cleanroom-prototype==0.1.0",
+      "tokenizer_metrics": {
+        "tokenizer": "nrtf_aww_cleanroom",
+        "vocab_size": 37,
+        "n_sequences": 360,
+        "total_tokens": 3301,
+        "total_words": 2941,
+        "total_chars": 13191,
+        "total_bytes": 13191,
+        "fertility_tokens_per_word": 1.1224073444406664,
+        "avg_seq_len": 9.169444444444444,
+        "median_seq_len": 7.0,
+        "max_seq_len": 12,
+        "min_seq_len": 6,
+        "seq_len_hist": {
+          "6": 99,
+          "7": 85,
+          "12": 176
+        },
+        "bytes_per_token": 3.9960617994547105,
+        "chars_per_token": 3.9960617994547105,
+        "encode_seconds": 0.0021193999564275146,
+        "decode_seconds": 0.003791600000113249,
+        "encode_tokens_per_sec": 1557516.3102127286,
+        "decode_tokens_per_sec": 870608.7139733634
+      },
+      "oov_tokens_full_scan": 0,
+      "total_tokens_full_scan": 3301,
+      "train": {
+        "init_loss": 3.6973522498968374,
+        "init_acc": 0.0034860557768924302,
+        "train_loss": 1.1413681568029397,
+        "train_acc": 0.47360557768924305,
+        "val_loss": 1.1558295433051982,
+        "val_acc": 0.47629310344827586,
+        "test_loss": 1.1490413426078459,
+        "test_acc": 0.4690831556503198,
+        "history": [
+          {
+            "step": 1,
+            "sample_loss": 3.707956722322676,
+            "train_loss": 3.6743062560731468,
+            "train_acc": 0.005847953216374269,
+            "val_loss": 3.6628986669799097,
+            "val_acc": 0.01293103448275862
+          },
+          {
+            "step": 50,
+            "sample_loss": 1.9993924559510579,
+            "train_loss": 1.8802645788007584,
+            "train_acc": 0.3937621832358674,
+            "val_loss": 1.9795803417994486,
+            "val_acc": 0.34051724137931033
+          },
+          {
+            "step": 100,
+            "sample_loss": 1.3456791613633323,
+            "train_loss": 1.3511763479716594,
+            "train_acc": 0.42884990253411304,
+            "val_loss": 1.346685694927921,
+            "val_acc": 0.4202586206896552
+          },
+          {
+            "step": 150,
+            "sample_loss": 1.4609613022991028,
+            "train_loss": 1.3497317254948002,
+            "train_acc": 0.4191033138401559,
+            "val_loss": 1.3268572750258523,
+            "val_acc": 0.4202586206896552
+          },
+          {
+            "step": 200,
+            "sample_loss": 1.199127800122257,
+            "train_loss": 1.2072073773211287,
+            "train_acc": 0.4346978557504873,
+            "val_loss": 1.2129471077116185,
+            "val_acc": 0.43103448275862066
+          },
+          {
+            "step": 300,
+            "sample_loss": 1.220319632192564,
+            "train_loss": 1.1057742646422268,
+            "train_acc": 0.5009746588693957,
+            "val_loss": 1.1558295433051982,
+            "val_acc": 0.47629310344827586
+          }
+        ]
+      },
+      "train_seconds": 4.2229063510894775,
+      "reload_inference": {
+        "rc": 0,
+        "seconds": 0.5437865257263184,
+        "stdout": [
+          "ok=true",
+          "pred=3",
+          "gen.0=3",
+          "gen.1=14",
+          "gen.2=24",
+          "gen.3=3",
+          "GEN_DONE"
+        ]
+      }
+    },
+    "rtf_frozen": {
+      "wheel_sha256": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "package": "relational_token_framework==0.2.2rc1",
+      "adapter": "CanonicalTokenizer.fit_texts/encode_text/decode",
+      "tokenizer_metrics": {
+        "tokenizer": "relational_token_framework_canonical",
+        "vocab_size": 37,
+        "n_sequences": 360,
+        "total_tokens": 9646,
+        "total_words": 2941,
+        "total_chars": 13191,
+        "total_bytes": 13191,
+        "fertility_tokens_per_word": 3.2798367902074124,
+        "avg_seq_len": 26.794444444444444,
+        "median_seq_len": 22.0,
+        "max_seq_len": 34,
+        "min_seq_len": 20,
+        "seq_len_hist": {
+          "20": 99,
+          "22": 85,
+          "32": 94,
+          "34": 82
+        },
+        "bytes_per_token": 1.3675098486419242,
+        "chars_per_token": 1.3675098486419242,
+        "encode_seconds": 0.013716500019654632,
+        "decode_seconds": 0.0034025999484583735,
+        "encode_tokens_per_sec": 703240.6216001214,
+        "decode_tokens_per_sec": 2834891.008674218
+      },
+      "oov_tokens_full_scan": 0,
+      "total_tokens_full_scan": 9646,
+      "unk_id_detected": 1,
+      "train": {
+        "init_loss": 3.7465631004498,
+        "init_acc": 0.017848755284170972,
+        "train_loss": 0.6072274166487331,
+        "train_acc": 0.7638954125567559,
+        "val_loss": 0.6385292322636499,
+        "val_acc": 0.7458333333333333,
+        "test_loss": 0.6280892442707812,
+        "test_acc": 0.744345442083619,
+        "history": [
+          {
+            "step": 1,
+            "sample_loss": 3.7497461865407122,
+            "train_loss": 3.682878989207244,
+            "train_acc": 0.02281134401972873,
+            "val_loss": 3.684976909053337,
+            "val_acc": 0.025
+          },
+          {
+            "step": 50,
+            "sample_loss": 0.8716685045225436,
+            "train_loss": 1.041911721696077,
+            "train_acc": 0.7096177558569667,
+            "val_loss": 1.09563868632822,
+            "val_acc": 0.6881944444444444
+          },
+          {
+            "step": 100,
+            "sample_loss": 1.0500759012836813,
+            "train_loss": 0.8541616832377872,
+            "train_acc": 0.7410604192355117,
+            "val_loss": 0.887713962830536,
+            "val_acc": 0.7388888888888889
+          },
+          {
+            "step": 150,
+            "sample_loss": 1.2386377586596207,
+            "train_loss": 0.718759401411343,
+            "train_acc": 0.749075215782984,
+            "val_loss": 0.7874675608362468,
+            "val_acc": 0.7381944444444445
+          },
+          {
+            "step": 200,
+            "sample_loss": 0.6589561840767939,
+            "train_loss": 0.6815231335749831,
+            "train_acc": 0.7435265104808878,
+            "val_loss": 0.7364861179824601,
+            "val_acc": 0.7243055555555555
+          },
+          {
+            "step": 300,
+            "sample_loss": 0.45959001914566594,
+            "train_loss": 0.5820156418254523,
+            "train_acc": 0.7712700369913686,
+            "val_loss": 0.6385292322636499,
+            "val_acc": 0.7458333333333333
+          }
+        ]
+      },
+      "train_seconds": 15.677191495895386,
+      "reload_inference": {
+        "rc": 0,
+        "seconds": 0.7160913944244385,
+        "stdout": [
+          "ok=true",
+          "pred=13",
+          "gen.0=13",
+          "gen.1=12",
+          "gen.2=22",
+          "gen.3=12",
+          "GEN_DONE"
+        ]
+      }
+    }
+  },
+  "notes": [
+    "Synthetic deterministic research corpus, not representative NL.",
+    "RTF CanonicalTokenizer decode semantics differ from NRTF; roundtrip to original raw text not equivalent.",
+    "Single-run exploratory results; no multi-seed stats.",
+    "No bpb/bpc comparison reported as valid.",
+    "Token-level NLL/acc not directly comparable across different tokenizers."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.source_traceability.v1",
+  "controlling_lock": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+  "controlling_lock_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/CONSOLIDATED_PLAN_LOCK_MANIFEST.sha256",
+  "controlling_lock_review": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock_independent_review/INDEPENDENT_REVIEW_REPORT.md",
+  "blocker_register": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/OUTSTANDING_BLOCKER_REGISTER.json",
+  "evidence_reuse_register": "EVIDENCE_REUSE_REGISTER.json",
+  "web_cmd_checks": [
+    "PowerShell Get-Command",
+    "where.exe",
+    "C:/Users/Done m s/.config/opencode/",
+    "C:/Users/Done m s/RTF-V5/opencode.json (absent)"
+  ]
+}

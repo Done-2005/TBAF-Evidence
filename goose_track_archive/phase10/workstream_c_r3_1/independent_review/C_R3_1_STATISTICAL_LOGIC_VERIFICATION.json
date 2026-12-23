@@ -1,0 +1,62 @@
+{
+  "schema": "phase10.c_r3_1.independent_review.statistical_logic_verification.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "overall": "REVISION_REQUIRED",
+  "items": [
+    {
+      "rule": "Favorable ratio direction",
+      "status": "PASS",
+      "notes": "Throughput: ratio_hat=RTF/NRTF. Latency/cold: 1/ratio_hat. Matches C-R2.2 A-1.2/A-1.3."
+    },
+    {
+      "rule": "Paired ratio estimator",
+      "status": "PASS",
+      "notes": "Uses exp(median(log(RTF/NRTF))) over matched pairs; deterministic median. Matches C-R2.2."
+    },
+    {
+      "rule": "Bootstrap CI",
+      "status": "PARTIAL",
+      "notes": "Paired resampling by index with fixed seed and percentile CI implemented; deterministic in rerun. Uses resamples default 10000 in function but config validates 10000 and analysis defaults to 10000. No BCa/alternative; percentile matches C-R2.2 stated method. Does not enforce minimum pair count beyond >=2."
+    },
+    {
+      "rule": "MME threshold 1.10 and CI excludes 1.0",
+      "status": "PASS_WITH_GAP",
+      "notes": "Code checks favorable_ratio>=1.10 and lower CI>=1.10 and ci_excludes_1. Boundary semantics align, but no test for exact boundary/just-below cases."
+    },
+    {
+      "rule": "Both schedules same favorable direction",
+      "status": "FAIL_INTEGRATION",
+      "notes": "Rule represented as schedule_signs [+1,+1] but no computation from Schedule A/B outputs. Could be satisfied by caller-supplied values without evidence."
+    },
+    {
+      "rule": "Per-metric PASS",
+      "status": "PARTIAL",
+      "notes": "CI half-width <=10% of block-level median and CV<=10% enforced. CV is externally supplied, not computed from block medians by analysis; potential inconsistency."
+    },
+    {
+      "rule": "Holm correction",
+      "status": "FAIL_INTEGRATION",
+      "notes": "holm_adjust function exists but not used. No p-values generated, no family membership computation, no adjusted output in report."
+    },
+    {
+      "rule": "Warm-only winner family / cold descriptive-only",
+      "status": "PASS",
+      "notes": "Family constants and cold descriptive exclusion enforced in code paths tested."
+    },
+    {
+      "rule": "STATE_DRIFT rule",
+      "status": "PARTIAL",
+      "notes": "Uses p<alpha OR fitted pct change > threshold_pct; matches stated rule shape. Slope p-value is normal approximation, not a frozen exact test; probe interval/r_max/wall-time cap not enforced."
+    },
+    {
+      "rule": "Breach classification N/C table",
+      "status": "PASS",
+      "notes": "All required table cases covered by tests: N==0 eligible, N==1 affected cells descriptive only, N==2 C==2 invalid, N==2 C==1 rerun required, N>=3 invalid."
+    },
+    {
+      "rule": "Sustained 1Hz sample rule",
+      "status": "PARTIAL",
+      "notes": "Consecutive count resets on missing/tick delta>0.1s/>threshold logic implemented. No explicit handling for N/A not normalized; no boundary test for abs(delta)==0.1s."
+    }
+  ]
+}

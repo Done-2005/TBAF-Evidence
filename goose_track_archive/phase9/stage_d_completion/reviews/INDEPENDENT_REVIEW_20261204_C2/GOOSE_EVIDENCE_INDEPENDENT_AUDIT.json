@@ -1,0 +1,134 @@
+{
+  "generated": "2026-12-04T08:10:03.217145+05:30",
+  "smoke": {
+    "nrtf": {
+      "train": {
+        "rc": 0,
+        "seconds": 1.965576410293579,
+        "parsed": {
+          "init_loss": 3.6973522498968374,
+          "init_acc": 0.0034860557768924302,
+          "train_loss": 3.013516219859538,
+          "train_acc": 0.15786852589641434,
+          "val_loss": 2.9958844899395056,
+          "val_acc": 0.18318965517241378,
+          "test_loss": 2.976816835719379,
+          "test_acc": 0.1513859275053305,
+          "grad_clip_count": 20,
+          "history": [
+            {
+              "step": 1,
+              "sample_loss": 3.707956722322676,
+              "train_loss": 3.6743062560731468,
+              "train_acc": 0.005847953216374269,
+              "val_loss": 3.6628986669799097,
+              "val_acc": 0.01293103448275862,
+              "grad_l2": 2.120961893547024,
+              "grad_clipped": 2.120961893547024,
+              "clip_count": 1
+            },
+            {
+              "step": 20,
+              "sample_loss": 3.016443440769521,
+              "train_loss": 3.002265080900065,
+              "train_acc": 0.16374269005847952,
+              "val_loss": 2.9958844899395056,
+              "val_acc": 0.18318965517241378,
+              "grad_l2": 1.3339835644891942,
+              "grad_clipped": 1.3339835644891942,
+              "clip_count": 20
+            }
+          ],
+          "has_ckpt": true,
+          "fail_steps": []
+        },
+        "ckpt_n": 4245,
+        "ckpt_sha256": "fe1e6ff5ebb79583fa04738e70c994a783e25bd64e1bb460d261f10d3caaf84d"
+      },
+      "infer": {
+        "rc": 0,
+        "seconds": 0.5700588226318359,
+        "stdout": [
+          "ok=true",
+          "pred=34",
+          "gen.0=34",
+          "gen.1=34",
+          "gen.2=34",
+          "gen.3=34",
+          "GEN_DONE"
+        ]
+      }
+    },
+    "rtf": {
+      "train": {
+        "rc": 0,
+        "seconds": 4.519721984863281,
+        "parsed": {
+          "init_loss": 3.7465631004498,
+          "init_acc": 0.017848755284170972,
+          "train_loss": 2.0161982762053614,
+          "train_acc": 0.4992954438703617,
+          "val_loss": 2.008069177252989,
+          "val_acc": 0.49375,
+          "test_loss": 1.9954849966659671,
+          "test_acc": 0.5017135023989033,
+          "grad_clip_count": 20,
+          "history": [
+            {
+              "step": 1,
+              "sample_loss": 3.7497461865407122,
+              "train_loss": 3.682878989207244,
+              "train_acc": 0.02281134401972873,
+              "val_loss": 3.684976909053337,
+              "val_acc": 0.025,
+              "grad_l2": 2.3920416944243224,
+              "grad_clipped": 2.3920416944243224,
+              "clip_count": 1
+            },
+            {
+              "step": 20,
+              "sample_loss": 2.1361337346848415,
+              "train_loss": 2.0068236517050577,
+              "train_acc": 0.49876695437731194,
+              "val_loss": 2.008069177252989,
+              "val_acc": 0.49375,
+              "grad_l2": 1.6550454727410844,
+              "grad_clipped": 1.6550454727410844,
+              "clip_count": 20
+            }
+          ],
+          "has_ckpt": true,
+          "fail_steps": []
+        },
+        "ckpt_n": 4245,
+        "ckpt_sha256": "c2379daafa7c3f9c6e54f2821fe46de9e59b4e30f4263d3c2ee4eb26455e939e"
+      },
+      "infer": {
+        "rc": 0,
+        "seconds": 0.45047855377197266,
+        "stdout": [
+          "ok=true",
+          "pred=13",
+          "gen.0=13",
+          "gen.1=12",
+          "gen.2=13",
+          "gen.3=12",
+          "GEN_DONE"
+        ]
+      }
+    }
+  },
+  "assessment": {
+    "is_full_campaign": false,
+    "steps_observed": {
+      "nrtf": 20,
+      "rtf": 20
+    },
+    "rc_zero": true,
+    "checkpoints_present": true,
+    "fail_steps": {
+      "nrtf": [],
+      "rtf": []
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "validation_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_PROTOCOL_PRESERVATION_001",
+  "status": "PASS",
+  "checks": {
+    "run002_drift_py_unchanged": true,
+    "max_tick_delta_s_0_100s_preserved": true,
+    "calibration_p95_le_50ms_preserved": true,
+    "calibration_max_le_100ms_preserved": true,
+    "zero_evaluator_resets_required_for_evaluator_eligible_quiet_window_pass_preserved": true,
+    "one_second_monitoring_schedule_preserved": true,
+    "thirty_second_process_snapshot_cadence_preserved": true,
+    "four_eligible_warm_inferential_metrics_unchanged": true,
+    "per_schedule_acceptance_unchanged": true,
+    "descriptive_only_fields_unchanged": true,
+    "a7_cv_a_holm_c_removed_unchanged": true,
+    "od05_numeric_values_remain_unset": true,
+    "default_deny_execution_behavior_preserved": true,
+    "pilot_authorization_not_granted_preserved": true,
+    "run_002_authorization_none_preserved": true
+  }
+}

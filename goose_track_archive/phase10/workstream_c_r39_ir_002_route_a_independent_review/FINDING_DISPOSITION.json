@@ -1,0 +1,34 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a_independent_review.finding_disposition.v1",
+  "finding": "BLK-SCHEMA-HARDENING-R39-IR-002 / R39-IR-002 / F-CONSREV-003 / F-C38-IR-006",
+  "review_verdict": "R39_IR_002_ROUTE_A_ACCEPTED_WITH_CONDITIONS",
+  "disposition": "REMEDIATED_PENDING_CONDITIONS_AND_INDEPENDENT_REVIEW_RECORD",
+  "closure_claim": "NOT_CLOSED",
+  "conditions": [
+    {
+      "id": "COND-RA-001",
+      "severity": "MEDIUM",
+      "blocks_closure": true,
+      "blocks_pilot": "NO_DIRECTLY",
+      "blocks_run_002": "NO_DIRECTLY",
+      "condition": "Resolve A-07 ambiguity: explicitly accept/document legacy-missing-canonical-field behavior as bounded residual OR patch report validation to require canonical fields for run_002 analysis results with tests."
+    },
+    {
+      "id": "COND-RA-002",
+      "severity": "LOW",
+      "blocks_closure": true,
+      "blocks_pilot": "NO",
+      "blocks_run_002": "NO",
+      "condition": "Correct evidence inconsistency: regression_pytest.txt contains an earlier failing run but final result is 105 passed; update artifact with manifest reconciliation."
+    },
+    {
+      "id": "COND-RA-003",
+      "severity": "MEDIUM",
+      "blocks_closure": true,
+      "blocks_pilot": "NO_DIRECTLY",
+      "blocks_run_002": "NO_DIRECTLY",
+      "condition": "Maintain explicit no-exhaustive-fuzzing limitation; do not claim closure/exhaustive hardening."
+    }
+  ],
+  "notes": "Route A bounded scope A-01..A-07 is technically implemented and regression-verified (105 passed). Conditions are documentation/evidence-tightening and bounded residuals; they do not grant execution authority."
+}

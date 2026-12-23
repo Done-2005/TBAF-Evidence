@@ -1,0 +1,100 @@
+{
+  "schema": "phase10.c_r3_6_hash_reconciliation.review_manifest_reverification.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "review_manifest": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6_independent_review/REVIEW_MANIFEST.sha256",
+  "review_manifest_sha256": "da2448058a5aa9b053672d0a5349ffc7fd4c1af385004e7b5f133465048c15a9",
+  "entry_count": 12,
+  "all_hashes_match": true,
+  "hash_mismatches": [],
+  "missing_files": [],
+  "self_excluding": true,
+  "missing_from_manifest": [],
+  "extra_in_manifest": [],
+  "entries": [
+    {
+      "path": "A7_CI_OBJECT_REVIEW.json",
+      "expected_sha256": "4a8f6776eccdf2299e83cad845dd48943596ce40fc69834e737039930b5dc537",
+      "actual_sha256": "4a8f6776eccdf2299e83cad845dd48943596ce40fc69834e737039930b5dc537",
+      "match": true,
+      "bytes": 1089
+    },
+    {
+      "path": "AMB_001_HOLM_REVIEW.json",
+      "expected_sha256": "f9a98257dde9b5e896c210d006dc5370388feb1a5fd872360c4c20908c77e5e4",
+      "actual_sha256": "f9a98257dde9b5e896c210d006dc5370388feb1a5fd872360c4c20908c77e5e4",
+      "match": true,
+      "bytes": 964
+    },
+    {
+      "path": "AMB_002_CV_REVIEW.json",
+      "expected_sha256": "833d9fdd65ccfe0c112a88b321f5c0c4ce86cbcb30b685a951feb549436c06b5",
+      "actual_sha256": "833d9fdd65ccfe0c112a88b321f5c0c4ce86cbcb30b685a951feb549436c06b5",
+      "match": true,
+      "bytes": 801
+    },
+    {
+      "path": "AUTHORIZATION_READINESS_REVIEW.json",
+      "expected_sha256": "8ad54066beed39c48a8889665d76b70a42747e4a46d318891d1bdf6ed0a0cac0",
+      "actual_sha256": "8ad54066beed39c48a8889665d76b70a42747e4a46d318891d1bdf6ed0a0cac0",
+      "match": true,
+      "bytes": 2385
+    },
+    {
+      "path": "FINDING_TO_EVIDENCE_MAP.json",
+      "expected_sha256": "32c63601e6c6ce3553a7ef799f6e3244615a047d5aa50e93905a2777ae484a8e",
+      "actual_sha256": "32c63601e6c6ce3553a7ef799f6e3244615a047d5aa50e93905a2777ae484a8e",
+      "match": true,
+      "bytes": 6265
+    },
+    {
+      "path": "FINDINGS.json",
+      "expected_sha256": "16e34d9401aa2640b422f2b12d38e3eee8c42fb9c748c89742cadaf51fb600e0",
+      "actual_sha256": "16e34d9401aa2640b422f2b12d38e3eee8c42fb9c748c89742cadaf51fb600e0",
+      "match": true,
+      "bytes": 9430
+    },
+    {
+      "path": "HOLM_FAMILY_TRACEABILITY_REVIEW.json",
+      "expected_sha256": "8c34e6dc7afc5b9ea6bec5e6ad501014a5d59add830a8b9e4cdd175636776931",
+      "actual_sha256": "8c34e6dc7afc5b9ea6bec5e6ad501014a5d59add830a8b9e4cdd175636776931",
+      "match": true,
+      "bytes": 1325
+    },
+    {
+      "path": "INDEPENDENT_REVIEW_REPORT.md",
+      "expected_sha256": "0bc5ab8820872e00065d8894eb5640894b6ed7ac237fd3ae6b65af248b8773cf",
+      "actual_sha256": "0bc5ab8820872e00065d8894eb5640894b6ed7ac237fd3ae6b65af248b8773cf",
+      "match": true,
+      "bytes": 6632
+    },
+    {
+      "path": "MANIFEST_VERIFICATION.json",
+      "expected_sha256": "4fa56e5fe97aa26205b3d819c3f9a878aa670ae8000a6326935986fefada1232",
+      "actual_sha256": "4fa56e5fe97aa26205b3d819c3f9a878aa670ae8000a6326935986fefada1232",
+      "match": true,
+      "bytes": 4002
+    },
+    {
+      "path": "PROTOCOL_IMPACT_REVIEW.json",
+      "expected_sha256": "135224ad00789853b4ac9703e811fb5fff01ad09c9f797b7b865f06ccf9255e9",
+      "actual_sha256": "135224ad00789853b4ac9703e811fb5fff01ad09c9f797b7b865f06ccf9255e9",
+      "match": true,
+      "bytes": 1197
+    },
+    {
+      "path": "REVIEW_VERDICT.json",
+      "expected_sha256": "431542e5e2637101b47f90efed52b1eba5a47f2a57b6860793c8f7b242452c5f",
+      "actual_sha256": "431542e5e2637101b47f90efed52b1eba5a47f2a57b6860793c8f7b242452c5f",
+      "match": true,
+      "bytes": 1868
+    },
+    {
+      "path": "SOURCE_TRACEABILITY_ASSESSMENT.json",
+      "expected_sha256": "ac81e6f6df3587d2e7680a72fea2f2744f461a677ed93647bc55aa7141bde9f7",
+      "actual_sha256": "ac81e6f6df3587d2e7680a72fea2f2744f461a677ed93647bc55aa7141bde9f7",
+      "match": true,
+      "bytes": 15001
+    }
+  ],
+  "verdict": "PASS"
+}

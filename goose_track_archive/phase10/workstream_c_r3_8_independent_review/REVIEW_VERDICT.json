@@ -1,0 +1,28 @@
+{
+  "schema": "phase10.workstream_c.c_r3_8_independent_review.review_verdict.v1",
+  "verdict": "C_R3_8_REVISION_REQUIRED",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "workstream_d_e_started": false,
+  "rationale": [
+    "Manifest/source traceability verified (28/28 manifest entries verified; 28/28 source refs hash-matched).",
+    "Approval record contains all 5 APPROVED_BY_PROTOCOL_OWNER decisions and no invented name/signature/external approval/timestamp.",
+    "A7 estimand/bootstrap core math correct (exp(median(log ratios)), joint paired resampling, seed 20261205, B=10000, percentile 95, exponentiated endpoints, fail-closed invalids).",
+    "CV-A per-side/per-schedule ddof=1 with all 4 combos required and fail-closed implemented; A7 gate requires CV pass.",
+    "HOLM/p-value decision removal effective in logic/config/report; A10 non-p-value gates preserved.",
+    "Blocking: A7 halfwidth is pooled across schedules, not independently evaluated per schedule A and B as required (F-C38-IR-001).",
+    "Blocking ambiguity: residual holm_alpha/holm_family required/emitted despite HOLM-C alpha-removal rule (F-C38-IR-002).",
+    "Execution default-deny preserved; independent synthetic suite passed 51/51.",
+    "Operational prelaunch blockers remain unresolved; no execution authorization implied."
+  ],
+  "blocking_findings": [
+    "F-C38-IR-001",
+    "F-C38-IR-002"
+  ],
+  "non_blocking_findings": [
+    "F-C38-IR-003",
+    "F-C38-IR-004",
+    "F-C38-IR-005",
+    "F-C38-IR-006"
+  ]
+}

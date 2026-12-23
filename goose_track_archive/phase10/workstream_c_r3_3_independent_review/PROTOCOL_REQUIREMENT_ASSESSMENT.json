@@ -1,0 +1,54 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.protocol_requirement_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "FAIL",
+  "items": [
+    {
+      "id": "A10",
+      "result": "FAIL",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md #10 Winner decision rule (sha df1e3ec1eb4305d05916b527bd6b33f5e76c9680fef36e33df340cc06831f91cc)",
+        "run002_analysis.py winner_candidate composition (per-schedule loop + combined comparison_rows)"
+      ],
+      "detail": "A10 requires: (1) PASS under A7, (2) A5 paired ratio CI excludes 1.0 in declared favorable direction expressed via favorable_ratio, (3) favorable_ratio>=1.10 and CI lower >=1.10, (4) SCHEDULE_A and SCHEDULE_B results same-sign and both exclude 1.0 under A6.2, (5) all mandatory gates pass, (6) warm winner-eligible metric only. Implementation enforces 1/2/3/5/6 and same-direction via observed all-pairs-favorable sign check plus combined pooled CI excludes 1.0. It does NOT compute/require per-schedule CI excludes 1.0 (A6.2/A10.4). It pools both schedules into one combined CI for ci_excludes_1/MME/CV inputs rather than requiring per-schedule CI-excludes-1.0 evidence. Protocol deviation."
+    },
+    {
+      "id": "A7/AC-07a-R",
+      "result": "PASS_WITH_AMBIGUITY",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md #7 (sha df1e3ec1...)",
+        "run002_analysis.py cv_rtf/cv_nrtf over block-level medians per side; max used",
+        "run002_stats.py cv_pct sample std ddof=1"
+      ],
+      "detail": "CV uses block-level medians (per-block medians) per tokenizer side across schedules, not per-pair favorable ratios. Inputs/method recorded. Sample std (ddof=1) and max(side CV) are implementation choices not fully frozen by A7 (AMB-002)."
+    },
+    {
+      "id": "A6.2",
+      "result": "FAIL",
+      "evidence": [
+        "STATISTICAL_DESIGN_REVISION.md #6: \"A metric may support a winner only if the A5 paired ratio CI excludes 1.0 in both schedules with the same sign\"",
+        "run002_analysis.py uses sign_info all-diffs sign, not per-schedule CI"
+      ],
+      "detail": "Per-schedule sign is derived from all paired differences being favorable/unfavorable, not from per-schedule paired-ratio CI excluding 1.0. No per-schedule CI computed."
+    },
+    {
+      "id": "COND-07-04",
+      "result": "AMBIGUOUS_PRESERVED",
+      "evidence": [
+        "AMENDMENT_CONDITIONS.json COND-07-04 (sha e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e)",
+        "run002_analysis.py holm_adjusted_p_values_status BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE"
+      ],
+      "detail": "Family/alpha retained; adjusted-p sequence not fabricated. COND-07-04 requires adjusted-p sequence frozen in plan lock/STATISTICAL_SUMMARY (future) - unresolved prelaunch-lock obligation. C-R3.3 exposes block explicitly (not concealed)."
+    },
+    {
+      "id": "P-VALUE-GATE",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py no p_raw/holm_ok; p_value_gate_used False",
+        "run002_config.py rejects p_value_winner_gate true",
+        "run002_stats.sign_test_p_value_two_sided unused by analysis (warning comment only)"
+      ],
+      "detail": "No unfrozen p-value gate affects winner decision."
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "schema": "phase10.d_entry_remediation_verification.findings.v1",
+  "task_id": "D_REMEDIATION_INDEPENDENT_VERIFICATION_001",
+  "date": "2026-12-13",
+  "verdict": "VERIFICATION_PARTIAL",
+  "remediation_verdict_preserved": "REMEDIATION_PARTIAL",
+  "execution_authorization": "NONE",
+  "odr_d_010": "NOT_GRANTED",
+  "independence": {
+    "assistant_independent_rederivation": true,
+    "assistant_verifier_path": "phase10/d_entry_remediation_verification/scripts/independent_verify.py",
+    "external_independent_reviewer": "UNAVAILABLE",
+    "external_reviewer_reason": "A subagent independent reviewer was requested but the provider free-usage limit was reached; no review output was produced. This is disclosed, not fabricated.",
+    "external_reviewer_effect": "No genuinely independent second reviewer contributed findings. All findings below are the assistant's own independent re-derivation, authored without the remediation author's conclusions as inputs beyond the artifacts themselves."
+  },
+  "counts": {
+    "findings_total": 30,
+    "confirmed": 19,
+    "confirmed_with_limitation": 2,
+    "conditional": 1,
+    "open": 5,
+    "not_tested": 1,
+    "defect": 1,
+    "limitation": 1,
+    "findings_flagging_a_pilot_prerequisite": 5,
+    "blocking_for_full_campaign": 9
+  },
+  "findings": [
+    {
+      "id": "IVF-001",
+      "claim": "C-1",
+      "title": "NRTF alignment is exact for all 360 documents and spans tile the source",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Independent reconstruction from corpus.json + nrtf_encoded.json ids, assigning inter-word gaps to the following token; required recon==src and coverage multiplicity 1.",
+      "result": "exact=360, tiling=360, failures=[], charged chars=13191 = source chars.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/datasets/corpus.json",
+          "phase9/stage_d/interchange/nrtf_encoded.json",
+          "phase10/d_entry_remediation_verification/results/alignment_bpc.json"
+        ],
+        "commands": [
+          "py -3 NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_verification/scripts/independent_verify.py"
+        ],
+        "outputs": [
+          "nrtf exact 360 tiling 360 chars 13191"
+        ],
+        "sha256": {
+          "corpus.json": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+          "nrtf_encoded.json": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1"
+        }
+      },
+      "uncertainty": "None for the frozen corpus. NRTF ids count equals words+EOS in all 360 cases.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-003 (acceptance of alignment audit as preregistered)"
+    },
+    {
+      "id": "IVF-002",
+      "claim": "C-1",
+      "title": "RTF alignment is exact for all 360 documents under the V:-value token grammar and spans tile the source",
+      "status": "CONFIRMED_WITH_LIMITATION",
+      "material": true,
+      "method": "Independent schema-aware reconstruction from rtf_encoded.json decoded_tokens: V: + one value token, structural tokens charge 0, punctuation attaches directly, every distinct token must classify; required recon==src and coverage multiplicity 1.",
+      "result": "exact=360, tiling=360, failures=[], charged chars=13191 = source chars, unclassified vocab=[].",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/interchange/rtf_encoded.json",
+          "phase10/d_entry_remediation_verification/results/alignment_bpc.json"
+        ],
+        "outputs": [
+          "rtf  exact 360 tiling 360 chars 13191",
+          "unclassified vocab []"
+        ],
+        "sha256": {
+          "rtf_encoded.json": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1"
+        }
+      },
+      "uncertainty": "The V:-value reconstruction is an interpretation of the RTF token stream, not an RTF-documented raw-text API. It is unambiguous for this corpus but has a reserved-word collision hazard for arbitrary text (not triggered: 34 distinct corpus tokens, zero collision with Q/: /T:/ENGLISH/E/ASK/V:/<pad>/<unk>/<sep>/<eos>).",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-003; ODR-D-008 if equivalence claim needed"
+    },
+    {
+      "id": "IVF-003",
+      "claim": "C-1",
+      "title": "Character accounting is exact and equal; corpus is all-ASCII so bytes equal characters",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Summed source characters per split and checked every corpus character < 128.",
+      "result": "total source chars 13191 for both; test split 55 docs = 2103 chars; corpus_all_ascii=true.",
+      "evidence": {
+        "paths": ["phase9/stage_d/datasets/corpus.json"],
+        "outputs": [
+          "test_source_chars: 2103",
+          "corpus_all_ascii: true"
+        ]
+      },
+      "uncertainty": "BPC==BPB only because this corpus is ASCII; must not be generalized.",
+      "blocks_pilot": false,
+      "owner_decision": "none (documentation condition)"
+    },
+    {
+      "id": "IVF-004",
+      "claim": "C-1",
+      "title": "BPC is reproducible and the per-token ranking inverts under source normalization",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Recomputed BPC = test_loss_nats_per_token * supervised_tokens / ln(2) / test_source_chars from STAGE_D_RESULTS.json and independently re-derived supervised token counts.",
+      "result": "NRTF 0.36969515916733664 bits/char; RTF 0.6286543348368893; per-token lower loss = rtf, lower BPC = nrtf.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/reports/STAGE_D_RESULTS.json",
+          "phase10/d_entry_remediation_verification/results/alignment_bpc.json"
+        ],
+        "outputs": [
+          "bpc {'nrtf': 0.369695, 'rtf': 0.628654}",
+          "ranking {'per_token_lower_loss': 'rtf', 'lower_bpc': 'nrtf'}"
+        ]
+      },
+      "uncertainty": "Single Stage D run (seed 42); this is a unit demonstration, not an effect estimate.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-003"
+    },
+    {
+      "id": "IVF-005",
+      "claim": "C-1",
+      "title": "BPC is constructible but not yet an approved endpoint",
+      "status": "CONDITIONAL",
+      "material": true,
+      "method": "Assessed whether constructibility implies defensibility.",
+      "result": "Defensible as a candidate unit after: preregistered acceptance of the alignment audit, owner approval (ODR-D-003), N=5 paired analysis, ASCII/bytes caveat, and explicit exposure rationale.",
+      "evidence": {
+        "paths": [
+          "phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md",
+          "phase10/workstream_d_entry_reconciliation/ENDPOINT_ESTIMAND_REVISED_PROPOSAL.md"
+        ],
+        "lines": ["OWNER_DECISION_REGISTER.md:12"]
+      },
+      "uncertainty": "Owner decision is not recorded; do not treat bpc_constructible=true as endpoint approval.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-003"
+    },
+    {
+      "id": "IVF-006",
+      "claim": "C-2",
+      "title": "Equal sequence passes reproduced",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Simulated the source loop si = step % 251 for 300 steps on both 251-sequence splits.",
+      "result": "sequence_passes = 1.1952191235059761 for both; 49 sequences seen twice, 202 once.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/logs/train_nrtf/train.goose",
+          "phase9/stage_d/datasets/nrtf_train.json",
+          "phase9/stage_d/datasets/rtf_train.json"
+        ],
+        "lines": ["train_nrtf/train.goose:5129", "train_nrtf/train.goose:5133", "train_nrtf/train.goose:5134"],
+        "outputs": ["ratio 3.174129353233831 seq_passes_equal True"]
+      },
+      "uncertainty": "Exact given the frozen datasets and loop; independent of floating point.",
+      "blocks_pilot": false,
+      "owner_decision": "none"
+    },
+    {
+      "id": "IVF-007",
+      "claim": "C-2",
+      "title": "Supervised-token exposure ratio is 3.1741x and is not a padding artifact",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Summed max(len(seq)-1,0) over visited steps; separately computed raw-occurrence exposure; verified tf_forward receives sl-1 and there is no mask/pad path.",
+      "result": "exposure NRTF=2412, RTF=7656, ratio=3.174129353233831 (3.1741x); raw-occurrence ratio 2.9336; forward-input exposure equals supervised exposure (no padding).",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/logs/train_nrtf/train.goose",
+          "phase10/d_entry_remediation_verification/results/budget.json"
+        ],
+        "lines": ["train_nrtf/train.goose:5141", "train_nrtf/train.goose:5142", "train_nrtf/train.goose:789"],
+        "outputs": ["exposure {'nrtf': 2412, 'rtf': 7656}"]
+      },
+      "uncertainty": "None on the arithmetic. The sl<2 guard does not fire on this data (exposure totals reproduce exactly).",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-005 if budget design amended"
+    },
+    {
+      "id": "IVF-008",
+      "claim": "C-2",
+      "title": "Campaign primary (source) budget IS matched at 300 steps; only the secondary token budget is unequal",
+      "status": "CONFIRMED_WITH_LIMITATION",
+      "material": true,
+      "method": "Compared the runtime schedule with CAMPAIGN_CONFIG_V1.json budgets: matched_source_budget REQUIRED_PRIMARY vs matched_token_budget SECONDARY.",
+      "result": "Both pipelines traverse the same 251 sequences in the same deterministic order, so documents/splits/order/source chars are matched; token exposure differs 3.1741x. The remediation framing overstates the 3.17x as a primary fairness failure.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json",
+          "phase10/d_entry_remediation_001/REMEDIATION_SUMMARY.md"
+        ],
+        "lines": ["REMEDIATION_SUMMARY.md:66-68"]
+      },
+      "uncertainty": "Source-char equality across pipelines is established by the 360/360 exact alignment; token-level metrics remain non-comparable.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-005"
+    },
+    {
+      "id": "IVF-009",
+      "claim": "C-2",
+      "title": "Equal-token alternatives exist but were not applied",
+      "status": "CONFIRMED",
+      "material": false,
+      "method": "Computed illustrative step counts to equalize supervised exposure.",
+      "result": "94 RTF steps reach NRTF exposure (2426); 963 NRTF steps reach RTF exposure (7663). No config, dataset, seed, or run was changed.",
+      "evidence": {
+        "paths": ["phase10/d_entry_remediation_verification/results/budget.json"]
+      },
+      "uncertainty": "Illustrative only; adopting either is a design amendment.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-005"
+    },
+    {
+      "id": "IVF-010",
+      "claim": "C-3",
+      "title": "Parameter layout sums to 4,245",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Independently re-derived offsets from the TFConfig at train.goose:5125 and the regions in tf_init_params:684-730.",
+      "result": "tok 592 + pos 768 + block + head = 4245; matches both checkpoints' n and params length.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/logs/train_nrtf/train.goose",
+          "phase10/d_entry_remediation_verification/results/model.json"
+        ],
+        "lines": ["train_nrtf/train.goose:684-730", "train_nrtf/train.goose:5125"],
+        "outputs": ["n_params 4245 n_matches True"]
+      },
+      "uncertainty": "None.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-004"
+    },
+    {
+      "id": "IVF-011",
+      "claim": "C-3",
+      "title": "Config hash and checkpoint hashes (and sidecars) match",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Recomputed SHA-256 of config and both checkpoints; compared to recorded values and sidecars.",
+      "result": "config 93f1f710...; nrtf_ckpt 3abbcadb...; rtf_ckpt 352c24e6...; all match sidecars and campaign config.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d_completion/configs/model_benchmark_config.json",
+          "phase9/stage_d/checkpoints/nrtf_ckpt.json",
+          "phase9/stage_d/checkpoints/rtf_ckpt.json",
+          "phase9/stage_d/checkpoints/nrtf_ckpt.sha256",
+          "phase9/stage_d/checkpoints/rtf_ckpt.sha256"
+        ],
+        "sha256": {
+          "model_benchmark_config.json": "93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac",
+          "nrtf_ckpt.json": "3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513",
+          "rtf_ckpt.json": "352c24e6179214ad632f7256cef7232389fea2444cc096b89f2cdb8fc5486fa9"
+        }
+      },
+      "uncertainty": "None.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-004"
+    },
+    {
+      "id": "IVF-012",
+      "claim": "C-3",
+      "title": "Checkpoints are post-training, not seed-42 initialization (new independent evidence)",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Reimplemented the exact seed-42 LCG initializer (st*1103515245+12345 mod 2^31, u in [0,1), scale 0.1) and counted parameters differing by >1e-12.",
+      "result": "NRTF 3589/4245 moved; RTF 3925/4245 moved; bk moved 0/16 both (softmax invariance). Conclusively post-training.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/logs/train_nrtf/train.goose",
+          "phase10/d_entry_remediation_verification/results/model.json"
+        ],
+        "lines": ["train_nrtf/train.goose:708-728"],
+        "outputs": ["moved {'nrtf': 3589, 'rtf': 3925}"]
+      },
+      "uncertainty": "Depends on the LCG arithmetic being as written; the coherent all-weights-moved + bk-zero pattern strongly supports it.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-004"
+    },
+    {
+      "id": "IVF-013",
+      "claim": "C-3",
+      "title": "Checkpoints are not resumable for training; inference is reproducible",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Inspected checkpoint keys and sgd_step_flat; identified required resume state.",
+      "result": "Only flat params stored; missing optimizer velocity v and step counter. Inference from params is possible; mid-training resume is not.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/logs/train_nrtf/train.goose",
+          "phase9/stage_d/checkpoints/nrtf_ckpt.json"
+        ],
+        "lines": ["train_nrtf/train.goose:1008-1016", "train_nrtf/train.goose:5133"],
+        "outputs": ["has_optimizer_velocity false", "has_step_counter false", "resumable false"]
+      },
+      "uncertainty": "No RNG state is needed (no post-init stochasticity); the binding gaps are v and step.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-004"
+    },
+    {
+      "id": "IVF-014",
+      "claim": "C-3",
+      "title": "Remediation tool defect: architecture read from nonexistent config keys, defaults used",
+      "status": "DEFECT",
+      "material": false,
+      "method": "Read the tool source and the config schema.",
+      "result": "model_identity_verification.py:67 uses cfg.get('model', {}) and :72 cfg.get('vocab_size',37); the config stores architecture under 'training' with no top-level vocab_size. Numeric conclusions happen to be correct because defaults equal truth, but the tool did not verify config architecture. Independent verifier reads cfg['training'] instead.",
+      "evidence": {
+        "paths": [
+          "phase10/d_entry_remediation_001/tools/model_identity_verification.py",
+          "phase9/stage_d_completion/configs/model_benchmark_config.json"
+        ],
+        "lines": ["model_identity_verification.py:67-72"]
+      },
+      "uncertainty": "Non-material to numbers; must be fixed before reuse.",
+      "blocks_pilot": false,
+      "owner_decision": "none"
+    },
+    {
+      "id": "IVF-015",
+      "claim": "C-3",
+      "title": "No post-init randomness; training is deterministic given seed, data, code",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Scanned source for random/rand/randi/dropout/shuffle/time/now/seed; all hits are init or comments.",
+      "result": "Only the deterministic LCG initializer consumes seed; loop order fixed; no shuffle/dropout/time. 'Missing RNG state' is a non-issue for resume.",
+      "evidence": {
+        "paths": ["phase9/stage_d/logs/train_nrtf/train.goose"],
+        "lines": ["train_nrtf/train.goose:117-120", "train_nrtf/train.goose:708-728", "train_nrtf/train.goose:5134"]
+      },
+      "uncertainty": "Static analysis; numeric determinism still depends on engine/libm stability (see IVF-026).",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-006"
+    },
+    {
+      "id": "IVF-016",
+      "claim": "C-4",
+      "title": "Interchange hashes match manifest and campaign config",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Recomputed SHA-256 and compared to INTERCHANGE_MANIFEST.json and CAMPAIGN_CONFIG_V1.json.",
+      "result": "nrtf c5b197e4..., rtf 2a6d30a7...; all four comparisons match; manifest ddb09b27....",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/interchange/nrtf_encoded.json",
+          "phase9/stage_d/interchange/rtf_encoded.json",
+          "phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json",
+          "phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json"
+        ],
+        "outputs": ["all_hashes_match True"]
+      },
+      "uncertainty": "None.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-007"
+    },
+    {
+      "id": "IVF-017",
+      "claim": "C-4",
+      "title": "Interchange schema and counts are consistent with the corpus and checkpoints",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Read top-level and per-record schema; counted encoded records; checked vocab.",
+      "result": "Both files encode 360 docs; vocab_size 37 both; NRTF special_ids PAD0/UNK1/EOS2, unknown_policy unk; RTF unk id 1 in sample; NRTF roundtrip_exact_normalized_rate 1.0; RTF roundtrip_exact_original_rate 0.0 with explanatory note.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/interchange/nrtf_encoded.json",
+          "phase9/stage_d/interchange/rtf_encoded.json"
+        ]
+      },
+      "uncertainty": "RTF roundtrip 0.0 is a decode-contract property, not an alignment failure.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-007"
+    },
+    {
+      "id": "IVF-018",
+      "claim": "C-4",
+      "title": "RTF interchange authority is NOT established; the campaign config cites a quarantined file",
+      "status": "OPEN",
+      "material": true,
+      "method": "Read RTF_INTERCHANGE_AUTHORITY_DECISION.json and compared its classification with the campaign config path.",
+      "result": "Historical rtf_encoded.json is classified HISTORICAL_UNPROVENANCED_QUARANTINED (provenance_verified=false); decision status PROPOSED_REQUIRES_APPROVAL; the campaign config still points at that historical file. Cycle 2 revalidated file exists (0c166bd2...) and is proposed as authoritative but not approved.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d_completion/cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.json",
+          "phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json",
+          "phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md"
+        ],
+        "lines": ["OWNER_DECISION_REGISTER.md:16"]
+      },
+      "uncertainty": "Hash consistency is not authority; a pilot must not silently load the quarantined file.",
+      "blocks_pilot": true,
+      "owner_decision": "ODR-D-007"
+    },
+    {
+      "id": "IVF-019",
+      "claim": "C-4",
+      "title": "RTF historical semantic equivalence is not audited",
+      "status": "OPEN",
+      "material": true,
+      "method": "Read IR-C2-011 / IR-C3-009 / authority decision.",
+      "result": "semantic_equivalence_to_historical = NOT_VERIFIED; IR-C2-011 NOT_VERIFIED; IR-C3-009 PROPOSED_REQUIRES_APPROVAL. No diff/equivalence audit performed.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d_completion/cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json",
+          "phase10/d_entry_remediation_001/UNRESOLVED_BLOCKERS.md"
+        ],
+        "lines": ["UNRESOLVED_BLOCKERS.md:17", "UNRESOLVED_BLOCKERS.md:24"]
+      },
+      "uncertainty": "Whether equivalence is required depends on ODR-D-008 (scope-out vs require verification).",
+      "blocks_pilot": true,
+      "owner_decision": "ODR-D-008"
+    },
+    {
+      "id": "IVF-020",
+      "claim": "C-5",
+      "title": "Seed patch changes exactly the seed interface and reverses to the original byte-for-byte",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Textual reverse-patch and comparison to original; line diff.",
+      "result": "7 changed lines per file; patch_reverses_to_original=true both; no training-loop/model/data line changed.",
+      "evidence": {
+        "paths": [
+          "phase9/stage_d/logs/train_nrtf/train.goose",
+          "phase9/stage_d/logs/train_rtf/train.goose",
+          "phase10/d_entry_remediation_001/patched/train_nrtf.seedparam.goose",
+          "phase10/d_entry_remediation_001/patched/train_rtf.seedparam.goose"
+        ],
+        "lines": ["train_nrtf/train.goose:5126", "train_rtf/train.goose:11471"],
+        "outputs": ["changed_line_count 7 roundtrip True"]
+      },
+      "uncertainty": "None on the diff.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-004 / seed patch acceptance"
+    },
+    {
+      "id": "IVF-021",
+      "claim": "C-5",
+      "title": "Seed 42 default preserved; args()[1] is correctly the first user argument",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Read patched main; read Goose docs on --, args(), argument 0, and parse_int.",
+      "result": "var seed=42 default; args()[0]=program path, a[1]=first user arg; goose run file -- 43 yields seed 43; seeds 43-46 change only init.",
+      "evidence": {
+        "paths": [
+          "phase10/d_entry_remediation_001/patched/train_nrtf.seedparam.goose",
+          "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/command_line.md",
+          "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/stdlib.md"
+        ],
+        "lines": ["patched/train_nrtf.seedparam.goose:5127-5131", "command_line.md:57", "command_line.md:74-75", "command_line.md:82", "stdlib.md:431", "stdlib.md:1160"]
+      },
+      "uncertainty": "Argument semantics are from docs + typecheck, not from an executed program.",
+      "blocks_pilot": false,
+      "owner_decision": "seed patch acceptance"
+    },
+    {
+      "id": "IVF-022",
+      "claim": "C-5",
+      "title": "No hidden hardcoded random state after initialization",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Scanned original and patched sources for random/time/dropout/shuffle/seed.",
+      "result": "All seed/random hits are the deterministic LCG init and the new plumbing lines; no post-init RNG, dropout, shuffle, or time.",
+      "evidence": {
+        "paths": ["phase10/d_entry_remediation_verification/results/seed_patch.json"],
+        "outputs": ["only LCG init uses seed; patched_scan adds only lines 5127-5131"]
+      },
+      "uncertainty": "Static.",
+      "blocks_pilot": false,
+      "owner_decision": "none"
+    },
+    {
+      "id": "IVF-023",
+      "claim": "C-5",
+      "title": "goose check passes with no new warnings (warning parity with originals)",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Ran goose check on both patched files and both originals.",
+      "result": "Patched: EXIT_CODE=0, 6 warnings each. Originals: EXIT_CODE=0, 6 warnings each. Warnings are pre-existing redundant-'as f64' warnings.",
+      "evidence": {
+        "paths": [
+          "phase10/d_entry_remediation_001/results/goose_check_seedparam.log",
+          "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/goose.exe"
+        ],
+        "commands": [
+          "goose.exe check patched/train_nrtf.seedparam.goose",
+          "goose.exe check patched/train_rtf.seedparam.goose",
+          "goose.exe check logs/train_nrtf/train.goose",
+          "goose.exe check logs/train_rtf/train.goose"
+        ],
+        "outputs": ["EXIT_CODE=0 warning_lines=6 (all four)"]
+      },
+      "uncertainty": "Typecheck is necessary but not sufficient for runtime equivalence.",
+      "blocks_pilot": false,
+      "owner_decision": "none"
+    },
+    {
+      "id": "IVF-024",
+      "claim": "C-5",
+      "title": "Seed-42 runtime equivalence is NOT tested",
+      "status": "NOT_TESTED",
+      "material": true,
+      "method": "Determined what runtime tests are required and confirmed none was executed (boundary: no training/inference).",
+      "result": "Required but absent: (1) patched default reproduces original outputs bit-for-bit; (2) '-- 42' equals default; (3) '-- 43' differs and is repeatable; (4) malformed arg behavior. Seed patch remains unaccepted.",
+      "evidence": {
+        "paths": ["phase10/d_entry_remediation_001/UNRESOLVED_BLOCKERS.md"],
+        "lines": ["UNRESOLVED_BLOCKERS.md:39"]
+      },
+      "uncertainty": "Cannot be resolved without an authorized run.",
+      "blocks_pilot": true,
+      "owner_decision": "ODR-D-010 + seed patch acceptance"
+    },
+    {
+      "id": "IVF-025",
+      "claim": "C-5",
+      "title": "Added SEED_USED stdout line changes the I/O contract; parser tolerance unverified",
+      "status": "OPEN",
+      "material": true,
+      "method": "Compared patched stdout behavior with preserved Stage D outputs; checked whether the harness is preserved.",
+      "result": "One extra stdout line is added; the Stage D harness is not preserved (I/O boundary informal, RF-011). If the parser is prefix-based it is harmless; if positional/exact-count it breaks. Recommend failing loudly on an unparseable argument rather than silently defaulting to 42.",
+      "evidence": {
+        "paths": [
+          "phase10/d_entry_remediation_001/patched/train_nrtf.seedparam.goose",
+          "phase9/stage_d/reports/STAGE_D_REPRODUCTION.md",
+          "phase10/d_entry_remediation_001/UNRESOLVED_BLOCKERS.md"
+        ],
+        "lines": ["patched/train_nrtf.seedparam.goose:5130", "UNRESOLVED_BLOCKERS.md:42"]
+      },
+      "uncertainty": "Depends on the eventual campaign harness design.",
+      "blocks_pilot": true,
+      "owner_decision": "ODR-D-006"
+    },
+    {
+      "id": "IVF-026",
+      "claim": "C-5",
+      "title": "Malformed seed argument silently falls back to 42",
+      "status": "OPEN",
+      "material": false,
+      "method": "Read the guard: if parse_int fails, ok=false and seed keeps 42.",
+      "result": "A typo such as '-- 43x' runs seed 42 silently, which is a reproducibility hazard. Recommend abort on parse failure (not applied).",
+      "evidence": {
+        "paths": ["phase10/d_entry_remediation_001/patched/train_nrtf.seedparam.goose"],
+        "lines": ["patched/train_nrtf.seedparam.goose:5129"]
+      },
+      "uncertainty": "Design recommendation only.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-006 / seed patch acceptance"
+    },
+    {
+      "id": "IVF-027",
+      "claim": "Engine",
+      "title": "goose.exe identity and provenance confirmed",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "Get-FileHash + size + version; compared to acquisition receipt and identity env record.",
+      "result": "SHA-256 7461BE2D7417BFAC6C6FE7ABB05A14BE5EDACA3322E4D8C2DC8B57424F13DC01; 8,796,672 bytes; goose v2026.5 (runtime e5a0f153665a); upstream zip digest 2dbf6697... verified at acquisition.",
+      "evidence": {
+        "paths": [
+          "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/goose.exe",
+          "phase9/continuation/compiler/compiler_acquisition_receipt.json",
+          "phase9/continuation/compiler/compiler_identity_and_env.json"
+        ],
+        "sha256": {
+          "goose.exe": "7461BE2D7417BFAC6C6FE7ABB05A14BE5EDACA3322E4D8C2DC8B57424F13DC01",
+          "goose-v2026.5-windows-x64.zip": "2dbf66970368896cd02c2f04c1cd0a722d4a0bd11cc30b178aff2e825c2842aa"
+        }
+      },
+      "uncertainty": "Identity is not approval (ODR-D-009 PENDING).",
+      "blocks_pilot": true,
+      "owner_decision": "ODR-D-009"
+    },
+    {
+      "id": "IVF-028",
+      "claim": "Engine",
+      "title": "Goose deterministic execution is undocumented and unproven",
+      "status": "OPEN",
+      "material": true,
+      "method": "Searched docs for determinism/reproducibility guarantees; analyzed program's nondeterminism sources.",
+      "result": "No documented determinism guarantee. Program has no RNG/threads/time, so same-machine repeatability is likely, but exp/log/sqrt libm results and TinyCC codegen are unmeasured. Determinism requires repeated-run byte comparison under authorization.",
+      "evidence": {
+        "paths": [
+          "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/command_line.md",
+          "phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/testing.md",
+          "phase9/stage_d/logs/train_nrtf/train.goose"
+        ],
+        "lines": ["train_nrtf/train.goose:273", "train_nrtf/train.goose:330", "train_nrtf/train.goose:533", "train_nrtf/train.goose:1021", "command_line.md:95-97"]
+      },
+      "uncertainty": "Statically undecidable; typecheck is not evidence.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-006"
+    },
+    {
+      "id": "IVF-029",
+      "claim": "Governance",
+      "title": "Preservation attested: no frozen artifact modified; ODR register unchanged",
+      "status": "CONFIRMED",
+      "material": true,
+      "method": "All cited frozen artifact hashes match their recorded values; ODR register read and left untouched; ODR-D-010 remains NOT_GRANTED.",
+      "result": "No historical evidence, dataset, tokenizer, model, checkpoint, spec, or ODR entry was altered by this verification. No merge/publish performed.",
+      "evidence": {
+        "paths": [
+          "phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md"
+        ],
+        "lines": ["OWNER_DECISION_REGISTER.md:19"]
+      },
+      "uncertainty": "Additive files only under phase10/d_entry_remediation_verification/.",
+      "blocks_pilot": false,
+      "owner_decision": "ODR-D-010"
+    },
+    {
+      "id": "IVF-030",
+      "claim": "Independence",
+      "title": "External independent reviewer unavailable",
+      "status": "LIMITATION",
+      "material": true,
+      "method": "Attempted to spawn a genuine independent reviewer subagent.",
+      "result": "Provider free-usage limit reached; no review produced. Disclosed rather than fabricated. Findings rely on the assistant's own re-derivation from artifacts.",
+      "evidence": {
+        "paths": ["phase10/d_entry_remediation_verification/INDEPENDENT_VERIFICATION_REPORT.md"]
+      },
+      "uncertainty": "Reduces independence relative to a two-reviewer design.",
+      "blocks_pilot": false,
+      "owner_decision": "none"
+    }
+  ],
+  "summary": {
+    "reproduced_exactly": [
+      "360/360 alignment both tokenizers",
+      "13,191/13,191 character accounting",
+      "BPC 0.369695 vs 0.628654 and ranking inversion",
+      "2412 vs 7656 supervised exposure = 3.174129353233831x",
+      "4245 parameters",
+      "config 93f1f710... and checkpoint 3abbcadb.../352c24e6...",
+      "interchange c5b197e4.../2a6d30a7... against manifest and campaign",
+      "seed patch 7-line diff and reverse-to-original",
+      "goose.exe 7461BE2D... v2026.5"
+    ],
+    "confirmed_with_new_evidence": [
+      "checkpoints are post-training (3589 and 3925 of 4245 params moved vs seed-42 init)",
+      "source budget is matched at 300 steps (campaign's primary rule) despite 3.17x token exposure",
+      "goose check warning parity with the originals (6 each)"
+    ],
+    "defects_found": [
+      "model_identity_verification.py reads nonexistent config keys and silently uses defaults (non-material to numbers)"
+    ],
+    "not_resolved_in_scope": [
+      "seed-42 runtime equivalence (requires an authorized run)",
+      "Goose determinism (requires repeated authorized runs)",
+      "RTF authority and semantic equivalence (owner decisions)",
+      "bounded-pilot configuration fields (stop criteria, harness contract)"
+    ]
+  }
+}

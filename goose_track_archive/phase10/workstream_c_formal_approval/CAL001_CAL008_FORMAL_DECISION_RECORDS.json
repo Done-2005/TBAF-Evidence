@@ -1,0 +1,196 @@
+{
+  "record_utc": "2026-12-11T01:52:19.584456Z",
+  "schema": "phase10.workstream_c.formal_approval.cal001_cal008_decision_records.v1",
+  "status": "FORMAL_APPROVAL_RECORDS_READY_PENDING_HUMAN_APPROVAL",
+  "source_manifests": {
+    "final_decision_review": "10f691be695533ac4e93fbaa1cccef607f3bdc0b3fe4bdc2c23eda2580c3db0c",
+    "technical_reconciliation": "e9eab48b06c082776642ed4606ab64e53448950256cf5c8da549f5732c6bfcfc",
+    "original_protocol_owner_register_manifest": "76bd97436efbb22b1039a4f4720da85e08a96ed9220d9fd5e4670e0a57a88cf4"
+  },
+  "decisions": [
+    {
+      "decision_id": "DEC-CAL-001",
+      "name": "Calibration repetitions/sample count",
+      "exact_proposed_rule_or_value": "3 independent calibration runs x 120 tick samples per run (360 total) at approved 1.0s interval; each run as separate raw JSONL with manifest. Minimum acceptable if constrained: 2 runs x 60 samples marked REDUCED_CONFIDENCE.",
+      "reconciled_technical_value": "Standard 3 runs x 120 samples (360). 2x60 only REDUCED_CONFIDENCE, NEVER standard PASS; only if explicitly authorized/recorded as reduced-confidence.",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "2x60 weakens jitter/overhead confidence; must not be treated as standard PASS; no calibration executed.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    },
+    {
+      "decision_id": "DEC-CAL-002",
+      "name": "Sampling interval and calibration duration",
+      "exact_proposed_rule_or_value": "Sampling interval = 1.0s (monotonic). Per-run duration = 120s. Total ~6-8 minutes including 3 runs and brief pauses.",
+      "reconciled_technical_value": "Adopt as proposed (1.0s monotonic, 120s/run, ~6-8 min total).",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "Subsecond higher overhead; longer intervals miss jitter.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    },
+    {
+      "decision_id": "DEC-CAL-003",
+      "name": "Clock resolution and monotonic consistency",
+      "exact_proposed_rule_or_value": "Report monotonic/perf_counter resolution; require <= 0.001s. Consistency check: monotonic-vs-perf_counter elapsed delta over 60s agrees within 0.5% or 250ms (whichever larger); else BLOCKED.",
+      "reconciled_technical_value": "Adopt as proposed.",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "Loaded systems may false-fail; looser bound risks undetected skew.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    },
+    {
+      "decision_id": "DEC-CAL-004",
+      "name": "Scheduling jitter measurements and summary statistics",
+      "exact_proposed_rule_or_value": "Per sample tick_delta_s = actual_t_s - scheduled_t_s (monotonic). Report n, missing, min, max, mean, median, p95, p99, max_abs, stddev; plus inter-sample interval stats. Retain raw per-sample values.",
+      "reconciled_technical_value": "Adopt as proposed (full raw stats retained).",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "Mean-only hides tails.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    },
+    {
+      "decision_id": "DEC-CAL-005",
+      "name": "Sampling overhead measurement",
+      "exact_proposed_rule_or_value": "Measure per-sample overhead as actual_end_t_s - actual_start_t_s. Report min/max/mean/p95/max. Proposed pass: p95 <= 200ms, max <= 500ms at 1s interval (BLOCKED if exceeded).",
+      "reconciled_technical_value": "Adopt as proposed.",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "Too tight may reject viable collector; too loose perturbs schedule.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    },
+    {
+      "decision_id": "DEC-CAL-006",
+      "name": "Missing sample and timing gap handling",
+      "exact_proposed_rule_or_value": "Missing = collector failure or timestamp unavailable. Timing gap = abs(tick_delta_s) > approved max_tick_delta_s. Allow 0 missing clock timestamps; allow <=1 timing-gap sample per run only if max_abs <= 2x approved max_tick_delta_s and cause recorded; else FAIL/BLOCKED.",
+      "reconciled_technical_value": "Reconciled: 0 missing clock timestamps. Gap when abs(tick_delta_s)>0.100s (calibration-scope, conditional on approval). Allow <=1 timing-gap sample/run only if abs(tick_delta_s)<=0.250s and cause recorded; else FAIL/BLOCKED.",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "Looser rule weakens trust; numeric bound pending formal approval.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    },
+    {
+      "decision_id": "DEC-CAL-007",
+      "name": "Calibration pass/fail criteria",
+      "exact_proposed_rule_or_value": "PROPOSED (approval required): PASS only if (a) clock resolution <=1ms monotonic+perf_counter; (b) consistency within DEC-CAL-003; (c) missing clock timestamps=0; (d) p95 abs tick_delta_s <=0.100s and max abs <=0.250s; (e) p95 overhead <=200ms max <=500ms; (f) >=3 runs completed with >=120 samples each; (g) runtime freeze ref present and env unchanged. Else BLOCKED/FAIL.",
+      "reconciled_technical_value": "Reconciled: adopt with explicit 3x120 standard PASS; 2x60 REDUCED_CONFIDENCE only never PASS; max_tick_delta_s=0.100s calibration-scope only conditional on formal approval (does not amend C-R3.9 lock / does not promote run002_drift default).",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "Not protocol-approved; env drift invalidates; false pass risk if bounds loosened.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    },
+    {
+      "decision_id": "DEC-CAL-008",
+      "name": "Calibration invalidation conditions",
+      "exact_proposed_rule_or_value": "Invalidate when: required raw artifact missing/hash mismatch; runtime freeze ref missing or env changed (package/driver/OS/Python/power-plan/hardware/collector impl change); wrong machine; clock-domain mismatch; missing timestamps; criteria fail; stale (>30 days or any env change, whichever first).",
+      "reconciled_technical_value": "Adopt as proposed.",
+      "technical_recommendation": "TECHNICALLY_ACCEPTED",
+      "evidence_references": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_owner_decisions/PROTOCOL_OWNER_DECISION_REGISTER.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_DECISION_RECONCILIATION.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/CAL_TECHNICAL_DECISION_ADDENDUM.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_decision_review/FINAL_TECHNICAL_DECISION_REVIEW.md"
+      ],
+      "risks_and_limitations": "Too strict churn; too loose stale reuse.",
+      "formal_decision": "PENDING_HUMAN_APPROVAL",
+      "authorized_approver_name": null,
+      "authorized_approver_role_required": "Authorized protocol owner / project owner (human)",
+      "decision_date_local": null,
+      "decision_utc_timestamp": null,
+      "approval_scope_and_conditions": "If approved, scope is calibration-only binding per reconciled spec; not a controlling C-R3.9 lock amendment and not execution authorization.",
+      "signature_or_explicit_approval_reference": null,
+      "notes": "Do not fabricate approver/signature/timestamp. Technical acceptance does not equal formal approval."
+    }
+  ]
+}

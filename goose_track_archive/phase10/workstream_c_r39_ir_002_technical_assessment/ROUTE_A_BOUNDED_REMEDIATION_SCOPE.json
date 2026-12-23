@@ -1,0 +1,140 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a_bounded_remediation_scope.v1",
+  "status": "PROPOSAL_ONLY_NOT_IMPLEMENTED_NOT_SELECTED",
+  "route": "A_BOUNDED_TECHNICAL_HARDENING",
+  "complexity": "MEDIUM",
+  "complexity_justification": "Changes are localized to existing validators in 3-4 files plus targeted tests; no protocol/statistical logic changes. Moderate because nested-shape contracts must be made explicit without altering C-R3.9 gate semantics and existing 80-test suite must remain green.",
+  "proposed_changes": [
+    {
+      "id": "A-01",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_config.py",
+      "function": "validate_config",
+      "gap": "Nested wrong-typed config objects (statistical_rules/drift/breach_classification/gates/fields/provenance_bindings) can raise TypeError/KeyError instead of ConfigError; unknown nested keys in stats/drift/breach not rejected.",
+      "malformed_input_scenario": "statistical_rules is a list/string; drift is null; breach_classification missing keys but wrong type causes AttributeError; extra unknown keys inside statistical_rules.",
+      "expected_behavior": "Fail closed with ConfigError naming offending field/path; reject unknown keys in statistical_rules/drift/breach_classification where schema is fixed.",
+      "targeted_test": "Add tests in test_c_r3_9.py (or new focused test file) for wrong-typed nested config objects and unknown nested keys; assert ConfigError.",
+      "regression_risk": "LOW-MEDIUM: stricter validation may reject previously tolerated malformed configs; no intended effect on valid locked config.",
+      "evidence_for_independent_review": [
+        "code diff",
+        "test diff",
+        "pytest results",
+        "manifest/hash"
+      ],
+      "exclusions": [
+        "No change to locked statistical values/semantics",
+        "No gate logic change"
+      ]
+    },
+    {
+      "id": "A-02",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "function": "_validate_block",
+      "gap": "timer_ticks elements may contain negative scheduled/actual times; unknown keys in tick objects allowed; missing validation for non-object observations metadata beyond required keys.",
+      "malformed_input_scenario": "timer tick with scheduled_t_s=-1 or actual_t_s negative; tick has extra unexpected keys; observation value bool already rejected by _finite but block-level extra malformed fields not checked.",
+      "expected_behavior": "Fail closed with AnalysisError for negative times/non-object/invalid tick structure; optionally reject unknown tick keys per fixed schema.",
+      "targeted_test": "Malformed timer tick negative/extra-key/wrong-type cases.",
+      "regression_risk": "LOW: only invalid inputs affected.",
+      "evidence_for_independent_review": [
+        "diff",
+        "tests",
+        "pytest output"
+      ],
+      "exclusions": [
+        "No change to drift evaluation math"
+      ]
+    },
+    {
+      "id": "A-03",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "function": "_validate_warm_cell_meta",
+      "gap": "Unknown nested keys in cell/probes allowed; probe indices can be negative though increasing; probe/warmup fields accept edge numeric types not expected; no explicit max-depth/size guard.",
+      "malformed_input_scenario": "cell contains unexpected key typos (e.g. \"obsevations\"); probe_indices [ -2, -1]; probe_interval_n huge int; nested junk fields.",
+      "expected_behavior": "Fail closed on unknown keys for fixed-shape cell/probe objects (or at minimum document/validate allowed set) and reject negative indices/timestamps where meaningless.",
+      "targeted_test": "Unknown-key typo case, negative probe index, non-int index already covered partly; add explicit cases.",
+      "regression_risk": "MEDIUM: unknown-key rejection can break forward-compat inputs; limit to protocol-fixed objects only.",
+      "evidence_for_independent_review": [
+        "diff",
+        "tests",
+        "rationale for allowlist scope"
+      ],
+      "exclusions": [
+        "No change to A7/CV-A/A10 computations",
+        "No new fields required"
+      ]
+    },
+    {
+      "id": "A-04",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "function": "_validate_gates / analyze_run",
+      "gap": "gates dict allows unknown gate names and ignores extra keys; gate details can be arbitrary large nested objects.",
+      "malformed_input_scenario": "gates includes extra key \"post_launch\" or wrong nested type for gate record; pass field missing? already checked; pass non-bool already checked.",
+      "expected_behavior": "Reject unknown gate keys (exactly required set) and require gate record objects with allowed fields only if bounded-safe.",
+      "targeted_test": "unknown gate key, gate record wrong type/list, extra malformed gate member.",
+      "regression_risk": "LOW.",
+      "evidence_for_independent_review": [
+        "diff",
+        "tests"
+      ],
+      "exclusions": [
+        "Gate names/order remain fixed by config/protocol"
+      ]
+    },
+    {
+      "id": "A-05",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_analysis.py",
+      "function": "analyze_run / _collect_pairs",
+      "gap": "input_data top-level allows unknown keys; schedules may contain unknown schedule names beyond A/B? currently exact set checked; but cells list elements validated but extra top-level keys in schedule object not rejected.",
+      "malformed_input_scenario": "input_data contains unknown top-level \"debug\"; SCHEDULE_A contains unknown key besides cells; nested payload includes wrong-typed pair_id/metric strings.",
+      "expected_behavior": "Fail closed for unknown top-level input keys and unknown per-schedule keys; validate string field types (pair_id/block_id/metric/cell_id/cell_class/variant).",
+      "targeted_test": "unknown top-level key, unknown schedule object key, numeric pair_id/cell_id, empty strings where invalid.",
+      "regression_risk": "MEDIUM for unknown-key rejection; low for type checks.",
+      "evidence_for_independent_review": [
+        "diff",
+        "tests"
+      ],
+      "exclusions": [
+        "No changes to statistical formulas"
+      ]
+    },
+    {
+      "id": "A-06",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_stats.py",
+      "function": "cv_pct/paired_log_ratios/median",
+      "gap": "bool rejection exists for _finite but some APIs accept Python bool subclasses in other positions? n_resamples/seed checks handle bool; median/cv accept list containing bool? bool is subclass of int/float checks may pass before _finite in some paths? _finite rejects bool. Good. Need explicit tests for bool in observations/probes/params where relevant.",
+      "malformed_input_scenario": "observations include True/False; config numeric field is True.",
+      "expected_behavior": "Reject bools everywhere numeric values expected (already mostly true); add tests to lock behavior.",
+      "targeted_test": "bool-as-number cases across config/analysis/stats.",
+      "regression_risk": "LOW.",
+      "evidence_for_independent_review": [
+        "tests"
+      ],
+      "exclusions": [
+        "No runtime behavior change expected if already rejected"
+      ]
+    },
+    {
+      "id": "A-07",
+      "source_file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/run_002_impl/run002_report.py",
+      "function": "build_report",
+      "gap": "Assumes analysis result shape; malformed internal result can produce confusing report or exception.",
+      "malformed_input_scenario": "comparison missing a7_halfwidth_by_schedule or schedules field wrong type.",
+      "expected_behavior": "Either fail closed with clear error or handle minimally; prefer fail-closed for malformed result object.",
+      "targeted_test": "malformed analysis-result object passed to build_report.",
+      "regression_risk": "LOW (internal path).",
+      "evidence_for_independent_review": [
+        "diff",
+        "tests"
+      ],
+      "exclusions": [
+        "No formatting redesign"
+      ]
+    }
+  ],
+  "would_not_prove": [
+    "Exhaustive adversarial coverage",
+    "Absence of all malformed-input bugs",
+    "Safety against hostile/DoS-sized payloads without explicit limits",
+    "Authorization to execute pilot/RUN_002",
+    "Closure without independent review"
+  ]
+}

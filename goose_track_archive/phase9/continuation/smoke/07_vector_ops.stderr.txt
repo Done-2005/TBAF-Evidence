@@ -1,0 +1,6 @@
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\07_vector_ops.goose:2: error: several values exist only in `return a, b;` and in a call's results, so a block or branch cannot end in `a, b`: return from each branch instead (§7.1)
+    let v = {1.0,2.0,3.0,4.0};
+                            ^
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase9\continuation\smoke\07_vector_ops.goose:3: error: several values exist only in `return a, b;` and in a call's results, so a block or branch cannot end in `a, b`: return from each branch instead (§7.1)
+    let w = {2.0,0.5,1.0,2.0};
+                            ^

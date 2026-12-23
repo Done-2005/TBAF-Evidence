@@ -1,0 +1,221 @@
+{
+  "generated": "2026-12-04T08:26:36.137327+05:30",
+  "finding": "IR-C3-001",
+  "investigation": {
+    "corrected_manifest": "cycle3/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE3_V1.sha256",
+    "corrected_manifest_generated": "2026-12-04T08:14:59.642325+05:30",
+    "corrected_manifest_entries": 107,
+    "current_tree_files_excluding_self": 127,
+    "missing_count": 20,
+    "missing_files": [
+      {
+        "path": "cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json",
+        "bytes": 5748,
+        "mtime_local": "2026-12-04T08:16:05.626509+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/CAMPAIGN_DESIGN_MANIFEST.sha256",
+        "bytes": 968,
+        "mtime_local": "2026-12-04T08:19:24.769380+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/CAMPAIGN_GO_NO_GO_CHECKLIST_V1.md",
+        "bytes": 1707,
+        "mtime_local": "2026-12-04T08:17:28.007668+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/CAMPAIGN_PROTOCOL_V1.md",
+        "bytes": 4427,
+        "mtime_local": "2026-12-04T08:17:27.991540+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/DATASET_LEAKAGE_CONTROL_V1.md",
+        "bytes": 1813,
+        "mtime_local": "2026-12-04T08:17:27.996109+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/EXPERIMENT_REGISTRY_TEMPLATE.json",
+        "bytes": 1365,
+        "mtime_local": "2026-12-04T08:16:05.626509+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/FAILURE_STOP_EXCLUSION_POLICY_V1.md",
+        "bytes": 1609,
+        "mtime_local": "2026-12-04T08:17:28.007668+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/GOOSE_TELEMETRY_REQUIREMENTS_V1.md",
+        "bytes": 1867,
+        "mtime_local": "2026-12-04T08:17:28.003231+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/SEED_REGISTRY_V1.json",
+        "bytes": 1979,
+        "mtime_local": "2026-12-04T08:16:05.626509+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/STATISTICAL_ANALYSIS_PLAN_V1.md",
+        "bytes": 2380,
+        "mtime_local": "2026-12-04T08:17:27.995070+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/campaign_design/TOKENIZER_COMPARABILITY_POLICY_V1.md",
+        "bytes": 2126,
+        "mtime_local": "2026-12-04T08:17:28.001005+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/machine/protected_hashes_cycle3_post.json",
+        "bytes": 2045,
+        "mtime_local": "2026-12-04T08:19:25.019632+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/manifests/CYCLE3_EVIDENCE_MANIFEST.sha256",
+        "bytes": 2363,
+        "mtime_local": "2026-12-04T08:19:25.487594+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/reports/CYCLE3_DEFECT_REGISTER_UPDATE.json",
+        "bytes": 7553,
+        "mtime_local": "2026-12-04T08:19:25.005101+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/reports/CYCLE3_REMEDIATION_COMPLETION_REPORT.md",
+        "bytes": 5428,
+        "mtime_local": "2026-12-04T08:19:25.095598+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/reports/CYCLE3_STATIC_VALIDATION.json",
+        "bytes": 3260,
+        "mtime_local": "2026-12-04T08:19:25.005101+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/reports/IR_C2_001_INTEGRITY_REMEDIATION_REPORT.json",
+        "bytes": 3129,
+        "mtime_local": "2026-12-04T08:14:59.733566+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/reports/IR_C2_001_INTEGRITY_REMEDIATION_REPORT.md",
+        "bytes": 2086,
+        "mtime_local": "2026-12-04T08:14:59.733566+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle3/reports/SUITE2_MEASUREMENT_REMEDIATION_PLAN_V1.md",
+        "bytes": 4855,
+        "mtime_local": "2026-12-04T08:17:57.431486+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      },
+      {
+        "path": "cycle4/machine/protected_hashes_cycle4_pre.json",
+        "bytes": 2044,
+        "mtime_local": "2026-12-04T08:25:54.960111+05:30",
+        "existed_before_manifest_gen": false,
+        "in_declared_scope": true,
+        "reason": "Created after C3 corrected manifest generation (08:14:59.642325+05:30) or is a C4 artifact created during this cycle; C3 manifest was a point-in-time snapshot and not regenerated."
+      }
+    ]
+  },
+  "snapshot_boundary": {
+    "policy": "CYCLE4_MANIFEST_POLICY_V1",
+    "scope": "All regular files under NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion, recursively, except the Cycle 4 manifest file itself (self-excluded by explicit rule).",
+    "self_exclusion": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+    "no_silent_omission": true,
+    "note": "This is a complete-scope snapshot at generation time. Future files added after generation require a new versioned manifest."
+  },
+  "disposition": "All 19 Cycle 3 post-manifest files and the Cycle 4 pre-hash file are in scope and will be included in CYCLE4_V1 manifest. No silent omissions.",
+  "updated": "2026-12-04T08:28:35.517606+05:30",
+  "c4_manifest": {
+    "path": "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+    "sha256": "ac34a7f7c9091254cc903bb35f805576b464e75c4257050a9d6705e68e520243",
+    "entries": 130,
+    "self_excluded": true
+  },
+  "verification": {
+    "all_hashes_match": true,
+    "entry_count_matches_inventory": true,
+    "inventory_count": 130,
+    "missing_from_manifest": [],
+    "extra_in_manifest": []
+  },
+  "c3_omissions_now_included": [
+    "cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json",
+    "cycle3/campaign_design/CAMPAIGN_DESIGN_MANIFEST.sha256",
+    "cycle3/campaign_design/CAMPAIGN_GO_NO_GO_CHECKLIST_V1.md",
+    "cycle3/campaign_design/CAMPAIGN_PROTOCOL_V1.md",
+    "cycle3/campaign_design/DATASET_LEAKAGE_CONTROL_V1.md",
+    "cycle3/campaign_design/EXPERIMENT_REGISTRY_TEMPLATE.json",
+    "cycle3/campaign_design/FAILURE_STOP_EXCLUSION_POLICY_V1.md",
+    "cycle3/campaign_design/GOOSE_TELEMETRY_REQUIREMENTS_V1.md",
+    "cycle3/campaign_design/SEED_REGISTRY_V1.json",
+    "cycle3/campaign_design/STATISTICAL_ANALYSIS_PLAN_V1.md",
+    "cycle3/campaign_design/TOKENIZER_COMPARABILITY_POLICY_V1.md",
+    "cycle3/machine/protected_hashes_cycle3_post.json",
+    "cycle3/manifests/CYCLE3_EVIDENCE_MANIFEST.sha256",
+    "cycle3/reports/CYCLE3_DEFECT_REGISTER_UPDATE.json",
+    "cycle3/reports/CYCLE3_REMEDIATION_COMPLETION_REPORT.md",
+    "cycle3/reports/CYCLE3_STATIC_VALIDATION.json",
+    "cycle3/reports/IR_C2_001_INTEGRITY_REMEDIATION_REPORT.json",
+    "cycle3/reports/IR_C2_001_INTEGRITY_REMEDIATION_REPORT.md",
+    "cycle3/reports/SUITE2_MEASUREMENT_REMEDIATION_PLAN_V1.md",
+    "cycle4/machine/protected_hashes_cycle4_pre.json",
+    "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+    "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.json",
+    "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.md"
+  ],
+  "notes": "C4 manifest is a point-in-time snapshot at generation; files created after this manifest require a new versioned manifest. Historical C2/C3 manifests preserved unchanged."
+}

@@ -1,0 +1,176 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.remediation_summary.v1",
+  "remediation_id": "C-R2.2",
+  "parent_remediation": "C-R2.1",
+  "parent_amendment": "C-R2",
+  "parent_review": "C-R2.1-IR-01",
+  "parent_review_verdict": "C_R2_1_REVISION_REQUIRED",
+  "generated": "2026-12-05T22:46:43+05:30",
+  "read_only": true,
+  "execution_authorized": false,
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_status_preserved": "NOT_DECLARED",
+  "verdict": "C_R2_2_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict_allowed_values": [
+    "C_R2_2_READY_FOR_INDEPENDENT_REVIEW",
+    "C_R2_2_REMEDIATION_PARTIAL",
+    "C_R2_2_REMEDIATION_BLOCKED"
+  ],
+  "verdict_scope": "Readiness of the C-R2.2 remediation package for a fresh read-only independent review. This verdict does not approve or accept any amendment, does not freeze a plan lock, does not authorize execution and does not declare a winner.",
+  "acceptance_declared": false,
+  "self_acceptance_declared": false,
+  "static_validation": {
+    "status": "PASS",
+    "report": "STATIC_VALIDATION_REPORT.json",
+    "validator": "validate_c_r2_2.py",
+    "note": "validate_c_r2_2.py executed 14 static/documentary checks; all passed. This is not runtime, benchmark or pilot evidence and does not imply independent acceptance.",
+    "checks_total": 14,
+    "checks_passed": 14,
+    "checks_failed": 0,
+    "failed_check_ids": []
+  },
+  "corrections_summary": {
+    "c_r2_1_required_corrections": 13,
+    "c_r2_1_required_resolved_in_substance": 9,
+    "c_r2_1_required_not_resolved_in_substance": 4,
+    "c_r2_2_substantive_fixes": {
+      "F-03": "Cold metrics are descriptive-only; the df floor is warm-only; the contradiction is removed without fabricating df.",
+      "F-04": "Throughput direction corrected; favorable_ratio makes the direction non-invertible; the pilot simulates the paired-ratio statistic.",
+      "F-07": "Preservation matrix is an exact-unit map of 46 dash bullets + 6 corpus-table rows = 52 units, with stable IDs and a mechanical coverage test.",
+      "F-09": "During-run breach classification is total; exactly 2 non-consecutive and exactly 3 total now have defined labels."
+    },
+    "c_r2_2_closure_or_binding_fixes": {
+      "F-01": "45 conditions; conditions-file SHA-256 bound into the plan-lock field list; AT-01 corrected.",
+      "F-10": "'Sustained >= 5 s' defined as five consecutive scheduled 1 Hz samples with a missing-tick break.",
+      "F-12": "Four gate entries; STATISTICAL_SUMMARY.json hash fields named."
+    },
+    "c_r2_2_non_required_fixes": {
+      "F-14": "Full observed sample range and per-cell median range reported separately and correctly labelled."
+    },
+    "recorded_only": {
+      "F-16": "C-R1 CV discrepancy recorded without editing frozen evidence."
+    },
+    "required_corrections_encoded_in_c_r2_2": 13,
+    "required_corrections_not_encoded": 0,
+    "author_verification_claimed": false
+  },
+  "conditions_summary": {
+    "total_conditions": 45,
+    "package_conditions": 3,
+    "amendment_conditions": 42,
+    "satisfied_in_revision_pending_review": 29,
+    "pending_lock_resolution": 8,
+    "pending_execution": 8,
+    "recorded_no_change": 0,
+    "false_satisfied_conditions": 0,
+    "cond_02_02_status": "PENDING_EXECUTION",
+    "note": "All 45 C-R2.1 condition IDs are preserved. COND-02-02 is PENDING_EXECUTION; no pilot artifact exists."
+  },
+  "acceptance_tests_summary": {
+    "total_tests": 16,
+    "required_correction_tests": 13,
+    "tests_requiring_independent_review": 15,
+    "tests_requiring_execution": 1,
+    "tests_passed_by_author": 0,
+    "at_15_passed": false,
+    "criterion_defects_fixed": [
+      "AT-01",
+      "AT-07"
+    ],
+    "note": "No author-side pass is claimed. AT-15 remains unpassed because no pilot is authorized."
+  },
+  "preservation_summary": {
+    "source_units": 52,
+    "dash_bullets": 46,
+    "corpus_table_rows": 6,
+    "matrix_rows": 52,
+    "unique_source_unit_ids": 52,
+    "missing_units": 0,
+    "duplicate_units": 0,
+    "phantom_units": 0,
+    "multi_mapped_units": 0,
+    "unresolved_destinations": 0
+  },
+  "finding_summary": {
+    "total_findings": 16,
+    "required_encoded": 13,
+    "required_not_encoded": 0,
+    "new_independent_review_required": 15,
+    "recorded_no_change": 1
+  },
+  "readiness_split": {
+    "review_readiness": {
+      "status": "READY",
+      "reason": "All required corrections are encoded, all 16 findings are traced, the 45 conditions and 16 acceptance tests are present, and static validation is defined. A fresh read-only review can proceed.",
+      "does_not_imply_acceptance": true
+    },
+    "lock_readiness": {
+      "status": "BLOCKED",
+      "blocking_ids": [
+        "OD-05",
+        "OD-08",
+        "BLK-07",
+        "COND-02-02",
+        "COND-02-03"
+      ],
+      "reason": "The amended plan lock, conditions binding, analysis/tool manifests and pilot-derived block budget do not yet exist."
+    },
+    "execution_readiness": {
+      "status": "BLOCKED",
+      "blocking_ids": [
+        "BLK-01",
+        "BLK-02",
+        "BLK-03",
+        "BLK-05",
+        "BLK-06"
+      ],
+      "reason": "Corpora, the quiet-window environment gate and explicit execution authorization are unresolved; BLK-06 remains open until independent review accepts the revision."
+    }
+  },
+  "source_inventory": {
+    "source_count": 37,
+    "historical_manifests_rechecked": 10,
+    "historical_manifests_all_match": true,
+    "inventory": "SOURCE_ARTIFACT_INVENTORY.json"
+  },
+  "artifacts": [
+    "SOURCE_ARTIFACT_INVENTORY.json",
+    "STATISTICAL_DESIGN_REVISION.md",
+    "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+    "ENVIRONMENT_CONTROL_REVISION.md",
+    "PRESERVATION_MATRIX_REVISION.json",
+    "GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json",
+    "AMENDMENT_CONDITIONS.json",
+    "AMENDMENT_CONDITIONS_BINDING.json",
+    "REMEDIATION_ACCEPTANCE_TESTS.json",
+    "REVIEW_FINDING_TRACEABILITY.json",
+    "FINDING_TO_CORRECTION_TRACEABILITY.json",
+    "OPEN_CONDITIONS_AND_BLOCKERS.json",
+    "C_R2_2_REMEDIATION_SUMMARY.json",
+    "C_R2_2_REMEDIATION_REPORT.md",
+    "STATIC_VALIDATION_REPORT.json",
+    "CHANGED_FILE_REGISTER.json",
+    "validate_c_r2_2.py",
+    "C_R2_2_MANIFEST.sha256"
+  ],
+  "boundary": {
+    "benchmark_executed": false,
+    "smoke_test_executed": false,
+    "run_002_executed": false,
+    "pilot_executed": false,
+    "corpus_downloaded": false,
+    "corpus_substituted": false,
+    "package_or_environment_changed": false,
+    "historical_evidence_modified": false,
+    "git_operation_performed": false,
+    "published": false,
+    "workstream_d_or_e_entered": false,
+    "goose_training_or_inference_performed": false,
+    "execution_authorized": false,
+    "winner_declared": false,
+    "self_acceptance_declared": false
+  },
+  "independent_review_requested": true,
+  "independent_review_required_for_closure": true,
+  "execution_authorization": "NONE"
+}

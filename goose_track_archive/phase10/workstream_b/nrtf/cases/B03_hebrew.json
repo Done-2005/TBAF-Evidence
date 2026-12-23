@@ -1,0 +1,10 @@
+{
+  "case_id": "B03_hebrew",
+  "category": "B-03",
+  "op": "encode_decode",
+  "input": {
+    "kind": "literal",
+    "text": "שלום עולם"
+  },
+  "note": ""
+}

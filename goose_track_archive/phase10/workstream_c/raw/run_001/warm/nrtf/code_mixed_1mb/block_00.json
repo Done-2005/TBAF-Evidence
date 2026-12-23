@@ -1,0 +1,129 @@
+{
+  "mode": "warm",
+  "adapter": "nrtf_cleanroom",
+  "kind": "atomic_whole_word",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_file": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "provenance": {
+    "sys_executable": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c",
+    "dist_name": "nrtf-aww-cleanroom-prototype",
+    "dist_version": "0.1.0",
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+        "hashes": {
+          "sha256": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17"
+        }
+      },
+      "url": "file:///C:/Users/Done%20m%20s/RTF-V5/NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/dist/nrtf_aww_cleanroom_prototype-0.1.0-py3-none-any.whl"
+    }
+  },
+  "network_guard": "PROCESS_SOCKET_BLOCK",
+  "workload_id": "code_mixed_1mb",
+  "workload_sha256": "2d49cd25656b2cc86dedafd07713e208c2ec100b28b707f8ee92517d8c55eb4d",
+  "snapshot_sha256": "ed2b81ff1c9bdb0a04209ad77f3fd380a3c618538ad74286c7df21c0fee75df2",
+  "n_docs": 10,
+  "total_chars": 1000000,
+  "total_utf8_bytes": 1000000,
+  "import_ns": 31182000,
+  "load_ns": 357500,
+  "warmup_reps": 5,
+  "measured_reps": 5,
+  "cell_cpu": {
+    "cpu_user_s": 0.265625,
+    "cpu_system_s": 0.0,
+    "wall_ns": 250716800,
+    "cpu_resolution_note": "Windows GetProcessTimes resolves to ~15.6 ms; cell-level CPU is the reliable aggregate"
+  },
+  "reps": [
+    {
+      "rep": 0,
+      "encode_ns": 19488600,
+      "decode_ns": 28522400,
+      "e2e_ns": 48011000,
+      "token_count": 116049,
+      "decoded_chars": 15914,
+      "cpu_user_s": 0.046875,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 24018944,
+      "working_set_end_bytes": 25092096,
+      "peak_rss_bytes": 25092096,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 1,
+      "encode_ns": 17814100,
+      "decode_ns": 21603200,
+      "e2e_ns": 39417300,
+      "token_count": 116049,
+      "decoded_chars": 15914,
+      "cpu_user_s": 0.046875,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 23982080,
+      "working_set_end_bytes": 25022464,
+      "peak_rss_bytes": 25096192,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 2,
+      "encode_ns": 20770100,
+      "decode_ns": 35028000,
+      "e2e_ns": 55798100,
+      "token_count": 116049,
+      "decoded_chars": 15914,
+      "cpu_user_s": 0.046875,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 23887872,
+      "working_set_end_bytes": 25022464,
+      "peak_rss_bytes": 25096192,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 3,
+      "encode_ns": 23455900,
+      "decode_ns": 34820900,
+      "e2e_ns": 58276800,
+      "token_count": 116049,
+      "decoded_chars": 15914,
+      "cpu_user_s": 0.046875,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 23887872,
+      "working_set_end_bytes": 25022464,
+      "peak_rss_bytes": 25096192,
+      "gc_enabled_during_rep": true
+    },
+    {
+      "rep": 4,
+      "encode_ns": 12642000,
+      "decode_ns": 19783100,
+      "e2e_ns": 32425100,
+      "token_count": 116049,
+      "decoded_chars": 15914,
+      "cpu_user_s": 0.046875,
+      "cpu_system_s": 0.0,
+      "working_set_start_bytes": 23887872,
+      "working_set_end_bytes": 25022464,
+      "peak_rss_bytes": 25096192,
+      "gc_enabled_during_rep": true
+    }
+  ],
+  "memory": {
+    "sampling_interval_seconds": 1.0,
+    "samples": [],
+    "final_working_set_bytes": 23887872,
+    "peak_rss_bytes": 25096192,
+    "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize",
+    "cpu_source": "windows_GetProcessTimes_user_and_kernel",
+    "tokenizer_isolated_cpu": "NOT_AVAILABLE",
+    "tokenizer_isolated_memory": "NOT_AVAILABLE"
+  },
+  "timer": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "worker_process_wall_ns": 619108800
+}

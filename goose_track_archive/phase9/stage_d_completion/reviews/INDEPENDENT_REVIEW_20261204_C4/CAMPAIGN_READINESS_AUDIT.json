@@ -1,0 +1,22 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_CYCLE4_20261204",
+  "generated": "2026-12-04T09:30:20.598204+05:30",
+  "mode": "STRICT_READ_ONLY",
+  "campaign_authorization": "NOT_AUTHORIZED",
+  "unresolved_or_blocking": {
+    "primary_endpoint_estimand": "UNRESOLVED_BLOCKING",
+    "goose_executable_identity_version_sha256": "REQUIRES_ADDITIONAL_EVIDENCE",
+    "model_initialization": "REQUIRES_ADDITIONAL_EVIDENCE",
+    "lr_schedule": "PROPOSED_REQUIRES_APPROVAL",
+    "checkpoint_frequency": "PROPOSED_REQUIRES_APPROVAL",
+    "evaluation_cadence_procedure": "REQUIRES_ADDITIONAL_EVIDENCE",
+    "hardware_runtime_environment": "REQUIRES_ADDITIONAL_EVIDENCE",
+    "max_parallel_runs": "PROPOSED_REQUIRES_APPROVAL",
+    "determinism_settings": "REQUIRES_ADDITIONAL_EVIDENCE",
+    "rtf_interchange_authority": "PROPOSED_REQUIRES_APPROVAL",
+    "semantic_equivalence_historical_revalidated": "NOT_VERIFIED",
+    "five_seed_campaign_executed": false,
+    "goose_smoke_exists_only": true
+  },
+  "assessment": "Campaign is not execution-ready and not authorized. Unresolved blocking/proposed-requires-approval fields remain; semantic equivalence NOT_VERIFIED; only smoke evidence exists."
+}

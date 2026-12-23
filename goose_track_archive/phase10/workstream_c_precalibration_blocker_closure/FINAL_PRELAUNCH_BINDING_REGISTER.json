@@ -1,0 +1,266 @@
+{
+  "record_utc": "2026-12-11T01:27:58.303703Z",
+  "schema": "phase10.workstream_c.precalibration_blocker_closure.final_prelaunch_binding_register.v1",
+  "scope": "Calibration/prelaunch binding reconciliation only. No values invented. No defaults silently inherited.",
+  "bindings": [
+    {
+      "id": "BIND-CONTROLLING-LOCK",
+      "name": "Controlling benchmark lock (C-R3.9)",
+      "current_state": "VERIFIED",
+      "evidence": "C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json SHA-256 9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+      "owner": "protocol owner / repo evidence",
+      "required_decision": "None for identity; successor acceptance remains separate governance item",
+      "closure_condition": "Hash-verified controlling lock remains unchanged",
+      "notes": "Lock is controlling protocol artifact; not execution authorization."
+    },
+    {
+      "id": "BIND-DRIFT-IMPL",
+      "name": "run002_drift.py implementation hash",
+      "current_state": "VERIFIED",
+      "evidence": "SHA-256 abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "owner": "maintainer",
+      "required_decision": "None unless code changes",
+      "closure_condition": "Hash unchanged for calibration target",
+      "notes": "Any code change invalidates binding."
+    },
+    {
+      "id": "BIND-CAL-001",
+      "name": "Calibration repetitions/sample count (CAL-001)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "Protocol owner decision register DEC-CAL-001 (proposal only)",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-001",
+      "closure_condition": "Explicit approval record",
+      "notes": "Proposed 3x120 (min 2x60 REDUCED_CONFIDENCE); not approved."
+    },
+    {
+      "id": "BIND-CAL-002",
+      "name": "Sampling interval/calibration duration (CAL-002)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "DEC-CAL-002",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-002",
+      "closure_condition": "Explicit approval record",
+      "notes": "Proposed 1.0s / 120s; not approved."
+    },
+    {
+      "id": "BIND-CAL-003",
+      "name": "Clock resolution/monotonic consistency (CAL-003)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "DEC-CAL-003",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-003",
+      "closure_condition": "Explicit approval record",
+      "notes": "Proposed <=1ms and consistency bound; not approved."
+    },
+    {
+      "id": "BIND-CAL-004",
+      "name": "Scheduling jitter measurements/statistics (CAL-004)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "DEC-CAL-004",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-004",
+      "closure_condition": "Explicit approval record"
+    },
+    {
+      "id": "BIND-CAL-005",
+      "name": "Sampling overhead measurement/bounds (CAL-005)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "DEC-CAL-005",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-005",
+      "closure_condition": "Explicit approval record",
+      "notes": "Proposed p95<=200ms max<=500ms; unmeasured; not approved."
+    },
+    {
+      "id": "BIND-CAL-006",
+      "name": "Missing sample/timing gap handling (CAL-006)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "DEC-CAL-006",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-006",
+      "closure_condition": "Explicit approval record"
+    },
+    {
+      "id": "BIND-CAL-007",
+      "name": "Calibration pass/fail criteria (CAL-007)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "DEC-CAL-007",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-007",
+      "closure_condition": "Explicit approval record",
+      "notes": "Proposed thresholds; not controlling-protocol approval."
+    },
+    {
+      "id": "BIND-CAL-008",
+      "name": "Calibration invalidation conditions (CAL-008)",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "DEC-CAL-008",
+      "owner": "authorized protocol/project owner",
+      "required_decision": "Approve/reject/defer CAL-008",
+      "closure_condition": "Explicit approval record"
+    },
+    {
+      "id": "BIND-CAL-EXEC-SPEC",
+      "name": "Bounded calibration execution specification approval",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "workstream_c_calibration_decision_package/BOUNDED_CALIBRATION_EXECUTION_SPECIFICATION.md (DRAFT)",
+      "owner": "authorized project owner",
+      "required_decision": "Approve/revise/reject spec",
+      "closure_condition": "Explicit approval record"
+    },
+    {
+      "id": "BIND-CAL-AUTH",
+      "name": "Explicit live calibration authorization (specific bounded run)",
+      "current_state": "MISSING",
+      "evidence": "No authorization record exists",
+      "owner": "authorized project owner",
+      "required_decision": "Issue explicit written authorization for specific run scope/machine/window",
+      "closure_condition": "Authorization record present",
+      "notes": "Separate from CAL decision approval and spec approval."
+    },
+    {
+      "id": "BIND-RUNTIME-FREEZE",
+      "name": "Runtime freeze/identity approval",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "RUNTIME_FREEZE_RECORD.json (CAPTURED_PENDING_REVIEW, frozen=false approved=false)",
+      "owner": "project owner / human reviewer",
+      "required_decision": "Approve freeze or accept residual reproducibility gaps",
+      "closure_condition": "Freeze approval/accepted-risk record"
+    },
+    {
+      "id": "BIND-RUNTIME-LOCKFILE",
+      "name": "Authoritative dependency lock / pinned execution env",
+      "current_state": "MISSING",
+      "evidence": "No dependency lockfile found; pip freeze captured but not approved lockfile/artifact hashes",
+      "owner": "maintainer + project owner",
+      "required_decision": "Provide/approve lock or accept gap",
+      "closure_condition": "Lockfile/artifact-hash record approved or explicit accepted-risk decision"
+    },
+    {
+      "id": "BIND-CORPUS-IDENTITY",
+      "name": "Corpus technical identity/hash verification",
+      "current_state": "VERIFIED",
+      "evidence": "corpus.json SHA-256 869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc; CORPUS_MANIFEST 0db0bef3...; 18/18 workloads hash-matched",
+      "owner": "evidence record",
+      "required_decision": "None for technical identity",
+      "closure_condition": "Hashes remain verified"
+    },
+    {
+      "id": "BIND-CORPUS-LEGAL",
+      "name": "Corpus legal/use/redistribution clearance",
+      "current_state": "PENDING_APPROVAL",
+      "evidence": "CORPUS_PROVENANCE_LICENSE_REVIEW_RECORD.json (NOT_CLEARED/NOT_FROZEN)",
+      "owner": "legal/project owner/human reviewer",
+      "required_decision": "Provenance/license/permission/redistribution decision",
+      "closure_condition": "Explicit legal/owner clearance record",
+      "notes": "Synthetic/local origin does not equal legal clearance."
+    },
+    {
+      "id": "BIND-CORPUS-FREEZE-OWNER",
+      "name": "Corpus freeze/change-control owner",
+      "current_state": "MISSING",
+      "evidence": "No frozen-version approval/change-control owner record",
+      "owner": "project owner",
+      "required_decision": "Assign owner and freeze policy",
+      "closure_condition": "Written owner/freeze record"
+    },
+    {
+      "id": "BIND-OD05-PROBE_INTERVAL_N",
+      "name": "OD-05 probe_interval_n",
+      "current_state": "MISSING",
+      "evidence": "C-R3.9 lock + OD-05 gap report: UNSET/MEASUREMENT_REQUIRED",
+      "owner": "authorized project owner after preflight evidence",
+      "required_decision": "Set numeric value based on authorized preflight measurements",
+      "closure_condition": "Approved numeric binding with evidence; no invention",
+      "notes": "Not required to define calibration procedure but required before final prelaunch/execution."
+    },
+    {
+      "id": "BIND-OD05-R_MAX",
+      "name": "OD-05 r_max",
+      "current_state": "MISSING",
+      "evidence": "UNSET/MEASUREMENT_REQUIRED",
+      "owner": "authorized project owner after preflight evidence",
+      "required_decision": "Set numeric value based on authorized preflight measurements",
+      "closure_condition": "Approved numeric binding with evidence"
+    },
+    {
+      "id": "BIND-OD05-WALL_TIME_CAP_S",
+      "name": "OD-05 wall_time_cap_s",
+      "current_state": "MISSING",
+      "evidence": "UNSET/MEASUREMENT_REQUIRED",
+      "owner": "authorized project owner after preflight evidence",
+      "required_decision": "Set numeric value based on authorized preflight measurements/budget",
+      "closure_condition": "Approved numeric binding with evidence"
+    },
+    {
+      "id": "BIND-PILOT-BUDGET",
+      "name": "Pilot variance/budget",
+      "current_state": "MISSING",
+      "evidence": "BLK-PILOT-BUDGET OPEN; no PILOT_VARIANCE_AND_BUDGET.json",
+      "owner": "project owner",
+      "required_decision": "Measure/approve pilot budget",
+      "closure_condition": "Approved budget artifact"
+    },
+    {
+      "id": "BIND-FINAL-PRELAUNCH",
+      "name": "Final prelaunch bindings / complete approved controlling prelaunch lock for execution",
+      "current_state": "MISSING",
+      "evidence": "BLK-FINAL-PRELAUNCH-BINDINGS OPEN",
+      "owner": "authorized project owner",
+      "required_decision": "Approve complete prelaunch binding set",
+      "closure_condition": "Approved final prelaunch bindings record"
+    },
+    {
+      "id": "BIND-PILOT-AUTH",
+      "name": "Pilot authorization",
+      "current_state": "VERIFIED",
+      "evidence": "Controlling lock / registers: PILOT_AUTHORIZATION=NOT_GRANTED",
+      "owner": "authorized project owner",
+      "required_decision": "Separate explicit authorization required for any pilot",
+      "closure_condition": "Remains NOT_GRANTED unless separately authorized",
+      "notes": "This is a boundary state, not an approval."
+    },
+    {
+      "id": "BIND-RUN002-AUTH",
+      "name": "RUN_002 authorization",
+      "current_state": "VERIFIED",
+      "evidence": "Controlling lock / registers: RUN_002_AUTHORIZATION=NONE",
+      "owner": "authorized project owner",
+      "required_decision": "Separate explicit authorization required for any RUN_002",
+      "closure_condition": "Remains NONE unless separately authorized",
+      "notes": "Boundary state."
+    },
+    {
+      "id": "BIND-WORKSTREAM-D-E",
+      "name": "Workstream D/E start boundary",
+      "current_state": "VERIFIED",
+      "evidence": "Controlling lock: workstream_d_started=false workstream_e_started=false",
+      "owner": "authorized project owner",
+      "required_decision": "Separate authorization required",
+      "closure_condition": "Remains NOT_STARTED"
+    }
+  ],
+  "conflicts_or_ambiguities": [
+    {
+      "id": "AMB-001",
+      "description": "CAL-007 proposes p95 abs tick_delta_s <=0.100s which mirrors code default max_tick_delta_s concept but is explicitly not an approved controlling-protocol threshold; could be mistaken as approval.",
+      "resolution": "Keep labeled PROPOSED/UNAPPROVED until owner approval."
+    },
+    {
+      "id": "AMB-002",
+      "description": "Runtime freeze record captures pip freeze lines but no lockfile/artifact hashes/image digest; 'captured' may be mistaken for 'frozen/approved'.",
+      "resolution": "Treat as CAPTURED_PENDING_REVIEW only."
+    },
+    {
+      "id": "AMB-003",
+      "description": "Corpus is synthetic/local but lacks legal clearance/freeze ownership; technical identity verified may be mistaken for legal clearance.",
+      "resolution": "Keep TECHNICAL_IDENTITY_VERIFIED_LEGAL_CLEARANCE_PENDING."
+    },
+    {
+      "id": "AMB-004",
+      "description": "PDH/GPU live smokes passed (bounded) but calibration/QW evidence still missing; smoke pass may be mistaken for calibration/QW readiness.",
+      "resolution": "Do not mark CAL/QW as passed."
+    }
+  ]
+}

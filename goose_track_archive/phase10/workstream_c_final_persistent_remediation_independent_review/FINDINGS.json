@@ -1,0 +1,41 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "date": "2026-12-10",
+  "overall_verdict": "INDEPENDENT_REVIEW_ACCEPTED_WITH_CONDITIONS",
+  "manifest_sha256": "ba847a91a372c4e0f455cca2eeb7406c3d777101b97f1146dff70e36a67607f1",
+  "classifications": {
+    "D-001": "CLOSED_FOR_SYNTHETIC_SCOPE",
+    "D-002": "PARTIALLY_CLOSED",
+    "F-001": "PARTIALLY_CLOSED",
+    "F-002": "PARTIALLY_CLOSED",
+    "F-003": "CLOSED_FOR_SYNTHETIC_SCOPE",
+    "F-004": "PARTIALLY_CLOSED",
+    "F-005": "PARTIALLY_CLOSED"
+  },
+  "confirmed_defects": [],
+  "conditions_for_future_live_integration": [
+    "Authorized bounded live Windows subprocess/responder smoke test required before any live-capture claim.",
+    "Real collector handlers (or explicit unavailable GPU) must be injected and validated; default handlers are unavailable-only.",
+    "Prove real process/pipe orphan cleanup and blocked-collector timeout/termination behavior on Windows.",
+    "Measure real lifecycle overheads and CAL-005/CAL-007 under authorized calibration; do not claim from synthetic runs."
+  ],
+  "non_blocking_observations": [
+    "Coordinator retains deprecated max_collector_duration_s alias parameter (mapped, documented).",
+    "AsyncLatestResultWorker poll/backoff uses real-time sleep, not injected clock.",
+    "Cache lookup overhead recorded as 0.0ms with nonblocking source label (not stopwatch-measured)."
+  ],
+  "independently_verified_synthetic_claims": [
+    "Final remediation manifest verified (11 entries, bad_count=0, SHA-256 matches).",
+    "Previous review manifest and controlling lock hashes verified unchanged; run002_drift.py SHA-256 unchanged.",
+    "Full selected regression reproduced: 126 passed, 0 failed, 0 errors.",
+    "D-001 async process snapshot path is non-blocking in synthetic blocked-collector test and prevents overlap.",
+    "D-002 responder JSONL protocol handles valid/error/malformed/unknown/shutdown cases with stdout-only protocol and command_line minimization.",
+    "AsyncLatestResultWorker failure policy bounded with terminal exhaustion and no stale-as-fresh conversion (synthetic)."
+  ],
+  "live_claims_not_established": [
+    "Real Windows persistent responder/process behavior and orphan cleanup.",
+    "Real disk/process/GPU collector correctness/overhead on target machine.",
+    "CAL-005/CAL-007 compliance.",
+    "Any live smoke/calibration/quiet-window/pilot/RUN_002/training/inference authorization or readiness."
+  ]
+}

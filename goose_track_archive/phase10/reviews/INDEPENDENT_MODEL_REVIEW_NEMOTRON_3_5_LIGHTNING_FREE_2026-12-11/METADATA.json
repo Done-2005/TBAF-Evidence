@@ -1,0 +1,43 @@
+{
+  "record_utc": "2026-12-11T00:00:00Z (recovered from local OpenCode session DB on 2026-12-11; original session timestamps preserved in epoch ms)",
+  "review_id": "INDEPENDENT_MODEL_REVIEW_NEMOTRON_3_5_LIGHTNING_FREE_2026-12-11",
+  "reviewer_role": "Independent Reviewer 1 (Nemotron) - advisory only, not formal approval/authorization",
+  "provider": "openrouter",
+  "model_id": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "self_reported_identity": "Model ID: nvidia/nemotron-3.5-lightning:free | Provider: openrouter | Independent review: YES (self-reported)",
+  "invocation_method": "OpenCode subagent tool (single invocation, no retries/fallback)",
+  "subagent_session_id": "ses_d9d2b3103ffe6G80qlt1MEbyxF",
+  "parent_session_id": "ses_e041f4aa2ffeX7nvE8Fnz8YZlH",
+  "invocation_status": "COMPLETED",
+  "session_idle_outcome": "succeeded",
+  "time_created_ms_epoch": 1796954443521,
+  "time_updated_ms_epoch": 1796954536664,
+  "assistant_time": {
+    "created": 1796954443593,
+    "firstToken": 1796954445614,
+    "streamed": 1796954536662,
+    "completed": 1796954536664
+  },
+  "tokens": {
+    "input": 8053,
+    "output": 6785,
+    "reasoning": 2135,
+    "cache": {
+      "read": 0,
+      "write": 0
+    }
+  },
+  "cost": 0,
+  "questions_total": 12,
+  "questions_answered": 12,
+  "question_source_note": "Original prompt preserved in local OpenCode session DB message (msg_262d4cf040021p32KaaP0qb8BV). No standalone original question/package file was found in workspace evidence folders.",
+  "evidence_package_note": "Prompt contained an inline CONTEXT PACKET (supplied facts) plus 12 questions and quality rules. No separate evidence-package directory/manifest for Nemotron was found in workspace; the prompt is preserved as the authoritative recovered source.",
+  "boundaries": [
+    "No paid model/fallback/billing/credit changes",
+    "No API key creation/exposure",
+    "No RTF/NRTF project files modified by review",
+    "No calibration/QW/OD-05/benchmark/RUN_002/pilot/training/inference executed",
+    "Recommendations are not formal authorization"
+  ],
+  "provenance_note": "Recovered read-only from local OpenCode DB; not reconstructed from summary."
+}

@@ -1,0 +1,189 @@
+{
+  "schema": "phase10.workstream_d_independent_review.disagreement_register.v2",
+  "date": "2026-12-12",
+  "package_reviewed": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/",
+  "status": "COMPLETE",
+  "reviewers": {
+    "local_qwen": {
+      "model": "qwen3.5:4b",
+      "provider": "Ollama (local)",
+      "evidence": "LOCAL_QWEN_REVIEW.md",
+      "sha256": "c8b7f8b0537dafc5ee6d0685be1fd391412f5e59040ee0f6b3ef625c2fe37c70",
+      "executed": true,
+      "output_verified": true,
+      "capture_limitations": "Ollama console noise after the substantive table; Contradiction Flags section truncated mid-sentence; no repository paths cited."
+    },
+    "cloud_deepseek": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "provider": "OpenCode API",
+      "model_display": "DeepSeek V4.1 Flash (Free)",
+      "evidence": "CLOUD_REVIEW.md",
+      "session_id": "ses_d97d70326ffevWevE64j7Rex0i",
+      "cost_input_output_cache": [0, 0, 0],
+      "paid_fallback": false,
+      "automatic_provider_switching": false,
+      "executed": true,
+      "output_verified": true,
+      "capture_limitations": "Provider terms/privacy pages returned 404 and web search returned HTTP 402; free-tier data-use terms not independently confirmed in-environment."
+    }
+  },
+  "method": {
+    "majority_voting": false,
+    "statement": "No question is decided by counting reviewers. Each material claim is adjudicated against repository evidence. Single-reviewer findings are retained if the repository supports them. Unresolvable questions are marked owner-decision-required."
+  },
+  "summary": {
+    "agreement_count": 10,
+    "disagreement_count": 5,
+    "cloud_only_findings": 14,
+    "qwen_only_findings": 3,
+    "cloud_errata_minor": 2,
+    "qwen_limitations": 5,
+    "owner_decisions_pending": ["ODR-D-001","ODR-D-002","ODR-D-003","ODR-D-004","ODR-D-005","ODR-D-006","ODR-D-007","ODR-D-008","ODR-D-009"],
+    "odr_d_010": "NOT_GRANTED",
+    "workstream_d_authorized": false
+  },
+  "agreements": [
+    {"id":"AGR-01","topic":"Gate remains closed; no D execution","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:44","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/EXECUTION_AUTHORIZATION_BOUNDARIES.md:17"]},
+    {"id":"AGR-02","topic":"ODR-D-010 remains NOT_GRANTED","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md:19"]},
+    {"id":"AGR-03","topic":"Endpoint/estimand unresolved and blocking","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json:14"]},
+    {"id":"AGR-04","topic":"Model identity and training config not fixed","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json:12-13"]},
+    {"id":"AGR-05","topic":"N and seeds not fixed / not to be locked","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json:10-11"]},
+    {"id":"AGR-06","topic":"IR-C2-011 NOT_VERIFIED cannot be assumed satisfied","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:12","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_assessment/D_GATE_REQUIREMENT_MATRIX.json:144"]},
+    {"id":"AGR-07","topic":"B evidence functionally verified (58/58 regressions both)","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_SUMMARY.json:26,39"]},
+    {"id":"AGR-08","topic":"C establishes no performance winner; D inherits no superiority claim","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/WORKSTREAM_C_SUMMARY.json:5-7"]},
+    {"id":"AGR-09","topic":"Runtime/determinism not approved; gaps need owner acceptance","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/RUNTIME_FREEZE_RECORD.json:3"]},
+    {"id":"AGR-10","topic":"Every requirement needs an owner decision; execution authorization is separate","qwen":true,"cloud":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/OWNER_DECISION_REGISTER.md:6,21-23"]}
+  ],
+  "disagreements": [
+    {
+      "id":"DIS-01",
+      "requirement":"D-REQ-003",
+      "topic":"Acceptability of a Workstream C waiver for D-entry",
+      "qwen_position":"Waiver DENIED; requires explicit risk-mitigation evidence; cannot waive inconclusive data in a blocking context.",
+      "cloud_position":"A narrow waiver is defensible within the gate if C limits are preserved and D inherits no C performance claim.",
+      "nature":"direct_disagreement",
+      "repository_evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json:20","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:33-36"],
+      "adjudication":"Gate wording permits either review or explicit waiver; neither is compelled. Qwen's concern about not importing C assumptions is valid; cloud's reading of the gate is correct.",
+      "resolution":"UNRESOLVED_OWNER_DECISION_REQUIRED",
+      "owner_decision":"ODR-D-002",
+      "severity":"P1"
+    },
+    {
+      "id":"DIS-02",
+      "requirement":"D-REQ-002/003/010 (framing)",
+      "topic":"Whether the package's proposals contradict the locked gate",
+      "qwen_position":"Proposals 002, 003, 010 imply execution/state changes that contradict the LOCKED gate.",
+      "cloud_position":"The package is explicitly non-authorizing; proposals are owner-decision inputs, not execution acts; the defect is technical, not a lock violation.",
+      "nature":"interpretive_difference",
+      "repository_evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/D_REQUIREMENT_DECISIONS.json:5-6","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/D_ENTRY_DECISION_BRIEF.md:4,12,39"],
+      "adjudication":"Cloud supported: the package grants no approval or authorization. Qwen's contradiction framing overstates a governance boundary.",
+      "resolution":"RESOLVED_BY_REPO_CHECK_CLOUD_SUPPORTED",
+      "owner_decision":null,
+      "severity":"P3"
+    },
+    {
+      "id":"DIS-03",
+      "requirement":"D-REQ-008/009",
+      "topic":"Characterization of wheels-only scope-out of interchange",
+      "qwen_position":"Scoping out an unresolved risk is a contradiction; deny unless Not-Applicable proof is supplied.",
+      "cloud_position":"Scope-out is permitted with an explicit record, but wheels-only is a design change because the Phase 9 campaign already names exact interchange artifacts; owner must authorize or formally supersede.",
+      "nature":"partial_disagreement",
+      "repository_evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:23-24,32-33","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:19-48"],
+      "adjudication":"Both reject a bare assertion. Repository confirms artifacts exist, so cloud's design-change characterization is correct. Final disposition remains owner's.",
+      "resolution":"PARTIALLY_RESOLVED_OWNER_DECISION_REQUIRED",
+      "owner_decision":"ODR-D-007, ODR-D-008",
+      "severity":"P1"
+    },
+    {
+      "id":"DIS-04",
+      "requirement":"D-REQ-005",
+      "topic":"Remedy for the primary endpoint",
+      "qwen_position":"Treat as provisional; do not execute.",
+      "cloud_position":"Reject Option A as written; use source-normalized BPB/BPC or explicitly forgo a cross-tokenizer loss claim.",
+      "nature":"remedy_difference",
+      "repository_evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:106-110","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:26-29","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:31,43"],
+      "adjudication":"Repository comparability policy supports cloud: per-token cross-tokenizer loss is not comparable. Owner must choose replacement.",
+      "resolution":"REPO_SUPPORTS_CLOUD_OWNER_DECISION_REQUIRED",
+      "owner_decision":"ODR-D-003",
+      "severity":"P0"
+    },
+    {
+      "id":"DIS-05",
+      "requirement":"D-REQ-010",
+      "topic":"Remedy for N and seeds",
+      "qwen_position":"Use proposed seeds as test inputs only; do not lock.",
+      "cloud_position":"Use preregistered N=5 [42-46] or formally amend N=3 as a pilot with no effect claim.",
+      "nature":"remedy_difference",
+      "repository_evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/SEED_REGISTRY_V1.json:7-33,34-95","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:4-11","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json:9"],
+      "adjudication":"Repository preregisters N=5; reducing to N=3 without amendment is a protocol deviation. Cloud supported.",
+      "resolution":"REPO_SUPPORTS_CLOUD_OWNER_DECISION_REQUIRED",
+      "owner_decision":"ODR-D-005",
+      "severity":"P1"
+    }
+  ],
+  "single_reviewer_findings": {
+    "cloud_only_verified": [
+      {"id":"SR-C1","topic":"Per-token CE/perplexity invalid cross-tokenizer","severity":"P0","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:107","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:27","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:31,43"]},
+      {"id":"SR-C2","topic":"Fixed step budget does not hold source exposure constant","severity":"P0","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:13-14,22","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_PROTOCOL.md:26","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:92-96"]},
+      {"id":"SR-C3","topic":"D-REQ-004 blocker inventory incomplete","severity":"P0/P1","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:11-19","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/D_REQUIREMENT_DECISIONS.json:82-119"]},
+      {"id":"SR-C4","topic":"No model/training config exists claim is false","severity":"P1","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:12-25","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:55-85","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/SEED_REGISTRY_V1.json:7-33"]},
+      {"id":"SR-C5","topic":"No interchange artifact set claim is false","severity":"P1","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:23-24,32-33","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:19-48"]},
+      {"id":"SR-C6","topic":"D-REQ-009 internal contradiction","severity":"P1","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/D_REQUIREMENT_DECISIONS.json:200","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_assessment/D_GATE_REQUIREMENT_MATRIX.json:144"]},
+      {"id":"SR-C7","topic":"Determinism policy mismatched to Goose engine","severity":"P1","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/RUNTIME_AND_DETERMINISM_DECISION.md:25-27","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:99-102","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/reports/GOOSE_CAPABILITY_AND_TRAINING_FEASIBILITY_REPORT.md:139-140"]},
+      {"id":"SR-C8","topic":"N=3 conflicts with preregistered N=5","severity":"P1","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/SEED_REGISTRY_V1.json:7-33","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:4-11","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json:9"]},
+      {"id":"SR-C9","topic":"Goose engine feasibility omitted from model/config gate","severity":"P1","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/reports/GOOSE_CAPABILITY_AND_TRAINING_FEASIBILITY_REPORT.md:100,119-134,136-142","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/MODEL_AND_TRAINING_CONFIGURATION_PROPOSAL.md:17-38"]},
+      {"id":"SR-C10","topic":"B summary 68/70 each imprecise","severity":"P2","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_SUMMARY.json:35-38"]},
+      {"id":"SR-C11","topic":"C waiver rationale too broad","severity":"P2","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:33-36","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c/WORKSTREAM_C_SUMMARY.json:22-30"]},
+      {"id":"SR-C12","topic":"can_be_satisfied_with_existing_evidence category error","severity":"P2","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/D_REQUIREMENT_DECISIONS.json:37,56,200"]},
+      {"id":"SR-C13","topic":"Endpoint record incomplete relative to statistical plan","severity":"P2","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json:42-58","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/ENDPOINT_AND_ESTIMAND_PROPOSAL.md:9-15"]},
+      {"id":"SR-C14","topic":"Package manifest intact (positive control)","severity":"P3-info","verified":true,"evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/MANIFEST.sha256"]}
+    ],
+    "qwen_only": [
+      {"id":"SR-Q1","topic":"C waiver should be denied outright","severity":"P1","retained_as":"owner_choice","note":"Not a repository requirement; conflicts with cloud permissible-narrow-waiver reading."},
+      {"id":"SR-Q2","topic":"Proposals contradict the lock","severity":"P3","retained_as":"not_retained","note":"Overstated; package explicitly non-authorizing."},
+      {"id":"SR-Q3","topic":"Conflicting D-gate lock status for B","severity":"P3","retained_as":"not_retained","note":"Vague and unsubstantiated; gate is consistent."}
+    ]
+  },
+  "unsupported_or_imprecise_claims": [
+    {"id":"E1","source":"cloud","claim":"CAMPAIGN_CONFIG_AMENDMENT_V1.json has 13 fields (8 PRA + 5 RAE)","actual":"14 fields (8 PRA + 5 RAE + 1 UNRESOLVED_BLOCKING: primary_endpoint_estimand)","impact":"minor count error; substantive point unaffected","path":"NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json"},
+    {"id":"E2","source":"cloud","claim":"IR-C2-015, IR-C3-004, IR-C3-005, IR-C3-008 are BLOCKING","actual":"first three PARTIALLY_REMEDIATED; only IR-C3-008 BLOCKING","impact":"minor grouping error; substantive point unaffected","path":"NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:15-18"},
+    {"id":"Q1","source":"qwen","claim":"Line 12/20/21/23/24/44 without a file name","actual":"All resolve to RISK_AND_BLOCKER_REGISTER.md; Line 44 cannot be the gate lock (35 lines total)","impact":"citation not self-locating; risk of misattribution","path":"NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md"},
+    {"id":"Q2","source":"qwen","claim":"Wheels map to CAM-HW (hardware)","actual":"Wheels are tokenizer artifacts; CAM-HW is hardware/runtime","impact":"category confusion","path":"NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/INTERCHANGE_AUTHORITY_DECISION.md:8-10"},
+    {"id":"Q3","source":"qwen","claim":"Full contradiction-flags section present","actual":"Capture ends mid-sentence; lines 35-401 are Ollama console noise","impact":"capture limitation of genuine run; 9-requirement table intact","path":"NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_independent_review/LOCAL_QWEN_REVIEW.md"},
+    {"id":"Q4","source":"qwen","claim":"Implicit D-gate lock conflict for B","actual":"Gate lock and entry matrix are consistent (evidence exists, review not recorded)","impact":"unsubstantiated","path":"NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_assessment/D_GATE_REQUIREMENT_MATRIX.json:39-42"}
+  ],
+  "claims_requiring_direct_verification": [
+    {"id":"V01","claim":"No separate interchange artifact set identified","verification":"CONTRADICTED","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:23-24,32-33","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:19-48"]},
+    {"id":"V02","claim":"No model identity/training config record exists","verification":"CONTRADICTED","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:12-25","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:55-85"]},
+    {"id":"V03","claim":"68/70 pass each","verification":"IMPRECISE (NRTF 68 pass / 1 failed / 1 N/A)","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_b/WORKSTREAM_B_SUMMARY.json:22-42"]},
+    {"id":"V04","claim":"N=3 is the smallest defensible design","verification":"UNSUPPORTED (no power analysis; N=5 preregistered)","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json:6-11,42-74","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/SEED_REGISTRY_V1.json:7-33"]},
+    {"id":"V05","claim":"Wheels-only removes D-REQ-008/009 blockers","verification":"DESIGN_CHANGE (needs explicit supersession)","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:23-24,32-33","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/INTERCHANGE_AUTHORITY_DECISION.md:21"]},
+    {"id":"V06","claim":"RTX 3050 6GB / 6144 MiB","verification":"SUPPORTED_BY_TELEMETRY_NOT_FREEZE_RECORD","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_live_backend_smoke/GPU_TELEMETRY_RESULTS.json:9","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/RUNTIME_FREEZE_RECORD.json:46"]},
+    {"id":"V07","claim":"torch 2.13.0+cu130 implies CUDA available","verification":"NOT_ESTABLISHED","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_runtime_corpus_evidence_closure/RUNTIME_FREEZE_RECORD.json:291"]},
+    {"id":"V08","claim":"Same model/config except tokenizer","verification":"NOT_ESTABLISHED_IN_STRONG_SENSE","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:24,40,31,43"]},
+    {"id":"V09","claim":"C is irrelevant to D","verification":"TOO_BROAD","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:33-36"]},
+    {"id":"V10","claim":"All D-relevant blockers dispositioned","verification":"NOT_ESTABLISHED","evidence":["NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:10-24","NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_d_entry_decision_package/D_REQUIREMENT_DECISIONS.json:82-119"]}
+  ],
+  "owner_approval_recommendations": [
+    {"id":"REC-01","recommendation":"Correct B review record to NRTF 68/1/1 and attach adapter contract","owner_decision":"ODR-D-001"},
+    {"id":"REC-02","recommendation":"Record narrow C disposition preserving P10-R-004/006/007 limits","owner_decision":"ODR-D-002"},
+    {"id":"REC-03","recommendation":"Reject Option A; adopt source-normalized BPB/BPC or forgo cross-tokenizer loss claim","owner_decision":"ODR-D-003"},
+    {"id":"REC-04","recommendation":"Amend existing Phase 9 config; fix artifact/hash/init/schedule/eval/checkpoint/stop/engine feasibility","owner_decision":"ODR-D-004, ODR-D-009"},
+    {"id":"REC-05","recommendation":"Reconcile training budget to matched source bytes/chars","owner_decision":"ODR-D-004"},
+    {"id":"REC-06","recommendation":"Use N=5 [42-46] or formally amend N=3 as pilot with no effect claim","owner_decision":"ODR-D-005"},
+    {"id":"REC-07","recommendation":"Rewrite determinism policy for Goose engine; document runtime gaps","owner_decision":"ODR-D-006"},
+    {"id":"REC-08","recommendation":"Authorize recorded interchange artifacts or formally supersede with wheels-only and disclose lost comparability","owner_decision":"ODR-D-007"},
+    {"id":"REC-09","recommendation":"Record explicit semantic-equivalence disposition naming artifacts/hashes, or scope out with consequences","owner_decision":"ODR-D-008"},
+    {"id":"REC-10","recommendation":"Complete D-REQ-004: disposition every campaign/config blocker and amendment field","owner_decision":"ODR-D-001..009"},
+    {"id":"REC-11","recommendation":"Keep ODR-D-010 NOT_GRANTED until REC-01..10 recorded and approved","owner_decision":"ODR-D-010"}
+  ],
+  "conclusion": {
+    "comparison_complete": true,
+    "both_reviewers_executed": true,
+    "both_outputs_verified": true,
+    "no_majority_voting": true,
+    "owner_decision_granted": false,
+    "execution_authorized": false,
+    "odr_d_010": "NOT_GRANTED"
+  }
+}

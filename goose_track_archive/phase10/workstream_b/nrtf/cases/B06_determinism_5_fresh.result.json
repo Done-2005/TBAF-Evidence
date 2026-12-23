@@ -1,0 +1,39 @@
+{
+  "case_id": "B06_determinism_5_fresh",
+  "category": "B-06",
+  "op": "determinism_fresh",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "056187627cd6b13423fc0b551427d5ba368e08c5f62a03385812dfebdfadc542",
+  "input_len_bytes": 22,
+  "input_len_chars": 22,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "determinism_5_fresh_processes_snapshot",
+  "token_count": 6,
+  "output_sha256": "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 1950.886,
+  "repeat_index": null,
+  "details": {
+    "fresh_process_equal": true,
+    "fresh_process_runs": 5,
+    "fresh_output_sha256": [
+      "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+      "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+      "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+      "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69",
+      "9a2777524fd0506f8477334d78ba3c1a834a9541f14c3914e707503ece85bb69"
+    ],
+    "baseline_match": true,
+    "failures": []
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 1.959654,
+  "peak_rss_bytes": 26398720,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

@@ -1,0 +1,216 @@
+{
+  "record_id": "WORKSTREAM_C_DELEGATED_PROTOCOL_OWNER_APPROVAL_RECORD_001",
+  "artifact_class": "delegated_technical_approval_record_documentary",
+  "approval_identity_and_provenance": {
+    "approving_authority": "ChatGPT",
+    "authority_mode": "acting_under_explicit_technical_decision_making_delegation_from_project_owner",
+    "project_owner_signature_claimed": false,
+    "human_legal_signature_claimed": false,
+    "external_approval_identity_fabricated": false,
+    "approval_basis": "explicit delegation and approval in the project conversation",
+    "approval_date": "2026-12-10",
+    "recorded_at_utc": "2026-12-10T00:00:00Z"
+  },
+  "delegation_scope": [
+    "Record Workstream C technical decisions as formally approved under delegated technical authority for bounded instrumentation advancement",
+    "Authorize bounded source implementation and synthetic testing of Workstream C monitoring/calibration infrastructure",
+    "Do not authorize live calibration, live quiet-window capture, benchmark/pilot/RUN_002/training/inference, runtime/corpus freeze approval, legal corpus clearance, dependency installation, Git/publication, or protocol/authorization boundary changes"
+  ],
+  "source_packages": {
+    "final_protocol_owner_approval_package": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_protocol_owner_approval_package",
+      "manifest_sha256": "3f2966fea29d1bbd0bafc27a38321cb4208d5093c05e25ab39d86db7618a6edc",
+      "manifest_verified_before_use": true
+    },
+    "final_threshold_consistency_audit": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_final_threshold_consistency_audit",
+      "manifest_sha256": "24b3a87fa83ef77918c818ebb54dfc99efbda43d5492b8251009c03a78200827",
+      "manifest_verified_before_use": true
+    }
+  },
+  "approved_decisions": [
+    {
+      "id": "DEC-CAL-001",
+      "approved_value_or_rule": "Three runs x 120 samples, one-second interval.",
+      "conditions": [
+        "Per-run primary; reduced-confidence 2x60 is not full PASS."
+      ],
+      "limitations": [
+        "No live calibration authorized/performed."
+      ]
+    },
+    {
+      "id": "DEC-CAL-002",
+      "approved_value_or_rule": "One-second monotonic scheduling.",
+      "conditions": [
+        "Monotonic clock authoritative for scheduling/deltas/overhead; UTC audit only."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "DEC-CAL-003",
+      "approved_value_or_rule": "Clock resolution target <=1 ms and explicit cross-clock comparison formula: error_s <= max(0.005 * delta_ref_s, 0.250s).",
+      "conditions": [
+        "Record actual clock resolution/behavior at capture time."
+      ],
+      "limitations": [
+        "No capture performed."
+      ]
+    },
+    {
+      "id": "DEC-CAL-004",
+      "approved_value_or_rule": "Per-run primary statistics; pooled results descriptive only.",
+      "conditions": [
+        "Pooled cannot rescue failed run."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "DEC-CAL-005",
+      "approved_value_or_rule": "Sampling overhead p95 <=200 ms and maximum <=500 ms, provisionally approved pending empirical validation.",
+      "conditions": [
+        "If first authorized capture exceeds limits, require lighter collector/review; not an execution authorization."
+      ],
+      "limitations": [
+        "Provisional pending empirical validation."
+      ]
+    },
+    {
+      "id": "DEC-CAL-006",
+      "approved_value_or_rule": "Zero missing clock timestamps and zero scheduling-error exceedances for calibration PASS.",
+      "conditions": [
+        "Scheduling error is abs(actual_t_s - scheduled_t_s)."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "DEC-CAL-007",
+      "approved_value_or_rule": "Explicitly bind evaluator max_tick_delta_s = 0.100s; calibration p95 absolute scheduling error <=0.050s and maximum <=0.100s.",
+      "conditions": [
+        "Binding is explicit; do not silently inherit code default. Evaluator implementation semantics unchanged."
+      ],
+      "limitations": [
+        "Achievability on target not yet empirically confirmed."
+      ]
+    },
+    {
+      "id": "DEC-CAL-008",
+      "approved_value_or_rule": "Existing evidence invalidation rules.",
+      "conditions": [
+        "Hash/env/machine/clock/timestamp/criteria/staleness issues invalidate capture."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "DEC-QW-001",
+      "approved_value_or_rule": "Ten-minute baseline.",
+      "conditions": [],
+      "limitations": []
+    },
+    {
+      "id": "DEC-QW-002",
+      "approved_value_or_rule": "30-minute minimum, 60-minute preferred capture.",
+      "conditions": [],
+      "limitations": []
+    },
+    {
+      "id": "DEC-QW-003",
+      "approved_value_or_rule": "One-second monotonic sampling.",
+      "conditions": [],
+      "limitations": []
+    },
+    {
+      "id": "DEC-QW-004",
+      "approved_value_or_rule": "Required metrics and explicit OK/UNAVAILABLE/ERROR statuses.",
+      "conditions": [
+        "UNAVAILABLE/ERROR must not be coerced to zero; throughput not called saturation; disk read/write/utilization kept separate."
+      ],
+      "limitations": []
+    },
+    {
+      "id": "DEC-QW-005",
+      "approved_value_or_rule": "30-second process snapshots and documented limitations.",
+      "conditions": [
+        "Record pid/name/cpu/mem/command-line where available."
+      ],
+      "limitations": [
+        "30-second snapshots cannot prove absence of short-lived activity between snapshots."
+      ]
+    },
+    {
+      "id": "DEC-QW-006",
+      "approved_value_or_rule": "Zero evaluator-reset events for evaluator-eligible PASS. Any reset makes the result INCONCLUSIVE_FOR_SUSTAINED_EVALUATION.",
+      "conditions": [
+        "Evaluator-reset event: missing==true OR required clock timestamp missing OR abs(actual_t_s-scheduled_t_s) > approved max_tick_delta_s."
+      ],
+      "limitations": [
+        "Diagnostic counts may be recorded but do not make evaluator-ineligible window PASS."
+      ]
+    },
+    {
+      "id": "DEC-QW-007",
+      "approved_value_or_rule": "Provisionally approve the proposed resource thresholds, subject to empirical validation. Keep throughput activity thresholds distinct from disk utilization/saturation.",
+      "conditions": [
+        "CPU <=10% avg and <=25% sustained 30 consecutive OK samples; Memory <=60%; Disk read <=20 MB/s sustained 30; Disk write <=20 MB/s sustained 30; Disk util <=20% sustained 30 only if supported; GPU <=5% util and <=5% memory sustained only if supported; non-OK breaks counter; required metric unavailable => BLOCKED/INCONCLUSIVE."
+      ],
+      "limitations": [
+        "Provisional pending empirical validation."
+      ]
+    },
+    {
+      "id": "DEC-QW-008",
+      "approved_value_or_rule": "Evidence completeness, hashing, and invalidation requirements.",
+      "conditions": [
+        "Raw JSONL + summary + manifest/SHA-256 evidence required for any future capture."
+      ],
+      "limitations": [
+        "No live capture performed."
+      ]
+    }
+  ],
+  "explicitly_unapproved_or_measurement_dependent": [
+    {
+      "id": "DEC-OD05-001",
+      "field": "probe_interval_n",
+      "status": "UNSET_MEASUREMENT_REQUIRED",
+      "note": "Requires future empirical characterization and separate decision based on evidence."
+    },
+    {
+      "id": "DEC-OD05-002",
+      "field": "r_max",
+      "status": "UNSET_MEASUREMENT_REQUIRED",
+      "note": "Requires future empirical characterization and separate decision based on evidence."
+    },
+    {
+      "id": "DEC-OD05-003",
+      "field": "wall_time_cap_s",
+      "status": "UNSET_MEASUREMENT_REQUIRED",
+      "note": "Requires future empirical characterization and separate decision based on evidence."
+    }
+  ],
+  "execution_authorization_boundaries": {
+    "authorized_now": [
+      "Bounded source implementation of Workstream C monitoring/calibration infrastructure",
+      "Synthetic tests for the implemented infrastructure"
+    ],
+    "not_authorized": [
+      "Live calibration",
+      "Live quiet-window capture",
+      "Real benchmark execution",
+      "Pilot execution",
+      "RUN_002 execution",
+      "Training or inference",
+      "Package installation without separately documented necessity and approval",
+      "Runtime or corpus freeze approval",
+      "Legal corpus clearance",
+      "Git operations or publication",
+      "Changes to controlling C-R3.9 plan lock",
+      "Changes to A7, CV-A, HOLM-C, warm metrics, or acceptance methodology"
+    ],
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE",
+    "workstream_d_status": "NOT_STARTED",
+    "workstream_e_status": "NOT_STARTED",
+    "r39_ir_002_status": "CLOSED_NOT_REOPENED"
+  }
+}

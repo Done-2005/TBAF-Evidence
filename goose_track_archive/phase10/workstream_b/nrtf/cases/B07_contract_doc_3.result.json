@@ -1,0 +1,43 @@
+{
+  "case_id": "B07_contract_doc_3",
+  "category": "B-07",
+  "op": "roundtrip",
+  "tokenizer": "nrtf_cleanroom",
+  "package": "nrtf-aww-cleanroom-prototype",
+  "package_version": "0.1.0",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_nrtf_cleanroom\\Lib\\site-packages\\nrtf_aww_cleanroom\\__init__.py",
+  "input_sha256": "611bc4883e4ae4ff9ad162dfc0b12a57d9dac2f848e6ebe4fa7fa9abe7182bac",
+  "input_len_bytes": 21,
+  "input_len_chars": 21,
+  "encode_ok": true,
+  "decode_ok": true,
+  "roundtrip_ok_contract": true,
+  "roundtrip_contract_type": "raw_text_whitespace_normalized_with_documented_unk_drop",
+  "token_count": 6,
+  "output_sha256": "39705d8d0fe0033e8136f17249bccc9209974875aeb8712f1b2873d76ea7e39d",
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.092,
+  "repeat_index": null,
+  "details": {
+    "contract": {
+      "contract": "raw_text_whitespace_normalized_with_documented_unk_drop",
+      "ok": true,
+      "raw_text_equal": true,
+      "coverage_complete": true,
+      "oov_terms_preview": [],
+      "oov_term_count": 0,
+      "expected_decode_preview": "a bird likes the key.",
+      "decoded_preview": "a bird likes the key."
+    },
+    "oov": {
+      "oov_term_count": 0,
+      "unknown_policy": "config.unknown_policy='unk'"
+    },
+    "decoded_type": "str"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.009387,
+  "peak_rss_bytes": 25853952,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

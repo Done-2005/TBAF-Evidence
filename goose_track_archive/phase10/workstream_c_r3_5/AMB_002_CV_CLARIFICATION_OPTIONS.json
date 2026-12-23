@@ -1,0 +1,246 @@
+{
+  "schema_version": "c_r3_5.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5",
+  "scope": "DOCUMENTARY_STATIC_ONLY",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "source_refs": {
+    "STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "bytes": 22494
+    },
+    "AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "bytes": 73072
+    },
+    "TRACEABILITY": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3",
+      "bytes": 22971
+    },
+    "C_R2_2_REMEDIATION_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_REMEDIATION_REPORT.md",
+      "sha256": "2aa0777bf2afd87338b654dbd8263fc77694db9a9c4fb74cc857e4473d76d8bd",
+      "bytes": 15150
+    },
+    "C_R2_2_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9",
+      "bytes": 2601
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "bytes": 12622
+    },
+    "C_R3_4_FINDING_CLOSURE": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_FINDING_CLOSURE.json",
+      "sha256": "4cbeee8aa70cd8f74a1482d914a59a715cb01d08a7cab3035a6c0f7b4e46e18e",
+      "bytes": 3953
+    },
+    "C_R3_4_READINESS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_READINESS_ASSESSMENT.json",
+      "sha256": "5fb55dae74359e3dbd5b9ddc0ae30571d632295682feb4e370021c6ed69858b9",
+      "bytes": 775
+    },
+    "C_R3_4_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "bytes": 12044
+    },
+    "C_R3_4_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+      "sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+      "bytes": 2749
+    },
+    "C_R3_4_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_REMEDIATION_REPORT.md",
+      "sha256": "e5734af3a3619c27560427ee54e1d4b95e920c82edae83035e45bf09f10aef08",
+      "bytes": 1733
+    },
+    "C_R3_4_AMB001_PROPOSAL": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_AMB_001_CLARIFICATION_PROPOSAL.md",
+      "sha256": "8d186e794a8d691230cc7ac61384c2549db7e6438dec2659c8e8513a19c4b5c4",
+      "bytes": 2454
+    },
+    "C_R3_4_AMB002_PROPOSAL": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_AMB_002_CLARIFICATION_PROPOSAL.md",
+      "sha256": "18d1310df984873ba7c8a8b90f001663a00c05a4f94188522ac001fc0ef2cb34",
+      "bytes": 1841
+    },
+    "C_R3_4_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b61ed6d01ee8b9d3167e753183e2bbe8f8472aca34103b10b4bd9faa705c8365",
+      "bytes": 1160
+    },
+    "C_R3_4_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/FINDINGS.json",
+      "sha256": "55e06c6465da72e3c7da3e2ee8657d11ab548ac8443f63edefbb0d6daa7891d6",
+      "bytes": 5544
+    },
+    "C_R3_4_IR_AMB001": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/AMB_001_HOLM_ASSESSMENT.json",
+      "sha256": "8d3c6982e44205dce7ee137fbe60453a5786eb52adfd4d050236f086018ab100",
+      "bytes": 2677
+    },
+    "C_R3_4_IR_AMB002": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/AMB_002_CV_ASSESSMENT.json",
+      "sha256": "9a3d417947a54b6bb533b8b25b4555d61671c8656511d5cd8cbeee2477a99f01",
+      "bytes": 2618
+    },
+    "C_R3_4_IR_READINESS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/WORKSTREAM_READINESS_ASSESSMENT.json",
+      "sha256": "99ce428af7a3b577a27ad512df94db4e11e4201b46f91a21d86c6cc9d694d495",
+      "bytes": 1407
+    },
+    "C_R3_4_IR_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "fdf25e0c28df72597eacdc43efee72db6f9c499cbadf41d41351cee1caed8c1d",
+      "bytes": 1554
+    },
+    "RUN002_ANALYSIS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "bytes": 28819
+    },
+    "RUN002_STATS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    "RUN002_CONFIG": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "bytes": 8314
+    }
+  },
+  "schema": "phase10.c_r3_5.amb_002_cv_clarification_options.v1",
+  "ambiguity_id": "AMB-002",
+  "title": "A7 / AC-07a-R coefficient-of-variation requirement",
+  "status": "UNRESOLVED_PENDING_FORMAL_PROTOCOL_OWNER_DECISION",
+  "frozen_by_existing_protocol": {
+    "a7_predicate": "Each key directly comparable warm cell-metric is PASS only if its own block-level 95% CI half-width <= 10% of its block-level median AND its block-level CV <= 10%; no aggregate percentage is a gate.",
+    "cv_threshold_pct": 10.0,
+    "ci_halfwidth_threshold_pct_of_block_level_median": 10.0,
+    "block_level": true,
+    "per_key_directly_comparable_warm_cell_metric": true,
+    "aggregate_percentage_not_a_gate": true,
+    "sources": [
+      "STATISTICAL_DESIGN_REVISION.md #7 AC-07a-R/AC-07i",
+      "#5"
+    ]
+  },
+  "unspecified_or_ambiguous": [
+    "Sample vs population standard deviation (ddof) for CV.",
+    "CV denominator when mean/median reference is zero or near-zero; handling/guardrails.",
+    "Whether CV is computed per tokenizer side, on combined cross-tokenizer statistic, or both; and aggregation (max side, mean, both-must-pass).",
+    "Cross-schedule pooling for CV inputs (per schedule separately vs pooled across schedules).",
+    "Maximum-side aggregation is not named in A7 (C-R3.4 uses max side - implementation choice).",
+    "Per-schedule versus across-schedule enforcement for CV (A10 requires both schedules pass CI/MME/sign; A7 states per-metric pass but not schedule decomposition).",
+    "Exact block-level median input definition when paired blocks exist (per tokenizer medians per block as in C-R3.4) vs other block statistic.",
+    "Relationship between CI half-width-of-block-level-median and per-schedule reporting objects (C-R3.4 currently computes CI on paired ratio, not per-tokenizer median halfwidth)."
+  ],
+  "options": [
+    {
+      "option_id": "AMB-002-A",
+      "label": "PROPOSED ? NOT APPROVED: Per-side per-schedule block-level median CV (ddof=1), both sides and both schedules must pass",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "summary": "Compute CV separately for RTF and NRTF block-level medians within each schedule for each warm cell-metric. A metric passes CV only if both tokenizer sides pass CV <=10% in both schedules. Use sample std (ddof=1). Zero/near-zero mean is hard fail.",
+      "mathematical_definition": {
+        "input": "For schedule s and side t in {RTF,NRTF}, let x_{s,t,i} be the block-level median of measured warm units for block i (i=1..B_s).",
+        "mean": "mu_{s,t} = (1/B_s) * sum_i x_{s,t,i}",
+        "std": "sigma_{s,t} = sqrt(sum_i (x_{s,t,i}-mu_{s,t})^2 / (B_s-1)) (ddof=1, requires B_s>=2)",
+        "cv_pct": "CV_{s,t} = (sigma_{s,t} / |mu_{s,t}|) * 100",
+        "pass": "PASS_CV iff CV_{s,A,RTF}<=10 and CV_{s,A,NRTF}<=10 and CV_{s,B,RTF}<=10 and CV_{s,B,NRTF}<=10 (and CI-halfwidth predicate also passes per clarified rule)."
+      },
+      "aggregation_order": "per block -> block median per side -> per-schedule per-side CV -> both schedules and both sides must pass.",
+      "required_input_data": [
+        "Block-level medians per tokenizer side per schedule",
+        "Schedule identity (A/B)",
+        "Block ids/counts"
+      ],
+      "missing_data_zero_mean_behavior": "Missing/non-finite/<=0-required-invalid medians => hard fail. If |mu| == 0 => hard fail (undefined CV). Near-zero guard: optional epsilon rule NOT proposed unless owner adds it; default hard fail on zero mean only.",
+      "schedule_specific_consequences": "Prevents one stable schedule masking unstable other schedule. Aligns with A6.2/A10 per-schedule independence.",
+      "compatibility_with_c_r3_4": "PARTIAL. C-R3.4 computes CV over block-level medians per side but pools across both schedules and uses max(side) (not per-schedule/both-side explicit). Would require implementation revision and new tests.",
+      "required_adversarial_tests": [
+        "One side fails in one schedule only => FAIL",
+        "Both sides pass in A but one fails in B => FAIL",
+        "Pooled CV would pass but per-schedule CV fails => FAIL",
+        "Zero-mean hard fail",
+        "B_s < 2 hard fail",
+        "ddof=1 calculation fixture"
+      ],
+      "formal_protocol_owner_approval_required": true,
+      "changes_original_protocol": "Clarifies unspecified A7 details; does not change 10% threshold or block-level concept. Requires formal owner approval."
+    },
+    {
+      "option_id": "AMB-002-B",
+      "label": "PROPOSED ? NOT APPROVED: Pooled-across-schedules per-side block-level median CV (ddof=1), max side gate (current C-R3.4 shape)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "summary": "Compute CV per tokenizer side using block-level medians pooled across SCHEDULE_A and SCHEDULE_B; metric CV is max(CV_RTF,CV_NRTF); PASS iff <=10%. Use sample std ddof=1. Zero mean hard fail.",
+      "mathematical_definition": {
+        "input": "For side t, let X_t be all block-level medians from schedule A and B (pooled).",
+        "mean": "mu_t = mean(X_t)",
+        "std": "sigma_t = sample_std(X_t, ddof=1)",
+        "cv_pct": "CV_t = (sigma_t/|mu_t|)*100",
+        "pass": "PASS_CV iff max(CV_RTF,CV_NRTF) <= 10.0"
+      },
+      "aggregation_order": "per block -> block median per side -> pool A+B per side -> per-side CV -> max side.",
+      "required_input_data": [
+        "Block-level medians per side across both schedules",
+        "Schedule provenance retained for audit"
+      ],
+      "missing_data_zero_mean_behavior": "Missing/non-finite => hard fail. |mu_t|==0 => hard fail.",
+      "schedule_specific_consequences": "Can mask schedule-specific instability because pooling mixes schedules. Less aligned with per-schedule CI/MME gate philosophy.",
+      "compatibility_with_c_r3_4": "HIGH (matches current implementation shape). Still cannot be treated as frozen without owner approval.",
+      "required_adversarial_tests": [
+        "One schedule unstable but pooled CV passes => detect/decide expected behavior (under this option it passes - risk must be accepted)",
+        "Side with larger CV controls max",
+        "Zero-mean hard fail",
+        "ddof=1 fixture"
+      ],
+      "formal_protocol_owner_approval_required": true,
+      "changes_original_protocol": "Clarifies unspecified details but introduces pooling/max-side choices not explicit in A7; requires formal approval."
+    },
+    {
+      "option_id": "AMB-002-C",
+      "label": "PROPOSED ? NOT APPROVED: Per-schedule CV on paired favorable-ratio inputs (rejected as primary unless owner redefines A7)",
+      "proposal_status": "PROPOSED_NOT_APPROVED",
+      "summary": "Compute CV over per-block paired favorable ratios per schedule. Included only as a contrast; it conflicts with the block-level median CV wording fixed by C-R3.3 remediation and should not be selected unless A7 is amended.",
+      "mathematical_definition": {
+        "cv_input": "per-block paired favorable ratios (not block-level medians)"
+      },
+      "aggregation_order": "per pair/block ratio -> per schedule CV of ratios",
+      "required_input_data": [
+        "Paired per-block ratios by schedule"
+      ],
+      "missing_data_zero_mean_behavior": "Hard fail on invalid/zero mean.",
+      "schedule_specific_consequences": "Directly schedule-specific but semantically different from A7 block-level median wording.",
+      "compatibility_with_c_r3_4": "NO (would regress C-R3.3 F-003/CV fix).",
+      "required_adversarial_tests": [
+        "Would detect old-vs-new semantic difference; old behavior should fail."
+      ],
+      "formal_protocol_owner_approval_required": true,
+      "changes_original_protocol": "YES - would alter A7 meaning and contradict accepted C-R3.3 remediation direction."
+    }
+  ],
+  "recommendation": {
+    "recommended_option": "AMB-002-A",
+    "recommendation_status": "PROPOSED_NOT_APPROVED",
+    "rationale": "A is most consistent with block-level median language and with A6.2/A10 per-schedule independence. It avoids pooling across schedules and makes both tokenizer sides explicitly accountable. B matches current code but can mask schedule-specific instability. C conflicts with A7 wording/C-R3.3 fix.",
+    "tradeoffs": [
+      "A: stricter, may require code change and more data stability.",
+      "B: easiest to adopt but weaker against schedule-masking.",
+      "C: not recommended."
+    ]
+  },
+  "implementation_impact_on_c_r3_4": [
+    "C-R3.4 current CV implementation (pooled across schedules, max side, ddof=1, block-level medians) is compatible with B but B is not frozen.",
+    "C-R3.4 would need revision under A (per-schedule, both-side, both-schedule pass).",
+    "C-R3.4 must not adopt C.",
+    "Any selected option requires owner approval, code/tests update as needed, and fresh independent review."
+  ]
+}

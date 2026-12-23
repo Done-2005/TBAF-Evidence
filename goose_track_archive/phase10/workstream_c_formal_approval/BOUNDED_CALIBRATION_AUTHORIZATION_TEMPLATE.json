@@ -1,0 +1,72 @@
+{
+  "record_utc": "2026-12-11T01:52:19.584456Z",
+  "schema": "phase10.workstream_c.formal_approval.bounded_calibration_authorization_template.v1",
+  "status": "NOT_AUTHORIZED",
+  "authorization_record_complete": false,
+  "requires_all_prerequisites_approved": true,
+  "prerequisites": {
+    "cal_001_cal_008_approved": false,
+    "spec_approved": false,
+    "spec_reference": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_technical_decision_reconciliation/BOUNDED_CALIBRATION_EXECUTION_SPEC_DRAFT.md",
+      "sha256": "4561a3edfe2b37f3e5bc7482f870f4b518cced7d20944fa36dc3378fd653f570",
+      "approval_record_ref": null
+    },
+    "runtime_freeze_or_accepted_risk_approved": false,
+    "corpus_legal_clearance_and_freeze_owner_approved": false,
+    "resource_budget_approved": false,
+    "final_prelaunch_bindings_approved": false
+  },
+  "authorization_fields": {
+    "exact_target_machine_identity": {
+      "machine": "Micro-Star International Co., Ltd. Thin 15 B13UDX (MSI)",
+      "os": "Windows 11 Home Single Language 10.0.26300 Build 26300 64-bit",
+      "cpu": "13th Gen Intel Core i5-13420H (8C/12T)",
+      "ram_bytes": 16869146624,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "python": "CPython 3.12.10",
+      "approval_binding_required": true
+    },
+    "bounded_scope_only": "BOUNDED_CALIBRATION_ONLY",
+    "explicitly_not_authorized": [
+      "quiet-window capture",
+      "OD-05 measurement",
+      "continuous/periodic monitoring",
+      "benchmark",
+      "RUN_002",
+      "pilot",
+      "training",
+      "inference",
+      "Workstream D",
+      "Workstream E",
+      "any code/protocol/lock change"
+    ],
+    "approved_spec_version_hash": null,
+    "approved_cal_decision_record_refs": [],
+    "approved_runtime_decision_ref": null,
+    "corpus_clearance_and_freeze_owner_ref": null,
+    "approved_resource_budget_ref": null,
+    "approved_prelaunch_bindings_ref": null,
+    "start_window_utc": null,
+    "max_duration_minutes": null,
+    "authorized_operator": null,
+    "stop_authority": null,
+    "evidence_destination_path": null,
+    "abort_conditions_reference": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_calibration_decision_package/CALIBRATION_STOP_CONDITIONS.json",
+      "sha256": "5b06c3d3f38ce38fb0b10424a084a6e4805105be303bb010e8702f3464dea27c"
+    },
+    "authorizer_name": null,
+    "authorizer_role": null,
+    "authorization_date_local": null,
+    "authorization_utc_timestamp": null,
+    "signature_or_explicit_approval_reference": null
+  },
+  "boundary": {
+    "pilot_authorization": "NOT_GRANTED",
+    "run_002_authorization": "NONE",
+    "workstream_d": "NOT_STARTED",
+    "workstream_e": "NOT_STARTED"
+  },
+  "note": "Template only. NOT AUTHORIZED. Do not execute calibration until all prerequisites and explicit human authorization are recorded."
+}

@@ -1,0 +1,404 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_2.independent_review.finding_to_artifact_traceability.v1",
+  "review_id": "C-R2.2-IR-01",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "rows": [
+    {
+      "finding_id": "F-01",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "summary.conditions_total = 45; all 45 IDs preserved",
+          "change": "The conditions inventory is arithmetically correct."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS_BINDING.json",
+          "location": "conditions_file.sha256; plan_lock_binding",
+          "change": "The conditions file hash is bound into the plan-lock field list."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-01",
+          "change": "Pass criterion now says 45 unique conditions and checks the binding."
+        }
+      ],
+      "independent_evidence": [
+        "AMENDMENT_CONDITIONS.json",
+        "AMENDMENT_CONDITIONS_BINDING.json",
+        "REMEDIATION_ACCEPTANCE_TESTS.json (AT-01)",
+        "C_R2_2_REMEDIATION_REPORT.md"
+      ],
+      "acceptance_test": "AT-01",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-02",
+      "original_severity": "MAJOR",
+      "review_disposition": "REMAINS_RESOLVED",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§2.5, §7, §10",
+          "change": "AC-01e remains withdrawn; AC-01e-R and AC-07a-R are per-metric and warm-only."
+        }
+      ],
+      "independent_evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §2.5/§7/§10",
+        "AMENDMENT_CONDITIONS.json COND-01-01",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-02"
+      ],
+      "acceptance_test": "AT-02",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-03",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§1.1, §1.2, §2.2, §2.3, §2.4, §2.5, §10",
+          "change": "The df floor applies only to warm cells; cold cells are DESCRIPTIVE_ONLY_COLD, never UNDERPOWERED, and absent from the winner rule; AC-01g-R added."
+        },
+        {
+          "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+          "location": "§1.2, §2, §7",
+          "change": "Cold metrics are DIRECTLY_COMPARABLE_DESCRIPTIVE_ONLY (P-01-R); labels and AC-07m encode the change."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-01-02",
+          "change": "Predicate and closure test now state the warm-only df rule and the cold descriptive rule."
+        }
+      ],
+      "independent_evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §1.1-1.3,§2.2-2.5,§10",
+        "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §1.1-1.2,§2,§7",
+        "AMENDMENT_CONDITIONS.json COND-01-02",
+        "PRESERVATION_MATRIX_REVISION.json BP-B10/BP-B16/BP-B19"
+      ],
+      "acceptance_test": "AT-03",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-04",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§4.2, §5.2.1, §5.6, §10",
+          "change": "Throughput ratio_hat > 1 means RTF faster; favorable_ratio removes sign ambiguity; the pilot simulates exp(median_p d_p); the 10% MME is defined."
+        },
+        {
+          "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+          "location": "§4.3, §7",
+          "change": "Normative direction table corrected; AC-07l adds a synthetic throughput/latency fixture."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-02-01",
+          "change": "Closure test recomputes throughput and latency fixtures in the declared direction."
+        }
+      ],
+      "independent_evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §4.2,§5.2-5.3,§5.6,§10",
+        "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §4.2-4.4,§7",
+        "AMENDMENT_CONDITIONS.json COND-02-01",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-04"
+      ],
+      "acceptance_test": "AT-04",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-05",
+      "original_severity": "MAJOR",
+      "review_disposition": "REMAINS_RESOLVED",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§6",
+          "change": "SCHEDULE_A/SCHEDULE_B and the same-sign predicate are retained."
+        }
+      ],
+      "independent_evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §6,§10",
+        "AMENDMENT_CONDITIONS.json COND-02-04/05/06"
+      ],
+      "acceptance_test": "AT-05",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-06",
+      "original_severity": "MAJOR",
+      "review_disposition": "REMAINS_RESOLVED",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "OPEN_CONDITIONS_AND_BLOCKERS.json",
+          "location": "open_decisions[OD-05], open_decisions[OD-08], readiness_split",
+          "change": "Both remain blocking PRE_LAUNCH_LOCK decisions; the conditions hash is added to the lock fields."
+        }
+      ],
+      "independent_evidence": [
+        "OPEN_CONDITIONS_AND_BLOCKERS.json",
+        "C_R2_2_REMEDIATION_SUMMARY.json",
+        "AMENDMENT_CONDITIONS_BINDING.json"
+      ],
+      "acceptance_test": "AT-06",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-07",
+      "original_severity": "MAJOR",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "PRESERVATION_MATRIX_REVISION.json",
+          "location": "extraction_rule, rows[BP-B01..BP-B46], rows[BP-T01..BP-T06], coverage_summary, machine_verification",
+          "change": "52 source units are individually mapped; the 52-bullet claim is replaced by 46+6."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-07",
+          "change": "Pass criterion corrected to 46+6 and set equality."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-PKG-02",
+          "change": "Predicate and closure test use the exact-unit extraction rule."
+        }
+      ],
+      "independent_evidence": [
+        "PRESERVATION_MATRIX_REVISION.json",
+        "BENCHMARK_PROTOCOL.md (recounted)",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-07",
+        "AMENDMENT_CONDITIONS.json COND-PKG-02"
+      ],
+      "acceptance_test": "AT-07",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-08",
+      "original_severity": "MAJOR",
+      "review_disposition": "REMAINS_RESOLVED",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+          "location": "§2",
+          "change": "Restated unchanged from C-R2.1 with the required telemetry."
+        }
+      ],
+      "independent_evidence": [
+        "ENVIRONMENT_CONTROL_REVISION.md §2,§5",
+        "AMENDMENT_CONDITIONS.json COND-04-01"
+      ],
+      "acceptance_test": "AT-08",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-09",
+      "original_severity": "MODERATE",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+          "location": "§3.2, §3.3",
+          "change": "Deterministic N/C algorithm plus expanded table covers 0, 1, 2 consecutive, 2 non-consecutive, exactly 3 total and >3."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-04-02",
+          "change": "Predicate and closure test enumerate every sequence and require exactly one label."
+        }
+      ],
+      "independent_evidence": [
+        "ENVIRONMENT_CONTROL_REVISION.md §3.2-3.3",
+        "AMENDMENT_CONDITIONS.json COND-04-02",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-09"
+      ],
+      "acceptance_test": "AT-09",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-10",
+      "original_severity": "MODERATE",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "ENVIRONMENT_CONTROL_REVISION.md",
+          "location": "§4.2, §4.4, §4.6",
+          "change": "Normative pseudo-code, tick tolerance and audit record fields make ACTIVITY_DETECTED recomputable."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-04-03",
+          "change": "Predicate and closure test use the five-consecutive-sample rule."
+        }
+      ],
+      "independent_evidence": [
+        "ENVIRONMENT_CONTROL_REVISION.md §4.2-4.4",
+        "AMENDMENT_CONDITIONS.json COND-04-03",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-10"
+      ],
+      "acceptance_test": "AT-10",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-11",
+      "original_severity": "MODERATE",
+      "review_disposition": "REMAINS_RESOLVED",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "C-R2.1 INSTRUMENTATION_ISOLATION_REVISION.md",
+          "location": "§2-§6 (preserved)",
+          "change": "No change; the C-R2.1 file remains byte-identical."
+        }
+      ],
+      "independent_evidence": [
+        "c_r2_1_remediation/INSTRUMENTATION_ISOLATION_REVISION.md (preserved, unchanged hash)",
+        "AMENDMENT_CONDITIONS.json COND-06-01..05",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-11"
+      ],
+      "acceptance_test": "AT-11",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-12",
+      "original_severity": "MODERATE",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json",
+          "location": "gate_chain, statistical_summary_schema, wording_corrections",
+          "change": "Four gates; analysis_provenance.executed_source_sha256, analysis_provenance.analysis_manifest_sha256 and analysis_provenance.summary_payload_sha256 are named."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-10-01, COND-10-02, COND-10-06",
+          "change": "All three conditions now say four gates and name the summary fields."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-12",
+          "change": "Pass criterion checks four gate entries and the named fields."
+        }
+      ],
+      "independent_evidence": [
+        "GATE_ENTRY_AND_HASH_SCHEMA_REVISION.json",
+        "AMENDMENT_CONDITIONS.json COND-10-01/02/06",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-12"
+      ],
+      "acceptance_test": "AT-12",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-13",
+      "original_severity": "MINOR",
+      "review_disposition": "REMAINS_RESOLVED",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "C_R2_2_REMEDIATION_REPORT.md",
+          "location": "#corpus-requirements-addendum",
+          "change": "Restates the satisfiable conjunction and the pass/fail fixtures."
+        }
+      ],
+      "independent_evidence": [
+        "C_R2_2_REMEDIATION_REPORT.md §9",
+        "AMENDMENT_CONDITIONS.json COND-05-03",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-13"
+      ],
+      "acceptance_test": "AT-13",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-14",
+      "original_severity": "MINOR",
+      "review_disposition": "RESOLVED_IN_C_R2_2_PENDING_REVIEW",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+          "location": "§6.1, §6.2, §6.3, §7",
+          "change": "Full sample ranges RTF 115.0929-416.1945, NRTF 27.8905-85.9859; per-cell median ranges RTF 122.3509-194.7999, NRTF 29.6261-45.6792; labelled and rounded correctly."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-14",
+          "change": "Pass criterion checks both range types and the labels."
+        }
+      ],
+      "independent_evidence": [
+        "CROSS_TOKENIZER_COMPARABILITY_REVISION.md §6.1-6.3",
+        "workstream_c/aggregates/run_001/COLD_WARM.json",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-14"
+      ],
+      "acceptance_test": "AT-14",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-15",
+      "original_severity": "MAJOR",
+      "review_disposition": "PARTIALLY_RESOLVED_PENDING_AUTHORIZED_PILOT",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "STATISTICAL_DESIGN_REVISION.md",
+          "location": "§4.2, §4.4",
+          "change": "B_req is derived from the paired-ratio statistic, not a per-tokenizer median."
+        },
+        {
+          "artifact": "REMEDIATION_ACCEPTANCE_TESTS.json",
+          "location": "AT-15",
+          "change": "Status remains DEFINED_PENDING_EXECUTION; at_15_passed=false."
+        },
+        {
+          "artifact": "AMENDMENT_CONDITIONS.json",
+          "location": "COND-02-02",
+          "change": "Reclassified from satisfied to PENDING_EXECUTION; no pilot artifact is created."
+        }
+      ],
+      "independent_evidence": [
+        "STATISTICAL_DESIGN_REVISION.md §4",
+        "AMENDMENT_CONDITIONS.json COND-02-02",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-15",
+        "OPEN_CONDITIONS_AND_BLOCKERS.json"
+      ],
+      "acceptance_test": "AT-15",
+      "new_blocking_defect": false
+    },
+    {
+      "finding_id": "F-16",
+      "original_severity": "INFO",
+      "review_disposition": "RECORDED_NO_CHANGE",
+      "author_traceability_present": true,
+      "author_locations": [
+        {
+          "artifact": "C_R2_2_REMEDIATION_REPORT.md",
+          "location": "#maintenance-note",
+          "change": "Records 5.2%/2.3% versus 3.761% and names the controlling analysis file."
+        }
+      ],
+      "independent_evidence": [
+        "C_R2_2_REMEDIATION_REPORT.md §5.2",
+        "REMEDIATION_ACCEPTANCE_TESTS.json AT-16"
+      ],
+      "acceptance_test": "AT-16",
+      "new_blocking_defect": false
+    }
+  ]
+}

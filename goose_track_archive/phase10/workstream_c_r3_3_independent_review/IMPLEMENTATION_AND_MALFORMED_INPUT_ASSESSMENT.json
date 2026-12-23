@@ -1,0 +1,26 @@
+{
+  "schema": "phase10.c_r3_3.independent_review.implementation_malformed_input_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "FAIL",
+  "f004_scope": "SCOPE_LIMITED_AS_CLAIMED_NOT_FULLY_REMEDIATED",
+  "hard_fail_paths": [
+    "Invalid/missing warm-cell metadata raises AnalysisError (INVALID_WARM_CELL...)",
+    "Missing/malformed fresh-process fallback after drift raises AnalysisError",
+    "Incomplete/malformed per-schedule evidence raises AnalysisError",
+    "Missing SCHEDULE_A/B raises AnalysisError",
+    "Config invalid/missing required fields raises ConfigError",
+    "run_001 contamination rejected",
+    "unresolved prelaunch rejects for execution (for_execution=True)",
+    "--execute refused; --input without --dry-run-validate refused"
+  ],
+  "not_hard_failed_or_weak": [
+    "Config schema not closed to unknown extra fields.",
+    "Timer tick metadata absence not enforced end-to-end; sustained_above_threshold validates only when samples provided.",
+    "Probe spacing equality to probe_interval_n not validated; r_max not cross-checked to config resolved value.",
+    "cv_pct uses sample ddof=1 and returns inf on zero-mean non-constant series.",
+    "Analysis pools schedules for CI without per-schedule CI-excludes-1.0 check (protocol gap).",
+    "_pytest_tmp.txt temp artifact packaged and manifest-bound; verification json unmanifested (package integrity)."
+  ],
+  "candidate_decision_blocked_by_malformed": "For tested malformed cases yes; for untested/weak cases not fully proven.",
+  "execution_boundary": "PASS - no real execution path; --execute refused; synthetic analysis requires --dry-run-validate; reports mark no execution/authorizations."
+}

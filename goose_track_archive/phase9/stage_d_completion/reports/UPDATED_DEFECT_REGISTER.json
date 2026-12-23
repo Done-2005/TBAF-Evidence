@@ -1,0 +1,85 @@
+{
+  "generated": "2026-12-04T08:04:02.106377+05:30",
+  "defects": [
+    {
+      "id": "STD-001",
+      "source": "stage_d",
+      "status": "carried_forward",
+      "summary": "RTF structured encode_text unsupported for free text; CanonicalTokenizer adapter used."
+    },
+    {
+      "id": "STD-002",
+      "source": "stage_d",
+      "status": "carried_forward",
+      "summary": "Goose file I/O limitation requires harness-mediated interchange/checkpoint persistence."
+    },
+    {
+      "id": "STD-003",
+      "source": "stage_d",
+      "status": "carried_forward",
+      "summary": "RTF dist metadata 0.2.2rc1 while rtf.__version__ reports 0.1.7."
+    },
+    {
+      "id": "BDC-001",
+      "source": "stage_d_completion",
+      "status": "fixed",
+      "summary": "Suite 1 snapshot case crashed on adapter.snapshot returning None; harness fixed to treat None as saved_no_return and NRTF suite rerun.",
+      "evidence": "logs/tokenizer/suite1_nrtf.log, results/tokenizer_correctness_nrtf.json"
+    },
+    {
+      "id": "BDC-002",
+      "source": "stage_d_completion_audit",
+      "status": "mitigated_in_cycle2",
+      "classification": "confirmed_defect",
+      "summary": "RTF D1 API/diagnostics/interchange regenerated with fail-closed provenance verification against frozen wheel. Historical contaminated outputs preserved but quarantined as unverified.",
+      "evidence": [
+        "stage_d/logs/d1_rtf_probe.json",
+        "stage_d/logs/rtf_api.json",
+        "stage_d/logs/rtf_import_probe.json"
+      ]
+    },
+    {
+      "id": "BDC-003",
+      "source": "stage_d_completion_audit",
+      "status": "mitigated_in_cycle2",
+      "classification": "confirmed_defect",
+      "summary": "Suite 1 expanded to 58-case provenance-checked ledger per tokenizer covering functional/unicode/reliability/robustness including fresh-process determinism, corrupted snapshot, invalid IDs, seeded property and adversarial stress. Still not exhaustive of all possible Unicode/contracts; remains evidence-bounded.",
+      "evidence": [
+        "stage_d_completion/results/tokenizer_correctness_nrtf.json",
+        "stage_d_completion/results/tokenizer_correctness_rtf.json"
+      ]
+    },
+    {
+      "id": "BDC-004",
+      "source": "stage_d_completion_audit",
+      "status": "mitigated_in_cycle2",
+      "classification": "confirmed_defect",
+      "summary": "Suite 2 rerun with separated fit/encode/decode/serialize/deserialize timings, warmup=2 reps=9, p50/p90/p95/p99, cold-process subprocess runs, Windows process-wide memory counters, and explicit NOT_AVAILABLE for CPU/tokenizer-isolated RSS. Statistical power still limited; no invented CPU/RSS.",
+      "evidence": [
+        "stage_d_completion/results/tokenizer_efficiency_nrtf.json",
+        "stage_d_completion/results/tokenizer_efficiency_rtf.json"
+      ]
+    },
+    {
+      "id": "BDC-005",
+      "source": "stage_d_completion_audit",
+      "status": "fixed_in_smoke_runner",
+      "classification": "confirmed_defect",
+      "summary": "Initial suite3_goose_multiseed.py draft had syntax/generation bug and used undefined grad_global_max in generated Goose; smoke runner rewritten as suite3_goose_smoke.py with grad_l2+clip_grad_flat telemetry and validated by py_compile + one controlled smoke run per tokenizer.",
+      "evidence": [
+        "stage_d_completion/tools/suite3_goose_smoke.py",
+        "stage_d_completion/results/goose_smoke.json"
+      ]
+    },
+    {
+      "id": "BDC-006",
+      "source": "stage_d_completion_audit",
+      "status": "open_blocked",
+      "classification": "unresolved_blocker",
+      "summary": "Full 5-seed independent Goose campaign per tokenizer not executed. Readiness gate has not authorized it.",
+      "evidence": [
+        "stage_d_completion/results/goose_smoke.json"
+      ]
+    }
+  ]
+}

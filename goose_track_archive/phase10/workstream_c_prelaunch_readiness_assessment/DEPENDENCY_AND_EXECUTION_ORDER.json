@@ -1,0 +1,132 @@
+{
+  "schema": "phase10.workstream_c.prelaunch_readiness.dependency_and_execution_order.v1",
+  "smallest_sensible_sequence": [
+    {
+      "step": 1,
+      "phase": "NOW_DOCS_NO_AUTH",
+      "actions": [
+        "Record this readiness assessment (done by this package).",
+        "Draft OD-05 binding template (probe_interval_n/r_max/wall_time_cap_s) with no invented values.",
+        "Draft PILOT_VARIANCE_AND_BUDGET.json schema/template.",
+        "Draft calibration checklist, quiet-window checklist, runtime-hash capture checklist.",
+        "Draft corpus/workload/license/manifest-freeze checklist and inventory template.",
+        "Draft R39-IR-002 bounded risk-acceptance / bounded-hardening decision memo (no closure claim).",
+        "Draft final prelaunch binding checklist."
+      ],
+      "outputs": [
+        "templates/checklists/decision memo drafts (docs only)"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "LOCAL_TECHNICAL_INSPECTION_NO_EXECUTION",
+      "actions": [
+        "Inventory candidate corpus/workload files and existing license/provenance records (read-only).",
+        "Capture target runtime environment identity/hashes on intended machine (evidence capture only).",
+        "Inspect measurement harness interfaces for calibration/quiet-window capture points (no benchmark run)."
+      ],
+      "outputs": [
+        "runtime hash evidence artifact",
+        "corpus/license inventory draft",
+        "calibration/quiet-window procedure finalized"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "MEASUREMENTS_PREFLIGHT_AUTHORIZATION_BOUNDARY",
+      "actions": [
+        "Collect instrumentation calibration evidence on target machine.",
+        "Collect quiet-window/background-load evidence on target machine.",
+        "Run authorized preflight/environment characterization needed to derive OD-05 numeric values (no benchmark workload execution)."
+      ],
+      "outputs": [
+        "calibration evidence",
+        "quiet-window evidence",
+        "OD-05 numeric binding inputs"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "DOC_FREEZE_BEFORE_PILOT",
+      "actions": [
+        "Freeze OD-05 numeric values in versioned prelaunch binding (no post-result mutation).",
+        "Freeze corpus/workload manifest + license evidence.",
+        "Resolve/record R39-IR-002 disposition (bounded hardening or explicit accepted residual risk).",
+        "Assemble pilot-scope final prelaunch bindings package."
+      ],
+      "outputs": [
+        "OD-05 binding",
+        "corpus/license/manifest freeze",
+        "R39-IR-002 disposition record",
+        "pilot prelaunch package"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "AUTHORIZATION_GATE_PILOT",
+      "actions": [
+        "Obtain separate explicit pilot authorization (if desired)."
+      ],
+      "outputs": [
+        "pilot authorization record"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "IF_PILOT_AUTHORIZED_ONLY",
+      "actions": [
+        "Run pilot only within authorized scope; produce PILOT_VARIANCE_AND_BUDGET.json from observed evidence."
+      ],
+      "outputs": [
+        "pilot evidence",
+        "PILOT_VARIANCE_AND_BUDGET.json"
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "AUTHORIZATION_GATE_RUN_002",
+      "actions": [
+        "Complete RUN_002-scope final prelaunch bindings and obtain separate explicit RUN_002 authorization."
+      ],
+      "outputs": [
+        "RUN_002 authorization record"
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "BLOCKED",
+      "actions": [
+        "Do not start Workstream D/E."
+      ],
+      "outputs": []
+    }
+  ],
+  "can_complete_now_without_authorization": [
+    "Documentation/templates/checklists/risk memo drafts",
+    "Read-only local inventory/inspection",
+    "Evidence packaging for existing hashes",
+    "Web CMD verification (completed read-only)"
+  ],
+  "requires_technical_inspection": [
+    "Runtime environment hash capture",
+    "Corpus/workload/license inventory",
+    "Harness calibration/quiet-window procedure inspection"
+  ],
+  "requires_measurements": [
+    "Instrumentation calibration",
+    "Quiet-window/background-load capture",
+    "Preflight characterization for OD-05 numeric ceilings",
+    "Pilot measurement for PILOT_VARIANCE_AND_BUDGET.json (if pilot authorized)"
+  ],
+  "requires_separate_authorization": [
+    "Any pilot execution authorization",
+    "Any RUN_002 execution authorization",
+    "Any action beyond read-only assessment/preflight evidence capture where policy requires it"
+  ],
+  "must_wait_until_authorized": [
+    "Pilot execution",
+    "RUN_002 execution",
+    "Any real benchmark workloads/training/inference",
+    "Workstream D/E"
+  ]
+}

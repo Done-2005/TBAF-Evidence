@@ -1,0 +1,120 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.findings.v1",
+  "review_id": "C-R3.2-IR-01",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "author_verdict_reviewed": "C_R3_2_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R3_2_REVISION_REQUIRED",
+  "counts": {
+    "CRITICAL": 0,
+    "MAJOR": 3,
+    "MODERATE": 2,
+    "MINOR": 1,
+    "OBSERVATION": 1
+  },
+  "findings": [
+    {
+      "finding_id": "C-R3.2-IR-F-001",
+      "severity": "MAJOR",
+      "title": "Plan-lock hash mismatch for C_R3_2_FINDING_CLOSURE.json",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_PLAN_LOCK.json (c_r3_2_control_artifacts entry for C_R3_2_FINDING_CLOSURE.json sha256=4acdabdf5c8ac072b3cbe2eeb85619c21839e49c9b86259d7791627128f6e72e)",
+        "Actual file sha256=5b125cc7aa0500ce0313979fdd576f1583d53953beb2e30adb6794d83410a93c",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_MANIFEST.sha256 line for C_R3_2_FINDING_CLOSURE.json matches actual 5b125cc..."
+      ],
+      "reproduction_or_verification": "Recomputed SHA-256 of C_R3_2_FINDING_CLOSURE.json and compared with plan-lock bound value and manifest. Mismatch confirmed.",
+      "impact": "The plan lock does not bind the actual current closure artifact bytes. A reviewer cannot rely on the lock to detect mutation of closure content; this directly contradicts F-001 remediation claim that plan-lock bindings are complete and match claims.",
+      "required_remediation": "Regenerate plan lock/manifest in a new version so closure hash (and any other post-lock-mutated control artifact) is bound to actual bytes, with clear sequencing that prevents post-lock artifact mutation.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-002",
+      "severity": "MAJOR",
+      "title": "Winner-rule p-value/decision procedure uses sign test not frozen by C-R2.2",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_stats.py:sign_test_p_value_two_sided",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py: p_raw = sign_test_p_value_two_sided(all_diffs); holm adjusts those p-values; holm_ok required for winner_candidate",
+        "C-R2.2 STATISTICAL_DESIGN_REVISION.md A5/A10 require paired-ratio CI/favorable_ratio/CI excludes 1.0 and same-sign both schedules; no sign-test/holm p-value procedure specified as winner p-value gate"
+      ],
+      "reproduction_or_verification": "Code inspection of analysis/stats; compared to C-R2.2 A5.2/A5.3/A10 and AC-10k-R.",
+      "impact": "The implementation adds a p-value gate (exact two-sided sign test + Holm) not specified in accepted C-R2.2 winner rule. This can reject or accept candidates on a different inferential basis than protocol; documentary claim of C-R2.2-compliant analysis is not fully substantiated.",
+      "required_remediation": "Either (a) replace with protocol-specified/accepted inferential evidence and document Holm-family p-value source consistent with C-R2.2, or (b) obtain explicit protocol amendment/acceptance for sign-test+Holm as the decision statistic and update config/spec/report/lock accordingly. Do not claim C-R2.2 compliance for an unaccepted substitution.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-003",
+      "severity": "MAJOR",
+      "title": "CV gate uses per-pair ratio variability, not C-R2.2 block-level median CV",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py: cv = cv_pct([fr]) if len(all_pair_ids) < 2 else cv_pct([ (r/n if metric in THROUGHPUT_METRICS else n/r) for r,n in zip(all_rtf,all_nrtf) ])",
+        "C-R2.2 STATISTICAL_DESIGN_REVISION.md A7/AC-07a-R requires block-level CV <= 10% of block-level median per warm cell-metric."
+      ],
+      "reproduction_or_verification": "Code inspection; compared formula to A7 requirement.",
+      "impact": "Per-metric PASS can be computed on the wrong dispersion quantity, producing false pass/fail outcomes relative to the accepted protocol. Tests cover the implemented behavior, not the protocol-required CV definition.",
+      "required_remediation": "Implement/report CV per C-R2.2 A7 (block-level median CV for the relevant warm cell-metric) with explicit definition; add tests that would fail under current wrong definition.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-004",
+      "severity": "MODERATE",
+      "title": "Analysis accepts malformed/incomplete warm cells by exclusion rather than hard failure in key paths",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/run002_analysis.py: invalid warm cells appended to exclusions and family marked incomplete; missing fresh-process fallback after drift excluded; cold analysis errors excluded.",
+        "Tests expect exclusion for missing probe/warmup/r_max/wall-cap cases."
+      ],
+      "reproduction_or_verification": "Code inspection and existing tests (missing probe/r_max/wall-cap/warmup).",
+      "impact": "Malformed execution inputs could be analyzed into a NOT_DECLARED report instead of being rejected as invalid pre-analysis inputs. This is conservative for winner selection but weak for protocol enforcement/diagnostics.",
+      "required_remediation": "Define and enforce a strict input-validation mode for pre-analysis gate: malformed required warm-cell inputs should fail validation (or be unambiguously classified as blocking gate failures) rather than silently converted into exclusions.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-005",
+      "severity": "MODERATE",
+      "title": "Test suite does not adequately prove C-R2.2-compliant statistical/gate semantics",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/run_002_impl/tests/test_analysis.py",
+        "test_stats.py",
+        "test_drift.py",
+        "coverage gaps listed in TEST_COVERAGE_ASSESSMENT.json"
+      ],
+      "reproduction_or_verification": "Reviewed all 42 tests and compared to required case list and implementation.",
+      "impact": "Passing synthetic tests overstate confidence for C-R2.2 compliance; key semantic mismatches (sign-test p-value substitution, CV definition) are not detected.",
+      "required_remediation": "Add tests for protocol-correct p-value/decision semantics, correct CV definition, CI-lower-bound-below-1.0/MME boundary combinations, missing fallback after drift, timer-tick absence/misalignment end-to-end, probe spacing/r_max/config consistency, and strict invalid-input rejection.",
+      "blocks_documentary_acceptance": true,
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-006",
+      "severity": "MINOR",
+      "title": "Plan-lock binding scope note is ambiguous about self-inclusion and post-write mutation sequence",
+      "evidence": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_PLAN_LOCK.json binding_completeness_note",
+        "plan lock omits self entry but manifest covers it; closure hash mismatch shows post-lock mutation occurred."
+      ],
+      "reproduction_or_verification": "Inspection of plan lock/manifest and hash comparison.",
+      "impact": "Binding claims are harder to audit and allowed a stale closure hash to survive.",
+      "required_remediation": "Use deterministic generation order: write all control artifacts except final manifest, write plan lock binding their hashes, then regenerate any artifact only with lock update, then write manifest last; include explicit self-hash/manifest relation.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": false
+    },
+    {
+      "finding_id": "C-R3.2-IR-F-007",
+      "severity": "OBSERVATION",
+      "title": "Execution/pilot authorization boundaries remain explicit",
+      "evidence": [
+        "run002_runner.py refuses --execute",
+        "run002_config.py rejects unresolved prelaunch for execution",
+        "C_R3_2_READINESS_ASSESSMENT.json / C_R3_2_REMEDIATION_REPORT.md / report schema/analysis output all state RUN_002_AUTHORIZATION NONE and PILOT_AUTHORIZATION NOT_GRANTED",
+        "no PILOT_VARIANCE_AND_BUDGET.json present in package"
+      ],
+      "reproduction_or_verification": "Code/doc inspection and package listing.",
+      "impact": "No execution authority granted by package.",
+      "required_remediation": "None. Preserve boundary.",
+      "blocks_documentary_acceptance": false,
+      "blocks_execution": true
+    }
+  ]
+}

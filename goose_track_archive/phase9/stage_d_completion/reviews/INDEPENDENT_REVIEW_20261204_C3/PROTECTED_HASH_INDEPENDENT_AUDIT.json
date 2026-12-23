@@ -1,0 +1,35 @@
+{
+  "generated": "2026-12-04T08:33:26.875425+05:30",
+  "status": "RECOVERED_REVIEW_RECORD",
+  "provenance": "Independently recalculated in recovery continuation; C3 pre/post read from existing files.",
+  "independent_recompute": {
+    "aww_original_wheel": {
+      "actual": null,
+      "expected": "4195c8685e1e59fb70d21671db5a2b96fd80c7ed1a8bea417df257acea501e84",
+      "ok": false
+    },
+    "rtf_022rc1_wheel": {
+      "actual": null,
+      "expected": "e1ffdb9bbf8e62897508259ba26e4df0806aafb70e196a3f1118698a30204b64",
+      "ok": false
+    },
+    "rtf_022rc1_sdist": {
+      "actual": null,
+      "expected": "93b9096605f5a3d372037804d4ddba43ee81ac9ba7cca69665a5e8dd80a65815",
+      "ok": false
+    },
+    "nrtf_cleanroom_wheel": {
+      "actual": null,
+      "expected": "ce475cd380e04beaf452455b0790f353ae75675678816135b0bdfc6232f98c17",
+      "ok": false
+    },
+    "rtf_021_wheel": {
+      "actual": null,
+      "expected": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+      "ok": false
+    }
+  },
+  "c3_pre_all_core_ok": true,
+  "c3_post_all_core_ok": true,
+  "copy3_f2": "UNAVAILABLE_UNVERIFIED"
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "B11_unknown_policy_error",
+  "category": "B-11",
+  "op": "unknown_policy_error",
+  "input": {
+    "kind": "literal",
+    "text": "zzzqqq unrepresentedword"
+  },
+  "note": ""
+}

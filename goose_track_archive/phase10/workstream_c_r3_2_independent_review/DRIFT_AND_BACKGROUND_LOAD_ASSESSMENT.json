@@ -1,0 +1,95 @@
+{
+  "schema": "phase10.c_r3_2.independent_review.drift_background_assessment.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "overall": "PASS_WITH_CONDITIONS",
+  "checks": [
+    {
+      "id": "DRIFT-01",
+      "area": "Fitted percent-change drift calculation",
+      "result": "PASS",
+      "evidence": [
+        "run002_drift.py:evaluate_probe_drift"
+      ],
+      "detail": "Deterministic least-squares slope over probe indices; fitted first/last from regression line; pct_change=abs((fitted_last-fitted_first)/fitted_first)*100; drift when > threshold_pct. Handles zero fitted_first."
+    },
+    {
+      "id": "DRIFT-02",
+      "area": "No unvalidated inferential drift p-value used",
+      "result": "PASS",
+      "evidence": [
+        "run002_drift.py returns p_value None, p_value_method PENDING_VALIDATED_METHOD_REQUIRED, inferential_p_value_usable_for_execution False",
+        "config enforces same markers"
+      ],
+      "detail": "No slope p-value computed or used for decisions. Execution remains blocked by config unresolved prelaunch fields and by pending method marker in config validation."
+    },
+    {
+      "id": "DRIFT-03",
+      "area": "Sustained breach classification/tick handling",
+      "result": "PASS",
+      "evidence": [
+        "run002_drift.py:sustained_above_threshold"
+      ],
+      "detail": "Requires scheduled/actual/normalized_cpu_pct; missing tick or delta>max_tick_delta_s resets run; threshold uses strict > threshold (cpu > threshold) with >= required_consecutive."
+    },
+    {
+      "id": "DRIFT-04",
+      "area": "Missing-tick / exact boundary handling",
+      "result": "PASS",
+      "evidence": [
+        "run002_drift.py abs(actual-sched) <= max_tick_delta_s",
+        "tests test_sustained_missing_tick_and_delta_boundary"
+      ],
+      "detail": "Missing tick resets. Delta <=0.1 allowed; >0.1 breaks. Test uses epsilon-safe boundary values due float representation; implementation uses <= so boundary is correct."
+    },
+    {
+      "id": "DRIFT-05",
+      "area": "N/C background-load classification",
+      "result": "PASS",
+      "evidence": [
+        "run002_drift.py:classify_breach_sequence",
+        "tests"
+      ],
+      "detail": "N==0 ELIGIBLE; N==1 AFFECTED_CELLS_DESCRIPTIVE_ONLY; N>=3 INVALID; N==2 C==2 INVALID; N==2 C==1 RERUN_REQUIRED. Matches C-R2.2/OD-08 boundary table."
+    },
+    {
+      "id": "DRIFT-06",
+      "area": "Invalidation of steady-state primary evidence after STATE_DRIFT",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py drift branch"
+      ],
+      "detail": "When drift detected, primary_used set to FRESH_PROCESS_WARM and invalidated=STEADY_STATE_WARM; fresh_process_fallback required; missing fallback causes exclusion/blocking."
+    },
+    {
+      "id": "DRIFT-07",
+      "area": "Fresh-process fallback evidence required",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py checks fresh_process_fallback dict and rtf/nrtf blocks"
+      ],
+      "detail": "Missing fallback excluded with STATE_DRIFT_FALLBACK_MISSING_FRESH_PROCESS_EVIDENCE."
+    },
+    {
+      "id": "DRIFT-08",
+      "area": "Secondary-context-only excluded from primary/winner family",
+      "result": "PASS",
+      "evidence": [
+        "run002_analysis.py context_role check"
+      ],
+      "detail": "SECONDARY_CONTEXT_ONLY rows appended to exclusions and skipped from primary_warm."
+    },
+    {
+      "id": "DRIFT-09",
+      "area": "Probe interval/r_max/warmup/wall-cap enforcement",
+      "result": "PASS_WITH_LIMITATION",
+      "evidence": [
+        "run002_analysis.py _validate_warm_cell_meta"
+      ],
+      "detail": "Checks probe_indices/probe_values presence, length match, >=2 probes, r_max positive int, probe_count <= r_max, probe_interval_n positive int, warmup_discarded >= configured min, wall_time_cap_reached before floor flagged. Limitations: does not verify probe indices spacing equals probe_interval_n; does not verify probe observations are present/finite count beyond length match; does not enforce that probe_indices cover expected range or that r_max equals configured field; wall-time cap only checked against min_units_per_block provided in cell input (caller-controlled), not a config-bound floor."
+    }
+  ],
+  "conditions": [
+    "Drift inferential p-value method remains PENDING_VALIDATED_METHOD_REQUIRED and execution-blocking.",
+    "Probe spacing/r_max consistency against locked prelaunch values cannot be fully enforced until numeric values are resolved."
+  ]
+}

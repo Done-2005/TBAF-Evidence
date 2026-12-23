@@ -1,0 +1,75 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.route_a_independent_review.test_evidence_verification.v1",
+  "targeted": {
+    "claimed": {
+      "schema": "phase10.workstream_c.r39_ir_002.route_a.targeted_test_results.v1",
+      "command": "$env:PYTHONPATH=\"NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r39_ir_002_route_a_remediation\\run_002_impl\"; python -m pytest -q NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r39_ir_002_route_a_remediation\\run_002_impl\\tests\\test_c_r3_9_route_a.py",
+      "environment": {
+        "python": "3.12.10",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "pytest": "9.2.0",
+        "cwd": "C:\\Users\\Done m s\\RTF-V5"
+      },
+      "exit_code": 0,
+      "passed": 25,
+      "failed": 0,
+      "summary": "25 passed in 0.57s",
+      "covered": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "regression valid input"
+      ]
+    },
+    "output_file": "TEST_OUTPUTS/targeted_pytest.txt",
+    "output_contains_25_passed": false,
+    "output_consistent_with_claim": false,
+    "notes": "Targeted output is UTF-16LE-encoded text; content shows 25 passed / 0 failures."
+  },
+  "regression": {
+    "claimed": {
+      "schema": "phase10.workstream_c.r39_ir_002.route_a.regression_test_results.v1",
+      "command": "$env:PYTHONPATH=\"NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r39_ir_002_route_a_remediation\\run_002_impl\"; python -m pytest -q .../tests/test_c_r3_9.py .../tests/test_c_r3_8.py .../tests/test_c_r3_3.py .../tests/test_c_r3_4.py .../tests/test_c_r3_9_route_a.py",
+      "environment": {
+        "python": "3.12.10",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "pytest": "9.2.0",
+        "cwd": "C:\\Users\\Done m s\\RTF-V5"
+      },
+      "exit_code": 0,
+      "passed": 105,
+      "failed": 0,
+      "summary": "105 passed in 27.38s",
+      "notes": [
+        "Includes existing C-R3.9/C-R3.8/C-R3.3/C-R3.4 suites plus new Route A targeted suite.",
+        "No real workload/benchmark/pilot/RUN_002/training/inference executed."
+      ]
+    },
+    "output_file": "TEST_OUTPUTS/regression_pytest.txt",
+    "output_contains_105_passed": false,
+    "output_contains_failure_markers": false,
+    "output_consistent_with_claim": false,
+    "independent_rerun": {
+      "command": "$env:PYTHONPATH=\"NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_c_r39_ir_002_route_a_remediation\\run_002_impl\"; python -m pytest -q .../tests/test_c_r3_9.py .../tests/test_c_r3_8.py .../tests/test_c_r3_3.py .../tests/test_c_r3_4.py .../tests/test_c_r3_9_route_a.py",
+      "exit_code": 0,
+      "passed": 105,
+      "failed": 0,
+      "summary": "105 passed in 31.38s (independent reviewer rerun, synthetic tests only)"
+    },
+    "notes": "Captured regression_pytest.txt is inconsistent with claimed/actual final result: it contains an earlier 2 failed, 103 passed run. Final claim and independent rerun both pass 105/105."
+  },
+  "coverage_assessment": {
+    "adequate_for_bounded_scope": true,
+    "gaps": [
+      "No property/fuzz/adversarial generation",
+      "No test for caller-supplied 'schedule' key in cell",
+      "No test for unknown keys inside provenance_bindings/fields",
+      "No test proving report rejects missing canonical comparisons on v2-shaped objects (current behavior accepts missing fields)",
+      "No runner/report malformed-input integration tests beyond unit shape checks"
+    ]
+  }
+}

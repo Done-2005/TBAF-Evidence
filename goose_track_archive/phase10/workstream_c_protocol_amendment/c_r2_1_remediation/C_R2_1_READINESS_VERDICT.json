@@ -1,0 +1,135 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.readiness_verdict.v1",
+  "remediation_id": "C-R2.1",
+  "parent_amendment": "C-R2",
+  "parent_review": "C-R2-IR-01",
+  "parent_review_verdict": "C_R2_REVISION_REQUIRED",
+  "original_workstream_c_verdict_preserved": "WORKSTREAM_C_INCONCLUSIVE",
+  "winner_status_preserved": "NOT_DECLARED",
+  "generated": "2026-12-05T07:12:00+05:30",
+  "verdict": "C_R2_1_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict_allowed_values": [
+    "C_R2_1_READY_FOR_INDEPENDENT_REVIEW",
+    "C_R2_1_PARTIAL",
+    "C_R2_1_BLOCKED"
+  ],
+  "verdict_scope": "Readiness of the C-R2.1 remediation package for a fresh read-only independent review. This verdict does not approve any amendment, does not accept itself, does not freeze a plan lock, does not authorize execution and does not declare a winner.",
+  "readiness_split": {
+    "review_readiness": {
+      "status": "READY",
+      "status_values": ["READY", "NOT_READY"],
+      "reason": "All 13 required corrections are encoded at named locations; the 2 MINOR corrections are also addressed; the INFO finding is recorded. The package is complete enough for a fresh read-only review.",
+      "deliverables_complete": true,
+      "all_findings_traced": true,
+      "all_required_corrections_encoded": true
+    },
+    "lock_readiness": {
+      "status": "BLOCKED",
+      "status_values": ["READY", "BLOCKED"],
+      "reason": "OD-05 and OD-08 are PRE_LAUNCH_LOCK blockers and the amended tool/analysis manifests and plan lock do not yet exist (BLK-07).",
+      "blocking_ids": ["OD-05", "OD-08", "BLK-07"],
+      "note": "Lock readiness is a distinct future state; it does not affect review readiness."
+    },
+    "execution_readiness": {
+      "status": "BLOCKED",
+      "status_values": ["READY", "BLOCKED"],
+      "reason": "Corpora, the quiet-window environment gate and explicit execution authorization are unresolved; BLK-06 is also open until independent review accepts the revision.",
+      "blocking_ids": ["BLK-01", "BLK-02", "BLK-03", "BLK-05", "BLK-06"],
+      "note": "Execution readiness is a distinct future state; review readiness does not imply it."
+    }
+  },
+  "finding_closure": {
+    "total_findings": 16,
+    "severity_counts": {"MAJOR": 9, "MODERATE": 4, "MINOR": 2, "INFO": 1},
+    "required_before_acceptance": 13,
+    "required_corrections_encoded": 13,
+    "required_corrections_missing": 0,
+    "recommended_minor_corrections_encoded": 2,
+    "informational_recorded": 1,
+    "renamed_findings": 0,
+    "merged_findings": 0,
+    "dropped_findings": 0,
+    "closure_note": "Encoded is not the same as closed. Each required correction closes only when the independent reviewer executes its acceptance test and confirms the encoding."
+  },
+  "conditions_summary": {
+    "total_conditions": 45,
+    "package_conditions": 3,
+    "amendment_conditions": 42,
+    "satisfied_in_revision_pending_review": 30,
+    "pending_lock_resolution": 8,
+    "pending_execution": 7,
+    "note": "No revision-encoded condition is represented as finally satisfied."
+  },
+  "amendment_dispositions": {
+    "total": 10,
+    "ACCEPT": 2,
+    "ACCEPT_WITH_CONDITIONS": 8,
+    "REJECT": 0,
+    "items": {
+      "AMD-01": "ACCEPT_WITH_CONDITIONS",
+      "AMD-02": "ACCEPT_WITH_CONDITIONS",
+      "AMD-03": "ACCEPT_WITH_CONDITIONS",
+      "AMD-04": "ACCEPT_WITH_CONDITIONS",
+      "AMD-05": "ACCEPT_WITH_CONDITIONS",
+      "AMD-06": "ACCEPT_WITH_CONDITIONS",
+      "AMD-07": "ACCEPT_WITH_CONDITIONS",
+      "AMD-08": "ACCEPT",
+      "AMD-09": "ACCEPT",
+      "AMD-10": "ACCEPT_WITH_CONDITIONS"
+    },
+    "unconditional_accept_preserved": ["AMD-08", "AMD-09"],
+    "no_conditional_shown_as_unconditional": true
+  },
+  "acceptance_tests_summary": {
+    "total_tests": 16,
+    "required_correction_tests": 13,
+    "tests_passed_by_author": 0,
+    "tests_requiring_independent_review": 15,
+    "tests_requiring_execution": 1,
+    "note": "The author defines the tests and encodes the artifacts; the author does not self-certify passage."
+  },
+  "deliverables": {
+    "required_artifacts": 13,
+    "written_artifacts": 13,
+    "manifest": {
+      "path": "SHA256SUMS.txt",
+      "self_excluding": true,
+      "status_at_verdict_write_time": "PENDING_GENERATION",
+      "note": "The manifest is generated after the verdict file is written and is verified separately; its status does not change the review-readiness verdict."
+    },
+    "artifacts": [
+      "REVIEW_FINDING_TRACEABILITY.json",
+      "AMENDMENT_CONDITIONS.json",
+      "AMD_01_TO_10_REVISED_DISPOSITION.json",
+      "STATISTICAL_DESIGN_REVISION.md",
+      "ENVIRONMENT_CONTROL_REVISION.md",
+      "CROSS_TOKENIZER_COMPARABILITY_REVISION.md",
+      "INSTRUMENTATION_ISOLATION_REVISION.md",
+      "TOOL_AND_ANALYSIS_PROVENANCE_REVISION.md",
+      "OPEN_DECISIONS_AND_BLOCKERS.json",
+      "REMEDIATION_ACCEPTANCE_TESTS.json",
+      "C_R2_1_REMEDIATION_REPORT.md",
+      "C_R2_1_READINESS_VERDICT.json",
+      "COMMAND_LOG.json"
+    ]
+  },
+  "boundary": {
+    "benchmark_executed": false,
+    "smoke_test_executed": false,
+    "run_002_executed": false,
+    "corpus_downloaded": false,
+    "corpus_substituted": false,
+    "package_or_environment_changed": false,
+    "historical_artifacts_modified": false,
+    "git_operation_performed": false,
+    "published": false,
+    "workstream_d_or_e_entered": false,
+    "goose_training_or_inference_performed": false,
+    "execution_authorized": false,
+    "winner_declared": false,
+    "self_acceptance_declared": false
+  },
+  "independent_review_requested": true,
+  "independent_review_required_for_closure": true,
+  "execution_authorization": "NONE"
+}

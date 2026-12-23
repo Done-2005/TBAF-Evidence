@@ -1,0 +1,235 @@
+{
+  "schema_version": "c_r3_5.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_5",
+  "scope": "DOCUMENTARY_STATIC_ONLY",
+  "pilot_authorization": "NOT_GRANTED",
+  "run_002_authorization": "NONE",
+  "source_refs": {
+    "STATISTICAL_DESIGN_REVISION": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "bytes": 22494
+    },
+    "AMENDMENT_CONDITIONS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "bytes": 73072
+    },
+    "TRACEABILITY": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/REVIEW_FINDING_TRACEABILITY.json",
+      "sha256": "0b6be00355daf5f47393ee8511b8c8292b4e84dce43e09c1be9c7f7fc51854c3",
+      "bytes": 22971
+    },
+    "C_R2_2_REMEDIATION_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/C_R2_2_REMEDIATION_REPORT.md",
+      "sha256": "2aa0777bf2afd87338b654dbd8263fc77694db9a9c4fb74cc857e4473d76d8bd",
+      "bytes": 15150
+    },
+    "C_R2_2_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "e84112e06fcd52d7f4685bed15400ce76dbdb1ad00122e9178f93303900401c9",
+      "bytes": 2601
+    },
+    "C_R3_4_PROTOCOL_REQUIREMENT_MAP": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "f27bb8f179cf0226d7b7ad921d174d578bd327c84bbdda5b69d0959122a72c77",
+      "bytes": 12622
+    },
+    "C_R3_4_FINDING_CLOSURE": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_FINDING_CLOSURE.json",
+      "sha256": "4cbeee8aa70cd8f74a1482d914a59a715cb01d08a7cab3035a6c0f7b4e46e18e",
+      "bytes": 3953
+    },
+    "C_R3_4_READINESS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_READINESS_ASSESSMENT.json",
+      "sha256": "5fb55dae74359e3dbd5b9ddc0ae30571d632295682feb4e370021c6ed69858b9",
+      "bytes": 775
+    },
+    "C_R3_4_PLAN_LOCK": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+      "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+      "bytes": 12044
+    },
+    "C_R3_4_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_MANIFEST.sha256",
+      "sha256": "581d6adc4bb74e501083c831e0ec35d8a2f9cc90f2e399e3fb0d3af72debaa3f",
+      "bytes": 2749
+    },
+    "C_R3_4_REPORT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_REMEDIATION_REPORT.md",
+      "sha256": "e5734af3a3619c27560427ee54e1d4b95e920c82edae83035e45bf09f10aef08",
+      "bytes": 1733
+    },
+    "C_R3_4_AMB001_PROPOSAL": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_AMB_001_CLARIFICATION_PROPOSAL.md",
+      "sha256": "8d186e794a8d691230cc7ac61384c2549db7e6438dec2659c8e8513a19c4b5c4",
+      "bytes": 2454
+    },
+    "C_R3_4_AMB002_PROPOSAL": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_AMB_002_CLARIFICATION_PROPOSAL.md",
+      "sha256": "18d1310df984873ba7c8a8b90f001663a00c05a4f94188522ac001fc0ef2cb34",
+      "bytes": 1841
+    },
+    "C_R3_4_IR_VERDICT": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "b61ed6d01ee8b9d3167e753183e2bbe8f8472aca34103b10b4bd9faa705c8365",
+      "bytes": 1160
+    },
+    "C_R3_4_IR_FINDINGS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/FINDINGS.json",
+      "sha256": "55e06c6465da72e3c7da3e2ee8657d11ab548ac8443f63edefbb0d6daa7891d6",
+      "bytes": 5544
+    },
+    "C_R3_4_IR_AMB001": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/AMB_001_HOLM_ASSESSMENT.json",
+      "sha256": "8d3c6982e44205dce7ee137fbe60453a5786eb52adfd4d050236f086018ab100",
+      "bytes": 2677
+    },
+    "C_R3_4_IR_AMB002": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/AMB_002_CV_ASSESSMENT.json",
+      "sha256": "9a3d417947a54b6bb533b8b25b4555d61671c8656511d5cd8cbeee2477a99f01",
+      "bytes": 2618
+    },
+    "C_R3_4_IR_READINESS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/WORKSTREAM_READINESS_ASSESSMENT.json",
+      "sha256": "99ce428af7a3b577a27ad512df94db4e11e4201b46f91a21d86c6cc9d694d495",
+      "bytes": 1407
+    },
+    "C_R3_4_IR_MANIFEST": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4_independent_review/REVIEW_MANIFEST.sha256",
+      "sha256": "fdf25e0c28df72597eacdc43efee72db6f9c499cbadf41d41351cee1caed8c1d",
+      "bytes": 1554
+    },
+    "RUN002_ANALYSIS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_analysis.py",
+      "sha256": "b47123bd14c461f7d06d8b707d799c5c6649e04214e12deee04a7347eaa4d471",
+      "bytes": 28819
+    },
+    "RUN002_STATS": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    "RUN002_CONFIG": {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/run_002_impl/run002_config.py",
+      "sha256": "519fed98f43bfbafce70ffd72b825fcd41688200ccb61e0981acbec7815051dd",
+      "bytes": 8314
+    }
+  },
+  "schema": "phase10.c_r3_5.protocol_change_impact_matrix.v1",
+  "rows": [
+    {
+      "requirement": "A10 winner rule (paired ratio CI/MME/same-sign/both schedules/gates)",
+      "existing_frozen_rule": "A10: favorable_ratio>=1.10 point and CI lower bound; CI excludes 1.0 in favorable direction in both schedules with same sign; all gates pass; warm winner-eligible only; cold descriptive only. No p-value/Holm gate stated.",
+      "unresolved_ambiguity": "None for A10 core. Interaction with COND-07-04 is ambiguous.",
+      "proposed_clarification": "No change to A10 core. If AMB-001-A selected, explicitly note Holm is reporting-only.",
+      "implementation_impact": "C-R3.4 already aligned (per-schedule CI/MME fixed). Minor doc/report labeling only.",
+      "approval_required": "YES_IF_PROTOCOL_TEXT_TOUCHED; otherwise NO"
+    },
+    {
+      "requirement": "A6.2 same-sign / CI excludes 1.0 in both schedules",
+      "existing_frozen_rule": "A6.2 requires same sign and CI excludes 1.0 in both schedules for supporting metric.",
+      "unresolved_ambiguity": "None.",
+      "proposed_clarification": "None.",
+      "implementation_impact": "C-R3.4 remediated and verified.",
+      "approval_required": false
+    },
+    {
+      "requirement": "A5 bootstrap/CI method",
+      "existing_frozen_rule": "Percentile paired bootstrap, 10,000 resamples, seed 20261205, 95% CI, resample matched pairs jointly; unpaired/ratio-of-means sensitivity only.",
+      "unresolved_ambiguity": "None.",
+      "proposed_clarification": "None.",
+      "implementation_impact": "C-R3.4 aligned.",
+      "approval_required": false
+    },
+    {
+      "requirement": "COND-07-04 Holm family/alpha/adjusted-p sequence",
+      "existing_frozen_rule": "Family = enumerated directly comparable cell-metric comparisons in combined analysis; exact list, alpha 0.05 and adjusted-p sequence frozen in plan lock; tokenizer-native excluded.",
+      "unresolved_ambiguity": "P-value statistic/source undefined; role (reporting vs gate) undefined; A10 has no p-value gate; missing/invalid handling undefined.",
+      "proposed_clarification": "AMB-001-A (recommended, PROPOSED NOT APPROVED): reporting-only Holm with named p-value source (sign test on paired favorable-direction differences) and explicit no-winner-gate rule. AMB-001-B: decision gate. AMB-001-C: amend/remove adjusted-p requirement.",
+      "implementation_impact": "A: add reporting-only computation/report/schema/tests; no winner-logic change. B: winner logic/schema/report/tests change; C-R3.4 not compatible without revision. C: remove/replace blocked fields after amendment.",
+      "approval_required": true
+    },
+    {
+      "requirement": "A7 / AC-07a-R CV + CI halfwidth per warm cell-metric",
+      "existing_frozen_rule": "PASS only if block-level 95% CI halfwidth <= 10% of block-level median AND block-level CV <= 10%; per key directly comparable warm cell-metric; no aggregate percentage gate.",
+      "unresolved_ambiguity": "ddof, zero/near-zero mean handling, per-side vs combined, pooling across schedules, max-side aggregation, per-schedule vs across-schedule enforcement, exact CI-halfwidth object.",
+      "proposed_clarification": "AMB-002-A (recommended, PROPOSED NOT APPROVED): per-side per-schedule block-level median CV (ddof=1), both sides both schedules pass; zero-mean hard fail. AMB-002-B: pooled-across-schedules max-side (matches C-R3.4 shape). AMB-002-C: ratio-input CV (not recommended/conflicts).",
+      "implementation_impact": "A: C-R3.4 needs revision + tests. B: C-R3.4 shape matches but not frozen/approved. C: would regress C-R3.3 fix.",
+      "approval_required": true
+    },
+    {
+      "requirement": "AC-07i winner consumes only per-metric PASS and only warm winner-eligible metrics",
+      "existing_frozen_rule": "Winner rule consumes only per-metric PASS classifications and only for warm winner-eligible metrics.",
+      "unresolved_ambiguity": "Depends on how A7 is clarified.",
+      "proposed_clarification": "Keep rule; ensure A7 clarification feeds per-metric PASS unambiguously.",
+      "implementation_impact": "Possible code/test update depending AMB-002 option.",
+      "approval_required": true
+    },
+    {
+      "requirement": "Cold metrics descriptive only",
+      "existing_frozen_rule": "Cold metrics directly comparable descriptively only; never winner-eligible; labeled DESCRIPTIVE_ONLY_COLD.",
+      "unresolved_ambiguity": "None.",
+      "proposed_clarification": "None.",
+      "implementation_impact": "C-R3.4 aligned.",
+      "approval_required": false
+    },
+    {
+      "requirement": "Execution/pilot authorization boundary",
+      "existing_frozen_rule": "No execution authorization from review/remediation; run_002 --execute blocked; pilot/run authorizations separate.",
+      "unresolved_ambiguity": "None.",
+      "proposed_clarification": "None; reaffirm NOT_GRANTED/NONE.",
+      "implementation_impact": "No change.",
+      "approval_required": false
+    }
+  ],
+  "distinctions": {
+    "existing_frozen_protocol_requirements": [
+      "A5 bootstrap/CI method",
+      "A6.2 both schedules same-sign and CI excludes 1.0",
+      "A7 block-level CV<=10% and CI halfwidth<=10% of block-level median; no aggregate gate",
+      "A10 winner rule (no p-value gate stated), default NOT_DECLARED",
+      "COND-07-04 family/alpha/adjusted-p sequence frozen in plan lock; tokenizer-native excluded",
+      "Cold descriptive-only; warm-only winner family"
+    ],
+    "c_r3_4_implementation_choices": [
+      "Per-schedule CI computed independently and pooled CI descriptive-only (aligned with frozen A6.2/A10.4; acceptable).",
+      "Holm adjusted-p marked BLOCKED_PENDING_PROTOCOL_DEFINED_P_VALUE_SOURCE; no p-value gate (safe given ambiguity).",
+      "CV computed on block-level medians per tokenizer side pooled across schedules; max(side); ddof=1; zero-mean raises (NOT FROZEN).",
+      "Top-level config unknown-field rejection; probe spacing/timer_ticks_required checks (hardening choices)."
+    ],
+    "independent_review_findings": [
+      "C-R3.4-IR-F-001 AMB-001 unresolved (MAJOR, blocks pilot/execution).",
+      "C-R3.4-IR-F-002 AMB-002 unresolved (MAJOR, blocks pilot/execution).",
+      "C-R3.4-IR-F-003 malformed-input scope-limited (MODERATE).",
+      "C-R3.4-IR-F-004 pooled descriptive top-level fields remain (MINOR)."
+    ],
+    "proposed_protocol_clarifications": [
+      "AMB-001-A/B/C (all PROPOSED ? NOT APPROVED).",
+      "AMB-002-A/B/C (all PROPOSED ? NOT APPROVED)."
+    ],
+    "decisions_remaining_unapproved": [
+      "All AMB-001/AMB-002 options.",
+      "Any plan-lock field names/semantics for adjusted-p and CV details.",
+      "Any pilot/run_002 authorization."
+    ]
+  },
+  "change_requires": {
+    "amb_001": {
+      "protocol_amendment_or_formal_clarification": true,
+      "new_implementation_revision": "YES for B; MAYBE for A/C (report/schema/docs)",
+      "new_synthetic_tests": true,
+      "new_independent_review": true,
+      "new_plan_lock_and_manifest": true
+    },
+    "amb_002": {
+      "protocol_amendment_or_formal_clarification": true,
+      "new_implementation_revision": "YES for A; MAYBE for B (tests/docs/schema confirmation); NO for C not recommended",
+      "new_synthetic_tests": true,
+      "new_independent_review": true,
+      "new_plan_lock_and_manifest": true
+    }
+  },
+  "c_r3_4_compliance_after_clarification": "NOT_ASSUMED. C-R3.4 remains compliant only for already-remediated A6.2/A10.4 packaging/boundary scope; AMB-001/AMB-002 clarifications may require code/schema/test/doc revisions and fresh independent review."
+}

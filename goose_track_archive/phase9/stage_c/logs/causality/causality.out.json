@@ -1,0 +1,6 @@
+{
+  "rc": 0,
+  "seconds": 0.13244318962097168,
+  "stdout": "true\ntrue\nmaxdiff_early=0.0\nCAUSAL_OK\nfuture_nonzero=0\nbad_rowsum=0\n",
+  "stderr": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\causality\\causality.goose:199: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n    return op_sum(a) / (a.n as f64);\n                        ^~~~~~~~~~\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\causality\\causality.goose:245: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n    let s = grad_out_scalar / (a.n as f64);\n                               ^~~~~~~~~~\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\causality\\causality.goose:776: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n        m=m/(d as f64);\n             ^~~~~~~~\nC:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_c\\logs\\causality\\causality.goose:779: warning: redundant `as f64`: an i64 converts to f64 implicitly here\n        v=v/(d as f64);\n             ^~~~~~~~\n"
+}

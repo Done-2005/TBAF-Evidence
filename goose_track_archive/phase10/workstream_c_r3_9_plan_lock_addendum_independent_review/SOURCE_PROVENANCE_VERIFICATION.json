@@ -1,0 +1,54 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.source_provenance_verification.v1",
+  "addendum_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum",
+  "manifest": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum/PLAN_LOCK_ADDENDUM_MANIFEST.sha256",
+    "entry_count": 17,
+    "expected_entry_count": 17,
+    "entry_count_match": true,
+    "self_excluding": true,
+    "missing": [],
+    "sha_mismatches": [],
+    "unexpected_files": [],
+    "pass": true
+  },
+  "source_refs": {
+    "count": 33,
+    "expected_count": 33,
+    "count_match": true,
+    "all_match": true,
+    "mismatches": [],
+    "pass": true
+  },
+  "base_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "bytes": 7861,
+    "expected_sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "match": true
+  },
+  "historical_r3_4_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4/C_R3_4_PLAN_LOCK.json",
+    "sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+    "bytes": 12044,
+    "expected_sha256": "35c24337ba80d672b6af639f4d5da439888bc07d7ff76d658a31a94f45e0c5de",
+    "match": true
+  },
+  "c_r3_9_package_manifest": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/C_R3_9_MANIFEST.sha256",
+    "sha256": "1c760a457d90f145164e1690959981ff184af344d3ce967eb659915146954976",
+    "expected_sha256": "1c760a457d90f145164e1690959981ff184af344d3ce967eb659915146954976",
+    "manifest_entries": 28,
+    "manifest_entry_mismatches": [],
+    "match": true
+  },
+  "c_r3_9_independent_review_manifest": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/REVIEW_MANIFEST.sha256",
+    "sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+    "expected_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+    "manifest_entries": 11,
+    "manifest_entry_mismatches": [],
+    "match": true
+  },
+  "independently_resolved_sources_note": "Authority/provenance resolved by inspecting actual files/hashes in repo (C-R3.8 lock self-declares controlling and supersedes C-R3.4; C-R3.9 review/plan-lock-impact reference C-R3.8). Source-ref list was verified entry-by-entry but not treated as sole authority."
+}

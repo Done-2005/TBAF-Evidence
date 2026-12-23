@@ -1,0 +1,123 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.c_r2_1.independent_review.blocker_and_readiness.v1",
+  "review_id": "C-R2.1-IR-01",
+  "generated": "2026-12-05T09:45:00+05:30",
+  "source_artifact": "OPEN_DECISIONS_AND_BLOCKERS.json",
+  "preserved": {
+    "original_workstream_c_verdict": "WORKSTREAM_C_INCONCLUSIVE",
+    "winner_status": "NOT_DECLARED",
+    "benchmark_executed": false,
+    "execution_authorized": "NONE"
+  },
+  "open_decisions": {
+    "OD-05": {
+      "title": "Select the primary warm-state variant",
+      "blocking": true,
+      "blocking_scope": "PRE_LAUNCH_LOCK",
+      "review_status": "CORRECTLY_RECLASSIFIED",
+      "note": "F-06 requires this lock classification. Required plan-lock fields (primary modes, R_max, probe interval, drift threshold, wall-time cap) are enumerated. Unresolved numeric values are a lock blocker, not an amendment defect."
+    },
+    "OD-08": {
+      "title": "Set the block and repetition budget and wall-time cap",
+      "blocking": true,
+      "blocking_scope": "PRE_LAUNCH_LOCK",
+      "review_status": "CORRECTLY_RECLASSIFIED",
+      "note": "F-06 requires this lock classification. B, unit floors, df, cap, stop rule and pilot estimates must be frozen before launch."
+    }
+  },
+  "blockers": {
+    "BLK-01": {
+      "severity": "EXECUTION_BLOCKER",
+      "status": "OPEN",
+      "affects": [
+        "AMD-05",
+        "NL claims"
+      ],
+      "review_note": "Corpus not staged; amendment correctly leaves staging open and forbids download in C-R2.1."
+    },
+    "BLK-02": {
+      "severity": "EXECUTION_BLOCKER",
+      "status": "OPEN",
+      "affects": [
+        "AMD-05",
+        "multilingual claims"
+      ],
+      "review_note": "Independent multilingual corpus not staged."
+    },
+    "BLK-03": {
+      "severity": "EXECUTION_BLOCKER",
+      "status": "OPEN",
+      "affects": [
+        "AMD-04",
+        "absolute throughput"
+      ],
+      "review_note": "Quiet-window and ENV-05R telemetry not demonstrated; run_001 idle 23.004% remains historical context."
+    },
+    "BLK-05": {
+      "severity": "HARD_BLOCKER_BY_SCOPE",
+      "status": "OPEN",
+      "affects": [
+        "any run_002 execution"
+      ],
+      "review_note": "No execution authorization; this review adds none."
+    },
+    "BLK-06": {
+      "severity": "APPROVAL_BLOCKER",
+      "status": "CLOSED_PENDING_VERDICT",
+      "prior_status": "REVIEW_PERFORMED_REVISION_REQUIRED",
+      "affects": [
+        "amendment approval",
+        "lock readiness",
+        "execution readiness"
+      ],
+      "review_note": "The fresh independent review has now been performed. Its verdict is C_R2_1_REVISION_REQUIRED, so BLK-06 does not close to ACCEPTED; it remains open pending a revised package and a further independent review."
+    },
+    "BLK-07": {
+      "severity": "PROCEDURAL",
+      "status": "EXPECTED_OPEN",
+      "affects": [
+        "AMD-09",
+        "AMD-10",
+        "gates"
+      ],
+      "review_note": "No tool/analysis manifests or new plan lock exist; correct procedural blocker."
+    }
+  },
+  "readiness_split": {
+    "review_readiness": {
+      "status": "COMPLETE",
+      "reason": "A full read-only independent review of C-R2.1 was performed; this artifact set is its output."
+    },
+    "amendment_acceptance": {
+      "status": "NOT_GRANTED",
+      "reason": "Verdict is C_R2_1_REVISION_REQUIRED: four required corrections (F-03, F-04, F-07, F-09) retain normative defects, and F-01/F-10/F-12 plus COND-02-02 need required editorial/closure edits. Amendment acceptance is a separate decision from lock and execution readiness."
+    },
+    "lock_readiness": {
+      "status": "BLOCKED",
+      "blocking_ids": [
+        "OD-05",
+        "OD-08",
+        "BLK-07"
+      ],
+      "reason": "Numeric warm-mode, block-budget and tool/analysis-lock values are unresolved; a plan lock cannot be frozen."
+    },
+    "execution_readiness": {
+      "status": "BLOCKED",
+      "blocking_ids": [
+        "BLK-01",
+        "BLK-02",
+        "BLK-03",
+        "BLK-05",
+        "BLK-06"
+      ],
+      "reason": "Corpora, environment gate, execution authorization and an accepted amendment package are all unresolved."
+    }
+  },
+  "separation_statement": "Amendment acceptance, plan-lock readiness and execution authorization are three independent decisions. This review grants none of them. Even a future acceptance would not authorize a lock freeze or a run.",
+  "overall": {
+    "verdict": "NOT_READY_FOR_AMENDMENT_ACCEPTANCE",
+    "lock_ready": false,
+    "execution_ready": false,
+    "execution_authorization": "NONE"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "phase10.c_r3_5.independent_review.protocol_impact_review.v1",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "overall": "REVISION_REQUIRED",
+  "checks": [
+    {
+      "id": "P-01",
+      "result": "PASS",
+      "detail": "C-R3.5 maps each ambiguity to frozen source, ambiguity, proposed clarification, implementation impact, and approval requirement in PROTOCOL_CHANGE_IMPACT_MATRIX.json."
+    },
+    {
+      "id": "P-02",
+      "result": "PASS",
+      "detail": "All options marked PROPOSED_NOT_APPROVED; no option represented as approved."
+    },
+    {
+      "id": "P-03",
+      "result": "FAIL",
+      "detail": "Package does not distinguish/resolve A7 CI-halfwidth object ambiguity (block-level median CI halfwidth vs paired-ratio CI halfwidth), which is a material frozen-gate clarification gap."
+    },
+    {
+      "id": "P-04",
+      "result": "PASS_WITH_RISK",
+      "detail": "AMB-001-A/B/C and AMB-002-A/B/C are identified as requiring formal owner approval; A/B/C distinctions mostly captured, but AMB-001-A statistical validity risks under-specified."
+    },
+    {
+      "id": "P-05",
+      "result": "PASS",
+      "detail": "Package correctly states C-R3.4 compliance after clarification is not assumed and may require implementation/tests/review/plan-lock updates."
+    }
+  ],
+  "missing_dependencies": [
+    "A7 CI-halfwidth object/aggregation clarification (must be resolved alongside CV).",
+    "AMB-001 p-value statistic/sidedness/tie/zero/n minimum/estimand alignment specification.",
+    "Exact frozen family-list plan-lock artifact (or explicit pending status)."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "phase10.c_r3_4.independent_review.verdict.v1",
+  "review_id": "C-R3.4-IR-01",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_4",
+  "author_verdict_reviewed": "C_R3_4_READY_FOR_INDEPENDENT_REVIEW",
+  "verdict": "C_R3_4_ACCEPTED_WITH_CONDITIONS",
+  "summary": "C-R3.4 remediates the core C-R3.3 protocol/packaging defects: per-schedule A6.2/A10.4 CI+MME are computed independently for SCHEDULE_A and SCHEDULE_B, both must pass, and pooled CI is descriptive-only (cannot compensate); adversarial tests pass and would detect pooled-CI regression. Manifest/plan-lock are complete and verified (28-entry manifest, 36-entry lock, no missing/extra/mismatch, no temp artifacts). AMB-001 and AMB-002 remain unresolved but are explicitly isolated/not fabricated/not used as hidden gates; they block execution/pilot and strict protocol closure. Malformed-input handling improved but remains scope-limited for nested schema/r_max/timer-tick completeness. No execution/pilot authorized.",
+  "PILOT_AUTHORIZATION": "NOT_GRANTED",
+  "RUN_002_AUTHORIZATION": "NONE"
+}

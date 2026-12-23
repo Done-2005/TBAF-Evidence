@@ -1,0 +1,37 @@
+{
+  "schema": "phase10.c_r3_4.packaging_verification.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "procedure": [
+    "1 finalize docs",
+    "2 finalize implementation/tests",
+    "3 run static validation in isolated temp copy",
+    "4 no temp outputs copied into package",
+    "5 remove temp/caches/pycache/pytest tmp",
+    "6 write packaging verification",
+    "7 generate plan-lock over defined scope (binds all package files except lock+manifest)",
+    "8 verify plan-lock bindings",
+    "9 generate manifest last (self-excluding)",
+    "10 verify manifest and confirm no temp/unlisted files"
+  ],
+  "isolated_test": {
+    "command": "python -m pytest -q run_002_impl/tests",
+    "cwd": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\c_r3_4_static_validation_final4",
+    "exit_code": 0,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "stdout_tail": "..........................................                               [100%]\n42 passed in 2.84s"
+  },
+  "temp_artifacts_after_cleanup": [],
+  "manifest_policy": {
+    "self_excluding": true,
+    "generated_last": true,
+    "includes_all_package_files_except_manifest": true
+  },
+  "plan_lock_policy": {
+    "self_excluding": true,
+    "manifest_not_bound": true,
+    "raw_sha256_and_size": true
+  },
+  "overall_note": "Final manifest hash/count recorded by manifest file itself; this verification file was finalized before plan-lock/manifest generation."
+}

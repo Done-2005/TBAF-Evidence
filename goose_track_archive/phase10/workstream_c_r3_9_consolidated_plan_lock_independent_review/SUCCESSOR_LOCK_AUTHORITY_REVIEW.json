@@ -1,0 +1,36 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock_independent_review.successor_lock_authority_review.v1",
+  "result": "PASS",
+  "successor": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "plan_lock_id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "schema": "phase10.workstream_c.c_r3_9.controlling_benchmark_plan_lock.v1",
+    "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_ACCEPTED_NOT_EXECUTION_AUTHORIZATION",
+    "authorization_boundary": "PROTOCOL_CONTROL_ARTIFACT_ONLY_NOT_EXECUTION_AUTHORIZATION"
+  },
+  "base_binding": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "matches_expected": true
+  },
+  "addendum_binding": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum/PLAN_LOCK_ADDENDUM.json",
+    "id": "C-R3.9-PLAN-LOCK-ADDENDUM-v1",
+    "manifest_sha256": "2be89a98d5207e07b99578d0fccb93c24b629f1d41828ad1fe390df0955b5aa6",
+    "matches_expected": true
+  },
+  "review_bindings": {
+    "c_r3_9_impl_review": {
+      "verdict": "C_R3_9_ACCEPTED_WITH_CONDITIONS",
+      "manifest_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a",
+      "matches_expected": true
+    },
+    "c_r3_9_addendum_review": {
+      "verdict": "C_R3_9_PLAN_LOCK_ADDENDUM_ACCEPTED_WITH_CONDITIONS",
+      "manifest_sha256": "809319ae7c420a2d3087c888a02e4ddda0d599d69f7974d0cff45ab0428c97a2",
+      "matches_expected": true
+    }
+  },
+  "self_contained": "YES - consolidated JSON/MD includes controlling scope, decision bindings, amended A7/HOLM/CV normative rules, descriptive-only register reference/rule, preserved controls, review conditions, unresolved prelaunch fields, blockers, and execution gates; no manual base+addendum merge required.",
+  "not_represented_as_accepted_or_authorized": true
+}

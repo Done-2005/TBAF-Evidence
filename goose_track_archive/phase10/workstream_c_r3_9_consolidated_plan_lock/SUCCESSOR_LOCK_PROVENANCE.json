@@ -1,0 +1,43 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_consolidated_plan_lock.provenance.v1",
+  "successor_plan_lock_id": "C-R3.9-CONTROLLING-BENCHMARK-PLAN-LOCK",
+  "successor_schema": "phase10.workstream_c.c_r3_9.controlling_benchmark_plan_lock.v1",
+  "base_plan_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_8/C_R3_8_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "plan_lock_id": "C-R3.8-CONTROLLING-BENCHMARK-PLAN-LOCK",
+    "schema": "phase10.workstream_c.c_r3_8.controlling_benchmark_plan_lock.v1",
+    "sha256": "51da16cc27aa18936ad6e4b720271f0da43c49a6eb0283eca87e4171c088d9a9",
+    "bytes": 7861,
+    "status": "CONTROLLING_FOR_C_R3_8_REMEDIATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "preserved_unchanged": true
+  },
+  "accepted_addendum": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum/PLAN_LOCK_ADDENDUM.json",
+    "addendum_id": "C-R3.9-PLAN-LOCK-ADDENDUM-v1",
+    "version": "v1",
+    "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum.v1",
+    "manifest_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum/PLAN_LOCK_ADDENDUM_MANIFEST.sha256",
+    "manifest_sha256": "2be89a98d5207e07b99578d0fccb93c24b629f1d41828ad1fe390df0955b5aa6",
+    "preserved_unchanged": true
+  },
+  "independent_reviews": [
+    {
+      "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review",
+      "verdict": "C_R3_9_ACCEPTED_WITH_CONDITIONS",
+      "manifest_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_independent_review/REVIEW_MANIFEST.sha256",
+      "manifest_sha256": "e94d10f68f11086090ab519413ce4304fde5d93be9e9e0c73979e6c297902d8a"
+    },
+    {
+      "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum_independent_review",
+      "verdict": "C_R3_9_PLAN_LOCK_ADDENDUM_ACCEPTED_WITH_CONDITIONS",
+      "manifest_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_plan_lock_addendum_independent_review/REVIEW_MANIFEST.sha256",
+      "manifest_sha256": "809319ae7c420a2d3087c888a02e4ddda0d599d69f7974d0cff45ab0428c97a2"
+    }
+  ],
+  "c_r3_9_implementation": {
+    "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9",
+    "manifest_path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9/C_R3_9_MANIFEST.sha256",
+    "manifest_sha256": "1c760a457d90f145164e1690959981ff184af344d3ce967eb659915146954976"
+  },
+  "source_hash_verification": "All required source hashes verified against expected values before consolidation."
+}

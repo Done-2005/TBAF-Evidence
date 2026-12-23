@@ -1,0 +1,33 @@
+{
+  "case_id": "B11_unknown_policy_error",
+  "category": "B-11",
+  "op": "unknown_policy_error",
+  "tokenizer": "rtf_canonical",
+  "package": "relational-token-framework",
+  "package_version": "0.2.2-rc1",
+  "module_path": "C:\\Users\\Done m s\\AppData\\Local\\Temp\\opencode\\phase10_a\\venv_rtf_022rc1\\Lib\\site-packages\\rtf\\__init__.py",
+  "input_sha256": "4f06a5a972dab70ad661f3c6cf17eee519e28b6c6cfc092d15fae78c57586d69",
+  "input_len_bytes": 24,
+  "input_len_chars": 24,
+  "encode_ok": null,
+  "decode_ok": null,
+  "roundtrip_ok_contract": null,
+  "roundtrip_contract_type": "documented_silent_unk_observable",
+  "token_count": 12,
+  "output_sha256": null,
+  "exception_type": null,
+  "exception_message_redacted": null,
+  "duration_ms": 0.755,
+  "repeat_index": null,
+  "details": {
+    "oov": {
+      "oov_ids_count_incl_eos": 2,
+      "unknown_policy": "silent_unk_map (documented L04/L06)"
+    },
+    "note": "RTF has no error policy; silent UNK mapping is the documented behavior and is observable via encode_report/UNK count"
+  },
+  "status": "PASS",
+  "worker_wall_seconds": 0.150859,
+  "peak_rss_bytes": 29102080,
+  "rss_source": "windows_GetProcessMemoryInfo_PeakWorkingSetSize"
+}

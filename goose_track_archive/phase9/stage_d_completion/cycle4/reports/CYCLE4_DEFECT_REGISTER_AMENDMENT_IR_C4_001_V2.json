@@ -1,0 +1,76 @@
+{
+  "register_version": "CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V2",
+  "generated": "2026-12-04T20:56:42.940548+05:30",
+  "status": "DESIGN_AND_EVIDENCE_REMEDIATION_ONLY",
+  "authorization": "NOT_AUTHORIZED",
+  "preserves": [
+    "cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json (unchanged historical status)",
+    "cycle4/reports/CYCLE4_DEFECT_REGISTER_AMENDMENT_IR_C4_001_V1.json (unchanged)",
+    "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+    "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+    "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V3.sha256"
+  ],
+  "amendment": [
+    {
+      "id": "IR-C4-001",
+      "previous_status": "REMEDIATED_PENDING_INDEPENDENT_REVIEW (V3, not accepted)",
+      "current_status": "REMEDIATED_PENDING_INDEPENDENT_REVIEW",
+      "evidence": [
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V4.sha256 (to be generated after this amendment)",
+        "cycle4/reports/IR_C4_001_V4_REMEDIATION.md",
+        "cycle4/reports/IR_C4_001_V4_REMEDIATION.json",
+        "cycle4/reports/IR_C4_001_V4_PRE_MANIFEST_READINESS.json"
+      ],
+      "remaining_acceptance_criteria": "Fresh independent review must verify V4 snapshot boundary, inventory count, all hashes, self-exclusion, no-silent-omission, and that V1-V3 remain unchanged. Do not close on self-verification.",
+      "blocks_campaign_authorization": false,
+      "notes": "V4 is proposed authoritative final snapshot. V3 preserved with documented defects."
+    }
+  ],
+  "unchanged_blocking_defects": [
+    {
+      "id": "IR-C3-004",
+      "status": "PARTIALLY_REMEDIATED",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C3-005",
+      "status": "PARTIALLY_REMEDIATED",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C3-008",
+      "status": "BLOCKING",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C3-009",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-011",
+      "status": "NOT_VERIFIED",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-013",
+      "status": "BLOCKING",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-014",
+      "status": "BLOCKING",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-015",
+      "status": "PARTIALLY_REMEDIATED",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "BDC-006",
+      "status": "BLOCKING",
+      "blocks_campaign_authorization": true
+    }
+  ]
+}

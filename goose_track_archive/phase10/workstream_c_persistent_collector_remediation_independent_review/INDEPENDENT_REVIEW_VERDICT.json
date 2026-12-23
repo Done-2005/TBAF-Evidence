@@ -1,0 +1,25 @@
+{
+  "review_id": "WORKSTREAM_C_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "date": "2026-12-10",
+  "verdict": "INDEPENDENT_REVIEW_ACCEPTED_WITH_CONDITIONS",
+  "remediation_manifest_sha256": "63d4bc3e1b1821e709349aca639f6c3bf0337317ef2908d19844951276b6ff92",
+  "classifications": {
+    "F-001": "PARTIALLY_CLOSED",
+    "F-002": "PARTIALLY_CLOSED",
+    "F-003": "PARTIALLY_CLOSED",
+    "F-004": "PARTIALLY_CLOSED",
+    "F-005": "PARTIALLY_CLOSED"
+  },
+  "future_bounded_live_backend_wiring_smoke_test_may_be_considered": "YES_WITH_CONDITIONS",
+  "confirmed_defects": [
+    "D-001",
+    "D-002"
+  ],
+  "blocking_conditions": [
+    "Make process snapshot due collection non-blocking/bounded.",
+    "Provide and validate real persistent Windows backend responder (disk/process/GPU) under separate authorization.",
+    "Prove real subprocess orphan/timeout cleanup on Windows.",
+    "Measure real lifecycle overhead and CAL-005/CAL-007 in explicitly authorized bounded live smoke/calibration.",
+    "Harden AsyncLatestResultWorker failure policy and clarify max_collector_duration_s semantics."
+  ]
+}

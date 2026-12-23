@@ -1,0 +1,61 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.final_independent_review.protocol_preservation_verification.v1",
+  "controlling_lock": {
+    "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_9_consolidated_plan_lock/C_R3_9_CONTROLLING_BENCHMARK_PLAN_LOCK.json",
+    "sha256": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "expected": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5",
+    "ok": true
+  },
+  "checks": [
+    {
+      "item": "A-01..A-06 not reopened/changed in condition remediation",
+      "pass": true,
+      "detail": "Traceability shows only run002_report.py and two tests changed; run002_config/analysis/stats/runner/drift/__init__ byte-identical to route-a remediation."
+    },
+    {
+      "item": "A-07 canonical validation preserved/tightened",
+      "pass": true,
+      "detail": "build_report requires canonical fields and rejects missing/malformed cases."
+    },
+    {
+      "item": "A7 estimand/bootstrap unchanged",
+      "pass": true,
+      "detail": "run002_stats.py identical to route-a remediation; no analysis A7 logic changes."
+    },
+    {
+      "item": "CV-A unchanged",
+      "pass": true,
+      "detail": "run002_analysis.py identical to route-a remediation."
+    },
+    {
+      "item": "Independent A/B gates unchanged",
+      "pass": true,
+      "detail": "run002_analysis.py identical; no gate logic changes."
+    },
+    {
+      "item": "Holm/p-value winner gate remains removed",
+      "pass": true,
+      "detail": "No related code changed; C-R3.8 test still asserts HOLM/p-value removed status."
+    },
+    {
+      "item": "Descriptive-only fields unchanged",
+      "pass": true,
+      "detail": "No analysis/config logic changed."
+    },
+    {
+      "item": "Default-deny execution behavior unchanged",
+      "pass": true,
+      "detail": "run002_runner.py identical to route-a remediation."
+    },
+    {
+      "item": "Historical packages unchanged",
+      "pass": true,
+      "detail": "Route-a remediation and previous independent review manifests re-verified (bad=0)."
+    },
+    {
+      "item": "Authorization boundaries preserved",
+      "pass": true,
+      "detail": "PILOT_AUTHORIZATION=NOT_GRANTED, RUN_002_AUTHORIZATION=NONE, Workstream D/E NOT_STARTED; no execution performed."
+    }
+  ]
+}

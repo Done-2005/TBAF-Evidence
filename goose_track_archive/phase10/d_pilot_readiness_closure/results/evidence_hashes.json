@@ -1,0 +1,212 @@
+{
+  "goose_exe": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\continuation\\compiler\\install\\goose-v2026.5-windows-x64\\goose.exe",
+    "exists": true,
+    "bytes": 8796672,
+    "sha256": "7461be2d7417bfac6c6fe7abb05a14be5edaca3322e4d8c2dc8b57424f13dc01"
+  },
+  "model_benchmark_config": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\configs\\model_benchmark_config.json",
+    "exists": true,
+    "bytes": 1282,
+    "sha256": "93f1f710dba5774fca4e9f8aca932c6b7c8c84c6e90b801f25d86042b3d620ac"
+  },
+  "campaign_config_v1": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\cycle3\\campaign_design\\CAMPAIGN_CONFIG_V1.json",
+    "exists": true,
+    "bytes": 5748,
+    "sha256": "9af60711d712a23769aedd881eb0e7d94664f12d781008a140c968e446cc6902"
+  },
+  "campaign_amendment_v1": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\cycle4\\campaign_design\\CAMPAIGN_CONFIG_AMENDMENT_V1.json",
+    "exists": true,
+    "bytes": 5858,
+    "sha256": "122b529db42198ae749e1bb772b7e19f03677ede8acd92488f503ae73ff025bb"
+  },
+  "rtf_authority_decision_json": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\cycle4\\reports\\RTF_INTERCHANGE_AUTHORITY_DECISION.json",
+    "exists": true,
+    "bytes": 1459,
+    "sha256": "e11f3e9d1383863ce3747756a29f5e1b702567c0139e02c7cf9313685b6933e0"
+  },
+  "cycle4_defect_register": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\cycle4\\reports\\CYCLE4_DEFECT_REGISTER_UPDATE.json",
+    "exists": true,
+    "bytes": 4893,
+    "sha256": "78f13168b53a0e2ec8836bf172ed1d995d5a22aaf8f32cf9bd08ad11bc20710b"
+  },
+  "odr_register": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\workstream_d_entry_decision_package\\OWNER_DECISION_REGISTER.md",
+    "exists": true,
+    "bytes": 2553,
+    "sha256": "a209605fd8345122085c33a9f3fbc2d2d7d31963ac2fbc6f5244f85230992c60"
+  },
+  "corpus": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\corpus.json",
+    "exists": true,
+    "bytes": 39462,
+    "sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc"
+  },
+  "split_manifest": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\datasets\\split_manifest.json",
+    "exists": true,
+    "bytes": 7220,
+    "sha256": "b459970865f2ba63c850bbf77fdca9b23033c0b88c9414488cb7a4fbe383d8cf"
+  },
+  "interchange_manifest": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\INTERCHANGE_MANIFEST.json",
+    "exists": true,
+    "bytes": 1790,
+    "sha256": "ddb09b2767adfca778b11b36adc2efefc4807490b6df3a1d8a756d07091c35c0"
+  },
+  "nrtf_encoded": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\nrtf_encoded.json",
+    "exists": true,
+    "bytes": 83447,
+    "sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1"
+  },
+  "rtf_encoded_historical": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\interchange\\rtf_encoded.json",
+    "exists": true,
+    "bytes": 205213,
+    "sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1"
+  },
+  "rtf_interchange_cycle2": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\results\\cycle2\\rtf_revalidation\\rtf_interchange_cycle2.json",
+    "exists": true,
+    "bytes": 318986,
+    "sha256": "0c166bd23550038780906a1ba2eb49914f852cd80066c864028bcc7be4252e8b"
+  },
+  "rtf_revalidation_manifest": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d_completion\\results\\cycle2\\rtf_revalidation\\rtf_revalidation_manifest.json",
+    "exists": true,
+    "bytes": 1421,
+    "sha256": "5760623f8933e34799ac7e492be20d1deb5bbae6404446f3dc18a0b29ef92be4"
+  },
+  "nrtf_train_goose": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_nrtf\\train.goose",
+    "exists": true,
+    "bytes": 103032,
+    "sha256": "3e82f126a7af2351db82aad4343e57a5c31912f02a31e9ac5dd5e8748765dca3"
+  },
+  "rtf_train_goose": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_rtf\\train.goose",
+    "exists": true,
+    "bytes": 190789,
+    "sha256": "d2760c5dd71633205a7c8042987b6758b828207b709beb3bb86a0b57d4b262ce"
+  },
+  "nrtf_patched": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_entry_remediation_001\\patched\\train_nrtf.seedparam.goose",
+    "exists": true,
+    "bytes": 103189,
+    "sha256": "02ac9aac52d011a5d3007d3dd0753f76a736d2ac08cc1652304500944bd10a79"
+  },
+  "rtf_patched": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase10\\d_entry_remediation_001\\patched\\train_rtf.seedparam.goose",
+    "exists": true,
+    "bytes": 190946,
+    "sha256": "2cebd64d72f5e9a001eca2c9b140b7c9f194b942b327e29ac959661573976868"
+  },
+  "nrtf_stdout": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_nrtf\\stdout.txt",
+    "exists": true,
+    "bytes": 117805,
+    "sha256": "948694664c5f227a87390c53c05bbb981ef39612fc8e84cd7266ab92b0cd7501"
+  },
+  "rtf_stdout": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_rtf\\stdout.txt",
+    "exists": true,
+    "bytes": 117636,
+    "sha256": "7bbd9aad19ff08192c21c7904337814a8920484c66d6ee5f7302e27df8f75224"
+  },
+  "nrtf_stderr": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_nrtf\\stderr.txt",
+    "exists": true,
+    "bytes": 1679,
+    "sha256": "5f6c3b4d4878054b39f804b5b45a83b051da632cf64d6f7c111ef89887d8ba22"
+  },
+  "rtf_stderr": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_rtf\\stderr.txt",
+    "exists": true,
+    "bytes": 1675,
+    "sha256": "d4c0915dc259ecf771066e7631d54195d2ce7619bbb8c1813f912887b3fe0d2e"
+  },
+  "nrtf_result": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_nrtf\\result.json",
+    "exists": true,
+    "bytes": 46,
+    "sha256": "c513b42bebc57e9f0a0ece3667747a7a66f95c1a9fbc5cdda53770a38c3d9f19"
+  },
+  "rtf_result": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\logs\\train_rtf\\result.json",
+    "exists": true,
+    "bytes": 46,
+    "sha256": "75f26c32458b96b6f5b697b41b80238f2de170ae1d79db4d131403a0c642a868"
+  },
+  "stage_d_results": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\reports\\STAGE_D_RESULTS.json",
+    "exists": true,
+    "bytes": 7684,
+    "sha256": "e54060c3dfffc1acafff8d4057a32370aa4e9fb1bbe5f5036812a2086f309bd0"
+  },
+  "nrtf_ckpt": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\nrtf_ckpt.json",
+    "exists": true,
+    "bytes": 92328,
+    "sha256": "3abbcadbe406716ba475fb950fdf8937e486bd8cbe86a19f0f91af20e6499513"
+  },
+  "rtf_ckpt": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\rtf_ckpt.json",
+    "exists": true,
+    "bytes": 92187,
+    "sha256": "352c24e6179214ad632f7256cef7232389fea2444cc096b89f2cdb8fc5486fa9"
+  },
+  "nrtf_ckpt_sidecar": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\nrtf_ckpt.sha256",
+    "exists": true,
+    "bytes": 64,
+    "sha256": "7282f708a95680b87dab2902a38cb826a3e61443d2778337b411688d7ecb839f"
+  },
+  "rtf_ckpt_sidecar": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\checkpoints\\rtf_ckpt.sha256",
+    "exists": true,
+    "bytes": 64,
+    "sha256": "b866d0e7485d6797f8168b20ef46d1a97534968cacaa7a4a247268d89d3afe21"
+  },
+  "nrtf_train": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\nrtf_train.json",
+    "exists": true,
+    "bytes": 8768,
+    "sha256": "bddd9812799a9877555962d0b6472f71458e3f27d0f230c71e3b407e90c7663a"
+  },
+  "rtf_train": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\rtf_train.json",
+    "exists": true,
+    "bytes": 25321,
+    "sha256": "aa6778cb7d63a3bfecf60ed5f8599a2482f452a9608f2ad17fc3119d960b49c9"
+  },
+  "nrtf_val": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\nrtf_val.json",
+    "exists": true,
+    "bytes": 2087,
+    "sha256": "aafa90003d805fdecd85948fa3dbaec63940fbe8466ffed147a1e21f54ae43dd"
+  },
+  "rtf_val": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\rtf_val.json",
+    "exists": true,
+    "bytes": 5771,
+    "sha256": "ef5337bcf160f5c1b99c47496622e6742c7c4b91e0ee81e5933301d19613f889"
+  },
+  "nrtf_test": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\nrtf_test.json",
+    "exists": true,
+    "bytes": 2098,
+    "sha256": "047b97feed0574d45827475f1bccede83c50370750075094c5df196af3087cdd"
+  },
+  "rtf_test": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d\\datasets\\rtf_test.json",
+    "exists": true,
+    "bytes": 5847,
+    "sha256": "ecd35140882649d276c37b04914738f9bf73d1a8f418316d23a5929bc2465f90"
+  }
+}

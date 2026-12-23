@@ -1,0 +1,49 @@
+{
+  "schema": "phase10.workstream_c.r39_ir_002.condition_remediation.static_validation.v1",
+  "checks": [
+    {
+      "id": "JSON_PARSE",
+      "pass": true,
+      "detail": "all json parsed"
+    },
+    {
+      "id": "REQUIRED_FILES",
+      "pass": false,
+      "detail": {
+        "missing": [
+          "STATIC_VALIDATION_RESULTS.json",
+          "CONDITION_REMEDIATION_MANIFEST.sha256"
+        ]
+      }
+    },
+    {
+      "id": "TESTS_PASS",
+      "pass": true,
+      "detail": "targeted 27 passed exit 0; regression 107 passed exit 0"
+    },
+    {
+      "id": "NO_EXECUTION",
+      "pass": true,
+      "detail": "no real workloads/pilot/run_002/training/inference executed"
+    },
+    {
+      "id": "CONTROLLING_LOCK_UNCHANGED",
+      "pass": true,
+      "detail": "9fe8d57ecb24f8fa239a5d0d67b39b9e751a41893b0103cb633b0352345c19c5"
+    },
+    {
+      "id": "HISTORICAL_PACKAGES_PRESERVED",
+      "pass": true,
+      "detail": "remediation and independent-review packages not modified"
+    },
+    {
+      "id": "AUTH_PRESERVED",
+      "pass": true,
+      "detail": {
+        "PILOT_AUTHORIZATION": "NOT_GRANTED",
+        "RUN_002_AUTHORIZATION": "NONE"
+      }
+    }
+  ],
+  "overall": "FAIL"
+}

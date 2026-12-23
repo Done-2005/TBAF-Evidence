@@ -1,0 +1,100 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.corpus_and_instrumentation_assessment.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "CORPUS_AND_INSTRUMENTATION_ASSESSMENT.json",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "review_verdict": "C_R2_REVISION_REQUIRED",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "scope": "Independent assessment of AMD-05 and CORPUS_REQUIREMENTS.md together with AMD-06 and INSTRUMENTATION_VALIDATION_SPEC.md. No corpus was downloaded, substituted or rehashed, and no instrumentation was run.",
+  "corpus_assessment": {
+    "verified_source_facts": {
+      "run_001_corpus": "stage_d_synth_research_corpus_v1",
+      "run_001_corpus_path": "evidence/phase9/stage_d/datasets/corpus.json",
+      "run_001_corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+      "run_001_corpus_size": "360 documents, 13,191 characters / 13,191 UTF-8 bytes",
+      "run_001_corpus_character": "Deterministic synthetic, LATIN only, maximum document 58 characters; not natural language",
+      "run_001_multilingual_sample": "305-character authored synthetic sample; not independently sourced"
+    },
+    "required_slices": [
+      {"id": "NL_SMALL_V2", "size_target": ">= 1 MB, 100-1,000 docs", "provenance_class": "Independently sourced natural language, licence-reviewed", "status_if_absent": "NOT_AVAILABLE; no NL-small claim"},
+      {"id": "NL_MEDIUM_V2", "size_target": ">= 10 MB, ideally 10-100 MB", "provenance_class": "Same provenance class as NL_SMALL_V2", "status_if_absent": "NOT_AVAILABLE; no NL-medium claim"},
+      {"id": "NL_LONGFORM_V2", "size_target": ">= 10 MB contiguous", "provenance_class": "Natural long documents", "status_if_absent": "NOT_AVAILABLE; no longform claim"},
+      {"id": "MULTILINGUAL_V2", "size_target": ">= 1 MB, >= 5 languages, >= 6 scripts", "provenance_class": "Independently sourced multilingual", "status_if_absent": "NOT_AVAILABLE; no multilingual claim"},
+      {"id": "CODE_MIXED_V2", "size_target": ">= 1 MB", "provenance_class": "Permissively licensed real source code plus NL", "status_if_absent": "NOT_AVAILABLE; no code-mixed claim"},
+      {"id": "ADVERSARIAL_V2", "size_target": "small", "provenance_class": "Synthetic but fixed and hash-pinned", "status_if_absent": "Retain the run_001 adversarial set if unchanged"}
+    ],
+    "provenance_and_licensing": {
+      "status": "PASS_WITH_CONDITIONS",
+      "assessment": "The provenance schema is comprehensive (path, origin, version, licence, licence URL, attribution, acquisition date, SHA-256, bytes, chars, docs, class, language, script, notes). The licence allowlist is sensible (public domain, CC0, CC BY, CC BY-SA, MIT/Apache-2.0/BSD for code) and the approval-required and prohibited classes are explicit. The licence register is correctly required before any download. No corpus was downloaded during C-R2. This part is a material improvement over run_001 and is accepted in direction.",
+      "finding_ids": []
+    },
+    "hash_pinning_and_substitution": {
+      "status": "PASS",
+      "assessment": "CORPUS_MANIFEST v2 must list every file, per-file SHA-256, aggregate totals and an aggregate manifest hash frozen in the plan lock. Hashes are verified before and after the run. Any mismatch is a STOP and substitution is prohibited. run_001's synthetic status is preserved and the synthetic corpus may only remain as a separately labelled SYNTHETIC_CONTROL class. This correctly prevents silent substitution and is consistent with the preservation principle.",
+      "finding_ids": []
+    },
+    "representativeness": {
+      "status": "PASS_WITH_CONDITIONS",
+      "assessment": "The rules are appropriate: NL-small and NL-medium must share a provenance class; longform must be genuine long documents; multilingual must be independently sourced with at least 5 languages and 6 scripts; code/mixed must be a real permissively licensed repository sample. The longform size/document-regime specification is internally inconsistent: '>= 10 MB contiguous' together with '>= 100 docs >= 10 KB each' is not a coherent joint predicate, because 100 x 10 KB is about 1 MB. This is finding F-13.",
+      "finding_ids": ["F-13"]
+    },
+    "missing_corpus_classification": {
+      "status": "EXECUTION_BLOCKER_NOT_AMENDMENT_DEFECT",
+      "assessment": "The absence of NL, multilingual and code corpora blocks execution (BLK-01, BLK-02) but does not invalidate the amendment specification. The amendment correctly requires NOT_AVAILABLE declarations and prohibits substitution. A technically acceptable protocol amendment is not permission to execute it. The corpus requirement may be accepted in principle while execution remains blocked.",
+      "finding_ids": []
+    },
+    "traceability_gap": {
+      "status": "REVISION_REQUIRED",
+      "assessment": "The traceability matrix claims unmapped_requirements is empty, but the original protocol's same-input rule, fixed seed and identical corpus order are not explicitly restated as preservation rows for the corpus area. This is part of finding F-07.",
+      "finding_ids": ["F-07"]
+    }
+  },
+  "instrumentation_assessment": {
+    "verified_source_facts": {
+      "run_001_primary": "Process CPU via Windows GetProcessTimes (user + kernel); process-wide Working Set / Peak Working Set RSS",
+      "run_001_tokenizer_isolated_cpu": "NOT_AVAILABLE",
+      "run_001_tokenizer_isolated_memory": "NOT_AVAILABLE",
+      "run_001_peak_rss_label": "Process-wide, not tokenizer-isolated"
+    },
+    "primary_secondary_separation": {
+      "status": "PASS_WITH_CONDITIONS",
+      "assessment": "The hierarchy is conceptually correct. Primary metrics are wall time/throughput/latency, process-wide CPU and process peak RSS; secondary metrics are tokenizer-attributed CPU, Python allocation peak and RSS delta. The labels are appropriately conservative: process_time is attributed not isolated, tracemalloc is Python-only and RSS delta is not tokenizer-isolated. Secondary metrics are excluded from the winner family and from acceptance. run_001 is not backfilled or relabelled. The weakness is that the implementation rule permits secondary instrumentation to share the primary timed run subject to a 5% overhead allowance, which is too loose to guarantee that primary timing is uncontaminated.",
+      "finding_ids": ["F-11"]
+    },
+    "contamination_risk": {
+      "status": "REVISION_REQUIRED",
+      "assessment": "tracemalloc is correctly required to be disabled for the primary timed run, but process_time and RSS-delta measurement are not prohibited inside the primary timed units. A 5% overhead on a 50 ms unit is about 2.5 ms, which is not negligible for a per-call estimate. The amendment should require secondary instrumentation in a separate diagnostic pass or separate process. If interleaving is unavoidable, the tolerance should be <= 1% and demonstrated on the exact cell. This is finding F-11.",
+      "finding_ids": ["F-11"]
+    },
+    "validation_protocol": {
+      "status": "ADEQUATE_WITH_CONDITION",
+      "assessment": "VAL-01..VAL-08 cover no-op overhead, real-work overhead, linearity, repeatability, boundary isolation, cross-check, tracemalloc sanity and RSS sanity. The 30-paired-unit overhead measurement with median and CI is appropriate. Failure maps to NOT_AVAILABLE and exclusion from acceptance, which is conservative. The 5% threshold in VAL-01/VAL-02 and AC-06b is the same threshold that permits contamination; it must be tightened or paired with a strict separation rule.",
+      "finding_ids": ["F-11"]
+    },
+    "labelling_rules": {
+      "status": "PASS",
+      "assessment": "Every table must carry the exact metric name, the call boundary, the 'attributed secondary signal, not tokenizer-isolated ground truth' statement, the validation status and the overhead. Prohibited labels and cross-tokenizer ranking of secondary metrics are explicitly banned. This is clear and enforceable.",
+      "finding_ids": []
+    },
+    "missing_validation_classification": {
+      "status": "NON_BLOCKING_EXECUTION_ITEM",
+      "assessment": "BLK-04 (tokenizer-isolated instrumentation not validated) is correctly non-blocking because the secondary layer is optional and failure maps to NOT_AVAILABLE. It does not prevent amendment acceptance and does not prevent execution of the primary metrics."
+    }
+  },
+  "overall_assessment": {
+    "status": "REVISION_REQUIRED",
+    "summary": "The corpus requirements correctly close the C-R1 coverage gap in principle and have a strong provenance, licensing and hash-pinning regime. The instrumentation hierarchy is conceptually sound and appropriately conservative. Both areas need targeted corrections before pre-launch locking: a consistent longform predicate, explicit preservation of the original corpus-order/same-input requirements, and a strict separation rule that prevents secondary instrumentation from sharing the primary timed run.",
+    "findings": ["F-07", "F-11", "F-13"],
+    "blockers_not_amendment_defects": ["BLK-01", "BLK-02", "BLK-04"],
+    "conditions_for_acceptance": [
+      "Reconcile the NL-longform minimum size and document regime into a single consistent set of predicates.",
+      "Add explicit preservation rows for the original fixed seed, identical corpus order and same-input requirement.",
+      "Require secondary instrumentation in a separate diagnostic pass or separate process; if interleaved, require <= 1% overhead demonstrated on the exact cell.",
+      "Keep secondary metrics out of acceptance and the winner family.",
+      "Declare any missing slice NOT_AVAILABLE and remove the corresponding claim; substitution remains prohibited."
+    ]
+  },
+  "execution_authorization": "NONE. No corpus was downloaded or substituted and no instrumentation was executed."
+}

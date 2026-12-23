@@ -1,0 +1,149 @@
+{
+  "schema": "phase10.workstream_c_protocol_amendment.independent_review.environment_control_assessment.v1",
+  "review_id": "C-R2-IR-01",
+  "artifact": "ENVIRONMENT_CONTROL_ASSESSMENT.json",
+  "reviewed_package": "evidence/phase10/workstream_c_protocol_amendment/",
+  "reviewed_package_manifest_sha256": "a7930a0ac4a29ccd5011bfee28e363e82bc29ebcecffda291ad6d919ce63b7b1",
+  "review_verdict": "C_R2_REVISION_REQUIRED",
+  "generated": "2026-12-05T06:48:38+05:30",
+  "read_only": true,
+  "scope": "Independent assessment of AMD-04 and ENVIRONMENT_ACCEPTANCE_SPEC.md: quiet-window gate, CPU utilization limits, power mode, background-process controls and interruption invalidation rules. No environment was changed and no preflight was executed.",
+  "verified_source_facts": {
+    "run_001_idle_baseline": {
+      "mean_pct": 23.004,
+      "min_pct": 16.234,
+      "max_pct": 35.609,
+      "p95_pct": 28.829,
+      "logical_cpus": 12,
+      "equivalent_busy_logical_cpus_at_mean": 2.76,
+      "power_plan": "Balanced",
+      "power_plan_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+      "source": "workstream_c_remediation_review/CONTAMINATION_ANALYSIS.json"
+    },
+    "run_001_agent_overlap": {
+      "agent_overlap_seconds": 88.95,
+      "command_elapsed_seconds": 800.8,
+      "overlap_fraction_pct": 11.1,
+      "source": "workstream_c_remediation_review/CONTAMINATION_ANALYSIS.json"
+    },
+    "original_protocol": "Same machine, same power mode, same process priority class, no concurrent heavy jobs, machine/environment inventory captured.",
+    "original_protocol_lock": "Run-window controls include environment interruption handling, dependency-download prohibition and tokenizer-per-second measurement rules."
+  },
+  "gate_evaluation": [
+    {
+      "id": "ENV-01",
+      "criterion": "Idle observation duration >= 120 s at 1 s sampling",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "Objective and reproducible. The 120 s window is long enough to expose periodic background activity and short enough to be operationally practical. Evidence artifact is named."
+    },
+    {
+      "id": "ENV-02",
+      "criterion": "Idle mean system CPU <= 5.0% normalized over all logical CPUs",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "The normalization rule (total busy time / (logical_cpu_count x elapsed)) is precise and auditable. A 12-CPU host at 5% is about 0.6 logical CPUs busy, which leaves clear headroom for one measured worker. This is a material improvement over the 23.004% run_001 baseline."
+    },
+    {
+      "id": "ENV-03",
+      "criterion": "Idle p95 system CPU <= 8.0%",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "Requires a defined percentile method and a retained sample series. The record schema includes samples, so the p95 is independently recomputable if the percentile convention is fixed. The convention is not stated explicitly; this is a minor documentary gap, not a material defect."
+    },
+    {
+      "id": "ENV-04",
+      "criterion": "Idle max system CPU <= 10.0%",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "A single 1 s sample above 10% fails the gate. This is strict and objective."
+    },
+    {
+      "id": "ENV-05",
+      "criterion": "Power plan: High Performance or fixed-frequency custom plan",
+      "status": "NOT_SUFFICIENTLY_ENFORCEABLE",
+      "assessment": "High Performance is a power policy, not a frequency guarantee. On many hosts it does not pin the clock, disable turbo/boost, or prevent thermal throttling. The amendment intends to remove frequency scaling as a confounder, but High Performance alone can still let effective frequency vary. The record schema has no field for effective clock, turbo state or throttle events. This is finding F-08.",
+      "finding_ids": ["F-08"]
+    },
+    {
+      "id": "ENV-06",
+      "criterion": "AC power, no battery",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "Objective and recorded. Prevents battery-saver policy and discharge-related frequency changes."
+    },
+    {
+      "id": "ENV-07",
+      "criterion": "Sleep/hibernate disabled for the run",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "Objective power configuration check."
+    },
+    {
+      "id": "ENV-08",
+      "criterion": "Process-list snapshot captured; top-CPU processes identified",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "The snapshot is recorded at start, midpoint and end. The method for ranking top-CPU processes and the sampling interval are not stated, but the artifact is objective enough to audit."
+    },
+    {
+      "id": "ENV-09",
+      "criterion": "No build, AV scan, sync, browser, update, second benchmark or agent harness",
+      "status": "NOT_SUFFICIENTLY_ENFORCEABLE",
+      "assessment": "The exclusion list is correct, but the specification only requires that the harness/AV/sync activity be 'audited'. It does not define what counts as activity, how it is detected, or what threshold fails the gate. run_001 had 88.95 s of agent overlap; a vague audit cannot demonstrate absence. This is finding F-10.",
+      "finding_ids": ["F-10"]
+    },
+    {
+      "id": "ENV-10",
+      "criterion": "Worker-level socket block active; guard distribution 100%",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "The expected/observed worker count is recorded, so coverage is auditable. This is a strong control."
+    },
+    {
+      "id": "ENV-11",
+      "criterion": "perf_counter_ns available; recorded resolution <= 1 ms",
+      "status": "MEASURABLE_AND_ENFORCEABLE",
+      "assessment": "Objective timer check. The 1 ms ceiling is generous relative to perf_counter_ns resolution and to the 50 ms timed-unit target."
+    }
+  ],
+  "during_run_and_post_run": {
+    "during_run_sampling": {
+      "status": "ADEQUATE_WITH_CONDITION",
+      "assessment": "System CPU sampled every 60 s with a retained series and process snapshots at start/midpoint/end. Frequency/thermal indicators are recorded 'if available', which is not a hard requirement.",
+      "finding_ids": ["F-08"]
+    },
+    "during_run_cpu_ceiling": {
+      "status": "INCONSISTENT",
+      "assessment": "The pre-launch gate requires idle mean <= 5.0%, but the during-run ceiling allows mean <= 10% excluding benchmark processes. A host can pass pre-launch at 4% and run the measured window at 9% mean while still passing. That is roughly double the pre-launch load and can reintroduce the variance the gate is meant to remove. This is finding F-09.",
+      "finding_ids": ["F-09"]
+    },
+    "interruption_invalidation": {
+      "status": "ADEQUATE",
+      "assessment": "Any interruption marks the affected cell INVALID_INTERRUPTED with timestamp and cause; raw data are retained and not spliced; a rerun is a new versioned run. This is consistent with the original protocol lock and with AMD-09. No defect found."
+    },
+    "failure_handling": {
+      "status": "ADEQUATE",
+      "assessment": "Pre-launch gate failure blocks launch and records NOT_ELIGIBLE. Post-launch failure finishes safely and labels the run DESCRIPTIVE_ONLY with no absolute performance claim. Host changes and power-plan changes invalidate affected cells. The rules are preregistered and cannot be chosen after seeing results."
+    },
+    "run_001_preservation": {
+      "status": "ADEQUATE",
+      "assessment": "run_001 is not retroactively declared ineligible; it remains a descriptive run with WORKSTREAM_C_INCONCLUSIVE. The gate applies only to run_002. Absolute throughput from an eligible host is not numerically comparable to run_001."
+    }
+  },
+  "enforceability_summary": {
+    "measurable": true,
+    "reproducible": true,
+    "fully_enforceable": false,
+    "reason_not_fully_enforceable": "High Performance is accepted as a fixed-frequency guarantee without frequency telemetry, the during-run CPU ceiling is looser than the pre-launch gate, and harness/AV/sync detection has no measurable threshold."
+  },
+  "overall_assessment": {
+    "status": "REVISION_REQUIRED",
+    "summary": "The hard pre-launch gate is a substantial and honest improvement over run_001's 23.004% idle baseline and Balanced power plan. It is objective, retained and mostly reproducible. It is not yet fully enforceable because High Performance does not guarantee a stable frequency, the during-run ceiling is materially looser than the pre-launch gate, and background-activity detection lacks a measurable threshold.",
+    "findings": ["F-08", "F-09", "F-10"],
+    "conditions_for_acceptance": [
+      "Require a genuinely fixed-frequency plan or record effective clock, turbo state and throttle events with a preregistered stability tolerance; a High Performance plan alone must not yield a PASS.",
+      "Align the during-run CPU ceiling with the pre-launch standard, or preregister and justify a band and require DESCRIPTIVE_ONLY if exceeded.",
+      "Define the harness/AV/sync detection method and numeric activity thresholds that fail the gate.",
+      "Retain the failure consequence: no launch, or DESCRIPTIVE_ONLY with no performance claim."
+    ]
+  },
+  "execution_blocker_note": {
+    "blocker_id": "BLK-03",
+    "classification": "EXECUTION_READINESS_BLOCKER",
+    "assessment": "The quiet-window gate has not been demonstrated on any host. This blocks execution, but it is not a defect in the gate specification: the specification is a valid prerequisite whose realisation is outstanding. The gate must not be relaxed after seeing results."
+  },
+  "execution_authorization": "NONE. No preflight was executed, no environment was changed and no benchmark was run."
+}

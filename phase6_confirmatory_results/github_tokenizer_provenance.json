@@ -1,0 +1,23 @@
+{
+  "verified_utc": "2026-12-17T10:50:00Z",
+  "github_monorepo": "https://github.com/Done-2005/RTF-NRTF-Tokenizer",
+  "branch": "main",
+  "commit": "ca240a5f25f851d69341ea839bbc4aeb6b5fadbf",
+  "rtf_package_match": {
+    "github_path": "rtf_published/relational-token-framework/src",
+    "local_path": "packages/relational_token_framework/src",
+    "differing_py_files": [],
+    "exact_match": true
+  },
+  "nrtf_package_match": {
+    "github_path": "experimental/nrtf-aww-cleanroom-prototype/src/nrtf_aww_cleanroom/tokenizer.py",
+    "local_path": "NRTF_AWW_CLEANROOM_IMPLEMENTATION_001/src/nrtf_aww_cleanroom/tokenizer.py",
+    "exact_match": true
+  },
+  "legacy_rtf_wheel_release": {
+    "repo": "https://github.com/Done-2005/rtf-tokenizer",
+    "tag": "v0.2.1",
+    "wheel_sha256": "143e77ba1f5c1991e39afd3abf900a04b0bfae8d311f1cd80b5152d33cc79945",
+    "note": "Earlier v0.2.1 wheel lacked the optional filenames kwarg on fit_texts(); Done-2005/RTF-NRTF-Tokenizer@main matches local 100%."
+  }
+}

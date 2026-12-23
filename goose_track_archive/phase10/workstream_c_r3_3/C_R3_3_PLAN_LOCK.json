@@ -1,0 +1,209 @@
+{
+  "schema": "phase10.c_r3_3.plan_lock.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3",
+  "self_hash_policy": "SELF_EXCLUDED_DETERMINISTIC_ORDER: control/impl/test files finalized first; plan lock written binding their raw SHA-256; lock hash not self-recorded; manifest written last and excludes itself.",
+  "historical_immutability": [
+    "C-R3.2 and earlier packages unchanged",
+    "No historical manifest regenerated"
+  ],
+  "c_r3_2_f001_observed_mismatch": {
+    "file": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_FINDING_CLOSURE.json",
+    "c_r3_2_plan_lock_expected_sha256": "4acdabdf5c8ac072b3cbe2eeb85619c21839e49c9b86259d7791627128f6e72e",
+    "actual_sha256": "5b125cc7aa0500ce0313979fdd576f1583d53953beb2e30adb6794d83410a93c"
+  },
+  "control_artifacts": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_REMEDIATION_REPORT.md",
+      "sha256": "21ad56191ece3a567fe9aba5193b2cfc057c5fc75a9408bc3adcafe759d01543",
+      "size": 5158
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_FINDING_CLOSURE.json",
+      "sha256": "9bb5a975b27dbd8755d32d430850ab073fcaf33e23e2a656a29ba2db0503c997",
+      "size": 3176
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_PROTOCOL_REQUIREMENT_MAP.json",
+      "sha256": "21d17fb53d78e9be2cccd72920ea908a2bbe4bb5e9b847aa3bb74ba0d5f36ec5",
+      "size": 10255
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_IMPLEMENTATION_SPEC.md",
+      "sha256": "5e1c519677e87450360652b92b46c8cb6d7f561848430e2aa4c04e39a427c46a",
+      "size": 1002
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_CONFIGURATION_SCHEMA.json",
+      "sha256": "bfe41e1fbbdb482e6b4c77e2eaed3b912f2a01e7ddf27af3c4297f21497128c7",
+      "size": 733
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_REPORT_SCHEMA.json",
+      "sha256": "2d8b22851233337fd3abcc1279d9755a70638c23c521cf17a95585a8ac99d17b",
+      "size": 917
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_IMPLEMENTATION_INVENTORY.json",
+      "sha256": "73ae44ab941787ddc5bbf585f8d42f5fa53c27017f295a41d3aaf5837984c3de",
+      "size": 1814
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_ANALYSIS_INVENTORY.json",
+      "sha256": "ec8aeedcfd4dc7d222d1fe4b157e72f397c6810911954020e7539ba0832b36ee",
+      "size": 1093
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_TOOL_INVENTORY.json",
+      "sha256": "b221b0fa6cdf2a2db4332fccd7ee64e221d81082c3d0f8c6212f7064a3672204",
+      "size": 413
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_STATIC_TEST_SPEC.md",
+      "sha256": "6907e06393de4ff166f3179d84b4cd6dafd8a1d7804b965b4ed412f79725b1c2",
+      "size": 1127
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_STATIC_VALIDATION_REPORT.json",
+      "sha256": "85c44aa1c80c730869bc1579bd59add00fb7b0e997ce0c58ccbfa63464a48e1b",
+      "size": 817
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_READINESS_ASSESSMENT.json",
+      "sha256": "9ced78f002f6cf8563917e58be30bbddcec5be212a9b4070634f76c41ceb0cd5",
+      "size": 878
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/C_R3_3_REVIEW_REQUEST.md",
+      "sha256": "f6772122b6a0afbc43b2973fe469aac6fa85907c8662b12851908432bde543b0",
+      "size": 934
+    }
+  ],
+  "implementation_artifacts": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/__init__.py",
+      "sha256": "1fa3242173f0c62e67c21a34686c49fabd06ffff4f1029d3cb141031d8cd1293",
+      "size": 207
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_analysis.py",
+      "sha256": "b043c17395bbda75de4ff6ed5e02f39c1d864625635af1e4049060807658d7ae",
+      "size": 26078
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_config.py",
+      "sha256": "99cee3e14f4f4be5bd9fed35a4b76064b8999d317fe70f1b1fedd0a7a4a94bd8",
+      "size": 8120
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "size": 4664
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "size": 830
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_runner.py",
+      "sha256": "59b05d1c23b2a3fb72f2da7961e2ac5870d9989052833b2d997a4219b4c53152",
+      "size": 2982
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "size": 5684
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/tests/helpers.py",
+      "sha256": "fe55e0b85798c340961e2b4e3a0224e1a790e70e326b8b9617f453364fa52ab9",
+      "size": 4754
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_3/run_002_impl/tests/test_c_r3_3.py",
+      "sha256": "234383d29cd9778865e7e4607d19c1076b8a14d3974130e3c6156a55b8b78ede",
+      "size": 9359
+    }
+  ],
+  "historical_refs": [
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/FINDINGS.json",
+      "sha256": "b59edbe38029ed1b0b178188b2c297fc4b7bbcf63864f012b66a8b4b47d7113b",
+      "size": 9007,
+      "note": "historical immutable reference"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2_independent_review/INDEPENDENT_REVIEW_VERDICT.json",
+      "sha256": "44dc3bb15adec29c976dc449815664529638981e8c3114b707a6bfbd34e2c709",
+      "size": 1057,
+      "note": "historical immutable reference"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_PLAN_LOCK.json",
+      "sha256": "c11e05f39ac15c378b3f3e4ce6665879dcfe781db5c979ddfd0a31bfe3739f1d",
+      "size": 18421,
+      "note": "historical immutable reference"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_MANIFEST.sha256",
+      "sha256": "52d4c7fd72390bd2500f1133d87d86964f85e49bd96994f7e43686892912dc24",
+      "size": 2431,
+      "note": "historical immutable reference"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_2/C_R3_2_FINDING_CLOSURE.json",
+      "sha256": "5b125cc7aa0500ce0313979fdd576f1583d53953beb2e30adb6794d83410a93c",
+      "size": 5232,
+      "note": "historical immutable reference"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/STATISTICAL_DESIGN_REVISION.md",
+      "sha256": "bbfa7bca2a445410cbf4faa579b4fe8d2efba92d04b92707ac782d500016d030",
+      "size": 22494,
+      "note": "historical immutable reference"
+    },
+    {
+      "path": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_protocol_amendment/c_r2_2_remediation/AMENDMENT_CONDITIONS.json",
+      "sha256": "e12150da095689e63d85126c5b947233bf114a3586e8eeb3d049bec86ee1a60e",
+      "size": 73072,
+      "note": "historical immutable reference"
+    }
+  ],
+  "pending_runtime_prelaunch": [
+    {
+      "name": "PILOT_VARIANCE_AND_BUDGET.json",
+      "status": "REQUIRED_FROM_AUTHORIZED_PILOT",
+      "sha256": "PENDING_NOT_VERIFIED"
+    },
+    {
+      "name": "RUNTIME_ENV_HASHES",
+      "status": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "PENDING_NOT_VERIFIED"
+    },
+    {
+      "name": "INSTRUMENTATION_CALIBRATION_EVIDENCE",
+      "status": "REQUIRED_AT_PRELAUNCH",
+      "sha256": "PENDING_NOT_VERIFIED"
+    }
+  ],
+  "od05_numeric_fields": {
+    "probe_interval_n": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "r_max": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "wall_time_cap_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "B_micro_meso": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "B_large": "REQUIRED_FROM_AUTHORIZED_PILOT",
+    "seed_A": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "seed_B": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK",
+    "washout_duration_s": "REQUIRED_AT_FINAL_PRELAUNCH_LOCK"
+  },
+  "authorizations": {
+    "PILOT_AUTHORIZATION": "NOT_GRANTED",
+    "RUN_002_AUTHORIZATION": "NONE"
+  }
+}

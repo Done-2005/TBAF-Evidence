@@ -1,0 +1,10 @@
+{
+  "case_id": "B07_contract_whitespace",
+  "category": "B-07",
+  "op": "roundtrip",
+  "input": {
+    "kind": "literal",
+    "text": "  the   robot   finds a cup.  "
+  },
+  "note": ""
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "phase10.c_r3_6.independent_review.findings.v1",
+  "review_id": "C-R3.6-IR-01",
+  "generated": "2026-12-08T00:00:00+05:30",
+  "reviewed_package": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3_6",
+  "author_verdict_reviewed": "C_R3_6_BLOCKED_BY_MISSING_SOURCE_EVIDENCE",
+  "verdict": "C_R3_6_ACCEPTED_WITH_CONDITIONS",
+  "counts": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MODERATE": 0,
+    "MINOR": 1,
+    "OBSERVATION": 5
+  },
+  "findings": [
+    {
+      "finding_id": "C-R3.6-IR-F-001",
+      "severity": "OBSERVATION",
+      "title": "Manifest and 31 source refs verified (raw bytes)",
+      "evidence": [
+        "C_R3_6_MANIFEST.sha256: 11 entries verified, all match, self-excluding, no extra/missing/temp.",
+        "_SOURCE_REFS.json: 31/31 refs verified (path exists, SHA-256 + size match)."
+      ],
+      "verification": "Independent raw-byte SHA-256 and size verification.",
+      "impact": "Package integrity/provenance is sound.",
+      "required_action": "None.",
+      "blocks_acceptance": false
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-002",
+      "severity": "OBSERVATION",
+      "title": "C-R3.5 hash reconciliation supported by underlying files",
+      "evidence": [
+        "Actual C-R3.5 C_R3_5_MANIFEST.sha256 = fc444d9c1ffaabc01105afbcd21bd4490588ec448d5fc32e9bfa355ef9a3fba9 (804 bytes).",
+        "Actual C-R3.5 _SOURCE_REFS.json = 87c573c18a8c6d17ad7c393a20d0256b0b2c6d9298d63e41a8ebbd19a79349f2 (5725 bytes).",
+        "C-R3.5-IR MANIFEST_VERIFICATION.json and SOURCE_TRACEABILITY_ASSESSMENT.json record the same hashes; IR report contains fc444d9c/87c573c1 and does not contain 1a2fc5d9/7f4f1a8c.",
+        "Conflicting hashes 1a2fc5d9/7f4f1a8c appear only in C-R3.6 reconciliation artifact (as quoted reported values)."
+      ],
+      "verification": "Raw-byte hash of actual C-R3.5 files + inspection of C-R3.5-IR records.",
+      "impact": "C-R3.6 reconciliation conclusion is evidence-supported.",
+      "required_action": "None.",
+      "blocks_acceptance": false
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-003",
+      "severity": "OBSERVATION",
+      "title": "F-001 (A7 CI-halfwidth object) remediated as documentary ambiguity analysis",
+      "evidence": [
+        "A7 frozen wording (STATISTICAL_DESIGN_REVISION.md #7/AC-07a-R): \"CI95_halfwidth(block-level median) / block-level median <= 0.10 AND block-level CV <= 0.10\"; per key directly comparable warm cell-metric; no aggregate percentage gate.",
+        "C-R3.4 run002_analysis.py uses paired_bootstrap_ratio_ci halfwidth_pct (paired ratio object exp(median(log(m_rtf/m_nrtf)))) for per_metric_pass; CV uses per-side block-level medians pooled across schedules, max(side), ddof=1.",
+        "C-R3.6 A7_CI_HALFWIDTH_OBJECT_OPTIONS.json distinguishes OBJ-A7-1 side block-level median CI, OBJ-A7-2 paired ratio CI (matches C-R3.4), OBJ-A7-3 median of paired ratios; options A7-CI-A/B/C all PROPOSED_NOT_APPROVED, no selection."
+      ],
+      "verification": "Compared frozen A7 text, C-R3.4 implementation, and C-R3.6 analysis.",
+      "impact": "Ambiguity is explicitly documented; no option approved.",
+      "required_action": "Protocol-owner must decide A7 CI object/denominator/aggregation/schedule handling.",
+      "blocks_acceptance": false
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-004",
+      "severity": "OBSERVATION",
+      "title": "F-002 (AMB-001 sign-test) remediated by rejection-as-written and no fabrication",
+      "evidence": [
+        "AMB_001_HOLM_REVISED_ANALYSIS.json marks PVAL-CAND-1 (sign test) REJECTED_AS_WRITTEN with estimand mismatch, sidedness contradiction, undefined observation unit, tie/zero handling, small-n discreteness (n=5 min two-sided p=0.0625).",
+        "PVAL-CAND-2/3 evaluated but NOT SELECTED; PVAL-CAND-4 default unresolved.",
+        "No p-value source selected/fabricated; no Holm winner gate added; role options A/B/C all PROPOSED_NOT_APPROVED."
+      ],
+      "verification": "Inspected AMB_001_HOLM_REVISED_ANALYSIS.json against A5/A6.2/A10/COND-07-04 and sign-test discreteness facts.",
+      "impact": "Unsafe proposal not carried forward; ambiguity remains unresolved but honestly.",
+      "required_action": "Protocol-owner must decide p-value source/role or amend/remove COND-07-04 requirement.",
+      "blocks_acceptance": false
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-005",
+      "severity": "OBSERVATION",
+      "title": "F-003 neutrality remediated",
+      "evidence": [
+        "No \"recommended/preferred\" option selected in C-R3.6 artifacts; recommendation fields are NONE. All options/candidates marked PROPOSED_NOT_APPROVED with advantages/disadvantages/consequences/approval/risks."
+      ],
+      "verification": "Searched C-R3.6 JSON/report for recommendation language; checked option labels/statuses.",
+      "impact": "Decision presentation is neutral.",
+      "required_action": "None.",
+      "blocks_acceptance": false
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-006",
+      "severity": "MAJOR",
+      "title": "F-004 partially remediated but controlling frozen Holm family/adjusted-p plan-lock artifact remains missing",
+      "evidence": [
+        "HOLM_FAMILY_PLAN_LOCK_TRACEABILITY.json inspected BENCHMARK_PLAN_LOCK.json and C_R3_4_PLAN_LOCK.json (hashes verified) and found no holm family list/adjusted-p sequence/holm alpha field.",
+        "COND-07-04 requires exact family list, alpha 0.05 and adjusted-p sequence frozen in plan lock (PENDING_LOCK_RESOLUTION).",
+        "Independent grep confirms no holm/adjusted_p/holm_family keys in those two plan locks."
+      ],
+      "verification": "Independent inspection of both plan locks + COND-07-04 source.",
+      "impact": "COND-07-04 cannot be closed; exact family/adjusted-p sequence is not frozen in inspected controlling plan-lock artifacts. Blocks plan-lock completeness and any Holm closure.",
+      "required_action": "Protocol owner must produce/update controlling plan-lock artifact with exact Holm family list, alpha 0.05, and adjusted-p sequence (and resolve p-value source/role).",
+      "blocks_acceptance": true
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-007",
+      "severity": "MAJOR",
+      "title": "AMB-001 remains unresolved (no approved p-value source/role; no frozen plan-lock family)",
+      "evidence": [
+        "AMB_001_HOLM_REVISED_ANALYSIS.json status UNRESOLVED_PENDING_FORMAL_PROTOCOL_OWNER_DECISION; PVAL-CAND-4 default unresolved.",
+        "COND-07-04 requires adjusted-p sequence frozen in plan lock; A10 has no p-value gate."
+      ],
+      "verification": "Reviewed C-R3.6 analysis and frozen sources.",
+      "impact": "Protocol conformance for COND-07-04 cannot be closed; pilot/run_002 blocked.",
+      "required_action": "Formal protocol-owner decision + plan-lock freeze + any required impl/tests/review.",
+      "blocks_acceptance": true
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-008",
+      "severity": "MAJOR",
+      "title": "AMB-002 and A7 CI-halfwidth object remain unresolved (protocol-owner decision required)",
+      "evidence": [
+        "A7_CI_HALFWIDTH_OBJECT_OPTIONS.json and AMB_002_CV_AND_CI_OBJECT_ANALYSIS.json status UNRESOLVED_PENDING_FORMAL_PROTOCOL_OWNER_DECISION.",
+        "C-R3.4 uses paired-ratio CI halfwidth for per-metric PASS while A7 wording references block-level median CI halfwidth; CV uses pooled-across-schedules max-side ddof=1.",
+        "No option approved."
+      ],
+      "verification": "Compared A7 wording, C-R3.4 implementation, and C-R3.6 options.",
+      "impact": "A7/AC-07a-R pass/fail semantics not formally determined; C-R3.4 may need revision depending decision.",
+      "required_action": "Formal protocol-owner clarification/approval of CI object and CV decomposition/aggregation/ddof/zero handling.",
+      "blocks_acceptance": true
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-009",
+      "severity": "MAJOR",
+      "title": "Execution prelaunch/readiness blockers remain unresolved",
+      "evidence": [
+        "OD-05 numeric prelaunch values unresolved (C_R3_4_PLAN_LOCK pending).",
+        "PILOT_VARIANCE_AND_BUDGET.json missing/unverified.",
+        "Runtime env hashes, instrumentation calibration, quiet-window/background-load evidence, corpus/workload readiness, nested malformed-input/schema hardening not verified.",
+        "Pilot and separate RUN_002 authorization PENDING_APPROVAL."
+      ],
+      "verification": "Reviewed C-R3.6 readiness/blocker register against cited evidence.",
+      "impact": "No pilot/run_002 can be authorized.",
+      "required_action": "Resolve/verify prelaunch evidence and obtain explicit separate authorizations after protocol blockers resolved.",
+      "blocks_acceptance": true
+    },
+    {
+      "finding_id": "C-R3.6-IR-F-010",
+      "severity": "MINOR",
+      "title": "C-R3.6 report states \"No historical package modified/regenerated\" as provenance claim but is itself a new package",
+      "evidence": [
+        "C_R3_6_REMEDIATION_REPORT.md section 1 states preservation/provenance checks."
+      ],
+      "verification": "Observation only; no modification evidence found.",
+      "impact": "No material issue; wording is acceptable as a provenance claim.",
+      "required_action": "None.",
+      "blocks_acceptance": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "phase10.workstream_c.c_r3_9_plan_lock_addendum_independent_review.binding_verification_matrix.v1",
+  "rows": [
+    {
+      "binding": "BIND-A7-001",
+      "area": "Per-schedule A7 CI halfwidth gate",
+      "result": "PASS",
+      "notes": "Matches approved estimand/method and C-R3.9 implementation decision fields; pooled A+B descriptive-only/non-gating; fail-closed."
+    },
+    {
+      "binding": "BIND-HOLM-001",
+      "area": "HOLM-C config/metadata removal",
+      "result": "PASS",
+      "notes": "holm_alpha/holm_family forbidden/absent; no p/Holm/alpha decision path; deprecated helpers exist only in stats.py and are unreachable from decision path; no overstatement."
+    },
+    {
+      "binding": "BIND-CVA-001",
+      "area": "CV-A preservation",
+      "result": "PASS",
+      "notes": "ddof=1, per-side/per-schedule, all 4 required, fail-closed, no pooling/ratio-CV/max-side substitute; preserved."
+    },
+    {
+      "binding": "BIND-DESC-001",
+      "area": "Descriptive-only field constraint",
+      "result": "PASS_WITH_OBSERVATION",
+      "notes": "Pooled A7/CV descriptive fields constrained; legacy top-level pooled mirror CI fields in code not individually enumerated but covered by general prohibition/R39-IR-001; no bypass observed."
+    },
+    {
+      "binding": "BIND-EXEC-001",
+      "area": "Execution boundary/default-deny",
+      "result": "PASS",
+      "notes": "No execution authorization granted; default-deny preserved; D/E not started."
+    }
+  ]
+}

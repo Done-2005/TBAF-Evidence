@@ -1,0 +1,63 @@
+{
+  "schema": "phase10.c_r3_1.independent_review.finding_closure_verification.v1",
+  "generated": "2026-12-06T00:00:00+05:30",
+  "source": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_r3/independent_review/C_R3_FINDINGS.json",
+  "items": [
+    {
+      "finding_id": "C-R3-F-001",
+      "author_disposition": "REMEDIATED_WITH_CONSISTENT_PENDING_STATUS",
+      "review_result": "ACCEPTED_WITH_MINOR_NOTE",
+      "notes": "OD05_NUMERIC_FIELD_RESOLUTION.json uses consistent REQUIRED_AT_FINAL_PRELAUNCH_LOCK for probe_interval_n/r_max/wall_time_cap_s; no numeric values invented; post-result mutation prohibited; classification/timing/source documented. Lock/report/spec also use consistent label. Minor note: resolution references C-R2.2 section numbers with encoding artifacts in text extraction context but meaning is clear from bound C-R2.2 docs.",
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-002",
+      "author_disposition": "IMPLEMENTATION_PREPARED_EXECUTION_STILL_BLOCKED",
+      "review_result": "PARTIALLY_REMEDIATED_REVISION_REQUIRED",
+      "notes": "New run_002_impl exists and is separated from run_001; static synthetic tests pass. However implementation is not end-to-end C-R2.2-compliant: Holm not applied, no schedule A/B evaluation path, no full winner/gate orchestration, config validation incomplete. Preparation exists but \"C-R2.2-compliant implementation prepared\" is overstated.",
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-003",
+      "author_disposition": "REMEDIATED",
+      "review_result": "ACCEPTED",
+      "notes": "Run_001 scripts are marked NONCOMPLIANT_FOR_RUN_002 with required_for_execution=false in RUN002_IMPLEMENTATION_INVENTORY/TOOL/ANALYSIS inventories and run_001 files unchanged (historical manifests verified). Lock does not bind run_001 refs (see F-001).",
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-004",
+      "author_disposition": "REMEDIATED_FOR_EXISTING_ARTIFACTS",
+      "review_result": "PARTIALLY_REMEDIATED_REVISION_REQUIRED",
+      "notes": "All 25 bound artifacts hash-verify. Pending fields are explicit REQUIRED_AT_*/PENDING_* markers (no fake verified hashes). But binding is incomplete relative to F-004 claim: schemas/spec/static test spec/static validation/readiness/review request/remediation/closure/OD05/tests/run_001 refs not bound.",
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-005",
+      "author_disposition": "REMEDIATED_IN_NEW_VERSION",
+      "review_result": "ACCEPTED",
+      "notes": "C-R3.1 package contains no misleading CLOSED_BY_PLAN_LOCK token; uses STRUCTURALLY_PREPARED_PENDING_* / DOCUMENTARY_RESOLVED_PENDING_* / REMAINS_PENDING_EXECUTION terminology. Historical C-R3 closure unchanged.",
+      "blocks_execution": false
+    },
+    {
+      "finding_id": "C-R3-F-006",
+      "author_disposition": "REMEDIATED",
+      "review_result": "ACCEPTED",
+      "notes": "Exact line RUN_002_AUTHORIZATION = NONE present in C_R3_1_REMEDIATION_REPORT.md and RUN002_IMPLEMENTATION_SPEC.md; readiness states run_002_authorization NONE and pilot_authorization NOT_GRANTED.",
+      "blocks_execution": false
+    },
+    {
+      "finding_id": "C-R3-F-007",
+      "author_disposition": "ACKNOWLEDGED_STILL_BLOCKING_EXECUTION",
+      "review_result": "ACCEPTED",
+      "notes": "Runtime tool/env/interpreter/package hashes remain REQUIRED_AT_PRELAUNCH/TBD_AT_PRELAUNCH; no invented values.",
+      "blocks_execution": true
+    },
+    {
+      "finding_id": "C-R3-F-008",
+      "author_disposition": "ACKNOWLEDGED_STILL_BLOCKING_EXECUTION",
+      "review_result": "ACCEPTED",
+      "notes": "Final numeric prelaunch fields, pilot values/evidence, COND-02-02, AT-15, quiet-window/corpus finalization, prelaunch-generated manifest verification remain unresolved/pending. No execution readiness claimed.",
+      "blocks_execution": true
+    }
+  ]
+}

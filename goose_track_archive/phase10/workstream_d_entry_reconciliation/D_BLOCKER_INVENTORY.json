@@ -1,0 +1,301 @@
+{
+  "schema": "phase10.workstream_d_entry_reconciliation.blocker_inventory.v1",
+  "date": "2026-12-12",
+  "status": "RECONCILED_READ_ONLY_INVENTORY",
+  "execution_authorization_granted": false,
+  "owner_approvals_granted": false,
+  "odr_d_010": "NOT_GRANTED",
+  "source_of_truth": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md",
+  "method": {
+    "majority_voting": false,
+    "statement": "Each blocker status is taken from the controlling risk register and checked against the cited evidence. No status is changed by this inventory; only the D-relevance scoping and the corrected package omissions are recorded.",
+    "d_gate_requirement": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/REAL_MODEL_VALIDATION_GATE_LOCK.json hard gate: 'All campaign and configuration blockers dispositioned'."
+  },
+  "summary": {
+    "total_carried_forward_blockers": 14,
+    "blocking": ["BDC-006", "IR-C2-013", "IR-C2-014", "IR-C3-008", "CAM-ENDPOINT"],
+    "not_verified": ["IR-C2-011"],
+    "partially_remediated": ["IR-C2-015", "IR-C3-004", "IR-C3-005"],
+    "proposed_requires_approval": ["IR-C3-009", "CAM-RTF-AUTH"],
+    "requires_additional_evidence": ["CAM-GOOSE-IDENT", "CAM-HW", "CAM-DET"],
+    "closed_control": ["IR-C4-001"],
+    "phase10_d_risks_open": ["P10-R-008", "P10-R-009", "P10-R-010"],
+    "amendment_fields_total": 14,
+    "amendment_fields_breakdown": {
+      "proposed_requires_approval": 8,
+      "requires_additional_evidence": 5,
+      "unresolved_blocking": 1
+    },
+    "d_relevant_open_total": 17,
+    "c_only_excluded": 6,
+    "package_omitted_from_D_REQ_004": ["BDC-006", "IR-C2-013", "IR-C2-014", "IR-C2-015", "IR-C3-004", "IR-C3-005", "IR-C3-008", "IR-C3-009"]
+  },
+  "blockers": [
+    {
+      "id": "IR-C4-001",
+      "source": "C4 V4 review",
+      "status": "CLOSED",
+      "blocks": "Manifest integrity (closed)",
+      "d_relevant": false,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:10",
+      "disposition_required": "none (closed; do not reopen unless new evidence contradicts V4)",
+      "owner_decision": null,
+      "notes": "Control entry, not an open blocker."
+    },
+    {
+      "id": "BDC-006",
+      "source": "Cycle 2/4",
+      "status": "BLOCKING",
+      "blocks": "Campaign/training claims",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:11",
+      "disposition_required": "resolve or explicitly accept the benchmark/campaign comparability defect before any campaign or training claim",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "Omitted by the entry decision package's D-REQ-004 list; cloud review F3 correctly identified the omission."
+    },
+    {
+      "id": "IR-C2-011",
+      "source": "Cycle 2/4",
+      "status": "NOT_VERIFIED",
+      "blocks": "Campaign/training",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:12",
+      "disposition_required": "verify historical-vs-regenerated interchange equivalence, or explicitly scope out with stated consequences",
+      "owner_decision": "ODR-D-008",
+      "notes": "Artifacts exist and their hashes match on disk; equivalence itself remains unverified."
+    },
+    {
+      "id": "IR-C2-013",
+      "source": "Cycle 2/4",
+      "status": "BLOCKING",
+      "blocks": "Campaign",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:13",
+      "disposition_required": "resolve; the register records only 'Unresolved blocking campaign condition' with no specific defect description",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "Register does not state the specific condition; specificity is itself missing evidence."
+    },
+    {
+      "id": "IR-C2-014",
+      "source": "Cycle 2/4",
+      "status": "BLOCKING",
+      "blocks": "Campaign",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:14",
+      "disposition_required": "resolve; the register records only 'Unresolved blocking campaign condition' with no specific defect description",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "Register does not state the specific condition; specificity is itself missing evidence."
+    },
+    {
+      "id": "IR-C2-015",
+      "source": "Cycle 2/4",
+      "status": "PARTIALLY_REMEDIATED",
+      "blocks": "Campaign",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:15",
+      "disposition_required": "close the residual partial remediation or accept it explicitly",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "The package treated this as BLOCKING; register says PARTIALLY_REMEDIATED (cloud erratum E2)."
+    },
+    {
+      "id": "IR-C3-004",
+      "source": "Cycle 3/4",
+      "status": "PARTIALLY_REMEDIATED",
+      "blocks": "Campaign",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:16",
+      "disposition_required": "close residual or accept explicitly",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "Package treated this as BLOCKING; register says PARTIALLY_REMEDIATED (cloud erratum E2)."
+    },
+    {
+      "id": "IR-C3-005",
+      "source": "Cycle 3/4",
+      "status": "PARTIALLY_REMEDIATED",
+      "blocks": "Campaign",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:17",
+      "disposition_required": "close residual or accept explicitly",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "Package treated this as BLOCKING; register says PARTIALLY_REMEDIATED (cloud erratum E2)."
+    },
+    {
+      "id": "IR-C3-008",
+      "source": "Cycle 3/4",
+      "status": "BLOCKING",
+      "blocks": "Campaign",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:18",
+      "disposition_required": "resolve before campaign",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "Register gives no specific defect text beyond 'Blocking'."
+    },
+    {
+      "id": "IR-C3-009",
+      "source": "Cycle 3/4",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": "Campaign",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:19",
+      "disposition_required": "owner approve or reject the proposal",
+      "owner_decision": "ODR-D-001..009 (blocker disposition)",
+      "notes": "Not approved."
+    },
+    {
+      "id": "CAM-ENDPOINT",
+      "source": "Campaign config V1",
+      "status": "UNRESOLVED_BLOCKING",
+      "blocks": "Training/campaign execution",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:20; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/pre_execution_locks/REAL_MODEL_VALIDATION_GATE_LOCK.json:14; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json:52-57",
+      "disposition_required": "fix and approve a primary endpoint/estimand; see ENDPOINT_ESTIMAND_REVISED_PROPOSAL.md",
+      "owner_decision": "ODR-D-003",
+      "notes": "Package Option A (per-token CE/perplexity) is invalid cross-tokenizer; rejected in reconciliation."
+    },
+    {
+      "id": "CAM-RTF-AUTH",
+      "source": "Campaign config V1",
+      "status": "PROPOSED_REQUIRES_APPROVAL",
+      "blocks": "RTF training/interchange use",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:21; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:23-24,32-33",
+      "disposition_required": "approve authority for the exact artifact set or procedure",
+      "owner_decision": "ODR-D-007",
+      "notes": "Exact artifacts exist with matching hashes; authority is absent."
+    },
+    {
+      "id": "CAM-GOOSE-IDENT",
+      "source": "Campaign config V1",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": "Campaign execution",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:22; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json:17-20",
+      "disposition_required": "record engine/model-spec artifact path/version/SHA-256 (distinct from checkpoint hashes)",
+      "owner_decision": "ODR-D-009",
+      "notes": "Checkpoint hashes exist but do not substitute for engine identity."
+    },
+    {
+      "id": "CAM-HW",
+      "source": "Campaign config V1",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": "Benchmark/training comparability",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:23; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json:59-62",
+      "disposition_required": "fix approved campaign hardware/runtime target and accept gaps",
+      "owner_decision": "ODR-D-006",
+      "notes": "Runtime captured, not frozen/approved (RUNTIME_FREEZE_RECORD.json:3)."
+    },
+    {
+      "id": "CAM-DET",
+      "source": "Campaign config V1",
+      "status": "REQUIRES_ADDITIONAL_EVIDENCE",
+      "blocks": "Training reproducibility",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:24; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json:71-74",
+      "disposition_required": "define Goose-level determinism controls and accepted nondeterminism",
+      "owner_decision": "ODR-D-006",
+      "notes": "Package policy was PyTorch-specific; Goose owns training."
+    },
+    {
+      "id": "P10-R-008",
+      "source": "Phase 10 D risk",
+      "status": "OPEN",
+      "blocks": "Valid D causal attribution",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:37",
+      "disposition_required": "apply causal attribution matrix; invalidate confounded runs",
+      "owner_decision": "covered by endpoint/N/config decisions",
+      "notes": "Directly relevant to any D result interpretation."
+    },
+    {
+      "id": "P10-R-009",
+      "source": "Phase 10 D/E risk",
+      "status": "OPEN",
+      "blocks": "Governance",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:38",
+      "disposition_required": "keep authorization boundary; no execution in planning",
+      "owner_decision": "ODR-D-010",
+      "notes": "Currently respected: ODR-D-010 NOT_GRANTED."
+    },
+    {
+      "id": "P10-R-010",
+      "source": "Phase 10 all-workstream risk",
+      "status": "OPEN",
+      "blocks": "Evidence integrity",
+      "d_relevant": true,
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:39",
+      "disposition_required": "read-only handling; pre/post hash recheck before/after authorized runs",
+      "owner_decision": "covered by D authorization",
+      "notes": "This reconciliation is read-only and additive."
+    }
+  ],
+  "amendment_fields": [
+    {"field": "goose_executable_identity_version_sha256", "status": "REQUIRES_ADDITIONAL_EVIDENCE", "d_relevant": true, "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json:17-20", "owner_decision": "ODR-D-009"},
+    {"field": "model_initialization", "status": "REQUIRES_ADDITIONAL_EVIDENCE", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:23-26", "owner_decision": "ODR-D-004"},
+    {"field": "initialization_seed_policy", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:29-32", "owner_decision": "ODR-D-004"},
+    {"field": "learning_rate_schedule", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:35-38", "owner_decision": "ODR-D-004"},
+    {"field": "checkpoint_frequency", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:41-44", "owner_decision": "ODR-D-004"},
+    {"field": "evaluation_cadence_procedure", "status": "REQUIRES_ADDITIONAL_EVIDENCE", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:47-50", "owner_decision": "ODR-D-004"},
+    {"field": "primary_endpoint_estimand", "status": "UNRESOLVED_BLOCKING", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:52-57", "owner_decision": "ODR-D-003"},
+    {"field": "hardware_runtime_environment", "status": "REQUIRES_ADDITIONAL_EVIDENCE", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:59-62", "owner_decision": "ODR-D-006"},
+    {"field": "max_parallel_runs", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:65-68", "owner_decision": "ODR-D-006"},
+    {"field": "determinism_settings", "status": "REQUIRES_ADDITIONAL_EVIDENCE", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:71-74", "owner_decision": "ODR-D-006"},
+    {"field": "rtf_interchange_authority", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:77-80", "owner_decision": "ODR-D-007"},
+    {"field": "near_duplicate_data_policy", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:83-86", "owner_decision": "ODR-D-004/ODR-D-008"},
+    {"field": "max_reruns", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:89-92", "owner_decision": "ODR-D-005"},
+    {"field": "invalid_run_threshold_handling", "status": "PROPOSED_REQUIRES_APPROVAL", "d_relevant": true, "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:95-98", "owner_decision": "ODR-D-003/ODR-D-005"}
+  ],
+  "c_only_excluded": [
+    {"item": "calibration", "reason": "Not a D prerequisite per D gate", "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/workstream_c_exit_assessment_2026-12-11/WORKSTREAM_C_EXIT_ASSESSMENT.md:45"},
+    {"item": "quiet-window capture", "reason": "Not a D prerequisite", "evidence": "WORKSTREAM_C_EXIT_ASSESSMENT.md:45"},
+    {"item": "OD-05 numeric derivation", "reason": "Not a D prerequisite", "evidence": "WORKSTREAM_C_EXIT_ASSESSMENT.md:45"},
+    {"item": "RUN_002", "reason": "Not a D prerequisite", "evidence": "WORKSTREAM_C_EXIT_ASSESSMENT.md:45"},
+    {"item": "pilot (Workstream C pilot track)", "reason": "Not a D prerequisite; distinct from a D feasibility pilot", "evidence": "WORKSTREAM_C_EXIT_ASSESSMENT.md:45"},
+    {"item": "publication", "reason": "Not a D prerequisite", "evidence": "WORKSTREAM_C_EXIT_ASSESSMENT.md:45"}
+  ],
+  "corrections_to_prior_records": [
+    {
+      "id": "COR-01",
+      "target": "Package D-REQ-004 blocker list",
+      "claim": "Six blockers dispositioned (IR-C2-011, CAM-ENDPOINT, CAM-RTF-AUTH, CAM-GOOSE-IDENT, CAM-HW, CAM-DET)",
+      "actual": "Eight D-relevant blockers are omitted: BDC-006, IR-C2-013, IR-C2-014, IR-C2-015, IR-C3-004, IR-C3-005, IR-C3-008, IR-C3-009",
+      "action": "include all in D blocker disposition",
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:10-24"
+    },
+    {
+      "id": "COR-02",
+      "target": "Cloud review erratum E1",
+      "claim": "Amendment has 13 fields (8 PRA + 5 RAE)",
+      "actual": "14 fields = 8 PRA + 5 RAE + 1 UNRESOLVED_BLOCKING (primary_endpoint_estimand)",
+      "action": "use 14",
+      "evidence": "CAMPAIGN_CONFIG_AMENDMENT_V1.json:15-106"
+    },
+    {
+      "id": "COR-03",
+      "target": "Cloud review erratum E2",
+      "claim": "IR-C2-015, IR-C3-004, IR-C3-005, IR-C3-008 are BLOCKING",
+      "actual": "IR-C2-015/IR-C3-004/IR-C3-005 = PARTIALLY_REMEDIATED; only IR-C3-008 = BLOCKING",
+      "action": "use corrected statuses",
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:15-18"
+    },
+    {
+      "id": "COR-04",
+      "target": "Package D-REQ-006 statement",
+      "claim": "No model/training config record exists",
+      "actual": "A partial Phase 9 config and executed Stage D checkpoints/results exist with hashes",
+      "action": "amend, do not invent",
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json:4-42; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/checkpoints/*.sha256"
+    },
+    {
+      "id": "COR-05",
+      "target": "Package D-REQ-008 statement",
+      "claim": "No separate interchange artifact set identified",
+      "actual": "nrtf_encoded.json / rtf_encoded.json exist with matching SHA-256",
+      "action": "authorize or explicitly supersede",
+      "evidence": "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:23-24,32-33; NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:31,43"
+    }
+  ],
+  "owner_decisions_pending": ["ODR-D-001","ODR-D-002","ODR-D-003","ODR-D-004","ODR-D-005","ODR-D-006","ODR-D-007","ODR-D-008","ODR-D-009"],
+  "workstream_d_authorized": false
+}

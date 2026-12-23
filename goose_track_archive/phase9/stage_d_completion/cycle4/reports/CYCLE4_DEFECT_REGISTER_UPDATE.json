@@ -1,0 +1,117 @@
+{
+  "register_version": "CYCLE4_DEFECT_REGISTER_UPDATE_V1",
+  "generated": "2026-12-04T08:34:53.624711+05:30",
+  "status": "DESIGN_AND_EVIDENCE_REMEDIATION_ONLY",
+  "authorization": "NOT_AUTHORIZED",
+  "defects": [
+    {
+      "id": "IR-C3-001",
+      "previous_status": "PARTIALLY_REMEDIATED",
+      "current_status": "REMEDIATED_FOR_DECLARED_C4_SNAPSHOTS",
+      "evidence": [
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V1.sha256",
+        "cycle4/manifests/STAGE_D_COMPLETION_EVIDENCE_MANIFEST_CYCLE4_V2.sha256",
+        "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.md",
+        "cycle4/reports/IR_C3_001_MANIFEST_REMEDIATION.json"
+      ],
+      "remaining_acceptance_criteria": "Future files created after V2 snapshot require a new versioned manifest; V1/V2 boundaries must be interpreted as snapshot-time scope only.",
+      "blocks_campaign_authorization": false
+    },
+    {
+      "id": "IR-C3-004",
+      "previous_status": "PARTIALLY_REMEDIATED",
+      "current_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.md",
+        "cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json"
+      ],
+      "remaining_acceptance_criteria": "Resolve/approve all blocking fields (Goose exe identity/hash, init, eval cadence, primary endpoint, hardware, parallelism, determinism, RTF interchange authority, lr/checkpoint approvals).",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C3-005",
+      "previous_status": "CONFIRMED",
+      "current_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.md",
+        "cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.json"
+      ],
+      "remaining_acceptance_criteria": "Approve primary endpoint/estimand, CI method, paired/unpaired rule, multiplicity, practical threshold, rerun/invalid thresholds.",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C3-008",
+      "previous_status": "BLOCKING",
+      "current_status": "BLOCKING",
+      "evidence": [
+        "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md"
+      ],
+      "remaining_acceptance_criteria": "Full 5-seed Goose campaign not executed; requires authorized readiness gate and explicit human authorization.",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C3-009",
+      "previous_status": "NOT_VERIFIED",
+      "current_status": "PROPOSED_REQUIRES_APPROVAL",
+      "evidence": [
+        "cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.md",
+        "cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.json"
+      ],
+      "remaining_acceptance_criteria": "Human approval of C2 revalidated RTF authority; semantic equivalence to historical remains NOT_VERIFIED unless separately audited.",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-011",
+      "previous_status": "NOT_VERIFIED",
+      "current_status": "NOT_VERIFIED",
+      "evidence": [
+        "cycle4/reports/RTF_INTERCHANGE_AUTHORITY_DECISION.md"
+      ],
+      "remaining_acceptance_criteria": "Read-only semantic diff/equivalence audit if equivalence claim needed.",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-013",
+      "previous_status": "BLOCKING",
+      "current_status": "BLOCKING",
+      "evidence": [
+        "results/goose_smoke.json"
+      ],
+      "remaining_acceptance_criteria": "Authorized full 5-seed campaign executed with evidence; smoke only is insufficient.",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-014",
+      "previous_status": "BLOCKING",
+      "current_status": "BLOCKING",
+      "evidence": [
+        "cycle3/reports/SUITE2_MEASUREMENT_REMEDIATION_PLAN_V1.md"
+      ],
+      "remaining_acceptance_criteria": "Hardened Suite 2 with approved CPU/RSS tooling and sufficient reps if definitive performance claims required.",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "IR-C2-015",
+      "previous_status": "PARTIALLY_REMEDIATED",
+      "current_status": "PARTIALLY_REMEDIATED",
+      "evidence": [
+        "cycle3/campaign_design/",
+        "cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.md",
+        "cycle4/campaign_design/STATISTICAL_ANALYSIS_PLAN_V2.md"
+      ],
+      "remaining_acceptance_criteria": "Independent review acceptance of amended design and resolution of blocking fields.",
+      "blocks_campaign_authorization": true
+    },
+    {
+      "id": "BDC-006",
+      "previous_status": "open_blocked",
+      "current_status": "BLOCKING",
+      "evidence": [
+        "machine/defect_register.json",
+        "cycle4/reports/CYCLE4_REMEDIATION_COMPLETION_REPORT.md"
+      ],
+      "remaining_acceptance_criteria": "Full 5-seed Goose campaign not executed/authorized.",
+      "blocks_campaign_authorization": true
+    }
+  ]
+}

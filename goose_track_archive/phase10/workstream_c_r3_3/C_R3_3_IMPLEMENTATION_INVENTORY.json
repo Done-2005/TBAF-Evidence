@@ -1,0 +1,56 @@
+{
+  "schema": "phase10.c_r3_3.implementation_inventory.v1",
+  "generated": "2026-12-07T00:00:00+05:30",
+  "files": [
+    {
+      "path": "run_002_impl/__init__.py",
+      "sha256": "1fa3242173f0c62e67c21a34686c49fabd06ffff4f1029d3cb141031d8cd1293",
+      "bytes": 207
+    },
+    {
+      "path": "run_002_impl/run002_analysis.py",
+      "sha256": "b043c17395bbda75de4ff6ed5e02f39c1d864625635af1e4049060807658d7ae",
+      "bytes": 26078
+    },
+    {
+      "path": "run_002_impl/run002_config.py",
+      "sha256": "99cee3e14f4f4be5bd9fed35a4b76064b8999d317fe70f1b1fedd0a7a4a94bd8",
+      "bytes": 8120
+    },
+    {
+      "path": "run_002_impl/run002_drift.py",
+      "sha256": "abe61efb151e5e2d4e96bed89276d03afb2ea3e97b389ebdc4f787e0b5f0ed70",
+      "bytes": 4664
+    },
+    {
+      "path": "run_002_impl/run002_report.py",
+      "sha256": "c2b1cf5f70d22b66ec92fa5d66bab785b2917455ef043c3c34269a5b5e9d4d11",
+      "bytes": 830
+    },
+    {
+      "path": "run_002_impl/run002_runner.py",
+      "sha256": "59b05d1c23b2a3fb72f2da7961e2ac5870d9989052833b2d997a4219b4c53152",
+      "bytes": 2982
+    },
+    {
+      "path": "run_002_impl/run002_stats.py",
+      "sha256": "008686c8748dc73d335f2f5ee6ca683debe3993c12202df56ba66119adc4a317",
+      "bytes": 5684
+    },
+    {
+      "path": "run_002_impl/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "run_002_impl/tests/helpers.py",
+      "sha256": "fe55e0b85798c340961e2b4e3a0224e1a790e70e326b8b9617f453364fa52ab9",
+      "bytes": 4754
+    },
+    {
+      "path": "run_002_impl/tests/test_c_r3_3.py",
+      "sha256": "234383d29cd9778865e7e4607d19c1076b8a14d3974130e3c6156a55b8b78ede",
+      "bytes": 9359
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "review_id": "WORKSTREAM_C_FINAL_PERSISTENT_COLLECTOR_REMEDIATION_INDEPENDENT_REVIEW_001",
+  "finding": "D-002",
+  "classification": "PARTIALLY_CLOSED",
+  "verified": [
+    "Responder implements JSONL request handling with id/op/args validation, preserved request IDs, one response per request, explicit status OK/ERROR/UNAVAILABLE, stderr diagnostics only, stdout JSONL only.",
+    "Handles malformed JSON (id null error, continues), unknown op, missing/invalid id/op/args, handler exception, oversized line, EOF, shutdown.",
+    "Process snapshot sanitization removes command_line and keeps minimized fields.",
+    "Default handlers return UNAVAILABLE; no real collector invoked by default; no per-request PowerShell/process creation in module.",
+    "Protocol compatible with PersistentJsonlSubprocessSession framing/ID correlation and backend adapters request ops (collect_disk/collect_process_snapshot/collect_gpu)."
+  ],
+  "gaps": [
+    "Responder not started/exercised as real Windows subprocess; no live pipe/PowerShell integration proof.",
+    "No concrete real disk/process/gpu collector handlers implemented (only injectable/default unavailable).",
+    "Malformed JSON with unknown id returns id null (cannot correlate) though continues safely; acceptable but limits caller attribution.",
+    "No auth/rate limiting beyond line-size guard (not required by scope)."
+  ]
+}
