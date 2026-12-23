@@ -1,0 +1,1 @@
+Figure 19a. Mean and 95% bootstrap CI for BPT (Programming (MBPP sanitized)).

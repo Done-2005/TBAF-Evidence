@@ -1,0 +1,1 @@
+Figure 20b. Pairwise mean BPT difference vs BPE (95% bootstrap CI). Negative is lower BPT than BPE on tokenizer-stream metric.

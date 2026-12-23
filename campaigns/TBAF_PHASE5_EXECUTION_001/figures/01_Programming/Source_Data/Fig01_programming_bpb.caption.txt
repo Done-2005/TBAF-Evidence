@@ -1,0 +1,1 @@
+Figure 01. Programming BPB Comparison. Dataset: Programming (MBPP sanitized). Bars show mean across 5 seeds; error bars show 95% bootstrap CI (10,000 resamples); dots show individual seed values. BPE BPB measured; Flat/Factored RTF marked NOT COMPARABLE (no valid byte-likelihood mapping under RTF contract).

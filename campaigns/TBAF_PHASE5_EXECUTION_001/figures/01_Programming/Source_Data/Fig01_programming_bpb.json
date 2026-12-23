@@ -1,0 +1,40 @@
+{
+  "figure": "01",
+  "dataset": "mbpp_sanitized",
+  "metric": "Fig01_programming_bpb",
+  "per_arm": {
+    "bpe_baseline": {
+      "values": [
+        15.293338863079036,
+        15.3473995431429,
+        16.553653912586093,
+        15.59262904842876,
+        15.390833956339666
+      ],
+      "mean": 15.63557106471529,
+      "sd": 0.4700600153630431,
+      "ci95": [
+        15.334462153756709,
+        16.109385929853214
+      ]
+    },
+    "flat_rtf": {
+      "values": [],
+      "mean": null,
+      "sd": null,
+      "ci95": [
+        null,
+        null
+      ]
+    },
+    "factored_rtf": {
+      "values": [],
+      "mean": null,
+      "sd": null,
+      "ci95": [
+        null,
+        null
+      ]
+    }
+  }
+}

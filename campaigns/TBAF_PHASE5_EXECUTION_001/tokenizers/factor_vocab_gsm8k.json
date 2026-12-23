@@ -1,0 +1,38 @@
+{
+  "dataset": "gsm8k",
+  "flat_atom_vocab": 15107,
+  "type_symbols": 3,
+  "role_symbols": 21,
+  "value_symbols": 15080,
+  "type_vocab_size": 8,
+  "role_vocab_size": 26,
+  "value_vocab_size": 15085,
+  "type_list": [
+    "T:ENGLISH",
+    "T:MATH",
+    "T:PYTHON"
+  ],
+  "role_list": [
+    "R:ARITHMETIC_OPERATOR",
+    "R:BOOLEAN_OPERATOR",
+    "R:CLASS_DECLARATION",
+    "R:CONDITIONAL_LOGIC",
+    "R:CONJUNCTION",
+    "R:DELIMITER",
+    "R:DETERMINER",
+    "R:ELSE_BRANCH",
+    "R:FLOAT_LITERAL",
+    "R:INFINITIVE_PARTICLE",
+    "R:INTEGER_LITERAL",
+    "R:LOOP_CONSTRUCT",
+    "R:NEGATION",
+    "R:PREPOSITION",
+    "R:PRONOUN",
+    "R:RANGE_EXPRESSION",
+    "R:RELATIONAL_OPERATOR",
+    "R:STRING_LITERAL",
+    "R:VARIABLE_BINDING",
+    "R:VERB_BE",
+    "R:WORD"
+  ]
+}

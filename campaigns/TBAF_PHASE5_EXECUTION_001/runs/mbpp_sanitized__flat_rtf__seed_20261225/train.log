@@ -1,0 +1,14 @@
+[2026-12-16T16:13:53] fitted tokenizer flat_rtf in 0.09s
+[2026-12-16T16:13:53] model params {'total_params': 5008640, 'trainable_params': 5008640, 'non_trainable_params': 0, 'buffer_params': 65536, 'embedding_params': 399104, 'non_embedding_params': 4609536}
+[2026-12-16T16:13:55] step 1/1000 loss 165.2338 lr 6.12245e-06
+[2026-12-16T16:14:38] step 100/1000 loss 4.2902 lr 0.000298163
+[2026-12-16T16:15:25] step 200/1000 loss 2.8268 lr 0.000283762
+[2026-12-16T16:16:09] step 300/1000 loss 1.9578 lr 0.000256519
+[2026-12-16T16:16:54] step 400/1000 loss 1.4926 lr 0.000219379
+[2026-12-16T16:17:48] step 500/1000 loss 1.3181 lr 0.000176359
+[2026-12-16T16:18:39] step 600/1000 loss 1.0047 lr 0.00013211
+[2026-12-16T16:19:13] step 700/1000 loss 0.7242 lr 9.14176e-05
+[2026-12-16T16:19:59] step 800/1000 loss 0.5743 lr 5.86826e-05
+[2026-12-16T16:20:45] step 900/1000 loss 0.4315 lr 3.74448e-05
+[2026-12-16T16:21:29] step 1000/1000 loss 0.3135 lr 3.00007e-05
+[2026-12-16T16:21:33] COMPLETED mbpp_sanitized__flat_rtf__seed_20261225 bpt=8.059331243964047 bpb=None status_bpb=NOT COMPARABLE

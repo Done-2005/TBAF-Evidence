@@ -1,0 +1,1 @@
+Figure 11. Average tokenized sequence length on held-out test docs (includes EOS token per doc encoding).

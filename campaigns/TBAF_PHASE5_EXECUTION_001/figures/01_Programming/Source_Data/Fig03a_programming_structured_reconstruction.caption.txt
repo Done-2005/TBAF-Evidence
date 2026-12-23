@@ -1,0 +1,1 @@
+Figure 03a. Programming Reconstruction (Structured RTF / N.A. for BPE). Dataset: Programming (MBPP sanitized). Bars show mean across 5 seeds; error bars show 95% bootstrap CI (10,000 resamples); dots show individual seed values. Structured atom reconstruction for RTF arms; BPE is N/A (not atom-structured).

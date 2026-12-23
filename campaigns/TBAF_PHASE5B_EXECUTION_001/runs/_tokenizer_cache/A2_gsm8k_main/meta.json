@@ -1,0 +1,13 @@
+{
+  "arm": "A2",
+  "dataset": "gsm8k_main",
+  "fit_docs": 6726,
+  "vocab_size": 15107,
+  "vocab_sizes": {
+    "type": 8,
+    "role": 26,
+    "value": 15085,
+    "flat_atom": 15107
+  },
+  "bpe_fit_cap": null
+}

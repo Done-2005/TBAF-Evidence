@@ -1,0 +1,20 @@
+{
+  "config": {
+    "normalization": "NFC",
+    "unknown_policy": "unk"
+  },
+  "format": "nrtf-aww-cleanroom-snapshot",
+  "integrity": {
+    "algo": "sha256",
+    "value": "369d576e236963a9087584f5efc987273c8946cc813dfab063779f8862f1fb34"
+  },
+  "version": 1,
+  "vocab": {
+    "<eos>": 2,
+    "<pad>": 0,
+    "<unk>": 1,
+    "hello": 3,
+    "world": 4,
+    "world!": 5
+  }
+}

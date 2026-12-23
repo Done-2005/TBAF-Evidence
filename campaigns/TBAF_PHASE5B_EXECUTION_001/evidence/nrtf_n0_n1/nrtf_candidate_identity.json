@@ -1,0 +1,32 @@
+{
+  "generated": "2026-12-17T10:14:05",
+  "candidate": "nrtf-aww-cleanroom-prototype",
+  "version": "0.1.0",
+  "import": "nrtf_aww_cleanroom",
+  "source": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001",
+  "status": "NON_CANONICAL_INTERNAL_PROTOTYPE",
+  "notes": [
+    "Not original AWW 0.1.0",
+    "Not accepted canonical NRTF",
+    "Rights/distribution review pending",
+    "AWW!=NRTF not assumed"
+  ],
+  "key_file_hashes": {
+    "pyproject.toml": {
+      "sha256": "a73a9de859cbbe047d233f60d048910e99181271f1d45d0df88636105b692ecc",
+      "bytes": 690
+    },
+    "README.md": {
+      "sha256": "5c79598ce1dbd8c2cdff9caa63e28ce783a0553678b88d5614f8c4f090628860",
+      "bytes": 1405
+    },
+    "src/nrtf_aww_cleanroom/__init__.py": {
+      "sha256": "190e719721937ca3fa585fed4244a9d6e021238907e03e768960b127a687845a",
+      "bytes": 385
+    },
+    "src/nrtf_aww_cleanroom/tokenizer.py": {
+      "sha256": "ef5d9ece1d390f85f6da403279990ad4245acdcda5ffe8db88db7ccba6c3fa9b",
+      "bytes": 8046
+    }
+  }
+}

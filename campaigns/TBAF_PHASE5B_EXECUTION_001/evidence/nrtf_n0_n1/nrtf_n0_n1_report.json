@@ -1,0 +1,329 @@
+{
+  "generated": "2026-12-17T10:14:05",
+  "candidate": {
+    "generated": "2026-12-17T10:14:05",
+    "candidate": "nrtf-aww-cleanroom-prototype",
+    "version": "0.1.0",
+    "import": "nrtf_aww_cleanroom",
+    "source": "C:\\Users\\Done m s\\RTF-V5\\NRTF_AWW_CLEANROOM_IMPLEMENTATION_001",
+    "status": "NON_CANONICAL_INTERNAL_PROTOTYPE",
+    "notes": [
+      "Not original AWW 0.1.0",
+      "Not accepted canonical NRTF",
+      "Rights/distribution review pending",
+      "AWW!=NRTF not assumed"
+    ],
+    "key_file_hashes": {
+      "pyproject.toml": {
+        "sha256": "a73a9de859cbbe047d233f60d048910e99181271f1d45d0df88636105b692ecc",
+        "bytes": 690
+      },
+      "README.md": {
+        "sha256": "5c79598ce1dbd8c2cdff9caa63e28ce783a0553678b88d5614f8c4f090628860",
+        "bytes": 1405
+      },
+      "src/nrtf_aww_cleanroom/__init__.py": {
+        "sha256": "190e719721937ca3fa585fed4244a9d6e021238907e03e768960b127a687845a",
+        "bytes": 385
+      },
+      "src/nrtf_aww_cleanroom/tokenizer.py": {
+        "sha256": "ef5d9ece1d390f85f6da403279990ad4245acdcda5ffe8db88db7ccba6c3fa9b",
+        "bytes": 8046
+      }
+    }
+  },
+  "pytest": {
+    "generated": "2026-12-17T10:14:05",
+    "returncode": 0,
+    "passed": true,
+    "output_tail": "............................................................             [100%]\n"
+  },
+  "contract_checks": {
+    "basic": {
+      "ids": [
+        3,
+        4,
+        2
+      ],
+      "decoded": "hello world",
+      "decoded_eq_normalized_joined": true,
+      "vocab_size": 6
+    },
+    "unk": {
+      "ids": [
+        3,
+        1,
+        2
+      ],
+      "contains_unk": true,
+      "decoded": "hello"
+    },
+    "error_policy": {
+      "raised": true,
+      "error": "unknown token under error policy: 'unknown'"
+    },
+    "save_load": {
+      "same_decode": true,
+      "snapshot_sha256": "8a1112633051ca53474e5762cb38af119636b80b9949ed71552f3fc53e2a2994"
+    },
+    "fresh_process": {
+      "returncode": 0,
+      "stdout": "{\"decoded\": \"hello world\", \"vocab\": 6}",
+      "stderr_tail": ""
+    }
+  },
+  "corpora_available": {
+    "gsm8k_train": 6726,
+    "gsm8k_validation": 747,
+    "gsm8k_test": 1319,
+    "mbpp_train": 120,
+    "mbpp_validation": 43,
+    "mbpp_test": 257
+  },
+  "codesearchnet_stream_error": "Invalid HF URI 'hf://datasets/code_search_net@bd0cf261e357a3eb5c8fba490d23ec1a1cd59555/.huggingface.yaml'. Repository id must be 'namespace/name', got 'code_search_net'.",
+  "characterizations": [
+    {
+      "name": "gsm8k_train",
+      "fit_name": "gsm8k_train",
+      "fit_docs": 6726,
+      "eval_docs": 6726,
+      "vocab_size": 47112,
+      "total_tokens": 670940,
+      "total_unk": 0,
+      "oov_rate_unk_tokens": 0.0,
+      "avg_tokens_per_doc": 99.75319655069877,
+      "max_seq_len_tokens": 337,
+      "tokens_per_utf8_byte": 0.18411891358480023,
+      "tokens_per_char": 0.18423337508931037,
+      "encode_seconds": 0.1457747999811545,
+      "decode_500_seconds": 0.021689799992600456,
+      "fit_seconds": 0.13503770000534132,
+      "roundtrip_mismatches_500": 0,
+      "roundtrip_mismatch_examples": [],
+      "normalization_changed_500": 0,
+      "contract_note": "Round-trip compares decode(skip_special,stop_at_eos) to whitespace-joined NFC-normalized input; not original-byte reconstruction guarantee."
+    },
+    {
+      "name": "gsm8k_validation",
+      "fit_name": "gsm8k_train",
+      "fit_docs": 6726,
+      "eval_docs": 747,
+      "vocab_size": 47112,
+      "total_tokens": 74898,
+      "total_unk": 4404,
+      "oov_rate_unk_tokens": 0.05879996795642073,
+      "avg_tokens_per_doc": 100.26506024096386,
+      "max_seq_len_tokens": 287,
+      "tokens_per_utf8_byte": 0.1832071151814019,
+      "tokens_per_char": 0.18330710511438034,
+      "encode_seconds": 0.014931400015484542,
+      "decode_500_seconds": 0.01927580000483431,
+      "fit_seconds": 0.12240399999427609,
+      "roundtrip_mismatches_500": 468,
+      "roundtrip_mismatch_examples": [
+        {
+          "orig": "Question:\nAlexis is applying for a new job and bought a new set of business clothes to wear to the interview. She went t",
+          "decoded": "Question: Alexis is applying for a new job and bought a new set of business clothes to wear to the interview. She went t",
+          "norm_joined": "Question: Alexis is applying for a new job and bought a new set of business clothes to wear to the interview. She went t"
+        },
+        {
+          "orig": "Question:\nA deep-sea monster rises from the waters once every hundred years to feast on a ship and sate its hunger. Over",
+          "decoded": "Question: A monster rises from the waters once every hundred years to on a ship and its Over three hundred years, it has",
+          "norm_joined": "Question: A deep-sea monster rises from the waters once every hundred years to feast on a ship and sate its hunger. Over"
+        },
+        {
+          "orig": "Question:\nAnn's favorite store was having a summer clearance. For $75 she bought 5 pairs of shorts for $7 each and 2 pai",
+          "decoded": "Question: Ann's favorite store was having a summer clearance. For $75 she bought 5 pairs of shorts for $7 each and 2 pai",
+          "norm_joined": "Question: Ann's favorite store was having a summer clearance. For $75 she bought 5 pairs of shorts for $7 each and 2 pai"
+        },
+        {
+          "orig": "Question:\nBrennan was researching his school project and had to download files from the internet to his computer to use ",
+          "decoded": "Question: was researching his school project and had to download files from the internet to his computer to use for Afte",
+          "norm_joined": "Question: Brennan was researching his school project and had to download files from the internet to his computer to use "
+        },
+        {
+          "orig": "Question:\nFour people lost a total of 103 kilograms of weight. The first person lost 27 kilograms. The second person los",
+          "decoded": "Question: Four people lost a total of 103 kilograms of weight. The first person lost 27 kilograms. The second person los",
+          "norm_joined": "Question: Four people lost a total of 103 kilograms of weight. The first person lost 27 kilograms. The second person los"
+        }
+      ],
+      "normalization_changed_500": 0,
+      "contract_note": "Round-trip compares decode(skip_special,stop_at_eos) to whitespace-joined NFC-normalized input; not original-byte reconstruction guarantee."
+    },
+    {
+      "name": "gsm8k_test",
+      "fit_name": "gsm8k_train",
+      "fit_docs": 6726,
+      "eval_docs": 1319,
+      "vocab_size": 47112,
+      "total_tokens": 134584,
+      "total_unk": 8009,
+      "oov_rate_unk_tokens": 0.059509302740296026,
+      "avg_tokens_per_doc": 102.03487490523123,
+      "max_seq_len_tokens": 315,
+      "tokens_per_utf8_byte": 0.18447283294040243,
+      "tokens_per_char": 0.1845942832062325,
+      "encode_seconds": 0.026592099980916828,
+      "decode_500_seconds": 0.020475500001339242,
+      "fit_seconds": 0.1185025000013411,
+      "roundtrip_mismatches_500": 473,
+      "roundtrip_mismatch_examples": [
+        {
+          "orig": "Question:\nJanet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friend",
+          "decoded": "Question: ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every ",
+          "norm_joined": "Question: Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friend"
+        },
+        {
+          "orig": "Question:\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?\nAnsw",
+          "decoded": "Question: A takes 2 bolts of blue and half that much white How many bolts in total does it take? Answer: It takes 2/2=<<",
+          "norm_joined": "Question: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? Answe"
+        },
+        {
+          "orig": "Question:\nJosh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This ",
+          "decoded": "Question: Josh decides to try a house. He buys a house for $80,000 and then puts in $50,000 in repairs. This increased t",
+          "norm_joined": "Question: Josh decides to try flipping a house. He buys a house for $80,000 and then puts in $50,000 in repairs. This in"
+        },
+        {
+          "orig": "Question:\nJames decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he ",
+          "decoded": "Question: James decides to run 3 sprints 3 times a week. He runs 60 meters each How many total meters does he run a week",
+          "norm_joined": "Question: James decides to run 3 sprints 3 times a week. He runs 60 meters each sprint. How many total meters does he ru"
+        },
+        {
+          "orig": "Question:\nEvery day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and ",
+          "decoded": "Question: Every day, Wendi feeds each of her chickens three cups of mixed chicken containing seeds, and vegetables to he",
+          "norm_joined": "Question: Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and "
+        }
+      ],
+      "normalization_changed_500": 0,
+      "contract_note": "Round-trip compares decode(skip_special,stop_at_eos) to whitespace-joined NFC-normalized input; not original-byte reconstruction guarantee."
+    },
+    {
+      "name": "mbpp_train",
+      "fit_name": "mbpp_train",
+      "fit_docs": 120,
+      "eval_docs": 120,
+      "vocab_size": 2433,
+      "total_tokens": 8521,
+      "total_unk": 0,
+      "oov_rate_unk_tokens": 0.0,
+      "avg_tokens_per_doc": 71.00833333333334,
+      "max_seq_len_tokens": 213,
+      "tokens_per_utf8_byte": 0.14553124626394084,
+      "tokens_per_char": 0.1455411891301006,
+      "encode_seconds": 0.0011765999952331185,
+      "decode_500_seconds": 0.003136999992420897,
+      "fit_seconds": 0.001882100012153387,
+      "roundtrip_mismatches_500": 0,
+      "roundtrip_mismatch_examples": [],
+      "normalization_changed_500": 0,
+      "contract_note": "Round-trip compares decode(skip_special,stop_at_eos) to whitespace-joined NFC-normalized input; not original-byte reconstruction guarantee."
+    },
+    {
+      "name": "mbpp_validation",
+      "fit_name": "mbpp_train",
+      "fit_docs": 120,
+      "eval_docs": 43,
+      "vocab_size": 2433,
+      "total_tokens": 2590,
+      "total_unk": 650,
+      "oov_rate_unk_tokens": 0.25096525096525096,
+      "avg_tokens_per_doc": 60.23255813953488,
+      "max_seq_len_tokens": 146,
+      "tokens_per_utf8_byte": 0.1412984178941626,
+      "tokens_per_char": 0.1412984178941626,
+      "encode_seconds": 0.000402199977543205,
+      "decode_500_seconds": 0.0008525000012014061,
+      "fit_seconds": 0.0018527999927755445,
+      "roundtrip_mismatches_500": 43,
+      "roundtrip_mismatch_examples": [
+        {
+          "orig": "# Task 554\nPrompt:\nWrite a python function which takes a list of integers and only returns the odd ones.\nCode:\ndef Split",
+          "decoded": "# Task Prompt: Write a python function which takes a list of and only returns the odd Code: def Split(list): = [] for i ",
+          "norm_joined": "# Task 554 Prompt: Write a python function which takes a list of integers and only returns the odd ones. Code: def Split"
+        },
+        {
+          "orig": "# Task 555\nPrompt:\nWrite a python function to find the difference between the sum of cubes of the first n natural number",
+          "decoded": "# Task Prompt: Write a python function to find the difference between the sum of of the first n natural numbers and the ",
+          "norm_joined": "# Task 555 Prompt: Write a python function to find the difference between the sum of cubes of the first n natural number"
+        },
+        {
+          "orig": "# Task 556\nPrompt:\nWrite a python function to count the number of pairs whose xor value is odd.\nCode:\ndef find_Odd_Pair(",
+          "decoded": "# Task Prompt: Write a python function to count the number of pairs whose xor value is Code: def : = 0 for i in : for j ",
+          "norm_joined": "# Task 556 Prompt: Write a python function to count the number of pairs whose xor value is odd. Code: def find_Odd_Pair("
+        },
+        {
+          "orig": "# Task 557\nPrompt:\nWrite a function to toggle the case of all characters in a string.\nCode:\ndef toggle_string(string):\n ",
+          "decoded": "# Task Prompt: Write a function to toggle the case of all characters in a string. Code: def = return Tests: assert asser",
+          "norm_joined": "# Task 557 Prompt: Write a function to toggle the case of all characters in a string. Code: def toggle_string(string): s"
+        },
+        {
+          "orig": "# Task 558\nPrompt:\nWrite a python function to find the sum of the per-digit difference between two integers.\nCode:\ndef d",
+          "decoded": "# Task Prompt: Write a python function to find the sum of the difference between two integers. Code: def return Tests: a",
+          "norm_joined": "# Task 558 Prompt: Write a python function to find the sum of the per-digit difference between two integers. Code: def d"
+        }
+      ],
+      "normalization_changed_500": 0,
+      "contract_note": "Round-trip compares decode(skip_special,stop_at_eos) to whitespace-joined NFC-normalized input; not original-byte reconstruction guarantee."
+    },
+    {
+      "name": "mbpp_test",
+      "fit_name": "mbpp_train",
+      "fit_docs": 120,
+      "eval_docs": 257,
+      "vocab_size": 2433,
+      "total_tokens": 17031,
+      "total_unk": 4751,
+      "oov_rate_unk_tokens": 0.2789618930186131,
+      "avg_tokens_per_doc": 66.26848249027238,
+      "max_seq_len_tokens": 316,
+      "tokens_per_utf8_byte": 0.1419770582546934,
+      "tokens_per_char": 0.14198179271708683,
+      "encode_seconds": 0.002479299990227446,
+      "decode_500_seconds": 0.005277299991576001,
+      "fit_seconds": 0.0018100999877788126,
+      "roundtrip_mismatches_500": 257,
+      "roundtrip_mismatch_examples": [
+        {
+          "orig": "# Task 11\nPrompt:\nWrite a python function to remove first and last occurrence of a given character from the string.\nCode",
+          "decoded": "# Task 11 Prompt: Write a python function to remove first and last occurrence of a given character from the string. Code",
+          "norm_joined": "# Task 11 Prompt: Write a python function to remove first and last occurrence of a given character from the string. Code"
+        },
+        {
+          "orig": "# Task 12\nPrompt:\nWrite a function to sort a given matrix in ascending order according to the sum of its rows.\nCode:\ndef",
+          "decoded": "# Task 12 Prompt: Write a function to sort a given matrix in to the sum of its Code: def result = key=sum) return result",
+          "norm_joined": "# Task 12 Prompt: Write a function to sort a given matrix in ascending order according to the sum of its rows. Code: def"
+        },
+        {
+          "orig": "# Task 14\nPrompt:\nWrite a python function to find the volume of a triangular prism.\nCode:\ndef find_Volume(l,b,h) : \n    ",
+          "decoded": "# Task 14 Prompt: Write a python function to find the of a triangular Code: def : return * b * h) / 2) Tests: assert == ",
+          "norm_joined": "# Task 14 Prompt: Write a python function to find the volume of a triangular prism. Code: def find_Volume(l,b,h) : retur"
+        },
+        {
+          "orig": "# Task 16\nPrompt:\nWrite a function to that returns true if the input string contains sequences of lowercase letters join",
+          "decoded": "# Task Prompt: Write a function to that returns if the input string contains of lowercase letters with an underscore and",
+          "norm_joined": "# Task 16 Prompt: Write a function to that returns true if the input string contains sequences of lowercase letters join"
+        },
+        {
+          "orig": "# Task 17\nPrompt:\nWrite a function that returns the perimeter of a square given its side length as input.\nCode:\ndef squa",
+          "decoded": "# Task Prompt: Write a function that returns the of a square given its length as Code: def return Tests: assert assert a",
+          "norm_joined": "# Task 17 Prompt: Write a function that returns the perimeter of a square given its side length as input. Code: def squa"
+        }
+      ],
+      "normalization_changed_500": 0,
+      "contract_note": "Round-trip compares decode(skip_special,stop_at_eos) to whitespace-joined NFC-normalized input; not original-byte reconstruction guarantee."
+    }
+  ],
+  "gate_assessment": {
+    "G1_canonical_architecture_spec": "UNRESOLVED_NOT_ACCEPTED (prototype contract exists, not canonical)",
+    "G2_stable_identity_version": "PARTIAL (local prototype identity hashed; not canonical acceptance)",
+    "G3_reproducible_install_packaging": "PARTIAL_PASS_LOCAL (pytest passed in source; build/install not fully rerun here)",
+    "G4_license_ownership_clearance": "UNRESOLVED (rights/distribution review pending; local research only)",
+    "G5_tokenization_correctness": "PASS_LOCAL_PROTOTYPE (contract tests + pytest pass; scope=prototype)",
+    "G6_oov_reconstruction_behavior": "PARTIAL (measured on local corpora; round-trip is contract-level whitespace-normalized, not original-byte; historical 25.12% unvalidated)",
+    "G7_external_corpus_validation": "PARTIAL_LOCAL (GSM8K/MBPP local manifests + CodeSearchNet stream sample); not full external validation",
+    "G8_reproducible_benchmark_implementation": "PARTIAL (this script + manifests created; not independently reproduced)"
+  },
+  "comparative_claims_allowed": false,
+  "n3_blocked": true,
+  "label": "NON-CANONICAL NRTF PROTOTYPE FEASIBILITY / CHARACTERIZATION ONLY"
+}

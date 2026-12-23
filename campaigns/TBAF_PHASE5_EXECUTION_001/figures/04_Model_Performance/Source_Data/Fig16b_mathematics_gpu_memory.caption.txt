@@ -1,0 +1,1 @@
+Figure 16b. Mathematics Peak GPU Memory (Allocated). Dataset: Mathematics (GSM8K main). Bars show mean across 5 seeds; error bars show 95% bootstrap CI (10,000 resamples); dots show individual seed values.

@@ -1,0 +1,40 @@
+{
+  "figure": "07b",
+  "dataset": "gsm8k_main",
+  "metric": "Fig07b_mathematics_source_reconstruction",
+  "per_arm": {
+    "bpe_baseline": {
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "sd": 0.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "flat_rtf": {
+      "values": [],
+      "mean": null,
+      "sd": null,
+      "ci95": [
+        null,
+        null
+      ]
+    },
+    "factored_rtf": {
+      "values": [],
+      "mean": null,
+      "sd": null,
+      "ci95": [
+        null,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,873 @@
+{
+  "run_id": "B007",
+  "arm": "A2",
+  "dataset": "gsm8k_main",
+  "seed": 20261221,
+  "status": "COMPLETED",
+  "generated": "2026-12-17T10:53:09",
+  "device": "cuda",
+  "torch": "2.13.0+cu130",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "deterministic_algorithms_error": null,
+  "config": {
+    "max_steps": 400,
+    "eval_every": 100,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.0003,
+    "min_lr": 3e-05,
+    "weight_decay": 0.1,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "schedule": "cosine_warmup10pct",
+    "seq_len": 256,
+    "model": {
+      "d_model": 192,
+      "n_layers": 4,
+      "n_heads": 4,
+      "ffn": 768,
+      "ctx": 256
+    },
+    "tie_policy": "A0/A1 lm_head tied to tok_emb; A2/A3 value_head tied to value_emb only; N2 lm_head tied to tok_emb"
+  },
+  "init": {
+    "scheme": "explicit_gpt2_style_normal_0.02_resid_0.02_over_sqrt_2n_layernorm_1_0",
+    "pre_train_tie_assertions": {
+      "value_head_eq_value_emb_ptr": true,
+      "type_head_eq_type_emb_ptr": false,
+      "role_head_eq_role_emb_ptr": false
+    },
+    "post_train_tie_assertions": {
+      "value_head_eq_value_emb_ptr": true,
+      "type_head_eq_type_emb_ptr": false,
+      "role_head_eq_role_emb_ptr": false
+    },
+    "init_stats": {
+      "type_emb.weight": {
+        "shape": [
+          8,
+          192
+        ],
+        "mean": 0.0004944641259498894,
+        "std": 0.02006467990577221,
+        "min": -0.0655977874994278,
+        "max": 0.07302068918943405,
+        "l2": 0.7866103649139404
+      },
+      "role_emb.weight": {
+        "shape": [
+          26,
+          192
+        ],
+        "mean": -0.00027721060905605555,
+        "std": 0.020091185346245766,
+        "min": -0.0831727385520935,
+        "max": 0.07134244590997696,
+        "l2": 1.4196593761444092
+      },
+      "value_emb.weight": {
+        "shape": [
+          15085,
+          192
+        ],
+        "mean": -1.829814209486358e-05,
+        "std": 0.020009785890579224,
+        "min": -0.1042485237121582,
+        "max": 0.0948619544506073,
+        "l2": 34.05185317993164
+      },
+      "pos_emb.weight": {
+        "shape": [
+          256,
+          192
+        ],
+        "mean": 9.115649299928918e-05,
+        "std": 0.01995416358113289,
+        "min": -0.08695784211158752,
+        "max": 0.08521890640258789,
+        "l2": 4.423933982849121
+      },
+      "blocks.0.ln1.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.0.ln1.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.0.attn.in_proj_weight": {
+        "shape": [
+          576,
+          192
+        ],
+        "mean": -0.00013553853204939514,
+        "std": 0.051027316600084305,
+        "min": -0.08838783949613571,
+        "max": 0.08838792890310287,
+        "l2": 16.969383239746094
+      },
+      "blocks.0.attn.in_proj_bias": {
+        "shape": [
+          576
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.0.attn.out_proj.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "mean": 3.7752768548671156e-05,
+        "std": 0.0071246507577598095,
+        "min": -0.0285117756575346,
+        "max": 0.02925996668636799,
+        "l2": 1.3679519891738892
+      },
+      "blocks.0.attn.out_proj.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.0.ln2.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.0.ln2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.0.fc1.weight": {
+        "shape": [
+          768,
+          192
+        ],
+        "mean": -1.793897718016524e-05,
+        "std": 0.019988929852843285,
+        "min": -0.08753005415201187,
+        "max": 0.08831499516963959,
+        "l2": 7.675750732421875
+      },
+      "blocks.0.fc1.bias": {
+        "shape": [
+          768
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.0.fc2.weight": {
+        "shape": [
+          192,
+          768
+        ],
+        "mean": -9.450508514419198e-06,
+        "std": 0.007069506216794252,
+        "min": -0.03333299234509468,
+        "max": 0.030941564589738846,
+        "l2": 2.7146904468536377
+      },
+      "blocks.0.fc2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.1.ln1.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.1.ln1.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.1.attn.in_proj_weight": {
+        "shape": [
+          576,
+          192
+        ],
+        "mean": -2.5807945348788053e-05,
+        "std": 0.05095295608043671,
+        "min": -0.0883871465921402,
+        "max": 0.08838803321123123,
+        "l2": 16.944597244262695
+      },
+      "blocks.1.attn.in_proj_bias": {
+        "shape": [
+          576
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.1.attn.out_proj.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "mean": -1.7956559531739913e-05,
+        "std": 0.007069938816130161,
+        "min": -0.03380963206291199,
+        "max": 0.028002126142382622,
+        "l2": 1.3574328422546387
+      },
+      "blocks.1.attn.out_proj.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.1.ln2.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.1.ln2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.1.fc1.weight": {
+        "shape": [
+          768,
+          192
+        ],
+        "mean": -3.863811434712261e-05,
+        "std": 0.019978659227490425,
+        "min": -0.08097781985998154,
+        "max": 0.08676622807979584,
+        "l2": 7.67181396484375
+      },
+      "blocks.1.fc1.bias": {
+        "shape": [
+          768
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.1.fc2.weight": {
+        "shape": [
+          192,
+          768
+        ],
+        "mean": -1.3848598428012338e-06,
+        "std": 0.007066580466926098,
+        "min": -0.03005669079720974,
+        "max": 0.03159287944436073,
+        "l2": 2.713563919067383
+      },
+      "blocks.1.fc2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.2.ln1.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.2.ln1.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.2.attn.in_proj_weight": {
+        "shape": [
+          576,
+          192
+        ],
+        "mean": 0.0001450931595172733,
+        "std": 0.051000289618968964,
+        "min": -0.08838686347007751,
+        "max": 0.08838605135679245,
+        "l2": 16.960399627685547
+      },
+      "blocks.2.attn.in_proj_bias": {
+        "shape": [
+          576
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.2.attn.out_proj.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "mean": -2.3335405785473995e-05,
+        "std": 0.00706357741728425,
+        "min": -0.028743788599967957,
+        "max": 0.029173480346798897,
+        "l2": 1.356213927268982
+      },
+      "blocks.2.attn.out_proj.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.2.ln2.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.2.ln2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.2.fc1.weight": {
+        "shape": [
+          768,
+          192
+        ],
+        "mean": 6.721089903294342e-06,
+        "std": 0.02004840597510338,
+        "min": -0.08442048728466034,
+        "max": 0.07945094257593155,
+        "l2": 7.698585033416748
+      },
+      "blocks.2.fc1.bias": {
+        "shape": [
+          768
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.2.fc2.weight": {
+        "shape": [
+          192,
+          768
+        ],
+        "mean": 2.009329591601272e-06,
+        "std": 0.007075863890349865,
+        "min": -0.03179013729095459,
+        "max": 0.0319502018392086,
+        "l2": 2.7171294689178467
+      },
+      "blocks.2.fc2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.3.ln1.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.3.ln1.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.3.attn.in_proj_weight": {
+        "shape": [
+          576,
+          192
+        ],
+        "mean": 0.00010245564044453204,
+        "std": 0.05107027664780617,
+        "min": -0.0883878692984581,
+        "max": 0.08838789910078049,
+        "l2": 16.983644485473633
+      },
+      "blocks.3.attn.in_proj_bias": {
+        "shape": [
+          576
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.3.attn.out_proj.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "mean": -5.5554388382006437e-05,
+        "std": 0.007109725382179022,
+        "min": -0.027679255232214928,
+        "max": 0.028224406763911247,
+        "l2": 1.3651087284088135
+      },
+      "blocks.3.attn.out_proj.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.3.ln2.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "blocks.3.ln2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.3.fc1.weight": {
+        "shape": [
+          768,
+          192
+        ],
+        "mean": 6.174088048283011e-05,
+        "std": 0.020016729831695557,
+        "min": -0.09552084654569626,
+        "max": 0.0861436054110527,
+        "l2": 7.686461448669434
+      },
+      "blocks.3.fc1.bias": {
+        "shape": [
+          768
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "blocks.3.fc2.weight": {
+        "shape": [
+          192,
+          768
+        ],
+        "mean": -4.342821739555802e-06,
+        "std": 0.007068205624818802,
+        "min": -0.031464722007513046,
+        "max": 0.030429938808083534,
+        "l2": 2.7141902446746826
+      },
+      "blocks.3.fc2.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "ln_f.weight": {
+        "shape": [
+          192
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "l2": 13.856406211853027
+      },
+      "ln_f.bias": {
+        "shape": [
+          192
+        ],
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "l2": 0.0
+      },
+      "type_head.weight": {
+        "shape": [
+          8,
+          192
+        ],
+        "mean": -0.0007591338944621384,
+        "std": 0.02012661285698414,
+        "min": -0.06175662949681282,
+        "max": 0.08262695372104645,
+        "l2": 0.7893598675727844
+      },
+      "role_head.weight": {
+        "shape": [
+          26,
+          192
+        ],
+        "mean": 0.0001844297512434423,
+        "std": 0.020121296867728233,
+        "min": -0.06769676506519318,
+        "max": 0.06374147534370422,
+        "l2": 1.4217115640640259
+      }
+    }
+  },
+  "param_counts": {
+    "total_params": 4738368,
+    "trainable_params": 4738368,
+    "embedding_params": 2952000,
+    "non_embedding_params": 1786368
+  },
+  "vocab": {
+    "type": 8,
+    "role": 26,
+    "value": 15085,
+    "flat_atom": 15107
+  },
+  "tokenizer_metrics": {
+    "train": {
+      "oov": {
+        "unknown_count": 0,
+        "eligible_tokens": 302730,
+        "oov_rate": 0.0,
+        "policy": "factored <unk>/unmapped factor symbol => UNK",
+        "sample_docs": 1000,
+        "sampled": true
+      },
+      "tokens_per_byte": {
+        "total_tokens": 303730,
+        "total_utf8_bytes": 536469,
+        "tokens_per_byte": 0.5661650533395219,
+        "sample_docs": 1000,
+        "sampled": true
+      },
+      "source_roundtrip_200": {
+        "EXACT": 0,
+        "LOSSY": 0,
+        "NOT SUPPORTED": 200,
+        "NOT APPLICABLE": 0,
+        "NOT MEASURED": 0,
+        "CONTRACT_EXACT": 0
+      },
+      "structured_roundtrip_200": {
+        "EXACT": 200,
+        "LOSSY": 0,
+        "NOT SUPPORTED": 0,
+        "NOT APPLICABLE": 0,
+        "NOT MEASURED": 0,
+        "CONTRACT_EXACT": 0
+      },
+      "n_docs": 6726
+    },
+    "validation": {
+      "oov": {
+        "unknown_count": 1875,
+        "eligible_tokens": 230719,
+        "oov_rate": 0.008126768926703045,
+        "policy": "factored <unk>/unmapped factor symbol => UNK",
+        "sample_docs": 747,
+        "sampled": false
+      },
+      "tokens_per_byte": {
+        "total_tokens": 231466,
+        "total_utf8_bytes": 408816,
+        "tokens_per_byte": 0.5661862549410982,
+        "sample_docs": 747,
+        "sampled": false
+      },
+      "source_roundtrip_200": {
+        "EXACT": 0,
+        "LOSSY": 0,
+        "NOT SUPPORTED": 200,
+        "NOT APPLICABLE": 0,
+        "NOT MEASURED": 0,
+        "CONTRACT_EXACT": 0
+      },
+      "structured_roundtrip_200": {
+        "EXACT": 200,
+        "LOSSY": 0,
+        "NOT SUPPORTED": 0,
+        "NOT APPLICABLE": 0,
+        "NOT MEASURED": 0,
+        "CONTRACT_EXACT": 0
+      },
+      "n_docs": 747
+    },
+    "test": {
+      "oov": {
+        "unknown_count": 2635,
+        "eligible_tokens": 309892,
+        "oov_rate": 0.008502962322357466,
+        "policy": "factored <unk>/unmapped factor symbol => UNK",
+        "sample_docs": 1000,
+        "sampled": true
+      },
+      "tokens_per_byte": {
+        "total_tokens": 310892,
+        "total_utf8_bytes": 548588,
+        "tokens_per_byte": 0.5667130888754403,
+        "sample_docs": 1000,
+        "sampled": true
+      },
+      "source_roundtrip_200": {
+        "EXACT": 0,
+        "LOSSY": 0,
+        "NOT SUPPORTED": 200,
+        "NOT APPLICABLE": 0,
+        "NOT MEASURED": 0,
+        "CONTRACT_EXACT": 0
+      },
+      "structured_roundtrip_200": {
+        "EXACT": 200,
+        "LOSSY": 0,
+        "NOT SUPPORTED": 0,
+        "NOT APPLICABLE": 0,
+        "NOT MEASURED": 0,
+        "CONTRACT_EXACT": 0
+      },
+      "n_docs": 1319
+    }
+  },
+  "train": {
+    "steps": 400,
+    "best_step": 400,
+    "best_val_loss_nats_per_token": 2.5473556135434494,
+    "train_time_seconds": 80.6586229801178,
+    "tokens_seen": 2336511,
+    "loss_tail": [
+      {
+        "step": 391,
+        "loss": 2.581441640853882,
+        "lr": 3.0513715757614352e-05,
+        "tokens_seen": 2285715
+      },
+      {
+        "step": 392,
+        "loss": 2.4703235030174255,
+        "lr": 3.0416159946027727e-05,
+        "tokens_seen": 2290781
+      },
+      {
+        "step": 393,
+        "loss": 2.40733540058136,
+        "lr": 3.0328853214923733e-05,
+        "tokens_seen": 2295801
+      },
+      {
+        "step": 394,
+        "loss": 2.5503388047218323,
+        "lr": 3.0251802213047966e-05,
+        "tokens_seen": 2301699
+      },
+      {
+        "step": 395,
+        "loss": 2.4343047738075256,
+        "lr": 3.018501280813253e-05,
+        "tokens_seen": 2307205
+      },
+      {
+        "step": 396,
+        "loss": 2.4857624769210815,
+        "lr": 3.01284900864492e-05,
+        "tokens_seen": 2313395
+      },
+      {
+        "step": 397,
+        "loss": 2.5380619764328003,
+        "lr": 3.0082238352422073e-05,
+        "tokens_seen": 2320039
+      },
+      {
+        "step": 398,
+        "loss": 2.6162456274032593,
+        "lr": 3.004626112829977e-05,
+        "tokens_seen": 2325369
+      },
+      {
+        "step": 399,
+        "loss": 2.532023787498474,
+        "lr": 3.002056115388718e-05,
+        "tokens_seen": 2331119
+      },
+      {
+        "step": 400,
+        "loss": 2.5195414423942566,
+        "lr": 3.0005140386336875e-05,
+        "tokens_seen": 2336511
+      }
+    ]
+  },
+  "eval": {
+    "train_subset": {
+      "nll_nats": 758458.8181152344,
+      "nll_bits": 1094224.775613353,
+      "scored_tokens": 302083,
+      "bpt": 3.622265323150766,
+      "avg_loss_nats_per_token": 2.510762995982013,
+      "note": "joint factor NLL / value positions"
+    },
+    "validation": {
+      "nll_nats": 586411.4516601562,
+      "nll_bits": 846012.8932306055,
+      "scored_tokens": 230204,
+      "bpt": 3.6750573110397973,
+      "avg_loss_nats_per_token": 2.5473556135434494,
+      "note": "joint factor NLL / value positions"
+    },
+    "test": {
+      "nll_nats": 792820.7587890625,
+      "nll_bits": 1143798.5770188055,
+      "scored_tokens": 309189,
+      "bpt": 3.6993508081426105,
+      "avg_loss_nats_per_token": 2.5641945825662056,
+      "note": "joint factor NLL / value positions"
+    },
+    "bpb": {
+      "train_subset": {
+        "value": null,
+        "status": "NOT COMPARABLE",
+        "basis": "RTF atom-factor stream is not a proven lossless original-byte likelihood mapping"
+      },
+      "validation": {
+        "value": null,
+        "status": "NOT COMPARABLE",
+        "basis": "RTF atom-factor stream is not a proven lossless original-byte likelihood mapping"
+      },
+      "test": {
+        "value": null,
+        "status": "NOT COMPARABLE",
+        "basis": "RTF atom-factor stream is not a proven lossless original-byte likelihood mapping"
+      }
+    },
+    "overfit_gap_test_minus_train_nats_per_token": 0.05343158658419256
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\TBAF_PHASE5B_EXECUTION_001\\runs\\B007_A2_gsm8k_main_s20261221\\checkpoint_best.pt",
+    "sha256": "bfe86d4e88bc1eb511bb40b4006769e47b689dda5d4726d4caba1aa6fe2abfeb",
+    "size_bytes": 30622773
+  },
+  "notes": [
+    "Tokenizer-stream BPT is non-byte-comparable across tokenizers; reported descriptively.",
+    "RTF/NRTF BPB NOT COMPARABLE unless proven lossless original-byte mapping exists.",
+    "N2 is NON-CANONICAL NRTF prototype feasibility only."
+  ]
+}

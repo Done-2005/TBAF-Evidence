@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "mbpp_sanitized",
+    "arm": "flat_rtf",
+    "baseline": "bpe_baseline",
+    "metric": "test_bpt",
+    "mean_diff_arm_minus_bpe": -46.308541900464235,
+    "hedges_g": -31.373656675492665,
+    "n_arm": 5,
+    "n_bpe": 5
+  },
+  {
+    "dataset": "mbpp_sanitized",
+    "arm": "factored_rtf",
+    "baseline": "bpe_baseline",
+    "metric": "test_bpt",
+    "mean_diff_arm_minus_bpe": -47.11430152487395,
+    "hedges_g": -32.68871823275872,
+    "n_arm": 5,
+    "n_bpe": 5
+  },
+  {
+    "dataset": "gsm8k_main",
+    "arm": "flat_rtf",
+    "baseline": "bpe_baseline",
+    "metric": "test_bpt",
+    "mean_diff_arm_minus_bpe": -4.428778969077883,
+    "hedges_g": -51.70689105317752,
+    "n_arm": 5,
+    "n_bpe": 5
+  },
+  {
+    "dataset": "gsm8k_main",
+    "arm": "factored_rtf",
+    "baseline": "bpe_baseline",
+    "metric": "test_bpt",
+    "mean_diff_arm_minus_bpe": -4.431772399287949,
+    "hedges_g": -51.85434580456701,
+    "n_arm": 5,
+    "n_bpe": 5
+  }
+]

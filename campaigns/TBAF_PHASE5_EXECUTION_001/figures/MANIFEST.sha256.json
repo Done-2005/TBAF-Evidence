@@ -1,0 +1,482 @@
+[
+  {
+    "sha256": "2a321794033d88fd4fb50059537b8acf77aba3d2e1e55f4f973767da5c154595",
+    "path": "01_Programming/PNG_300DPI/Fig01_programming_bpb.png"
+  },
+  {
+    "sha256": "0dabc85d06338bdf7fa9a8c9b85971f8c6633a454da8f067ccb6b0293c42779f",
+    "path": "01_Programming/PNG_300DPI/Fig02_programming_oov.png"
+  },
+  {
+    "sha256": "460b12274b1cd96b4e8a672de14d975dd680b0c3b17be76e799b469a842dd08a",
+    "path": "01_Programming/PNG_300DPI/Fig03a_programming_structured_reconstruction.png"
+  },
+  {
+    "sha256": "d134e2dceef568a9d4ad5e41dc921d6975a3487eecdb4bf94b9b96b2a9458932",
+    "path": "01_Programming/PNG_300DPI/Fig03b_programming_source_reconstruction.png"
+  },
+  {
+    "sha256": "bb0c13497fb3c9f24499ad8c500e2e343e791228e692e73a79cdd131b34f2604",
+    "path": "01_Programming/PNG_300DPI/Fig04_programming_token_efficiency.png"
+  },
+  {
+    "sha256": "f668e188b93091596e46119e10d5b4454e9c2b694172f92a7e617a358acc0915",
+    "path": "01_Programming/Source_Data/Fig01_programming_bpb.caption.txt"
+  },
+  {
+    "sha256": "2a011f06aee7be5465e41ae2d25ec8a737fa8e53b5daa914841d783a3b484c97",
+    "path": "01_Programming/Source_Data/Fig01_programming_bpb.json"
+  },
+  {
+    "sha256": "b4c9ef08d8c5e9793f2204756a7d23b959d71b8482dd8891a461e6504cb83ce7",
+    "path": "01_Programming/Source_Data/Fig02_programming_oov.caption.txt"
+  },
+  {
+    "sha256": "742961d6e58c81954b935f4f47b2bb8794a9bae180c8e1fdc642b13352ea0441",
+    "path": "01_Programming/Source_Data/Fig02_programming_oov.json"
+  },
+  {
+    "sha256": "f786a526a8f4568ae101850bc42eb90f75675485d99c7813e90099d32e348d6d",
+    "path": "01_Programming/Source_Data/Fig03a_programming_structured_reconstruction.caption.txt"
+  },
+  {
+    "sha256": "45f6c596d86da0c344a1d709626980f17ddb8df2b286c71ec18ca355f9582768",
+    "path": "01_Programming/Source_Data/Fig03a_programming_structured_reconstruction.json"
+  },
+  {
+    "sha256": "6d348462d392aab99a39bcaeb0a7129a1c73a31fd1b6731ffc2df06c628aa115",
+    "path": "01_Programming/Source_Data/Fig03b_programming_source_reconstruction.caption.txt"
+  },
+  {
+    "sha256": "98212e41f7459c221129eecbb58331ff194e2d8f78f78c4beb51d2815ae16a88",
+    "path": "01_Programming/Source_Data/Fig03b_programming_source_reconstruction.json"
+  },
+  {
+    "sha256": "60514c0d56aff32c120f32db358f825707038e41a7af101dc795e105b6061003",
+    "path": "01_Programming/Source_Data/Fig04_programming_token_efficiency.caption.txt"
+  },
+  {
+    "sha256": "c8e95a6b675c8d5b4e7ef2e958db370fb045bf6824521f9920cb3461a62ed09c",
+    "path": "01_Programming/Source_Data/Fig04_programming_token_efficiency.json"
+  },
+  {
+    "sha256": "29ed1f17c066e6a12e0f54d66c44073629f569b0e6a967b89d77dae190fad4b0",
+    "path": "01_Programming/SVG/Fig01_programming_bpb.svg"
+  },
+  {
+    "sha256": "a8edce68ecbd50e8af1ccb7c42a2500f358b09f47a83b9ce873b2a1675223c91",
+    "path": "01_Programming/SVG/Fig02_programming_oov.svg"
+  },
+  {
+    "sha256": "6896234106010de546df2b2e8a45785c356ea9576c4f37601952e62933425796",
+    "path": "01_Programming/SVG/Fig03a_programming_structured_reconstruction.svg"
+  },
+  {
+    "sha256": "5af24658c5944609f8e1bd1571d2fdd22f2289836d963e4e98b8b38bd8575100",
+    "path": "01_Programming/SVG/Fig03b_programming_source_reconstruction.svg"
+  },
+  {
+    "sha256": "5a3d175510a3ee2c9bc406a3a4f96c8a8e356efb2de23393c23d12890e32ef6a",
+    "path": "01_Programming/SVG/Fig04_programming_token_efficiency.svg"
+  },
+  {
+    "sha256": "2843dae61e2cd4c50228052972ff530da7b0b52ad132791ddeedc1970deeb21b",
+    "path": "02_Mathematics/PNG_300DPI/Fig05_mathematics_bpb.png"
+  },
+  {
+    "sha256": "b961afaf43abcfdbdba872afeb01f88b409b6147a493852f90f5166171b9b155",
+    "path": "02_Mathematics/PNG_300DPI/Fig06_mathematics_oov.png"
+  },
+  {
+    "sha256": "cdea8d7ce95a7d7cf087a38466eeb841b6c102216c8d056da12dcfbf52dd5eeb",
+    "path": "02_Mathematics/PNG_300DPI/Fig07a_mathematics_structured_reconstruction.png"
+  },
+  {
+    "sha256": "c6b9b2a2e6addfa9ca819e40ee2edbfcd413c8b3a60405dca0c5a1a9e1ed6159",
+    "path": "02_Mathematics/PNG_300DPI/Fig07b_mathematics_source_reconstruction.png"
+  },
+  {
+    "sha256": "69ad2c87ed1b6867a468fd15ab8970ee4110f8dbc37318b82eb999a362af8d0f",
+    "path": "02_Mathematics/PNG_300DPI/Fig08_mathematics_token_efficiency.png"
+  },
+  {
+    "sha256": "19cdacee0c37ab61dfb965364c6e9bb0f184266701e9abdc55d92b40a6f3f26a",
+    "path": "02_Mathematics/Source_Data/Fig05_mathematics_bpb.caption.txt"
+  },
+  {
+    "sha256": "06008ec6f73f12ebcedb0fe30c472e0d705a16ed04c102037bc9c705ab3a84a0",
+    "path": "02_Mathematics/Source_Data/Fig05_mathematics_bpb.json"
+  },
+  {
+    "sha256": "05548ee9077348e9bf76a2cec11a7bd8877f5dc14a1510017834ca6002b1f672",
+    "path": "02_Mathematics/Source_Data/Fig06_mathematics_oov.caption.txt"
+  },
+  {
+    "sha256": "96ae91304384dbd62e1c881759de5874dc88b9688621bb9d537dda867b9ee340",
+    "path": "02_Mathematics/Source_Data/Fig06_mathematics_oov.json"
+  },
+  {
+    "sha256": "2754cf01f637c4cc1317f51afc52296566103244fc87b66ccb178fa7b72edde7",
+    "path": "02_Mathematics/Source_Data/Fig07a_mathematics_structured_reconstruction.caption.txt"
+  },
+  {
+    "sha256": "6879459711b51b72c2bc4c9733f9a18cc816c25c8e585965e0862576dac51413",
+    "path": "02_Mathematics/Source_Data/Fig07a_mathematics_structured_reconstruction.json"
+  },
+  {
+    "sha256": "40890c5867678aa73a225bf5fdbee280c9e74e380b4ede0a46945a88706f1862",
+    "path": "02_Mathematics/Source_Data/Fig07b_mathematics_source_reconstruction.caption.txt"
+  },
+  {
+    "sha256": "6c491676afae863bbc78415fbfce5b960e55133e69e0f251a628b6b46270f6c0",
+    "path": "02_Mathematics/Source_Data/Fig07b_mathematics_source_reconstruction.json"
+  },
+  {
+    "sha256": "a0b9c0d1b8d01bc2d37e735ebc27c293e178a091a5bcd0c301780b5dc83c4af5",
+    "path": "02_Mathematics/Source_Data/Fig08_mathematics_token_efficiency.caption.txt"
+  },
+  {
+    "sha256": "18a1b58ac248fb7d6c24aae1b82166d7821764186b041956dc125b42b5659767",
+    "path": "02_Mathematics/Source_Data/Fig08_mathematics_token_efficiency.json"
+  },
+  {
+    "sha256": "8236f6152cf6e0fb59cce49eeb915b738dc5088efa5023fb11a395d7d24f5da3",
+    "path": "02_Mathematics/SVG/Fig05_mathematics_bpb.svg"
+  },
+  {
+    "sha256": "b578e68e25f9f9eeed53735a56e0a27186b4e0967107e52f3f2aa93979f7ef84",
+    "path": "02_Mathematics/SVG/Fig06_mathematics_oov.svg"
+  },
+  {
+    "sha256": "79843f25c33c59529f417e9eb40258ec58a519f112bf4b4ef86dd7aca36ec9a2",
+    "path": "02_Mathematics/SVG/Fig07a_mathematics_structured_reconstruction.svg"
+  },
+  {
+    "sha256": "a6fbc8702e3db3e4da17c85bcc7bdd17469d544d308562e9431495656dc0ca66",
+    "path": "02_Mathematics/SVG/Fig07b_mathematics_source_reconstruction.svg"
+  },
+  {
+    "sha256": "24ae59ef279a2127f5fce5066b64fbc4009ede1b6980798979f41c95b727034b",
+    "path": "02_Mathematics/SVG/Fig08_mathematics_token_efficiency.svg"
+  },
+  {
+    "sha256": "52fb1e5499b70a5e152c8ea520e96f2b11dc3732e59c9a8df57b1643c5b88ada",
+    "path": "03_Tokenizer_Comparison/PNG_300DPI/Fig09_vocab_size.png"
+  },
+  {
+    "sha256": "881dc1ba6af8f9020c7818691acc53347bedbfa36fbc84e5edf770c7876573f0",
+    "path": "03_Tokenizer_Comparison/PNG_300DPI/Fig10_embedding_params.png"
+  },
+  {
+    "sha256": "4bbe672bf0b5d2aa915b635bcdbb32db6b822533dced249f976bde0293ab7bde",
+    "path": "03_Tokenizer_Comparison/PNG_300DPI/Fig11_sequence_length.png"
+  },
+  {
+    "sha256": "e915da4d4a267709e10209b05ab5a856fa858e156c59dbc9f445c5cfc9f8f819",
+    "path": "03_Tokenizer_Comparison/PNG_300DPI/Fig12_encode_decode_performance.png"
+  },
+  {
+    "sha256": "667c24a53af807dddf5e6ce9a427fb42e6e39a70686dd3e260d26c26d60cb319",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig09_vocab_size.caption.txt"
+  },
+  {
+    "sha256": "97c9622fecfca1b3868cfbc7a9a759472808842046f38e407b9b5a6a227291da",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig09_vocab_size.json"
+  },
+  {
+    "sha256": "40a74a09de38e84d45e957c4cac212842d8acac941ba45787ba5791eda5e58d5",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig10_embedding_params.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig10_embedding_params.json"
+  },
+  {
+    "sha256": "84e336e8c8d80a7339bdd2c91094b7589192224eb35f45422bf882ed189fb642",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig11_sequence_length.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig11_sequence_length.json"
+  },
+  {
+    "sha256": "e76f7d310c773029b0721733341b69d29e4d538c45f5c8d552f7cb6f2c60e716",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig12_encode_decode_performance.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "03_Tokenizer_Comparison/Source_Data/Fig12_encode_decode_performance.json"
+  },
+  {
+    "sha256": "b9acca563d9e61e901b4c0384a621650e2372ebb4ba8c9c91c8ee48d46146d33",
+    "path": "03_Tokenizer_Comparison/SVG/Fig09_vocab_size.svg"
+  },
+  {
+    "sha256": "91ce611f08fc664ad9728a991d1927166c68263c46f3befb19b7c89fe3bb7c07",
+    "path": "03_Tokenizer_Comparison/SVG/Fig10_embedding_params.svg"
+  },
+  {
+    "sha256": "774e46411ba8721c5c55f4261e56c2965143f1067d9e07bfbf3ade1e0f69115b",
+    "path": "03_Tokenizer_Comparison/SVG/Fig11_sequence_length.svg"
+  },
+  {
+    "sha256": "96ed9cd660a96e5220c55ada5b056c27dd433926deb50bf5ed90a2617dbf75a1",
+    "path": "03_Tokenizer_Comparison/SVG/Fig12_encode_decode_performance.svg"
+  },
+  {
+    "sha256": "7f7a7df687880c563fb19fdf1bd24bf243dc6b5555af0fe91d65ec9ce00c67b4",
+    "path": "04_Model_Performance/PNG_300DPI/Fig13a_programming_training_loss.png"
+  },
+  {
+    "sha256": "79fa673b2a0d537709d045e57fec3a581794424da0bffb2653d1b031cccf4b0d",
+    "path": "04_Model_Performance/PNG_300DPI/Fig13b_mathematics_training_loss.png"
+  },
+  {
+    "sha256": "df213f6531dc0b98b9b58c6be9babfb31f035cddd7a817accad847dffdf6e2f9",
+    "path": "04_Model_Performance/PNG_300DPI/Fig14a_programming_test_bpt.png"
+  },
+  {
+    "sha256": "617509f80eec8c6febc4adbc7f00f22231ec0de436e2334f777f31fd834c8ede",
+    "path": "04_Model_Performance/PNG_300DPI/Fig14b_mathematics_test_bpt.png"
+  },
+  {
+    "sha256": "1e05622369fde4ea05386848554bce9d3bb925a14dad3eeb5da7541e6989a77a",
+    "path": "04_Model_Performance/PNG_300DPI/Fig15a_programming_training_time.png"
+  },
+  {
+    "sha256": "e05315c073b645dc1aff1beecb9560540d7f3f7b72c8a8674c1ecf7a4f2ce46b",
+    "path": "04_Model_Performance/PNG_300DPI/Fig15b_mathematics_training_time.png"
+  },
+  {
+    "sha256": "f8efa5f576adb879551c500691b3346cc09612fe5e14725be7c4d2dfac178724",
+    "path": "04_Model_Performance/PNG_300DPI/Fig16a_programming_gpu_memory.png"
+  },
+  {
+    "sha256": "e75c5068b58bcb1bd95784563b1378e25ba2053531d8cf7e0c1bab86bbcec823",
+    "path": "04_Model_Performance/PNG_300DPI/Fig16b_mathematics_gpu_memory.png"
+  },
+  {
+    "sha256": "1c3ba964d9c17488ac9623def6e4d9bb7c0e09c4777611e7c74cd14c66a61ed1",
+    "path": "04_Model_Performance/PNG_300DPI/Fig17a_programming_throughput.png"
+  },
+  {
+    "sha256": "f9de2b227afc1f1e4871bac7d41bc68542b57403756e90411515a8bfe7c4d512",
+    "path": "04_Model_Performance/PNG_300DPI/Fig17b_mathematics_throughput.png"
+  },
+  {
+    "sha256": "8bf0861994d785fc92b4f2d03fd68ca9c74189169dff10cfd0fc52f8ba22ef5b",
+    "path": "04_Model_Performance/Source_Data/Fig13a_programming_training_loss.caption.txt"
+  },
+  {
+    "sha256": "01d2d9d52e249958a520a65dac32225a5e302f5c91261c25af750a8e5a5fad0b",
+    "path": "04_Model_Performance/Source_Data/Fig13a_programming_training_loss.json"
+  },
+  {
+    "sha256": "7b7e7a0208b87991d054d5550c84a39f24530d21424df3c133e11d60cc992925",
+    "path": "04_Model_Performance/Source_Data/Fig13b_mathematics_training_loss.caption.txt"
+  },
+  {
+    "sha256": "e2e3512139c4cfad91aa54100716a50450abda3e16d109667a59469100bce4e0",
+    "path": "04_Model_Performance/Source_Data/Fig13b_mathematics_training_loss.json"
+  },
+  {
+    "sha256": "dac5c4032534db7e5de46c7738f1c654f11e478c7e76845d01503023e3e5b93a",
+    "path": "04_Model_Performance/Source_Data/Fig14a_programming_test_bpt.caption.txt"
+  },
+  {
+    "sha256": "ec28b252566483fb90f2c1f731e7011705bd84207e6c83cff05c9072a67ae6ec",
+    "path": "04_Model_Performance/Source_Data/Fig14a_programming_test_bpt.json"
+  },
+  {
+    "sha256": "28ffb4534e2ccdc961b58051354d7d8eb1448d254d5ea8eb99c40c2f5757c847",
+    "path": "04_Model_Performance/Source_Data/Fig14b_mathematics_test_bpt.caption.txt"
+  },
+  {
+    "sha256": "95c552ec7a743630da5d64911e76da16ba643f44db74092bd35a8bf0151b9cb5",
+    "path": "04_Model_Performance/Source_Data/Fig14b_mathematics_test_bpt.json"
+  },
+  {
+    "sha256": "565129133ba015f3ecc0c83fddab9b31b64bd128fba3669f74807009c0821148",
+    "path": "04_Model_Performance/Source_Data/Fig15a_programming_training_time.caption.txt"
+  },
+  {
+    "sha256": "be02406392f6e463e086b7ddd916b023abd96d0a7b268ffc55ebb9473771aed7",
+    "path": "04_Model_Performance/Source_Data/Fig15a_programming_training_time.json"
+  },
+  {
+    "sha256": "61770753de7857a638b73842f5704c42173cf06ee49ec89e848f2b331f67ec65",
+    "path": "04_Model_Performance/Source_Data/Fig15b_mathematics_training_time.caption.txt"
+  },
+  {
+    "sha256": "b2a9ffd2dc8dbced386625a5211f2df7a662f94c9dc301eeeb8f2eafcfdf57cb",
+    "path": "04_Model_Performance/Source_Data/Fig15b_mathematics_training_time.json"
+  },
+  {
+    "sha256": "056953abecb859647a06daa50609cf0619660ab8723ae3401a6706de462db003",
+    "path": "04_Model_Performance/Source_Data/Fig16a_programming_gpu_memory.caption.txt"
+  },
+  {
+    "sha256": "1802d281ef2712238bfe8b311dfc33d9aa915f14c014b43a4705aa96989a1f31",
+    "path": "04_Model_Performance/Source_Data/Fig16a_programming_gpu_memory.json"
+  },
+  {
+    "sha256": "43a74ad5a8ad5e3e0f01e1f3a682f37e5facfa7eab9e8a850110f223c72e9286",
+    "path": "04_Model_Performance/Source_Data/Fig16b_mathematics_gpu_memory.caption.txt"
+  },
+  {
+    "sha256": "d77102db4ce89333cf23e25086844748a8c029ca444427967a9834361cbd0a0b",
+    "path": "04_Model_Performance/Source_Data/Fig16b_mathematics_gpu_memory.json"
+  },
+  {
+    "sha256": "a9b445990384619702f46a2e0367222e77e8a569141323fcf7ccf1024ab1ce40",
+    "path": "04_Model_Performance/Source_Data/Fig17a_programming_throughput.caption.txt"
+  },
+  {
+    "sha256": "e1676e5831b5152f5c88fc19e80e88e4a52a38de35f4cee0dc8f9e79e5b0aa7b",
+    "path": "04_Model_Performance/Source_Data/Fig17a_programming_throughput.json"
+  },
+  {
+    "sha256": "997ff19c83744e1aa723ab81f5fd78646eed505aeb8fd890788474c8a2d8b461",
+    "path": "04_Model_Performance/Source_Data/Fig17b_mathematics_throughput.caption.txt"
+  },
+  {
+    "sha256": "4d1abfeea1b050242a86f20e40a80955d8cd0059f7d632a0b33f090426a50f53",
+    "path": "04_Model_Performance/Source_Data/Fig17b_mathematics_throughput.json"
+  },
+  {
+    "sha256": "3356cda6137036110aa4e9075406fb7798292565929b9d5c58f518206a17fced",
+    "path": "04_Model_Performance/SVG/Fig13a_programming_training_loss.svg"
+  },
+  {
+    "sha256": "cd908e081285b4846fa08736d312249f2a3a9a8383aef71ee3758e37f6cfa10a",
+    "path": "04_Model_Performance/SVG/Fig13b_mathematics_training_loss.svg"
+  },
+  {
+    "sha256": "c8dacba725ed307187f07d5501c6f9eea388cea241bd0dd989935410f3b78965",
+    "path": "04_Model_Performance/SVG/Fig14a_programming_test_bpt.svg"
+  },
+  {
+    "sha256": "032e19ce7e27491499772a56d4865fd8bbfd373f04d6e212111eff682ae2d846",
+    "path": "04_Model_Performance/SVG/Fig14b_mathematics_test_bpt.svg"
+  },
+  {
+    "sha256": "849ff9e1657520cda43972cc43c789093d2b0f966ec2223494f4f38e6842ce38",
+    "path": "04_Model_Performance/SVG/Fig15a_programming_training_time.svg"
+  },
+  {
+    "sha256": "00ab3c64850d2c0cab2be7d88bc2282028fab3f16a7491c433c494bfd18f09b8",
+    "path": "04_Model_Performance/SVG/Fig15b_mathematics_training_time.svg"
+  },
+  {
+    "sha256": "d49012219eb5e92ee0995bf8b09bc91bf218655f161a02095fd6bdba087fe4ed",
+    "path": "04_Model_Performance/SVG/Fig16a_programming_gpu_memory.svg"
+  },
+  {
+    "sha256": "49e56911ed1771cd097bb05333efba2d6ec5af93a4df6551f5ee2e46f7df37f9",
+    "path": "04_Model_Performance/SVG/Fig16b_mathematics_gpu_memory.svg"
+  },
+  {
+    "sha256": "387b13b687d50d1ea470a8de7ee724cceb0f18127b0563a09fdad6d78d743a2a",
+    "path": "04_Model_Performance/SVG/Fig17a_programming_throughput.svg"
+  },
+  {
+    "sha256": "6a51e4da822ae0100c0f924605b3e5122c1bc2c3bb782e3290f443d392a41c41",
+    "path": "04_Model_Performance/SVG/Fig17b_mathematics_throughput.svg"
+  },
+  {
+    "sha256": "b36ee4b8b9087d1603755d88b8e8d65349b6154deeef02bfee40d9ab12084ba1",
+    "path": "05_Statistical_Analysis/PNG_300DPI/Fig18a_programming_seed_observations.png"
+  },
+  {
+    "sha256": "23cda796fc972eef880fc274a44f657721a723c0b85aee6fffac08a9db410ac9",
+    "path": "05_Statistical_Analysis/PNG_300DPI/Fig18b_mathematics_seed_observations.png"
+  },
+  {
+    "sha256": "eaa812b6a6ac94a3e5a8df33de5252a1b56abc42353ba3b2468e50f16cc60b85",
+    "path": "05_Statistical_Analysis/PNG_300DPI/Fig19a_programming_mean_ci.png"
+  },
+  {
+    "sha256": "77b244a94836f6d9faa8eee21c014e34e699001118d4c7c6766cdadd5bea154a",
+    "path": "05_Statistical_Analysis/PNG_300DPI/Fig19b_mathematics_mean_ci.png"
+  },
+  {
+    "sha256": "b61945aebd3cfa731082d966b0f67cd7bf381895215271be861293b1874df548",
+    "path": "05_Statistical_Analysis/PNG_300DPI/Fig20a_programming_pairwise_vs_bpe.png"
+  },
+  {
+    "sha256": "b1b938e98450d24c2fe1bbb677f89205145c78bac88caf6d73e5c37c752c7b46",
+    "path": "05_Statistical_Analysis/PNG_300DPI/Fig20b_mathematics_pairwise_vs_bpe.png"
+  },
+  {
+    "sha256": "04d68b75c1ee4520a8e525adc02a436fc21426fe91f01505fbf5c9609c394d5a",
+    "path": "05_Statistical_Analysis/Source_Data/Fig18a_programming_seed_observations.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "05_Statistical_Analysis/Source_Data/Fig18a_programming_seed_observations.json"
+  },
+  {
+    "sha256": "009ef1674a7b8c11c2662f89b0973976cfab99424589a1d176d5f50d9e5a6b44",
+    "path": "05_Statistical_Analysis/Source_Data/Fig18b_mathematics_seed_observations.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "05_Statistical_Analysis/Source_Data/Fig18b_mathematics_seed_observations.json"
+  },
+  {
+    "sha256": "14ebd611f36011e5ec16dd9545111a7986db30090b66ff17b08bb8e81f87aa9b",
+    "path": "05_Statistical_Analysis/Source_Data/Fig19a_programming_mean_ci.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "05_Statistical_Analysis/Source_Data/Fig19a_programming_mean_ci.json"
+  },
+  {
+    "sha256": "917993b281d020570c8c0970a503a2c147346570d1e9ac7abdfbcb22cd01a625",
+    "path": "05_Statistical_Analysis/Source_Data/Fig19b_mathematics_mean_ci.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "05_Statistical_Analysis/Source_Data/Fig19b_mathematics_mean_ci.json"
+  },
+  {
+    "sha256": "b6964454c261cb042c55cb35a57cfa7f9f84be033b515240a66d09bdaad6dcdd",
+    "path": "05_Statistical_Analysis/Source_Data/Fig20a_programming_pairwise_vs_bpe.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "05_Statistical_Analysis/Source_Data/Fig20a_programming_pairwise_vs_bpe.json"
+  },
+  {
+    "sha256": "87d7009a41145e7ea09b45449c694c0c47dce83a6a58415446760a6f8f312e34",
+    "path": "05_Statistical_Analysis/Source_Data/Fig20b_mathematics_pairwise_vs_bpe.caption.txt"
+  },
+  {
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "path": "05_Statistical_Analysis/Source_Data/Fig20b_mathematics_pairwise_vs_bpe.json"
+  },
+  {
+    "sha256": "17ccc9adb2b68b3e891fe74553a5ca41da45cbd0336234458de459923dc69280",
+    "path": "05_Statistical_Analysis/SVG/Fig18a_programming_seed_observations.svg"
+  },
+  {
+    "sha256": "bdf2c632643d0c160f8a7e5aed5ab2f4b73d991d7af344fa0ea5f12a2c450f49",
+    "path": "05_Statistical_Analysis/SVG/Fig18b_mathematics_seed_observations.svg"
+  },
+  {
+    "sha256": "90525bdb51a3a798f5ad7225c8807e0a3712b561a7bf2aefe1dedb1baa5a508b",
+    "path": "05_Statistical_Analysis/SVG/Fig19a_programming_mean_ci.svg"
+  },
+  {
+    "sha256": "e4fae526749009500af9cfbec3ba2d80b49c9b2fa43cf1782a49a4e3555fd668",
+    "path": "05_Statistical_Analysis/SVG/Fig19b_mathematics_mean_ci.svg"
+  },
+  {
+    "sha256": "2dcff9612bc86a25e76730fc2bcd5eec4731035b37cafc552b04101d0c7a6ab1",
+    "path": "05_Statistical_Analysis/SVG/Fig20a_programming_pairwise_vs_bpe.svg"
+  },
+  {
+    "sha256": "a872c8f8e9cb38e0775edd5b3b64edbf5a08eea6146a01f1522afcf3a82cd25d",
+    "path": "05_Statistical_Analysis/SVG/Fig20b_mathematics_pairwise_vs_bpe.svg"
+  }
+]

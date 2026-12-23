@@ -1,0 +1,21 @@
+{
+  "run_id": "gsm8k_main__factored_rtf__seed_20261222",
+  "arm": "factored_rtf",
+  "dataset_name": "gsm8k_main",
+  "dataset_root": "C:\\Users\\Done m s\\RTF-V5\\TBAF_PHASE5_EXECUTION_001\\datasets_prepared\\gsm8k",
+  "seed": 20261222,
+  "max_steps": 1000,
+  "eval_every": 100,
+  "microbatch": 8,
+  "grad_accum": 4,
+  "lr_peak": 0.0003,
+  "lr_min": 3e-05,
+  "warmup_steps": 49,
+  "weight_decay": 0.1,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "eps": 1e-08,
+  "run_dir": "C:\\Users\\Done m s\\RTF-V5\\TBAF_PHASE5_EXECUTION_001\\runs\\gsm8k_main__factored_rtf__seed_20261222"
+}

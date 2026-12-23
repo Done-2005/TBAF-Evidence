@@ -1,0 +1,116 @@
+{
+  "run_id": "mbpp_sanitized__factored_rtf__seed_20261224",
+  "arm": "factored_rtf",
+  "dataset": "mbpp_sanitized",
+  "seed": 20261224,
+  "status": "COMPLETED",
+  "device": "cuda",
+  "torch_version": "2.13.0+cu130",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "model_cfg": {
+    "d_model": 256,
+    "n_layers": 7,
+    "n_heads": 8,
+    "ffn": 768,
+    "ctx": 256
+  },
+  "params": {
+    "total_params": 5018624,
+    "trainable_params": 5018624,
+    "non_trainable_params": 0,
+    "buffer_params": 65536,
+    "embedding_params": 402176,
+    "non_embedding_params": 4616448
+  },
+  "tokenizer": {
+    "fit_seconds": 0.0447308000002522,
+    "vocab_size": null,
+    "vocab_sizes": {
+      "type": 6,
+      "role": 21,
+      "value": 1288,
+      "flat_atom": 1303
+    }
+  },
+  "train": {
+    "max_steps": 1000,
+    "microbatch": 8,
+    "grad_accum": 4,
+    "train_seconds": 271.0912654999993,
+    "gpu_hours": 0.07530312930555536,
+    "final_train_loss": 0.5703200101852417,
+    "losses_first_last": [
+      125.42885398864746,
+      0.5703200101852417
+    ]
+  },
+  "val_metrics": {
+    "nll_nats": 50313.407318115234,
+    "nll_bits": 72586.90322807133,
+    "scored_tokens": 11007,
+    "bpt": 6.594612812580297,
+    "avg_loss_nats_per_token": 4.571037277924524,
+    "note": "BPT computed over factor-token positions (type+role+value joint NLL / value positions); tokenizer-stream dependent; reported transparently",
+    "bpb": null,
+    "bpb_status": "NOT COMPARABLE",
+    "val_utf8_bytes": 18330
+  },
+  "test_metrics": {
+    "nll_nats": 344910.28076171875,
+    "nll_bits": 497600.3516065517,
+    "scored_tokens": 70235,
+    "bpt": 7.0847917933587485,
+    "avg_loss_nats_per_token": 4.910803456420855,
+    "note": "BPT computed over factor-token positions (type+role+value joint NLL / value positions); tokenizer-stream dependent; reported transparently",
+    "bpb": null,
+    "bpb_status": "NOT COMPARABLE",
+    "bpb_note": "RTF atom-sequence likelihood has no documented lossless deterministic mapping to original UTF-8 byte likelihood under current contract (source-text round-trip NOT SUPPORTED).",
+    "test_utf8_bytes": 119956
+  },
+  "oov": {
+    "unknown_count": 3701,
+    "eligible_tokens": 70361,
+    "oov_rate": 0.05260016202157445,
+    "policy": "factored type/role/value: <unk> or unseen factor symbol mapped to UNK; counted as unknown."
+  },
+  "efficiency": {
+    "docs": 257,
+    "total_tokens": 70618,
+    "total_utf8_bytes": 119956,
+    "tokens_per_utf8_byte": 0.588699189702891,
+    "avg_seq_len_tokens": 274.77821011673154,
+    "max_seq_len_tokens": 1668,
+    "encode_seconds": 0.3288650000031339,
+    "decode_seconds_sample_100": 0.1292014999926323,
+    "encode_docs_per_sec": 781.4756815032032,
+    "decode_docs_per_sec": 773.9848222017738
+  },
+  "roundtrip": {
+    "n_docs": 200,
+    "source_text": {
+      "exact": 0,
+      "statuses": {
+        "NOT SUPPORTED": 200
+      },
+      "exact_rate": 0.0,
+      "note": "EXACT only if byte-identical after decode; NOT SUPPORTED means contract does not support source-text decode"
+    },
+    "structured": {
+      "exact": 200,
+      "statuses": {
+        "EXACT": 200
+      },
+      "exact_rate": 1.0
+    }
+  },
+  "memory": {
+    "peak_alloc_bytes": 369131520,
+    "peak_reserved_bytes": 490733568
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\TBAF_PHASE5_EXECUTION_001\\runs\\mbpp_sanitized__factored_rtf__seed_20261224\\checkpoint.pt",
+    "sha256": "04fe005a7c3d5e54c8ac87a6afa45a89fa375eb33ad3e286e045706272e2d581",
+    "bytes": 20172725
+  },
+  "timestamp_end": "2026-12-16T16:53:00"
+}

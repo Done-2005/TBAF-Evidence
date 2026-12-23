@@ -1,0 +1,8 @@
+{
+  "arm": "A0",
+  "dataset": "python_stdlib",
+  "fit_docs": 100,
+  "vocab_size": 260,
+  "vocab_sizes": null,
+  "note": "byte-level UTF-8 baseline (A0)"
+}

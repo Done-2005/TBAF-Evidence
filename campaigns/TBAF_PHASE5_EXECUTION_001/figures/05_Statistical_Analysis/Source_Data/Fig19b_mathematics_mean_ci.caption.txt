@@ -1,0 +1,1 @@
+Figure 19b. Mean and 95% bootstrap CI for BPT (Mathematics (GSM8K main)).

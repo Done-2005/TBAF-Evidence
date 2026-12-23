@@ -1,0 +1,8 @@
+{
+  "arm": "A1",
+  "dataset": "python_stdlib",
+  "fit_docs": 12000,
+  "vocab_size": 487977,
+  "vocab_sizes": null,
+  "note": null
+}

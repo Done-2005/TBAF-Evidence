@@ -1,0 +1,33 @@
+{
+  "dataset": "python_stdlib_cpython_3.12.10",
+  "generated": "2026-12-17T10:16:46",
+  "source": "C:/Users/Done m s/AppData/Local/Programs/Python/Python312/Lib",
+  "role": "programming_primary",
+  "license_note": "Python stdlib / CPython source files; PSF license context; local research use; manifests/hashes/scripts published, not redistributed as third-party corpus claim.",
+  "total_files_scanned": 10176,
+  "rows_after_chunking": 24349,
+  "rows_after_dedup": 24249,
+  "split_counts_before_cap": {
+    "train": 19465,
+    "validation": 2421,
+    "test": 2363
+  },
+  "split_counts_after_cap": {
+    "train": 12000,
+    "validation": 1500,
+    "test": 1500
+  },
+  "contamination_exclusion": "normalized exact match vs MBPP/GSM8K test texts",
+  "split_method": "sha256('split::'+id) mod 100 => 0-79 train,80-89 val,90-99 test",
+  "tokenizer_fit": "train_only",
+  "files": {
+    "train": "train.jsonl",
+    "validation": "validation.jsonl",
+    "test": "test.jsonl"
+  },
+  "hashes": {
+    "train": "5f09c41ce45a5b5201bbf8e783d357cc6d180b761b2fb83cb23a6f731210b82d",
+    "validation": "7700681e1b3ba5934f306987b46d66a616e071a700e933073d530b06e1dbc896",
+    "test": "22cd124a07880b0ea56b6558b15546089aebe62ee7cd69ac9ca695a9d62f5563"
+  }
+}

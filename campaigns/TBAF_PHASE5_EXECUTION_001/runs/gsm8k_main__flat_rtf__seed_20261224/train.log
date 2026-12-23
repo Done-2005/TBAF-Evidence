@@ -1,0 +1,14 @@
+[2026-12-16T19:10:03] fitted tokenizer flat_rtf in 1.33s
+[2026-12-16T19:10:04] model params {'total_params': 5027904, 'trainable_params': 5027904, 'non_trainable_params': 0, 'buffer_params': 65536, 'embedding_params': 2949696, 'non_embedding_params': 2078208}
+[2026-12-16T19:10:07] step 1/1000 loss 125.3547 lr 6.12245e-06
+[2026-12-16T19:10:28] step 100/1000 loss 9.8062 lr 0.000298163
+[2026-12-16T19:10:51] step 200/1000 loss 6.8286 lr 0.000283762
+[2026-12-16T19:11:13] step 300/1000 loss 5.0476 lr 0.000256519
+[2026-12-16T19:11:35] step 400/1000 loss 4.7882 lr 0.000219379
+[2026-12-16T19:11:57] step 500/1000 loss 4.1490 lr 0.000176359
+[2026-12-16T19:12:19] step 600/1000 loss 3.7232 lr 0.00013211
+[2026-12-16T19:12:41] step 700/1000 loss 3.6236 lr 9.14176e-05
+[2026-12-16T19:13:04] step 800/1000 loss 3.3941 lr 5.86826e-05
+[2026-12-16T19:13:26] step 900/1000 loss 3.4341 lr 3.74448e-05
+[2026-12-16T19:13:48] step 1000/1000 loss 3.3449 lr 3.00007e-05
+[2026-12-16T19:13:57] COMPLETED gsm8k_main__flat_rtf__seed_20261224 bpt=4.877700004478921 bpb=None status_bpb=NOT COMPARABLE

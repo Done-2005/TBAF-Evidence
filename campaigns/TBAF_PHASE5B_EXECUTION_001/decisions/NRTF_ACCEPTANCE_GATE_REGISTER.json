@@ -1,0 +1,48 @@
+{
+  "generated": "2026-12-17T10:42:36",
+  "candidate": {
+    "name": "nrtf-aww-cleanroom-prototype",
+    "version": "0.1.0",
+    "import": "nrtf_aww_cleanroom",
+    "source_path": "NRTF_AWW_CLEANROOM_IMPLEMENTATION_001",
+    "status": "NON_CANONICAL_INTERNAL_PROTOTYPE"
+  },
+  "gates": {
+    "G1": {
+      "status": "FAIL_UNRESOLVED",
+      "evidence": "No owner-accepted canonical NRTF spec; prototype contract exists only. Existing NRTF research report marks canonical identity UNRESOLVED/NOT ACCEPTED."
+    },
+    "G2": {
+      "status": "PARTIAL",
+      "evidence": "Prototype identity/version/hash recorded (NRTF_CANDIDATE_SOURCE_HASHES.sha256, candidate identity record). Not canonical acceptance."
+    },
+    "G3": {
+      "status": "PASS_LOCAL_PROTOTYPE",
+      "evidence": "Pytest 60 passed in cleanroom source (nrtf_n0_n1_report.json). Local build/install reproducibility partially evidenced; no external clean-room install rerun in this session."
+    },
+    "G4": {
+      "status": "FAIL_UNRESOLVED",
+      "evidence": "Rights/distribution review pending; cannot infer ownership. Local research-only."
+    },
+    "G5": {
+      "status": "PASS_LOCAL_PROTOTYPE",
+      "evidence": "60 pytest tests passed; contract checks pass (NFC, unk/error, save/load, fresh-process). Scope limited to prototype."
+    },
+    "G6": {
+      "status": "PARTIAL",
+      "evidence": "Contract round-trip exact on whitespace-joined NFC-normalized inputs (gsm8k train 0/500 mismatches, mbpp train 0/120). Val/test mismatch counts reflect OOV/normalization per contract (not original-byte guarantee). Historical 25.12% OOV remains HISTORICAL_UNVALIDATED."
+    },
+    "G7": {
+      "status": "PARTIAL_LOCAL",
+      "evidence": "Measured on local GSM8K/MBPP manifests and attempted CodeSearchNet stream (CodeSearchNet load failed in env); python_stdlib corpus prepared. Not full external-corpus validation."
+    },
+    "G8": {
+      "status": "PARTIAL",
+      "evidence": "Phase5B scripts/configs/manifests created; independent reproduction not performed."
+    }
+  },
+  "comparative_claims_allowed": false,
+  "n3_blocked": true,
+  "n2_allowed_as_noncanonical_feasibility": true,
+  "label": "NON-CANONICAL NRTF PROTOTYPE FEASIBILITY ONLY"
+}

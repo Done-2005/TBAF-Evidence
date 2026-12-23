@@ -1,0 +1,8 @@
+{
+  "arm": "A1",
+  "dataset": "gsm8k_main",
+  "fit_docs": 6726,
+  "vocab_size": 15107,
+  "vocab_sizes": null,
+  "bpe_fit_cap": null
+}

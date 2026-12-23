@@ -1,0 +1,1 @@
+Figure 09. Vocabulary size comparison by arm and dataset (fitted on train split). Factored RTF reports factor-vocab totals in source data.

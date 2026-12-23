@@ -1,0 +1,31 @@
+{
+  "dataset": "mbpp",
+  "flat_atom_vocab": 1303,
+  "type_symbols": 1,
+  "role_symbols": 16,
+  "value_symbols": 1283,
+  "type_vocab_size": 6,
+  "role_vocab_size": 21,
+  "value_vocab_size": 1288,
+  "type_list": [
+    "T:PYTHON"
+  ],
+  "role_list": [
+    "R:ARITHMETIC_OPERATOR",
+    "R:BOOLEAN_LITERAL",
+    "R:BOOLEAN_OPERATOR",
+    "R:CONDITIONAL_LOGIC",
+    "R:DELIMITER",
+    "R:ELSE_BRANCH",
+    "R:FLOAT_LITERAL",
+    "R:FUNCTION_DECLARATION",
+    "R:INTEGER_LITERAL",
+    "R:LOOP_CONSTRUCT",
+    "R:MODULE_IMPORT",
+    "R:RANGE_EXPRESSION",
+    "R:RELATIONAL_OPERATOR",
+    "R:RETURN_STATEMENT",
+    "R:STRING_LITERAL",
+    "R:VARIABLE_BINDING"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "figure": "05",
+  "dataset": "gsm8k_main",
+  "metric": "Fig05_mathematics_bpb",
+  "per_arm": {
+    "bpe_baseline": {
+      "values": [
+        2.8070029712817406,
+        2.805391692505324,
+        2.7792790307676563,
+        2.793236391091204,
+        2.8132365629232514
+      ],
+      "mean": 2.7996293297138353,
+      "sd": 0.012064298918376447,
+      "ci95": [
+        2.787615290935183,
+        2.8091741521830618
+      ]
+    },
+    "flat_rtf": {
+      "values": [],
+      "mean": null,
+      "sd": null,
+      "ci95": [
+        null,
+        null
+      ]
+    },
+    "factored_rtf": {
+      "values": [],
+      "mean": null,
+      "sd": null,
+      "ci95": [
+        null,
+        null
+      ]
+    }
+  }
+}

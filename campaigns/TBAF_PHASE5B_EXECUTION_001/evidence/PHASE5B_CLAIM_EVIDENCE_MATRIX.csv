@@ -1,0 +1,14 @@
+claim,track,status,evidence_path,notes
+Phase 5 preserved; not modified,PHASE5,SUPPORTED,TBAF_PHASE5_EXECUTION_001/results/run_completion_matrix.json,30/30 complete; Phase 5B uses separate directory
+Owner authorized delegated technical decisions D1-D22,PHASE5B,RECORDED,TBAF_PHASE5B_EXECUTION_001/decisions/OWNER_DECISION_REGISTER_FINAL.md,Delegated technical decisions; not owner-selected individual technical params
+Phase 5B preregistration frozen (delegated),PHASE5B,SUPPORTED,TBAF_PHASE5B_EXECUTION_001/preregistration/PHASE5B_PREREGISTRATION_FINAL.md,SHA256 manifest present
+NRTF candidate identified as non-canonical prototype,NRTF,SUPPORTED_LIMITED,TBAF_PHASE5B_EXECUTION_001/decisions/NRTF_CANDIDATE_IDENTITY.md; evidence/nrtf_n0_n1/nrtf_candidate_identity.json,nrtf-aww-cleanroom-prototype 0.1.0; NON-CANONICAL
+NRTF G1 canonical identity,NRTF,NOT_SUPPORTED,decisions/NRTF_ACCEPTANCE_GATE_REGISTER.md,UNRESOLVED/NOT ACCEPTED
+NRTF G4 rights/ownership clearance,NRTF,UNRESOLVED,decisions/NRTF_ACCEPTANCE_GATE_REGISTER.md,No distribution/ownership claim
+NRTF local prototype correctness (pytest/contract),NRTF,SUPPORTED_LOCAL_PROTOTYPE,evidence/nrtf_n0_n1/nrtf_pytest_result.json; nrtf_n0_n1_report.json,60 tests pass; fresh-process/save-load/contract checks pass
+NRTF OOV/roundtrip characterization (local corpora),NRTF,SUPPORTED_LIMITED,evidence/nrtf_n0_n1/nrtf_n0_n1_report.json,Contract-level roundtrip; not original-byte guarantee; OOV measured on GSM8K/MBPP
+NRTF comparative LM superiority,NRTF,NOT_SUPPORTED_BLOCKED,decisions/NRTF_ACCEPTANCE_GATE_REGISTER.md,N3 blocked by unresolved G1/G4/G7/G8
+RTF vs BPE comparative claim (Phase 5B),RTF/BPE,PENDING_RUNS,results/batch_runs.jsonl; runs/,Bounded n<=3 seeds/cell; descriptive only until complete+audited
+RTF BPB comparable to BPE,RTF,NOT_SUPPORTED,preregistration/PHASE5B_PREREGISTRATION_FINAL.md,No proven lossless original-byte likelihood mapping
+A0 byte baseline BPB measured,A0,PENDING_RUNS,runs/ (B00x result.json),Byte baseline gives valid BPB; bounded execution
+GitHub publication completed with download+SHA256 verification,PUBLICATION,NOT_SUPPORTED,evidence/GITHUB_PUBLICATION_BLOCKER.md,No gh/auth/remote; not published

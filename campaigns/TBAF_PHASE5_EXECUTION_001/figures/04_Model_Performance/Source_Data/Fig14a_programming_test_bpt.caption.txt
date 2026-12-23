@@ -1,0 +1,1 @@
+Figure 14a. Programming Test BPT. Dataset: Programming (MBPP sanitized). Bars show mean across 5 seeds; error bars show 95% bootstrap CI (10,000 resamples); dots show individual seed values.

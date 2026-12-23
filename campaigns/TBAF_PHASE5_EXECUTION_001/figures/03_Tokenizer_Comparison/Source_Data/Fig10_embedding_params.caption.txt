@@ -1,0 +1,1 @@
+Figure 10. Embedding parameter comparison. Factored RTF includes all factor embedding tables and projection/head params as reported.

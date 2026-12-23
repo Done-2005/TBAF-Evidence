@@ -1,0 +1,1 @@
+Figure 12. Encoding throughput on held-out test docs (host-dependent; same machine). Decode throughput in source data.
