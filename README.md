@@ -10,6 +10,12 @@
 
 > **Quick Start:** New researchers start with **[`RESEARCHER_GUIDE.md`](RESEARCHER_GUIDE.md)** (6-step Publication Evidence Map), **[`REPRODUCIBILITY_LIMITATIONS.md`](REPRODUCIBILITY_LIMITATIONS.md)**, or **[`EVIDENCE_INDEX.md`](EVIDENCE_INDEX.md)** (full 8-section index).
 
+## Reproduce the Research
+
+This repository stores **frozen historical evidence** — results that can be checked arithmetically/by SHA-256 are separated from raw artifacts that cannot be replayed (`REPRODUCIBILITY_LIMITATIONS.md`). To run eligible read-only manifest checks, Phase 10 CSV/boundary checks, and Repo A tokenizer unit tests via one CLI, use **Repository C (`Done-2005/TBAF-Benchmarking`)**:
+- **Guide & Matrix:** [`REPRODUCTION_GUIDE.md`](https://github.com/Done-2005/TBAF-Benchmarking/blob/main/REPRODUCTION_GUIDE.md) · [`REPRODUCIBILITY_MATRIX.md`](https://github.com/Done-2005/TBAF-Benchmarking/blob/main/REPRODUCIBILITY_MATRIX.md)
+- **Read-only evidence check:** `python reproduce.py --verify-evidence` (or `python reproduce.py --phase phase10`)
+
 ---
 
 ## Research Summary & Status at a Glance
