@@ -8,7 +8,7 @@
 | **B: TBAF-Evidence** *(this repo; planned future name: `TBAF-Evidence-Archive`)* | **Inspect the research evidence** | [Done-2005/TBAF-Evidence](https://github.com/Done-2005/TBAF-Evidence) | `8cb875a18b4b2be325b410cd87239dcf97e5395f` |
 | **C: TBAF-Benchmarking** *(planned future name: `TBAF-Benchmarking-Tools`)* | **Develop and run the benchmarking tools** | [Done-2005/TBAF-Benchmarking](https://github.com/Done-2005/TBAF-Benchmarking) | `4fe41c8ecfbb13104f733215a960519795d399a1` |
 
-> **Quick Start:** Start with **[`EVIDENCE_INDEX.md`](EVIDENCE_INDEX.md)** for the full 8-section Research Evidence Index.
+> **Quick Start:** New researchers start with **[`RESEARCHER_GUIDE.md`](RESEARCHER_GUIDE.md)** (6-step Publication Evidence Map), **[`REPRODUCIBILITY_LIMITATIONS.md`](REPRODUCIBILITY_LIMITATIONS.md)**, or **[`EVIDENCE_INDEX.md`](EVIDENCE_INDEX.md)** (full 8-section index).
 
 ---
 
@@ -20,7 +20,7 @@ This archive preserves frozen historical evidence from completed RTF/NRTF/TBAF b
 
 | Finding / Claim | Status | Primary Evidence |
 |---|---|---|
-| Byte-exact reconstruction on tested splits for exact versions (`RTF 0.3.0 / 0.4.0`, `NRTF 0.2.0* / 0.3.0*`: `1,755/1,755` docs; `13/13` adversarial cases) | **Validated (bounded)** *(direct per-doc byte streams not retained; aggregate + boundary checks verified)* | [`campaigns/PHASE10_INDEPENDENT_EVIDENCE_VERIFICATION_001/FINAL_DECISION.md`](campaigns/PHASE10_INDEPENDENT_EVIDENCE_VERIFICATION_001/FINAL_DECISION.md) |
+| Byte-exact reconstruction on tested splits for exact versions (engineering `RTF 0.3.0 / 0.4.0`, non-canonical `NRTF 0.2.0* / 0.3.0*`: `1,755/1,755` docs; `13/13` adversarial cases) | **Reported / `PARTIAL`** *(RTF demonstrated reported byte-exact reconstruction across the documented test corpus. Retained aggregate results and `72/72` boundary checks were independently verified within scope; direct per-document reconstruction could not be independently replayed from available evidence.)* | [`campaigns/PHASE10_INDEPENDENT_EVIDENCE_VERIFICATION_001/FINAL_DECISION.md`](campaigns/PHASE10_INDEPENDENT_EVIDENCE_VERIFICATION_001/FINAL_DECISION.md) |
 | Structural-tag inflation in `RTF` overall top-1 accuracy (~50% structural positions) | **Validated methodological finding** | [`campaigns/PHASE10_COMPREHENSIVE_COMPARISON/`](campaigns/PHASE10_COMPREHENSIVE_COMPARISON/) |
 | Negative BPB result for `RTF` vs `BPE_2K` across measured cells (scored-token BPB protocol; unmatched conditions) | **Validated negative result** | [`campaigns/PHASE10_COMPREHENSIVE_COMPARISON/`](campaigns/PHASE10_COMPREHENSIVE_COMPARISON/) |
 | Within-`P8` engineering progression `RTF 0.3.0 -> 0.4.0` and `NRTF 0.2.0* -> 0.3.0*` (single host, pure Python) | **Validated within P8 harness** | [`phase8_reports_local/`](phase8_reports_local/) |
@@ -37,7 +37,7 @@ This archive preserves frozen historical evidence from completed RTF/NRTF/TBAF b
 
 > **Completed TBAF Experiments:** Phases 4E–4I, Phase 5 (`TBAF_PHASE5_EXECUTION_001`), Phase 5B (`TBAF_PHASE5B_EXECUTION_001`), Phase 6 Confirmatory (`TBAF_PHASE6_CONFIRMATORY_VALIDATION_001`), Phase 6 Scientific Remediation (`TBAF_PHASE6_SCIENTIFIC_REMEDIATION_001`), Phase 7 (`TBAF_PHASE7_RTF_NRTF_IMPROVEMENT_001`), Phase 8 Final Closure (`TBAF_PHASE8_FINAL_CLOSURE_001`), Phase 8 Supplementary Audit, Phase 10 Comprehensive Comparison, and Phase 10 Independent Evidence Verification.
 > **Not Authorized / Not Performed:** TBAF Phase 9; Phase 11; MBPP LM runs; Phase 8 GSM8K LM runs; Phase 8 joint BYTE/BPE baselines.
-> **Approved Canonical Tokenizer Baseline:** **`RTF 0.2.1`** (`Done-2005/RTF-NRTF-Tokenizer`, `rtf_published/relational-token-framework/`). `RTF 0.3.0 / 0.4.0 / 0.4.1` remain engineering-only; `NRTF 0.1.0*–0.3.1*` remain non-canonical internal prototypes.
+> **Approved Canonical Tokenizer Baseline:** **`RTF 0.2.1`** (`Done-2005/RTF-NRTF-Tokenizer`, `rtf_published/relational-token-framework/`). Later benchmark results largely evaluate **engineering versions (`RTF 0.3.0 / 0.4.0 / 0.4.1`)** and **non-canonical internal prototypes (`NRTF 0.1.0*–0.3.1*`)** — always identify the exact version behind every cited result.
 
 ---
 
