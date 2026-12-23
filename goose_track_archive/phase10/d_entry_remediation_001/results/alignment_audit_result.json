@@ -1,0 +1,38 @@
+{
+  "schema": "phase10.d_entry_remediation.alignment_audit.v1",
+  "stage_d": "C:\\Users\\Done m s\\RTF-V5\\NRTF_GOOSE_MODEL_RESEARCH_001\\evidence\\phase9\\stage_d",
+  "corpus_sha256": "869cb6337fdeaa55c69cc8ed9ec5c759db9cc79226f7e1e568ff8f9a2a2bfbfc",
+  "n_corpus_docs": 360,
+  "pipelines": {
+    "nrtf": {
+      "pipeline": "nrtf",
+      "interchange_sha256": "c5b197e451fdfd57bf67ed777df34c93985539b43a9f869d5a30f675b13bf4c1",
+      "documents": 360,
+      "documents_aligned_exactly": 360,
+      "documents_failed": 0,
+      "failures": [],
+      "total_tokens": 3301,
+      "total_source_chars": 13191,
+      "total_charged_chars": 13191,
+      "charges_equal_source_chars": true,
+      "roundtrip_field": 1.0,
+      "alignment_feasible": true
+    },
+    "rtf": {
+      "pipeline": "rtf",
+      "interchange_sha256": "2a6d30a7b4bbb5325d93381f90cbb7a6736ef57404b61822341926b2620cf2b1",
+      "documents": 360,
+      "documents_aligned_exactly": 360,
+      "documents_failed": 0,
+      "failures": [],
+      "total_tokens": 9646,
+      "total_source_chars": 13191,
+      "total_charged_chars": 13191,
+      "charges_equal_source_chars": true,
+      "roundtrip_field": 0.0,
+      "alignment_feasible": true
+    }
+  },
+  "common_denominator_source_chars_equal": true,
+  "bpc_constructible": true
+}

@@ -1,0 +1,73 @@
+﻿=== goose check seed-parameterized training sources (typecheck only, runs nothing) ===
+goose.exe sha256: 7461BE2D7417BFAC6C6FE7ABB05A14BE5EDACA3322E4D8C2DC8B57424F13DC01
+goose version: goose v2026.5 (runtime e5a0f153665a)
+
+--- train_nrtf.seedparam.goose ---
+goose.exe : C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\tra
+in_nrtf.seedparam.goose:200: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+At line:1 char:789
++ ... tf8; $out = & $goose check "$r\patched\train_$n.seedparam.goose" 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Done m...implicitly here:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    return op_sum(a) / (a.n as f64);
+                        ^~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_nrtf.seed
+param.goose:246: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    let s = grad_out_scalar / (a.n as f64);
+                               ^~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_nrtf.seed
+param.goose:777: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+        m=m/(d as f64);
+             ^~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_nrtf.seed
+param.goose:780: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+        v=v/(d as f64);
+             ^~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_nrtf.seed
+param.goose:5121: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    if total_tok>0 { return total_loss/(total_tok as f64), (correct as f64)/(total_tok as f64); }
+                                        ^~~~~~~~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_nrtf.seed
+param.goose:5121: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    if total_tok>0 { return total_loss/(total_tok as f64), (correct as f64)/(total_tok as f64); }
+                                                                             ^~~~~~~~~~~~~~~~
+EXIT_CODE=0
+
+--- train_rtf.seedparam.goose ---
+goose.exe : C:\Users\Done m 
+s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_rtf.seedparam.goose:200: 
+warning: redundant `as f64`: an i64 converts to f64 implicitly here
+At line:1 char:789
++ ... tf8; $out = & $goose check "$r\patched\train_$n.seedparam.goose" 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Done m...implicitly here:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    return op_sum(a) / (a.n as f64);
+                        ^~~~~~~~~~
+C:\Users\Done m 
+s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_rtf.seedparam.goose:246: 
+warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    let s = grad_out_scalar / (a.n as f64);
+                               ^~~~~~~~~~
+C:\Users\Done m 
+s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_rtf.seedparam.goose:777: 
+warning: redundant `as f64`: an i64 converts to f64 implicitly here
+        m=m/(d as f64);
+             ^~~~~~~~
+C:\Users\Done m 
+s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_rtf.seedparam.goose:780: 
+warning: redundant `as f64`: an i64 converts to f64 implicitly here
+        v=v/(d as f64);
+             ^~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_rtf.seedp
+aram.goose:11466: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    if total_tok>0 { return total_loss/(total_tok as f64), (correct as f64)/(total_tok as f64); }
+                                        ^~~~~~~~~~~~~~~~
+C:\Users\Done m s\RTF-V5\NRTF_GOOSE_MODEL_RESEARCH_001\evidence\phase10\d_entry_remediation_001\patched\train_rtf.seedp
+aram.goose:11466: warning: redundant `as f64`: an i64 converts to f64 implicitly here
+    if total_tok>0 { return total_loss/(total_tok as f64), (correct as f64)/(total_tok as f64); }
+                                                                             ^~~~~~~~~~~~~~~~
+EXIT_CODE=0

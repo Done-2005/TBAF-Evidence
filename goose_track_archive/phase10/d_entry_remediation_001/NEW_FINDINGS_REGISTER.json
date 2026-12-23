@@ -1,0 +1,199 @@
+{
+  "schema": "phase10.d_entry_remediation.new_findings.v1",
+  "task_id": "D_ENTRY_REMEDIATION_AND_TRAINING_READINESS_001",
+  "discovery_date": "2026-12-12",
+  "execution_authorization": false,
+  "owner_approvals_granted": false,
+  "odr_d_010": "NOT_GRANTED",
+  "findings": [
+    {
+      "finding_id": "RF-001",
+      "title": "RTF token stream is exactly source-alignable; BPC is constructible for both tokenizers",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/rtf_encoded.json (decoded_tokens fields)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/nrtf_encoded.json (decoded fields)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/corpus.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_001/tools/alignment_audit.py"
+      ],
+      "evidence_or_reproduction": "Run tools/alignment_audit.py. It reconstructs each document from the recorded token stream and charges each token a source-character span. NRTF 360/360 exact; RTF 360/360 exact after schema-aware V: value parsing; summed charges 13191 == source chars 13191 for both.",
+      "impact": "Corrects the D-entry reconciliation statement that RTF alignment was not established. A source-normalized bits-per-source-character endpoint is computable for both pipelines, which is the defensible common unit.",
+      "proposed_correction": "Adopt BPC as the candidate endpoint (ODR-D-003) and preregister this alignment audit as a mandatory precondition.",
+      "verification_result": "PASS: results/alignment_audit_result.json -> bpc_constructible=true; each pipeline documents_aligned_exactly=360, charges_equal_source_chars=true.",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-003"
+    },
+    {
+      "finding_id": "RF-002",
+      "title": "Source-normalized BPC reverses the per-token ranking of the existing single run",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/reports/STAGE_D_RESULTS.json:52 (NRTF test_loss 1.1490)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/reports/STAGE_D_RESULTS.json:160 (RTF test_loss 0.6281)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/reports/STAGE_D_RESULTS.json:22,128 (total_tokens 3301 / 9646)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_001/tools/budget_analysis.py"
+      ],
+      "evidence_or_reproduction": "Run tools/budget_analysis.py. total_bits = test_loss(nats/token) * supervised_tokens / ln(2); BPC = total_bits / test_source_chars (2103). NRTF 0.3697, RTF 0.6287 bits/char.",
+      "impact": "Concrete proof that per-token cross-entropy is not just theoretically invalid but would have pointed the opposite way from source-normalized loss on real recorded data. Strengthens rejection of package Option A.",
+      "proposed_correction": "Use BPC as the cross-tokenizer unit; keep per-token CE/accuracy as within-tokenizer descriptive metrics only.",
+      "verification_result": "PASS: results/budget_analysis_result.json -> per_token_lower_loss_pipeline=rtf, lower_bpc_pipeline=nrtf.",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-003"
+    },
+    {
+      "finding_id": "RF-003",
+      "title": "Fixed 300 steps produce equal sequence passes but 3.17x unequal supervised-token exposure",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/logs/train_nrtf/train.goose:5129-5147 (steps=300; si=step%train_n; true-length sequences)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/nrtf_train.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/datasets/rtf_train.json",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_001/tools/budget_analysis.py"
+      ],
+      "evidence_or_reproduction": "Run tools/budget_analysis.py. 300 steps over 251 sequences -> 1.1952 passes each (49 sequences twice, 202 once). Supervised exposure (sum of seq_len-1 over visits): NRTF 2412, RTF 7656. Ratio 3.1741x.",
+      "impact": "The preregistered fixed-step budget is not a fixed-token budget. A raw cross-tokenizer loss comparison confounds tokenizer fertility with model quality. This is the quantitative form of the cloud review's F2, replacing its padded-context approximation.",
+      "proposed_correction": "Report exposure explicitly; do not describe the budget as token-equal. Use BPC for cross-tokenizer comparison. Any token-equal schedule is a design change requiring an amendment, not a silent edit.",
+      "verification_result": "PASS: results/budget_analysis_result.json -> sequence_passes_equal=true; rtf_over_nrtf_supervised_exposure_ratio=3.174129353233831.",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-005"
+    },
+    {
+      "finding_id": "RF-004",
+      "title": "Both Stage D training programs hardcode seed 42 and expose no seed interface",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/logs/train_nrtf/train.goose:5126 (tf_init_params(cfg, 42))",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/logs/train_rtf/train.goose:11471 (tf_init_params(cfg, 42))",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_001/results/model_identity_result.json (seed_parameterization)"
+      ],
+      "impact": "The preregistered N=5 seeds 42-46 cannot be run without editing or regenerating the program per seed. No generator is preserved (see RF-007), so the campaign is blocked at the seed interface.",
+      "proposed_correction": "Use the validated seed-parameterized programs: patched/train_{nrtf,rtf}.seedparam.goose read an optional integer seed from argv (default 42) via os.args()+parse_int. goose check passes.",
+      "verification_result": "PASS: results/goose_check_seedparam.log -> EXIT_CODE=0 for both patched programs (warnings only).",
+      "owner_approval_required": false,
+      "owner_decision_ref": null,
+      "notes": "Implementation-level fix that does not change architecture, optimizer, data, or preregistration. Independent review requested because it edits a run artifact."
+    },
+    {
+      "finding_id": "RF-005",
+      "title": "Emitted checkpoints are not resumable (no optimizer momentum, step, or RNG state)",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/checkpoints/nrtf_ckpt.json (keys: format,pipeline,vocab,seq,d_model,n_heads,d_ff,n,params,generated)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/logs/train_nrtf/train.goose:5158-5166 (CKPT_BEGIN..CKPT_END emits p.i only)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_001/results/model_identity_result.json"
+      ],
+      "impact": "A failed run cannot resume; only final weights are recoverable. For a tiny deterministic pilot this is acceptable (restart-from-seed reproduces), but a longer campaign needs state checkpointing.",
+      "proposed_correction": "For a pilot: define failure recovery as deterministic restart from seed (cheap, 4-16 s/run). For a campaign: emit optimizer momentum v[], step counter, and RNG state through the same stdout boundary.",
+      "verification_result": "PASS (gap confirmed): has_optimizer_momentum=false, has_step_counter=false, has_rng_state=false, resumable=false for both checkpoints.",
+      "owner_approval_required": false,
+      "owner_decision_ref": "ODR-D-006"
+    },
+    {
+      "finding_id": "RF-006",
+      "title": "Goose engine identity is resolvable; the amendment's 'no executable found' is outdated",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/compiler/install/goose-v2026.5-windows-x64/goose.exe (SHA-256 7461BE2D7417BFAC6C6FE7ABB05A14BE5EDACA3322E4D8C2DC8B57424F13DC01, 8,796,672 bytes)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/compiler/compiler_identity_and_env.json (version 'goose v2026.5 (runtime e5a0f153665a)')",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/campaign_design/CAMPAIGN_CONFIG_AMENDMENT_V1.json:17-20 (claims none found)"
+      ],
+      "impact": "CAM-GOOSE-IDENT can be pinned now: engine executable hash + version + training program hash. The reconciliation/amendment recorded it as absent.",
+      "proposed_correction": "Record the engine identity object: executable path + SHA-256, version string, and the exact run program SHA-256 (original or seed-parameterized). Approve under ODR-D-009.",
+      "verification_result": "PASS: engine hash recomputed; patched program hashes recorded in tools/make_seedparam_patch.py output.",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-009"
+    },
+    {
+      "finding_id": "RF-007",
+      "title": "No preserved harness/generator that reconstructs the runnable training program",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/reports/STAGE_D_REPRODUCTION.md (step 5 'Assemble and run Goose training scripts')",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/reports/STAGE_D_METHODOLOGY.md (harness assembles/runs/parses)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/logs/train_nrtf/train.goose (data inlined as tr_tok/tr_len)"
+      ],
+      "impact": "Reproduction depends on a generator that is not in the evidence tree. The runnable program exists and is hashed, but the transformation from corpus -> program is not independently reproducible from preserved scripts.",
+      "proposed_correction": "Either preserve the generator, or adopt the recorded runnable program plus the seed-parameterized patch as the canonical run artifacts (with hashes) and document that regeneration is not claimed. Needs an owner decision on the reproduction contract.",
+      "verification_result": "Documented; no generator found in stage_d (only outputs).",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-004"
+    },
+    {
+      "finding_id": "RF-008",
+      "title": "Interchange artifacts verify against both manifest and campaign config; authority and equivalence records still absent",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/interchange/INTERCHANGE_MANIFEST.json:31,43",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle3/campaign_design/CAMPAIGN_CONFIG_V1.json:23-24,32-33",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_001/tools/verify_interchange.py"
+      ],
+      "evidence_or_reproduction": "Run tools/verify_interchange.py. NRTF c5b197e4..., RTF 2a6d30a7... match manifest and campaign config; corpus 869cb633... matches.",
+      "impact": "Confirms exact artifact scope exists. CAM-RTF-AUTH and IR-C2-011 remain open governance items, not missing files.",
+      "proposed_correction": "Owner approves I1 (recorded artifacts) or I2 (regenerate+supersede) with explicit equivalence/scope-out record.",
+      "verification_result": "PASS: results/interchange_verification.json -> all_hashes_match=true; approval_record_present=false.",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-007/ODR-D-008"
+    },
+    {
+      "finding_id": "RF-009",
+      "title": "Model parameter count 4,245 independently verified from source layout and checkpoints",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/logs/train_nrtf/train.goose:684-728 (tf_init_params offset layout)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/checkpoints/nrtf_ckpt.json (n=4245, params len 4245)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/checkpoints/rtf_ckpt.json (n=4245)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/configs/model_benchmark_config.json (SHA-256 93f1f710...)"
+      ],
+      "evidence_or_reproduction": "Run tools/model_identity_verification.py. Layout sums: tok 592 + pos 768 + LN/attn/FFN/head = 4245. Checkpoint n and param vector length both 4245; SHA-256 matches .sha256 sidecars.",
+      "impact": "Model identity and configuration are verified as they were actually run, not inferred. Confirms the config prefix 93f1f710.",
+      "proposed_correction": "Adopt this verified identity in the D config record; no change needed.",
+      "verification_result": "PASS: results/model_identity_result.json -> all_checks_pass=true; parameter_layout.total=4245.",
+      "owner_approval_required": false,
+      "owner_decision_ref": null
+    },
+    {
+      "finding_id": "RF-010",
+      "title": "Goose supports argv + parse_int, so seed parameterization needs no spec/architecture change",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/command_line.md:32-33,82 (program args after --; os.args())",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/continuation/compiler/install/goose-v2026.5-windows-x64/docs/stdlib.md:431 (parse_int)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/d_entry_remediation_001/patched/train_nrtf.seedparam.goose"
+      ],
+      "impact": "Removes the claim that multi-seed requires an unsupported engine. The seed interface is a minimal program edit, validated by goose check.",
+      "proposed_correction": "Adopt the seed-parameterized programs; pass seeds 42-46 as argv after --.",
+      "verification_result": "PASS: goose check exit 0 for both patched programs.",
+      "owner_approval_required": false,
+      "owner_decision_ref": null
+    },
+    {
+      "finding_id": "RF-011",
+      "title": "Goose file-I/O limitation persists; all persistence remains harness-mediated",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/reports/STAGE_D_DEFECT_REGISTER.md (STD-002)",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d/reports/STAGE_D_LIMITATIONS.md:3",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_c/reports/GOOSE_STAGE_C_CHECKPOINT_REPORT.md"
+      ],
+      "impact": "Data ingestion and checkpoint persistence cross a Goose->stdout->Python boundary. This must be a named, controlled interface in any authorization (hash the sequence fed to Goose, not just the file on disk).",
+      "proposed_correction": "Formalize the harness boundary as a controlled interface with pre/post hashes and a single deterministic parser.",
+      "verification_result": "Documented; unchanged by this remediation.",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-006"
+    },
+    {
+      "finding_id": "RF-012",
+      "title": "Exact remaining acceptance criteria for eight campaign blockers captured",
+      "discovery_date": "2026-12-12",
+      "source_paths": [
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase9/stage_d_completion/cycle4/reports/CYCLE4_DEFECT_REGISTER_UPDATE.json:20-115",
+        "NRTF_GOOSE_MODEL_RESEARCH_001/evidence/phase10/planning/RISK_AND_BLOCKER_REGISTER.md:11-24"
+      ],
+      "impact": "Distinguishes pilot-relevant gaps from full-campaign blockers; prevents treating campaign blockers as pilot prerequisites or vice versa.",
+      "proposed_correction": "Use UNRESOLVED_BLOCKERS.md as the disposition list.",
+      "verification_result": "Documented.",
+      "owner_approval_required": true,
+      "owner_decision_ref": "ODR-D-001..009"
+    }
+  ]
+}

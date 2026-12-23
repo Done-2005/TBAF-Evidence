@@ -1,0 +1,62 @@
+{
+  "schema": "phase10.d_entry_remediation.budget_analysis.v1",
+  "steps": 300,
+  "schedule": "si = step % n_train; 1 sequence/step; no padding; no mask",
+  "n_train_sequences": {
+    "nrtf": 251,
+    "rtf": 251
+  },
+  "exposure": {
+    "nrtf": {
+      "n_sequences": 251,
+      "steps": 300,
+      "sequence_passes": 1.1952191235059761,
+      "sequences_seen_twice": 49,
+      "sequences_seen_once": 202,
+      "supervised_positions_one_pass": 2008,
+      "supervised_token_exposure": 2412,
+      "raw_token_count": 2259,
+      "mean_seq_len": 9.0,
+      "mean_supervised_len": 8.0,
+      "train_sha256": "bddd9812799a9877555962d0b6472f71458e3f27d0f230c71e3b407e90c7663a"
+    },
+    "rtf": {
+      "n_sequences": 251,
+      "steps": 300,
+      "sequence_passes": 1.1952191235059761,
+      "sequences_seen_twice": 49,
+      "sequences_seen_once": 202,
+      "supervised_positions_one_pass": 6387,
+      "supervised_token_exposure": 7656,
+      "raw_token_count": 6638,
+      "mean_seq_len": 26.44621513944223,
+      "mean_supervised_len": 25.44621513944223,
+      "train_sha256": "aa6778cb7d63a3bfecf60ed5f8599a2482f452a9608f2ad17fc3119d960b49c9"
+    }
+  },
+  "rtf_over_nrtf_supervised_exposure_ratio": 3.174129353233831,
+  "sequence_passes_equal": true,
+  "bpc_demonstration_single_run": {
+    "nrtf": {
+      "test_loss_nats_per_token": 1.1490413426078459,
+      "test_supervised_tokens": 469,
+      "total_nats": 538.9003896830797,
+      "total_bits": 777.468919728909,
+      "test_source_chars": 2103,
+      "bpc_bits_per_source_char": 0.36969515916733664
+    },
+    "rtf": {
+      "test_loss_nats_per_token": 0.6280892442707812,
+      "test_supervised_tokens": 1459,
+      "total_nats": 916.3822073910698,
+      "total_bits": 1322.060066161978,
+      "test_source_chars": 2103,
+      "bpc_bits_per_source_char": 0.6286543348368893
+    }
+  },
+  "bpc_ordering_vs_per_token_ordering": {
+    "per_token_lower_loss_pipeline": "rtf",
+    "lower_bpc_pipeline": "nrtf"
+  },
+  "caveat": "Single-run, seed 42, different models (vocab-dependent embeddings). BPC values are a computability demonstration, not an effect estimate."
+}

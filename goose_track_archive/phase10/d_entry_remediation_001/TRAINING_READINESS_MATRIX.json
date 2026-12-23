@@ -1,0 +1,196 @@
+{
+  "schema": "phase10.d_entry_remediation.training_readiness_matrix.v1",
+  "task_id": "D_ENTRY_REMEDIATION_AND_TRAINING_READINESS_001",
+  "date": "2026-12-12",
+  "execution_authorization": false,
+  "owner_approvals_granted": false,
+  "odr_d_010": "NOT_GRANTED",
+  "training_executed": false,
+  "overall": {
+    "bounded_pilot_ready": false,
+    "bounded_pilot_feasible": true,
+    "full_campaign_ready": false,
+    "verdict": "REMEDIATION_PARTIAL"
+  },
+  "dimensions": [
+    {
+      "id": "DIM-01",
+      "name": "Model identity and configuration",
+      "state": "VERIFIED",
+      "evidence": "results/model_identity_result.json",
+      "pilot_ready": true,
+      "campaign_ready": true,
+      "blocker_refs": [],
+      "notes": "4,245 params; config 93f1f710...; both checkpoint hashes match; n=4245."
+    },
+    {
+      "id": "DIM-02",
+      "name": "Data integrity and split leakage",
+      "state": "VERIFIED",
+      "evidence": "results/interchange_verification.json; INTERCHANGE_MANIFEST.json",
+      "pilot_ready": true,
+      "campaign_ready": true,
+      "blocker_refs": [],
+      "notes": "Corpus 869cb633...; leakage 0/0/0; interchange hashes match manifest and config."
+    },
+    {
+      "id": "DIM-03",
+      "name": "Token-to-source alignment (BPC constructibility)",
+      "state": "VERIFIED_CONSTRUCTIBLE",
+      "evidence": "results/alignment_audit_result.json",
+      "pilot_ready": true,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-003"],
+      "notes": "360/360 exact both tokenizers; charges 13191==13191; endpoint approval outstanding."
+    },
+    {
+      "id": "DIM-04",
+      "name": "Endpoint / estimand approval",
+      "state": "NOT_APPROVED",
+      "evidence": "OWNER_DECISIONS_REQUIRED.md (ODR-D-003)",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-003", "IR-C3-005"],
+      "notes": "BPC constructible; approval not granted."
+    },
+    {
+      "id": "DIM-05",
+      "name": "Budget / supervised-token exposure comparability",
+      "state": "QUANTIFIED_UNRESOLVED",
+      "evidence": "results/budget_analysis_result.json",
+      "pilot_ready": true,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-005"],
+      "notes": "1.1952 passes each; exposure 2412 vs 7656 = 3.1741x; pilot may proceed descriptively, campaign needs decision."
+    },
+    {
+      "id": "DIM-06",
+      "name": "Seed interface / multi-seed parameterization",
+      "state": "PATCHED_TYPE_CHECKED_PENDING_REVIEW",
+      "evidence": "patched/*.seedparam.goose; results/goose_check_seedparam.log",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-004"],
+      "notes": "Hardcoded seed 42; seed-parameterized copies pass goose check; runtime equivalence unverified."
+    },
+    {
+      "id": "DIM-07",
+      "name": "Checkpoint durability / resume",
+      "state": "NOT_RESUMABLE",
+      "evidence": "results/model_identity_result.json",
+      "pilot_ready": true,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-006"],
+      "notes": "Params only; no optimizer/step/RNG. Pilot: restart-from-seed acceptable if determinism proven."
+    },
+    {
+      "id": "DIM-08",
+      "name": "Engine identity",
+      "state": "IDENTIFIED_NOT_APPROVED",
+      "evidence": "GOOSE_CAMPAIGN_READINESS.md §1",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-009"],
+      "notes": "goose.exe 7461BE2D...; v2026.5; approval record absent."
+    },
+    {
+      "id": "DIM-09",
+      "name": "Determinism (empirical)",
+      "state": "UNPROVEN",
+      "evidence": "GOOSE_CAMPAIGN_READINESS.md §2",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-010"],
+      "notes": "Requires an authorized run; cannot be established statically."
+    },
+    {
+      "id": "DIM-10",
+      "name": "Harness I/O boundary and stop criteria",
+      "state": "INFORMAL_GAP",
+      "evidence": "ROOT_CAUSE_ANALYSIS.md RCA-8; RF-011",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-006"],
+      "notes": "Formalize stdout interface + pre/post hashes + stop criteria."
+    },
+    {
+      "id": "DIM-11",
+      "name": "Reproduction contract / generator",
+      "state": "GAP",
+      "evidence": "ROOT_CAUSE_ANALYSIS.md RCA-7; RF-007",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-004"],
+      "notes": "Generator not preserved; decide P1 vs P2."
+    },
+    {
+      "id": "DIM-12",
+      "name": "RTF interchange authority",
+      "state": "NOT_APPROVED",
+      "evidence": "GOOSE_CAMPAIGN_READINESS.md §3",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-007", "IR-C3-009"],
+      "notes": "Artifacts exact; authority record absent (CAM-RTF-AUTH)."
+    },
+    {
+      "id": "DIM-13",
+      "name": "RTF historical semantic equivalence",
+      "state": "NOT_VERIFIED",
+      "evidence": "GOOSE_CAMPAIGN_READINESS.md §3",
+      "pilot_ready": true,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-008", "IR-C2-011"],
+      "notes": "Out of scope for pilot if declared; required evidence for campaign if claimed."
+    },
+    {
+      "id": "DIM-14",
+      "name": "Statistical plan fields",
+      "state": "PARTIAL",
+      "evidence": "RISK_AND_BLOCKER_REGISTER.md; ODR-D-001/002",
+      "pilot_ready": true,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-001", "ODR-D-002", "IR-C3-005"],
+      "notes": "CI method, pairing, multiplicity, practical threshold, rerun thresholds unresolved."
+    },
+    {
+      "id": "DIM-15",
+      "name": "Campaign blocker closure (9)",
+      "state": "OPEN",
+      "evidence": "UNRESOLVED_BLOCKERS.md",
+      "pilot_ready": true,
+      "campaign_ready": false,
+      "blocker_refs": ["IR-C2-011", "IR-C2-013", "IR-C2-014", "IR-C2-015", "IR-C3-004", "IR-C3-005", "IR-C3-008", "IR-C3-009", "BDC-006"],
+      "notes": "All remain open; none closed by this task."
+    },
+    {
+      "id": "DIM-16",
+      "name": "Explicit execution authorization",
+      "state": "NOT_GRANTED",
+      "evidence": "ODR-D-001..010 register",
+      "pilot_ready": false,
+      "campaign_ready": false,
+      "blocker_refs": ["ODR-D-010"],
+      "notes": "Single gate; nothing runs until granted."
+    }
+  ],
+  "pilot_minimum_package": [
+    "ODR-D-003: approve R1 or R3",
+    "ODR-D-004: choose P2",
+    "ODR-D-006: choose H1 (stop criteria + I/O control)",
+    "ODR-D-009: approve engine identity",
+    "Review + accept seed patch; confirm seed-42 runtime equivalence",
+    "ODR-D-010: grant A1 only"
+  ],
+  "campaign_additional_requirements": [
+    "Seed patch accepted and validated across seeds 42-46",
+    "Token-exposure comparability resolved or preregistered (ODR-D-005)",
+    "Goose determinism empirically confirmed",
+    "Checkpoint/resume strategy decided (ODR-D-006 H2)",
+    "RTF interchange authority + equivalence record (ODR-D-007/008, IR-C2-011)",
+    "Reproduction contract decided (ODR-D-004, IR-C2-013)",
+    "Statistical plan fields finalized (ODR-D-001/002, IR-C3-005)",
+    "All 9 campaign blockers closed",
+    "Explicit campaign authorization"
+  ]
+}
