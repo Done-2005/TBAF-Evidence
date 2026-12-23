@@ -1,0 +1,122 @@
+{
+  "run_id": "P6_48_cpython_stdlib__NRTF_CLEANROOM__s20261223",
+  "arm": "NRTF_CLEANROOM",
+  "canonical_status": "NON_CANONICAL_INTERNAL_PROTOTYPE_0_1_0",
+  "dataset": "cpython_stdlib",
+  "seed": 20261223,
+  "status": "COMPLETED",
+  "generated": "2026-12-17T20:05:57",
+  "device": "cuda",
+  "torch_version": "2.13.0+cu130",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "deterministic_algorithms_error": null,
+  "model_cfg": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "ffn": 1024,
+    "ctx": 256,
+    "dropout": 0.1
+  },
+  "params": {
+    "total_params": 39587840,
+    "trainable_params": 39587840,
+    "embedding_params": 36428288,
+    "untied_extra_head_params": 0,
+    "backbone_transformer_params": 3159552,
+    "buffer_params": 65536
+  },
+  "vocab": {
+    "vocab_size": 142042,
+    "vocab_sizes": null
+  },
+  "init": {
+    "scheme": "gpt2_normal_0.02_resid_0.02_over_sqrt_2n_layernorm_1_0",
+    "pre_tie": {
+      "lm_head_eq_tok_emb_ptr": true
+    },
+    "post_tie": {
+      "lm_head_eq_tok_emb_ptr": true
+    },
+    "step0_val_loss_nats": 11.91449641644769,
+    "step0_val_bpt": 17.188984894698407
+  },
+  "train": {
+    "max_steps": 600,
+    "eval_every": 100,
+    "batch_size": 2,
+    "grad_accum": 16,
+    "best_step": 500,
+    "best_val_loss": 7.750596095942275,
+    "train_seconds": 725.5578849000158,
+    "tokens_seen": 4157898,
+    "tokens_per_sec": 5730.6220310361205,
+    "step1_train_loss": 11.928476452827454,
+    "final_train_loss": 6.758103400468826
+  },
+  "eval": {
+    "train_subset": {
+      "nll_nats": 1245332.3895111084,
+      "nll_bits": 1796634.862606079,
+      "scored_tokens": 176083,
+      "bpt": 10.20334082566789,
+      "avg_loss_nats_per_token": 7.072416925603882,
+      "top1_acc": 0.15517682002237582,
+      "top5_acc": 0.2848031894049965
+    },
+    "validation": {
+      "nll_nats": 1184570.1049194336,
+      "nll_bits": 1708973.4159525859,
+      "scored_tokens": 152836,
+      "bpt": 11.181746551549281,
+      "avg_loss_nats_per_token": 7.750596095942275,
+      "top1_acc": 0.1424729775707294,
+      "top5_acc": 0.27091130361956606
+    },
+    "test": {
+      "nll_nats": 1017450.1657714844,
+      "nll_bits": 1467870.3085101743,
+      "scored_tokens": 141454,
+      "bpt": 10.377015202894045,
+      "avg_loss_nats_per_token": 7.192798830513696,
+      "top1_acc": 0.18061702037411456,
+      "top5_acc": 0.3156927340336788
+    },
+    "bpb": {
+      "train_subset": {
+        "value": null,
+        "utf8_bytes": 1712489,
+        "status": "NOT COMPARABLE",
+        "basis": "NRTF_CLEANROOM has no proven lossless original-UTF-8-byte likelihood mapping under contract."
+      },
+      "validation": {
+        "value": null,
+        "utf8_bytes": 1452388,
+        "status": "NOT COMPARABLE",
+        "basis": "NRTF_CLEANROOM has no proven lossless original-UTF-8-byte likelihood mapping under contract."
+      },
+      "test": {
+        "value": null,
+        "utf8_bytes": 1301038,
+        "status": "NOT COMPARABLE",
+        "basis": "NRTF_CLEANROOM has no proven lossless original-UTF-8-byte likelihood mapping under contract."
+      }
+    },
+    "overfit_gap_test_minus_train_nats": 0.12038190490981382
+  },
+  "dataset_splits": {
+    "train_docs": 1276,
+    "val_docs": 198,
+    "test_docs": 179,
+    "test_utf8_bytes": 1301038
+  },
+  "memory": {
+    "peak_alloc_bytes": 1900097024,
+    "peak_reserved_bytes": 2642411520
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\TBAF_PHASE6_CONFIRMATORY_VALIDATION_001\\runs\\P6_48_cpython_stdlib__NRTF_CLEANROOM__s20261223\\checkpoint_best.pt",
+    "sha256": "74e5145f1b9cef1379f207db704ff7fbb4d605da7fc52534d5b45e8586c78ca0",
+    "bytes": 303885409
+  }
+}

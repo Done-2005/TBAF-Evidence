@@ -1,0 +1,7 @@
+stage,description
+1. Leak-Free Corpora,"1. Leak-Free Corpora | - GSM8K (MIT) | - CPython 3.12 Stdlib (PSFL) |   690 files, 0 path overlap | - MBPP Stress (CC-BY-4.0)"
+2. 5 Tokenizer Arms,"2. 5 Tokenizer Arms | - BYTE_260 (lossless ref) | - BPE_2K (lossless ref) | - RTF_FLAT (0.2.1 atoms) | - RTF_FACTORED [T,R,V] | - NRTF Proto* (Non-Canon.)"
+3. Controlled LM + Init Gate,"3. Controlled LM + Init Gate | - Fixed 3.16M backbone | - Tied emb + GPT-2 init |   N(0, 0.02) / sqrt(2N) | - 10/10 CPU Gate PASS: |   Step-0 CE ~= ln(V)"
+4. Confirmatory Execution,"4. Confirmatory Execution | - 50 GPU runs (5x2x5 seeds) | - 600 steps, AdamW, cos LR | - Paired stats + Holm corr. | - Strict BPB guardrails | - SVG + 300DPI PNG + CSV"
+Intrinsic & Contract Suite (CPU),"Intrinsic & Contract Suite (CPU) | - Tokens/Byte, Vocab Utilization, Renyi (a=2.5) | - OOV%, V01-V05, RTF-SER-01 Round-Trip | - Toyc-Style Scaling (N=1..500, repeat=10)"
+Verified Publication Bundle,Verified Publication Bundle | - Locked Prereg SHA-256 (334b1935...) | - Phase 3..5B Consolidated + A0 BPB Fix | - Reproducible Code + MANIFEST.sha256

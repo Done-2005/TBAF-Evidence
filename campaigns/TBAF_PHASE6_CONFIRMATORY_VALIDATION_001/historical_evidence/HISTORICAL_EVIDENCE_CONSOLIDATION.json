@@ -1,0 +1,317 @@
+{
+  "generated": "2026-12-17T16:19:26",
+  "phase3": {
+    "rtf_0_2_1": {
+      "total": 24,
+      "pass": 22,
+      "fail": 2,
+      "failed_ids": [
+        "RTF-SER-01",
+        "RTF-SER-01"
+      ],
+      "note": "Wheel and sdist install PASS; RTF-SER-01 serialization FAIL (RTFTokenizer.load does not restore _inner char tokenizer)."
+    },
+    "aww_0_1_0_original": {
+      "total": 11,
+      "pass": 0,
+      "fail": 1,
+      "not_tested": 10,
+      "note": "AWW-WHL-INST-01 FAIL (filename nrtf-aww-experiment vs metadata nrtf-aww-experiment-candidate); remaining 10 cases NOT TESTED."
+    }
+  },
+  "phase4h": {
+    "audit_verdict": "AUDIT_PASSED_WITH_DISCLOSED_LIMITATIONS",
+    "n_runs": 12,
+    "claims_prohibited": [
+      "tokenizer_winner",
+      "model_superiority",
+      "source_text_compression",
+      "source_text_likelihood_equivalence"
+    ],
+    "arms": [
+      {
+        "arm_id": "rtf_published",
+        "n_runs": 3,
+        "vocab_size": 2430,
+        "n_params_recorded": 5426688,
+        "final_train_loss_mean": 0.05584904516778352,
+        "val_bpt_mean": 21.887147924300194,
+        "test_bpt_mean": 22.387216753243568
+      },
+      {
+        "arm_id": "aww_candidate",
+        "n_runs": 3,
+        "vocab_size": 3205,
+        "n_params_recorded": 5625088,
+        "final_train_loss_mean": 0.01117000632263996,
+        "val_bpt_mean": 56.55065852867298,
+        "test_bpt_mean": 58.70276761592027
+      },
+      {
+        "arm_id": "bpe_reference",
+        "n_runs": 3,
+        "vocab_size": 2048,
+        "n_params_recorded": 5328896,
+        "final_train_loss_mean": 0.008023952770651821,
+        "val_bpt_mean": 54.10062515848208,
+        "test_bpt_mean": 55.28564945197095
+      },
+      {
+        "arm_id": "char_reference",
+        "n_runs": 3,
+        "vocab_size": 61,
+        "n_params_recorded": 4820224,
+        "final_train_loss_mean": 0.013429116044254214,
+        "val_bpt_mean": 24.192665555377406,
+        "test_bpt_mean": 24.54911517320771
+      }
+    ],
+    "caveats": [
+      "F-001: state_dict includes 65,536 causal_mask buffer elements beyond recorded n_params.",
+      "F-004: bpt is per-tokenizer-token-stream, not source-text normalized.",
+      "F-005: narrow determinism scope (char_reference, 1 seed, 100 steps).",
+      "Single-domain tiny corpus (300 32-word docs); descriptive only (n=3)."
+    ]
+  },
+  "phase5_historical_diagnostic": {
+    "audit_verdict": "EXISTING_CAMPAIGN_REQUIRES_REPLACEMENT (preserved as historical diagnostic evidence)",
+    "completed_runs": "30/30",
+    "defects": [
+      "Unscaled N(0,1) tied embeddings/lm_head in GPTSmall and value_head in FactoredGPTSmall producing step-1 loss 90.6-216.5 nats (P(argmax==inp) ~ 1.0).",
+      "MBPP 120-doc train split + dropout=0.0 caused universal 5/5 BPE memorization collapse (train 0.0501 -> test 37.52 +/- 1.26 nats, BPB 15.64)."
+    ],
+    "arms": [
+      {
+        "dataset": "mbpp_sanitized",
+        "arm": "bpe_baseline",
+        "n": 5,
+        "test_bpt_mean": 54.13399609313901,
+        "test_bpb_mean": 15.63557106471529,
+        "oov_rate_mean": 0.0
+      },
+      {
+        "dataset": "mbpp_sanitized",
+        "arm": "flat_rtf",
+        "n": 5,
+        "test_bpt_mean": 7.825454192674776,
+        "test_bpb_mean": null,
+        "oov_rate_mean": 0.05260016202157445
+      },
+      {
+        "dataset": "mbpp_sanitized",
+        "arm": "factored_rtf",
+        "n": 5,
+        "test_bpt_mean": 7.019694568265057,
+        "test_bpb_mean": null,
+        "oov_rate_mean": 0.05260016202157445
+      },
+      {
+        "dataset": "gsm8k_main",
+        "arm": "bpe_baseline",
+        "n": 5,
+        "test_bpt_mean": 9.351067528229617,
+        "test_bpb_mean": 2.7996293297138353,
+        "oov_rate_mean": 0.0
+      },
+      {
+        "dataset": "gsm8k_main",
+        "arm": "flat_rtf",
+        "n": 5,
+        "test_bpt_mean": 4.922288559151734,
+        "test_bpb_mean": null,
+        "oov_rate_mean": 0.008298845725839886
+      },
+      {
+        "dataset": "gsm8k_main",
+        "arm": "factored_rtf",
+        "n": 5,
+        "test_bpt_mean": 4.919295128941668,
+        "test_bpb_mean": null,
+        "oov_rate_mean": 0.008298845725839886
+      }
+    ]
+  },
+  "phase5b_execution_summary": {
+    "completed_runs": 12,
+    "planned_runs_amendment_002": 21,
+    "b013_status": "STARTED 2026-12-17T11:43:48; STOPPED_BY_USER_ORDER (487,977-vocab fp32 6GB VRAM PCIe thrashing)",
+    "not_started_runs": [
+      "B014",
+      "B015",
+      "B016",
+      "B017",
+      "B018",
+      "B019",
+      "B020",
+      "B021"
+    ]
+  },
+  "phase5b_runs_reconciled": [
+    {
+      "run_id": "B001",
+      "arm": "A0",
+      "dataset": "gsm8k_main",
+      "seed": 20261221,
+      "trainable_params": 3291648,
+      "test_loss_nats": 2.096165857520752,
+      "test_bpt": 3.02412808752595,
+      "reported_test_bpb_buggy_denom": 2.2712961134589946,
+      "recomputed_test_bpb_exact_1000docs": 3.0205669692649932,
+      "bpb_status": "MEASURED",
+      "overfit_gap": 0.009491083030541692
+    },
+    {
+      "run_id": "B002",
+      "arm": "A0",
+      "dataset": "gsm8k_main",
+      "seed": 20261222,
+      "trainable_params": 3291648,
+      "test_loss_nats": 2.105231812814891,
+      "test_bpt": 3.0372074962697257,
+      "reported_test_bpb_buggy_denom": 2.281119510281575,
+      "recomputed_test_bpb_exact_1000docs": 3.0336309761078004,
+      "bpb_status": "MEASURED",
+      "overfit_gap": 0.009937824191057487
+    },
+    {
+      "run_id": "B003",
+      "arm": "A0",
+      "dataset": "gsm8k_main",
+      "seed": 20261223,
+      "trainable_params": 3291648,
+      "test_loss_nats": 2.1120880215619415,
+      "test_bpt": 3.0470989146283953,
+      "reported_test_bpb_buggy_denom": 2.2885485408730086,
+      "recomputed_test_bpb_exact_1000docs": 3.043510746642858,
+      "bpb_status": "MEASURED",
+      "overfit_gap": 0.010450717662450426
+    },
+    {
+      "run_id": "B004",
+      "arm": "A1",
+      "dataset": "gsm8k_main",
+      "seed": 20261221,
+      "trainable_params": 4729536,
+      "test_loss_nats": 2.514668007346437,
+      "test_bpt": 3.6278990636808364,
+      "reported_test_bpb_buggy_denom": null,
+      "recomputed_test_bpb_exact_1000docs": null,
+      "bpb_status": "NOT COMPARABLE",
+      "overfit_gap": 0.05238912520896388
+    },
+    {
+      "run_id": "B005",
+      "arm": "A1",
+      "dataset": "gsm8k_main",
+      "seed": 20261222,
+      "trainable_params": 4729536,
+      "test_loss_nats": 2.5055956068865846,
+      "test_bpt": 3.614810356528449,
+      "reported_test_bpb_buggy_denom": null,
+      "recomputed_test_bpb_exact_1000docs": null,
+      "bpb_status": "NOT COMPARABLE",
+      "overfit_gap": 0.05229129607450034
+    },
+    {
+      "run_id": "B006",
+      "arm": "A1",
+      "dataset": "gsm8k_main",
+      "seed": 20261223,
+      "trainable_params": 4729536,
+      "test_loss_nats": 2.50137672495752,
+      "test_bpt": 3.6087237964912906,
+      "reported_test_bpb_buggy_denom": null,
+      "recomputed_test_bpb_exact_1000docs": null,
+      "bpb_status": "NOT COMPARABLE",
+      "overfit_gap": 0.055030754528345494
+    },
+    {
+      "run_id": "B007",
+      "arm": "A2",
+      "dataset": "gsm8k_main",
+      "seed": 20261221,
+      "trainable_params": 4738368,
+      "test_loss_nats": 2.5641945825662056,
+      "test_bpt": 3.6993508081426105,
+      "reported_test_bpb_buggy_denom": null,
+      "recomputed_test_bpb_exact_1000docs": null,
+      "bpb_status": "NOT COMPARABLE",
+      "overfit_gap": 0.05343158658419256
+    },
+    {
+      "run_id": "B008",
+      "arm": "A2",
+      "dataset": "gsm8k_main",
+      "seed": 20261222,
+      "trainable_params": 4738368,
+      "test_loss_nats": 2.5470216854112695,
+      "test_bpt": 3.6745755545794876,
+      "reported_test_bpb_buggy_denom": null,
+      "recomputed_test_bpb_exact_1000docs": null,
+      "bpb_status": "NOT COMPARABLE",
+      "overfit_gap": 0.05651353586348362
+    },
+    {
+      "run_id": "B009",
+      "arm": "A2",
+      "dataset": "gsm8k_main",
+      "seed": 20261223,
+      "trainable_params": 4738368,
+      "test_loss_nats": 2.581152788619734,
+      "test_bpt": 3.723816327918409,
+      "reported_test_bpb_buggy_denom": null,
+      "recomputed_test_bpb_exact_1000docs": null,
+      "bpb_status": "NOT COMPARABLE",
+      "overfit_gap": 0.054753185405085336
+    },
+    {
+      "run_id": "B010",
+      "arm": "A0",
+      "dataset": "python_stdlib",
+      "seed": 20261221,
+      "trainable_params": 3291648,
+      "test_loss_nats": 2.1021355991383914,
+      "test_bpt": 3.0327406041531075,
+      "reported_test_bpb_buggy_denom": 2.044229087423594,
+      "recomputed_test_bpb_exact_1000docs": 3.021499448658339,
+      "bpb_status": "MEASURED",
+      "overfit_gap": 0.11706914172263683
+    },
+    {
+      "run_id": "B011",
+      "arm": "A0",
+      "dataset": "python_stdlib",
+      "seed": 20261222,
+      "trainable_params": 3291648,
+      "test_loss_nats": 2.1232173253372,
+      "test_bpt": 3.063155105993508,
+      "reported_test_bpb_buggy_denom": 2.0647300855163757,
+      "recomputed_test_bpb_exact_1000docs": 3.051801216114527,
+      "bpb_status": "MEASURED",
+      "overfit_gap": 0.11582827857662625
+    },
+    {
+      "run_id": "B012",
+      "arm": "A0",
+      "dataset": "python_stdlib",
+      "seed": 20261223,
+      "trainable_params": 3291648,
+      "test_loss_nats": 2.126358710905308,
+      "test_bpt": 3.067687167374137,
+      "reported_test_bpb_buggy_denom": 2.06778493685697,
+      "recomputed_test_bpb_exact_1000docs": 3.056316478957681,
+      "bpb_status": "MEASURED",
+      "overfit_gap": 0.11746252185634765
+    }
+  ],
+  "phase5b_n0_n1_gates": {
+    "G1_canonical_architecture_spec": "UNRESOLVED_NOT_ACCEPTED (prototype contract exists, not canonical)",
+    "G2_stable_identity_version": "PARTIAL (local prototype identity hashed; not canonical acceptance)",
+    "G3_reproducible_install_packaging": "PARTIAL_PASS_LOCAL (pytest passed in source; build/install not fully rerun here)",
+    "G4_license_ownership_clearance": "UNRESOLVED (rights/distribution review pending; local research only)",
+    "G5_tokenization_correctness": "PASS_LOCAL_PROTOTYPE (contract tests + pytest pass; scope=prototype)",
+    "G6_oov_reconstruction_behavior": "PARTIAL (measured on local corpora; round-trip is contract-level whitespace-normalized, not original-byte; historical 25.12% unvalidated)",
+    "G7_external_corpus_validation": "PARTIAL_LOCAL (GSM8K/MBPP local manifests + CodeSearchNet stream sample); not full external validation",
+    "G8_reproducible_benchmark_implementation": "PARTIAL (this script + manifests created; not independently reproduced)"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "run_id": "P6_44_cpython_stdlib__RTF_FACTORED__s20261224",
+  "arm": "RTF_FACTORED",
+  "canonical_status": "EXPERIMENTAL_MODEL_SIDE_OVER_RTF_0_2_1",
+  "dataset": "cpython_stdlib",
+  "seed": 20261224,
+  "status": "COMPLETED",
+  "generated": "2026-12-17T19:18:02",
+  "device": "cuda",
+  "torch_version": "2.13.0+cu130",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "deterministic_algorithms_error": null,
+  "model_cfg": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "ffn": 1024,
+    "ctx": 256,
+    "dropout": 0.1
+  },
+  "params": {
+    "total_params": 19305472,
+    "trainable_params": 19305472,
+    "embedding_params": 16134912,
+    "untied_extra_head_params": 11008,
+    "backbone_transformer_params": 3159552,
+    "buffer_params": 65536
+  },
+  "vocab": {
+    "vocab_size": 62760,
+    "vocab_sizes": {
+      "type": 9,
+      "role": 34,
+      "value": 62728,
+      "flat_atom": 62760
+    }
+  },
+  "init": {
+    "scheme": "gpt2_normal_0.02_resid_0.02_over_sqrt_2n_layernorm_1_0",
+    "pre_tie": {
+      "value_head_eq_value_emb_ptr": true
+    },
+    "post_tie": {
+      "value_head_eq_value_emb_ptr": true
+    },
+    "step0_val_loss_nats": 16.82413365831836,
+    "step0_val_bpt": 24.272094196108995
+  },
+  "train": {
+    "max_steps": 600,
+    "eval_every": 100,
+    "batch_size": 2,
+    "grad_accum": 16,
+    "best_step": 600,
+    "best_val_loss": 2.79567925221258,
+    "train_seconds": 443.9099294000189,
+    "tokens_seen": 4584927,
+    "tokens_per_sec": 10328.507420856546,
+    "step1_train_loss": 16.850942611694336,
+    "final_train_loss": 2.376777470111847
+  },
+  "eval": {
+    "train_subset": {
+      "nll_nats": 1171352.7359313965,
+      "nll_bits": 1689904.7832599452,
+      "scored_tokens": 443710,
+      "bpt": 3.808579439859244,
+      "avg_loss_nats_per_token": 2.639906100677011,
+      "top1_acc": 0.5309458880800523,
+      "top5_acc": null,
+      "note": "Joint type+role+value factor NLL and joint factor exact-match accuracy per atom position."
+    },
+    "validation": {
+      "nll_nats": 1047278.2219543457,
+      "nll_bits": 1510903.0972445458,
+      "scored_tokens": 374606,
+      "bpt": 4.033312593083255,
+      "avg_loss_nats_per_token": 2.79567925221258,
+      "top1_acc": 0.5317880653273039,
+      "top5_acc": null,
+      "note": "Joint type+role+value factor NLL and joint factor exact-match accuracy per atom position."
+    },
+    "test": {
+      "nll_nats": 906205.5198669434,
+      "nll_bits": 1307378.2095382442,
+      "scored_tokens": 336608,
+      "bpt": 3.88397842457174,
+      "avg_loss_nats_per_token": 2.6921686943475596,
+      "top1_acc": 0.5575922140887917,
+      "top5_acc": null,
+      "note": "Joint type+role+value factor NLL and joint factor exact-match accuracy per atom position."
+    },
+    "bpb": {
+      "train_subset": {
+        "value": null,
+        "utf8_bytes": 1712489,
+        "status": "NOT COMPARABLE",
+        "basis": "RTF_FACTORED has no proven lossless original-UTF-8-byte likelihood mapping under contract."
+      },
+      "validation": {
+        "value": null,
+        "utf8_bytes": 1452388,
+        "status": "NOT COMPARABLE",
+        "basis": "RTF_FACTORED has no proven lossless original-UTF-8-byte likelihood mapping under contract."
+      },
+      "test": {
+        "value": null,
+        "utf8_bytes": 1301038,
+        "status": "NOT COMPARABLE",
+        "basis": "RTF_FACTORED has no proven lossless original-UTF-8-byte likelihood mapping under contract."
+      }
+    },
+    "overfit_gap_test_minus_train_nats": 0.05226259367054853
+  },
+  "dataset_splits": {
+    "train_docs": 1276,
+    "val_docs": 198,
+    "test_docs": 179,
+    "test_utf8_bytes": 1301038
+  },
+  "memory": {
+    "peak_alloc_bytes": 928795648,
+    "peak_reserved_bytes": 1247805440
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\TBAF_PHASE6_CONFIRMATORY_VALIDATION_001\\runs\\P6_44_cpython_stdlib__RTF_FACTORED__s20261224\\checkpoint_best.pt",
+    "sha256": "b11ecb3ea0964ed647e834507194d7baf8dd53475940bb80473a7e320474c37a",
+    "bytes": 141539637
+  }
+}

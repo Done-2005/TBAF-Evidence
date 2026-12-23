@@ -1,0 +1,2105 @@
+{
+  "generated": "2026-12-18T00:27:22",
+  "runs": [
+    {
+      "run_id": "P7_gsm8k_main__RTF_0_3_0_EXACT__s20261221",
+      "arm": "RTF_0_3_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "gsm8k_main",
+      "seed": 20261221,
+      "status": "COMPLETED",
+      "vocab_size": 11996,
+      "params": {
+        "total_params": 6296064,
+        "trainable_params": 6296064,
+        "embedding_params": 3136512,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 9.477981349247555,
+      "train_seconds": 146.0966104999825,
+      "tokens_seen": 3872038,
+      "train_corpus_epochs": 1.1529570736140382,
+      "test_bpb": 2.0957361120307376,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.02507195660126582,
+      "rep_train_subset": {
+        "scored_tokens": 126891,
+        "overall_nll_nats": 186728.243692928,
+        "overall_nll_bits": 269391.9111696931,
+        "overall_avg_loss_nats": 1.4715641274237574,
+        "overall_bpt": 2.1230182689843495,
+        "overall_top1_acc": 0.7163707433939366,
+        "structural_top1_acc": 0.8820500708549834,
+        "structural_avg_loss_nats": 0.3436955966868376,
+        "structural_share": 0.5005083102820531,
+        "content_incl_unk_acc": 0.5486052810821942,
+        "content_incl_unk_avg_loss_nats": 2.6119518532304107,
+        "value_known_acc": 0.5486052810821942,
+        "value_known_avg_loss_nats": 2.6119518532304107,
+        "value_known_share": 0.49752149482626823,
+        "macro_content_acc": 0.5486052810821942,
+        "macro_all_category_acc": 0.8075517839790592,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 63510,
+            "share": 0.5005083102820531,
+            "acc": 0.8820500708549834,
+            "nll_nats_per_tok": 0.3436955966868376
+          },
+          "VALUE_KNOWN": {
+            "count": 63131,
+            "share": 0.49752149482626823,
+            "acc": 0.5486052810821942,
+            "nll_nats_per_tok": 2.6119518532304107
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 250,
+            "share": 0.0019701948916786846,
+            "acc": 0.992,
+            "nll_nats_per_tok": 0.020015604231506588
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 394725,
+        "overall_nll_nats": 589232.0118180113,
+        "overall_nll_bits": 850082.101382872,
+        "overall_avg_loss_nats": 1.492765879582016,
+        "overall_bpt": 2.153605931681226,
+        "overall_top1_acc": 0.7019773259864462,
+        "structural_top1_acc": 0.8730159533546584,
+        "structural_avg_loss_nats": 0.40697365660133955,
+        "structural_share": 0.5005408828931535,
+        "content_incl_unk_acc": 0.5288031690104988,
+        "content_incl_unk_avg_loss_nats": 2.5906506054168394,
+        "value_known_acc": 0.5288031690104988,
+        "value_known_avg_loss_nats": 2.5906506054168394,
+        "value_known_share": 0.49756666033314334,
+        "macro_content_acc": 0.5288031690104988,
+        "macro_all_category_acc": 0.798821456674151,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 197576,
+            "share": 0.5005408828931535,
+            "acc": 0.8730159533546584,
+            "nll_nats_per_tok": 0.40697365660133955
+          },
+          "VALUE_KNOWN": {
+            "count": 196402,
+            "share": 0.49756666033314334,
+            "acc": 0.5288031690104988,
+            "nll_nats_per_tok": 2.5906506054168394
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 747,
+            "share": 0.0018924567737032111,
+            "acc": 0.9946452476572959,
+            "nll_nats_per_tok": 0.019845296207371566
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 708120,
+        "overall_nll_nats": 1059797.9438197995,
+        "overall_nll_bits": 1528965.237893145,
+        "overall_avg_loss_nats": 1.4966360840250232,
+        "overall_bpt": 2.159189456438379,
+        "overall_top1_acc": 0.7007484607128736,
+        "structural_top1_acc": 0.8717066193459929,
+        "structural_avg_loss_nats": 0.4120305452341394,
+        "structural_share": 0.5005662881997401,
+        "content_incl_unk_acc": 0.527677811205086,
+        "content_incl_unk_avg_loss_nats": 2.593235604281376,
+        "value_known_acc": 0.527677811205086,
+        "value_known_avg_loss_nats": 2.593235604281376,
+        "value_known_share": 0.49757103315822176,
+        "macro_content_acc": 0.527677811205086,
+        "macro_all_category_acc": 0.7965094930242288,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 354461,
+            "share": 0.5005662881997401,
+            "acc": 0.8717066193459929,
+            "nll_nats_per_tok": 0.4120305452341394
+          },
+          "VALUE_KNOWN": {
+            "count": 352340,
+            "share": 0.49757103315822176,
+            "acc": 0.527677811205086,
+            "nll_nats_per_tok": 2.593235604281376
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 1319,
+            "share": 0.0018626786420380727,
+            "acc": 0.9901440485216073,
+            "nll_nats_per_tok": 0.03680963840877879
+          }
+        }
+      },
+      "checkpoint_sha256": "5c28e0b6871bb3cf1ef7470b2707c343ba425ee0b3b663d59432bd4bd1fd3766"
+    },
+    {
+      "run_id": "P7_gsm8k_main__RTF_0_3_0_EXACT__s20261222",
+      "arm": "RTF_0_3_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "gsm8k_main",
+      "seed": 20261222,
+      "status": "COMPLETED",
+      "vocab_size": 11996,
+      "params": {
+        "total_params": 6296064,
+        "trainable_params": 6296064,
+        "embedding_params": 3136512,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 9.572036050297232,
+      "train_seconds": 146.42822900001192,
+      "tokens_seen": 3881042,
+      "train_corpus_epochs": 1.1556381489265277,
+      "test_bpb": 2.0818710995065373,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.0286479618454738,
+      "rep_train_subset": {
+        "scored_tokens": 126891,
+        "overall_nll_nats": 185018.0727878688,
+        "overall_nll_bits": 266924.6560858916,
+        "overall_avg_loss_nats": 1.4580866474995766,
+        "overall_bpt": 2.1035743755340537,
+        "overall_top1_acc": 0.7201141136881261,
+        "structural_top1_acc": 0.8840182648401826,
+        "structural_avg_loss_nats": 0.3323366643574984,
+        "structural_share": 0.5005083102820531,
+        "content_incl_unk_acc": 0.5541493085805705,
+        "content_incl_unk_avg_loss_nats": 2.5962780722853323,
+        "value_known_acc": 0.5541493085805705,
+        "value_known_avg_loss_nats": 2.5962780722853323,
+        "value_known_share": 0.49752149482626823,
+        "macro_content_acc": 0.5541493085805705,
+        "macro_all_category_acc": 0.8100558578069177,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 63510,
+            "share": 0.5005083102820531,
+            "acc": 0.8840182648401826,
+            "nll_nats_per_tok": 0.3323366643574984
+          },
+          "VALUE_KNOWN": {
+            "count": 63131,
+            "share": 0.49752149482626823,
+            "acc": 0.5541493085805705,
+            "nll_nats_per_tok": 2.5962780722853323
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 250,
+            "share": 0.0019701948916786846,
+            "acc": 0.992,
+            "nll_nats_per_tok": 0.022961012315005063
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 394725,
+        "overall_nll_nats": 584667.4963349041,
+        "overall_nll_bits": 843496.8975313323,
+        "overall_avg_loss_nats": 1.4812020934445604,
+        "overall_bpt": 2.136922914766818,
+        "overall_top1_acc": 0.7045639369181076,
+        "structural_top1_acc": 0.8735069036725108,
+        "structural_avg_loss_nats": 0.3966656149063592,
+        "structural_share": 0.5005408828931535,
+        "content_incl_unk_acc": 0.5335230802130324,
+        "content_incl_unk_avg_loss_nats": 2.5777534188625144,
+        "value_known_acc": 0.5335230802130324,
+        "value_known_avg_loss_nats": 2.5777534188625144,
+        "value_known_share": 0.49756666033314334,
+        "macro_content_acc": 0.5335230802130324,
+        "macro_all_category_acc": 0.7992197224286036,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 197576,
+            "share": 0.5005408828931535,
+            "acc": 0.8735069036725108,
+            "nll_nats_per_tok": 0.3966656149063592
+          },
+          "VALUE_KNOWN": {
+            "count": 196402,
+            "share": 0.49756666033314334,
+            "acc": 0.5335230802130324,
+            "nll_nats_per_tok": 2.5777534188625144
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 747,
+            "share": 0.0018924567737032111,
+            "acc": 0.9906291834002677,
+            "nll_nats_per_tok": 0.026725345019717392
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 708120,
+        "overall_nll_nats": 1052786.511569417,
+        "overall_nll_bits": 1518849.8793559894,
+        "overall_avg_loss_nats": 1.4867346093450504,
+        "overall_bpt": 2.1449046480200944,
+        "overall_top1_acc": 0.7037493645144891,
+        "structural_top1_acc": 0.8729084440883482,
+        "structural_avg_loss_nats": 0.40285672811114037,
+        "structural_share": 0.5005662881997401,
+        "content_incl_unk_acc": 0.5325140489300108,
+        "content_incl_unk_avg_loss_nats": 2.582532076422321,
+        "value_known_acc": 0.5325140489300108,
+        "value_known_avg_loss_nats": 2.582532076422321,
+        "value_known_share": 0.49757103315822176,
+        "macro_content_acc": 0.5325140489300108,
+        "macro_all_category_acc": 0.7972585969904512,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 354461,
+            "share": 0.5005662881997401,
+            "acc": 0.8729084440883482,
+            "nll_nats_per_tok": 0.40285672811114037
+          },
+          "VALUE_KNOWN": {
+            "count": 352340,
+            "share": 0.49757103315822176,
+            "acc": 0.5325140489300108,
+            "nll_nats_per_tok": 2.582532076422321
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 1319,
+            "share": 0.0018626786420380727,
+            "acc": 0.9863532979529946,
+            "nll_nats_per_tok": 0.04561111430896671
+          }
+        }
+      },
+      "checkpoint_sha256": "18258991bedd7a0cc241a22fd93a2d4510d1da0cd01ef9d43338ebbc2e96f457"
+    },
+    {
+      "run_id": "P7_gsm8k_main__RTF_0_3_0_EXACT__s20261223",
+      "arm": "RTF_0_3_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "gsm8k_main",
+      "seed": 20261223,
+      "status": "COMPLETED",
+      "vocab_size": 11996,
+      "params": {
+        "total_params": 6296064,
+        "trainable_params": 6296064,
+        "embedding_params": 3136512,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 9.39826043114169,
+      "train_seconds": 146.83489519997966,
+      "tokens_seen": 3864778,
+      "train_corpus_epochs": 1.1507953003167624,
+      "test_bpb": 2.0965155030850693,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.02816169163502269,
+      "rep_train_subset": {
+        "scored_tokens": 126891,
+        "overall_nll_nats": 186406.8103266824,
+        "overall_nll_bits": 268928.1808462343,
+        "overall_avg_loss_nats": 1.4690309819189888,
+        "overall_bpt": 2.1193637125267695,
+        "overall_top1_acc": 0.7176789528020112,
+        "structural_top1_acc": 0.8821445441662731,
+        "structural_avg_loss_nats": 0.3446568903069368,
+        "structural_share": 0.5005083102820531,
+        "content_incl_unk_acc": 0.5511396936528805,
+        "content_incl_unk_avg_loss_nats": 2.605875179886986,
+        "value_known_acc": 0.5511396936528805,
+        "value_known_avg_loss_nats": 2.605875179886986,
+        "value_known_share": 0.49752149482626823,
+        "macro_content_acc": 0.5511396936528805,
+        "macro_all_category_acc": 0.8084280792730513,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 63510,
+            "share": 0.5005083102820531,
+            "acc": 0.8821445441662731,
+            "nll_nats_per_tok": 0.3446568903069368
+          },
+          "VALUE_KNOWN": {
+            "count": 63131,
+            "share": 0.49752149482626823,
+            "acc": 0.5511396936528805,
+            "nll_nats_per_tok": 2.605875179886986
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 250,
+            "share": 0.0019701948916786846,
+            "acc": 0.992,
+            "nll_nats_per_tok": 0.024580967374145984
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 394725,
+        "overall_nll_nats": 588819.7811925709,
+        "overall_nll_bits": 849487.3783038466,
+        "overall_avg_loss_nats": 1.4917215306670997,
+        "overall_bpt": 2.1520992546807185,
+        "overall_top1_acc": 0.7021749319146241,
+        "structural_top1_acc": 0.8711837470138073,
+        "structural_avg_loss_nats": 0.4098905618409809,
+        "structural_share": 0.5005408828931535,
+        "content_incl_unk_acc": 0.5310638384537836,
+        "content_incl_unk_avg_loss_nats": 2.5855772530595185,
+        "value_known_acc": 0.5310638384537836,
+        "value_known_avg_loss_nats": 2.5855772530595185,
+        "value_known_share": 0.49756666033314334,
+        "macro_content_acc": 0.5310638384537836,
+        "macro_all_category_acc": 0.7971793602607274,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 197576,
+            "share": 0.5005408828931535,
+            "acc": 0.8711837470138073,
+            "nll_nats_per_tok": 0.4098905618409809
+          },
+          "VALUE_KNOWN": {
+            "count": 196402,
+            "share": 0.49756666033314334,
+            "acc": 0.5310638384537836,
+            "nll_nats_per_tok": 2.5855772530595185
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 747,
+            "share": 0.0018924567737032111,
+            "acc": 0.9892904953145917,
+            "nll_nats_per_tok": 0.030388073469580737
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 708120,
+        "overall_nll_nats": 1060192.0759970667,
+        "overall_nll_bits": 1529533.850430743,
+        "overall_avg_loss_nats": 1.4971926735540115,
+        "overall_bpt": 2.1599924453916612,
+        "overall_top1_acc": 0.7013401683330509,
+        "structural_top1_acc": 0.8705132581581613,
+        "structural_avg_loss_nats": 0.41490147472382033,
+        "structural_share": 0.5005662881997401,
+        "content_incl_unk_acc": 0.5300874155645116,
+        "content_incl_unk_avg_loss_nats": 2.59141430510236,
+        "value_known_acc": 0.5300874155645116,
+        "value_known_avg_loss_nats": 2.59141430510236,
+        "value_known_share": 0.49757103315822176,
+        "macro_content_acc": 0.5300874155645116,
+        "macro_all_category_acc": 0.7951458904827408,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 354461,
+            "share": 0.5005662881997401,
+            "acc": 0.8705132581581613,
+            "nll_nats_per_tok": 0.41490147472382033
+          },
+          "VALUE_KNOWN": {
+            "count": 352340,
+            "share": 0.49757103315822176,
+            "acc": 0.5300874155645116,
+            "nll_nats_per_tok": 2.59141430510236
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 1319,
+            "share": 0.0018626786420380727,
+            "acc": 0.9848369977255497,
+            "nll_nats_per_tok": 0.05062024656632368
+          }
+        }
+      },
+      "checkpoint_sha256": "a42a92c51d9a5ca909987a297db028ffc1987f5fea540c8cb3609bfc73909241"
+    },
+    {
+      "run_id": "P7_gsm8k_main__NRTF_0_2_0_EXACT__s20261221",
+      "arm": "NRTF_0_2_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "gsm8k_main",
+      "seed": 20261221,
+      "status": "COMPLETED",
+      "vocab_size": 8192,
+      "params": {
+        "total_params": 5322240,
+        "trainable_params": 5322240,
+        "embedding_params": 2162688,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 8.710958499978396,
+      "train_seconds": 121.60831069998676,
+      "tokens_seen": 3422027,
+      "train_corpus_epochs": 1.9308744501395951,
+      "test_bpb": 1.9799719869364583,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.03155813890091519,
+      "rep_train_subset": {
+        "scored_tokens": 66736,
+        "overall_nll_nats": 178560.47403365467,
+        "overall_nll_bits": 257608.31038713612,
+        "overall_avg_loss_nats": 2.675624461065312,
+        "overall_bpt": 3.8601101412601313,
+        "overall_top1_acc": 0.5214726684248382,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.5197479244374925,
+        "content_incl_unk_avg_loss_nats": 2.6854752829869204,
+        "value_known_acc": 0.5197479244374925,
+        "value_known_avg_loss_nats": 2.6854752829869204,
+        "value_known_share": 0.9962838647806281,
+        "macro_content_acc": 0.5197479244374925,
+        "macro_all_category_acc": 0.751809446089714,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 66488,
+            "share": 0.9962838647806281,
+            "acc": 0.5197479244374925,
+            "nll_nats_per_tok": 2.6854752829869204
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 248,
+            "share": 0.0037161352193718533,
+            "acc": 0.9838709677419355,
+            "nll_nats_per_tok": 0.03465088072698563
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 206144,
+        "overall_nll_nats": 557804.4048285503,
+        "overall_nll_bits": 804741.6486321692,
+        "overall_avg_loss_nats": 2.70589687222791,
+        "overall_bpt": 3.903783998720163,
+        "overall_top1_acc": 0.503012457311394,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.5012439203696221,
+        "content_incl_unk_avg_loss_nats": 2.71560951613156,
+        "value_known_acc": 0.5012439203696221,
+        "value_known_avg_loss_nats": 2.71560951613156,
+        "value_known_share": 0.9963860214219187,
+        "macro_content_acc": 0.5012439203696221,
+        "macro_all_category_acc": 0.7459239736076297,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 205399,
+            "share": 0.9963860214219187,
+            "acc": 0.5012439203696221,
+            "nll_nats_per_tok": 2.71560951613156
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 745,
+            "share": 0.0036139785780813414,
+            "acc": 0.9906040268456375,
+            "nll_nats_per_tok": 0.028088355226904754
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 369852,
+        "overall_nll_nats": 1001256.8989627091,
+        "overall_nll_bits": 1444508.3627893624,
+        "overall_avg_loss_nats": 2.7071825999662273,
+        "overall_bpt": 3.905638911752167,
+        "overall_top1_acc": 0.5015087115927452,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.4997856406360232,
+        "content_incl_unk_avg_loss_nats": 2.716691097400914,
+        "value_known_acc": 0.4997856406360232,
+        "value_known_avg_loss_nats": 2.716691097400914,
+        "value_known_share": 0.9964526351080973,
+        "macro_content_acc": 0.4997856406360232,
+        "macro_all_category_acc": 0.742651966659475,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 368540,
+            "share": 0.9964526351080973,
+            "acc": 0.4997856406360232,
+            "nll_nats_per_tok": 2.716691097400914
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 1312,
+            "share": 0.003547364891902707,
+            "acc": 0.9855182926829268,
+            "nll_nats_per_tok": 0.03625146842706471
+          }
+        }
+      },
+      "checkpoint_sha256": "eed809d0875752522e5458539bee6a1916d40f678627b6188937e84613a59dc6"
+    },
+    {
+      "run_id": "P7_gsm8k_main__NRTF_0_2_0_EXACT__s20261222",
+      "arm": "NRTF_0_2_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "gsm8k_main",
+      "seed": 20261222,
+      "status": "COMPLETED",
+      "vocab_size": 8192,
+      "params": {
+        "total_params": 5322240,
+        "trainable_params": 5322240,
+        "embedding_params": 2162688,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 8.933148293169861,
+      "train_seconds": 121.0334365000017,
+      "tokens_seen": 3423304,
+      "train_corpus_epochs": 1.9315949957907044,
+      "test_bpb": 1.9642429404579256,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.031561617703838696,
+      "rep_train_subset": {
+        "scored_tokens": 66736,
+        "overall_nll_nats": 177125.01329734828,
+        "overall_nll_bits": 255537.37830147607,
+        "overall_avg_loss_nats": 2.654114919943483,
+        "overall_bpt": 3.8290784329518712,
+        "overall_top1_acc": 0.5252637257252457,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.523553122367946,
+        "content_incl_unk_avg_loss_nats": 2.6638812837496286,
+        "value_known_acc": 0.523553122367946,
+        "value_known_avg_loss_nats": 2.6638812837496286,
+        "value_known_share": 0.9962838647806281,
+        "macro_content_acc": 0.523553122367946,
+        "macro_all_category_acc": 0.7537120450549408,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 66488,
+            "share": 0.9962838647806281,
+            "acc": 0.523553122367946,
+            "nll_nats_per_tok": 2.6638812837496286
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 248,
+            "share": 0.0037161352193718533,
+            "acc": 0.9838709677419355,
+            "nll_nats_per_tok": 0.03578428791520456
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 206144,
+        "overall_nll_nats": 553394.6593199326,
+        "overall_nll_bits": 798379.7306553042,
+        "overall_avg_loss_nats": 2.6845052939689373,
+        "overall_bpt": 3.8729224748491546,
+        "overall_top1_acc": 0.5054864560695436,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.5037268925359909,
+        "content_incl_unk_avg_loss_nats": 2.6941418031566,
+        "value_known_acc": 0.5037268925359909,
+        "value_known_avg_loss_nats": 2.6941418031566,
+        "value_known_share": 0.9963860214219187,
+        "macro_content_acc": 0.5037268925359909,
+        "macro_all_category_acc": 0.7471654596908142,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 205399,
+            "share": 0.9963860214219187,
+            "acc": 0.5037268925359909,
+            "nll_nats_per_tok": 2.6941418031566
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 745,
+            "share": 0.0036139785780813414,
+            "acc": 0.9906040268456375,
+            "nll_nats_per_tok": 0.027687373651104085
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 369852,
+        "overall_nll_nats": 993302.8388019372,
+        "overall_nll_bits": 1433033.0796404842,
+        "overall_avg_loss_nats": 2.6856765376473217,
+        "overall_bpt": 3.874612222295632,
+        "overall_top1_acc": 0.5042909055514098,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.5025777391870625,
+        "content_incl_unk_avg_loss_nats": 2.6951016824438367,
+        "value_known_acc": 0.5025777391870625,
+        "value_known_avg_loss_nats": 2.6951016824438367,
+        "value_known_share": 0.9964526351080973,
+        "macro_content_acc": 0.5025777391870625,
+        "macro_all_category_acc": 0.7440480159349947,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 368540,
+            "share": 0.9964526351080973,
+            "acc": 0.5025777391870625,
+            "nll_nats_per_tok": 2.6951016824438367
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 1312,
+            "share": 0.003547364891902707,
+            "acc": 0.9855182926829268,
+            "nll_nats_per_tok": 0.03815911134574335
+          }
+        }
+      },
+      "checkpoint_sha256": "d2b3e25173214e3f9c1b02a76c43248a614e65da905621089f902cde9b9f9c66"
+    },
+    {
+      "run_id": "P7_gsm8k_main__NRTF_0_2_0_EXACT__s20261223",
+      "arm": "NRTF_0_2_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "gsm8k_main",
+      "seed": 20261223,
+      "status": "COMPLETED",
+      "vocab_size": 8192,
+      "params": {
+        "total_params": 5322240,
+        "trainable_params": 5322240,
+        "embedding_params": 2162688,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 8.948890112907167,
+      "train_seconds": 120.97359549999237,
+      "tokens_seen": 3423678,
+      "train_corpus_epochs": 1.931806024822431,
+      "test_bpb": 1.9595792392592277,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.03325705827949754,
+      "rep_train_subset": {
+        "scored_tokens": 66736,
+        "overall_nll_nats": 176586.31755149458,
+        "overall_nll_bits": 254760.20462038496,
+        "overall_avg_loss_nats": 2.646042878678593,
+        "overall_bpt": 3.8174329390491635,
+        "overall_top1_acc": 0.5275113881563175,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.5258091685717724,
+        "content_incl_unk_avg_loss_nats": 2.6557772180518007,
+        "value_known_acc": 0.5258091685717724,
+        "value_known_avg_loss_nats": 2.6557772180518007,
+        "value_known_share": 0.9962838647806281,
+        "macro_content_acc": 0.5258091685717724,
+        "macro_all_category_acc": 0.7548400681568539,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 66488,
+            "share": 0.9962838647806281,
+            "acc": 0.5258091685717724,
+            "nll_nats_per_tok": 2.6557772180518007
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 248,
+            "share": 0.0037161352193718533,
+            "acc": 0.9838709677419355,
+            "nll_nats_per_tok": 0.036297893816334824
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 206144,
+        "overall_nll_nats": 552415.91978365,
+        "overall_nll_bits": 796967.7079799873,
+        "overall_avg_loss_nats": 2.679757450052633,
+        "overall_bpt": 3.866072783976188,
+        "overall_top1_acc": 0.5078149254889786,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.5060638075161028,
+        "content_incl_unk_avg_loss_nats": 2.6893726164437113,
+        "value_known_acc": 0.5060638075161028,
+        "value_known_avg_loss_nats": 2.6893726164437113,
+        "value_known_share": 0.9963860214219187,
+        "macro_content_acc": 0.5060638075161028,
+        "macro_all_category_acc": 0.7483339171808702,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 205399,
+            "share": 0.9963860214219187,
+            "acc": 0.5060638075161028,
+            "nll_nats_per_tok": 2.6893726164437113
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 745,
+            "share": 0.0036139785780813414,
+            "acc": 0.9906040268456375,
+            "nll_nats_per_tok": 0.028823810373276672
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 369852,
+        "overall_nll_nats": 990944.4402838238,
+        "overall_nll_bits": 1429630.6297939622,
+        "overall_avg_loss_nats": 2.6792999369580905,
+        "overall_bpt": 3.8654127321035503,
+        "overall_top1_acc": 0.5067756832462715,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.5050713626743366,
+        "content_incl_unk_avg_loss_nats": 2.6886867855041174,
+        "value_known_acc": 0.5050713626743366,
+        "value_known_avg_loss_nats": 2.6886867855041174,
+        "value_known_share": 0.9964526351080973,
+        "macro_content_acc": 0.5050713626743366,
+        "macro_all_category_acc": 0.7452948276786318,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 368540,
+            "share": 0.9964526351080973,
+            "acc": 0.5050713626743366,
+            "nll_nats_per_tok": 2.6886867855041174
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 1312,
+            "share": 0.003547364891902707,
+            "acc": 0.9855182926829268,
+            "nll_nats_per_tok": 0.042539904067270096
+          }
+        }
+      },
+      "checkpoint_sha256": "0582ffac4a4132fec5cb9eb859fad6a7003e2f21dd1562f43e676d3b2afc3b61"
+    },
+    {
+      "run_id": "P7_cpython_stdlib__RTF_0_3_0_EXACT__s20261221",
+      "arm": "RTF_0_3_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "cpython_stdlib",
+      "seed": 20261221,
+      "status": "COMPLETED",
+      "vocab_size": 29629,
+      "params": {
+        "total_params": 10810112,
+        "trainable_params": 10810112,
+        "embedding_params": 7650560,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 10.365693269445645,
+      "train_seconds": 446.0749466000125,
+      "tokens_seen": 4810186,
+      "train_corpus_epochs": 0.5670456648618573,
+      "test_bpb": 2.754146536866434,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": -0.011470324154398748,
+      "rep_train_subset": {
+        "scored_tokens": 1644499,
+        "overall_nll_nats": 2657595.910228014,
+        "overall_nll_bits": 3834100.440372747,
+        "overall_avg_loss_nats": 1.6160520074673284,
+        "overall_bpt": 2.331470216991769,
+        "overall_top1_acc": 0.6377127623671404,
+        "structural_top1_acc": 0.907435500991174,
+        "structural_avg_loss_nats": 0.30413998669340525,
+        "structural_share": 0.5018452428368761,
+        "content_incl_unk_acc": 0.36610355753908896,
+        "content_incl_unk_avg_loss_nats": 2.9365954655651256,
+        "value_known_acc": 0.36610355753908896,
+        "value_known_avg_loss_nats": 2.9365954655651256,
+        "value_known_share": 0.49800273517952887,
+        "macro_content_acc": 0.36610355753908896,
+        "macro_all_category_acc": 0.42451301951008763,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 825284,
+            "share": 0.5018452428368761,
+            "acc": 0.907435500991174,
+            "nll_nats_per_tok": 0.30413998669340525
+          },
+          "VALUE_KNOWN": {
+            "count": 818965,
+            "share": 0.49800273517952887,
+            "acc": 0.36610355753908896,
+            "nll_nats_per_tok": 2.9365954655651256
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 250,
+            "share": 0.00015202198359500372,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.500559972763061
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 1759408,
+        "overall_nll_nats": 2837274.331322789,
+        "overall_nll_bits": 4093321.607440938,
+        "overall_avg_loss_nats": 1.6126301183823133,
+        "overall_bpt": 2.3265334745783455,
+        "overall_top1_acc": 0.6193890217618654,
+        "structural_top1_acc": 0.9030399670216296,
+        "structural_avg_loss_nats": 0.34496164681078617,
+        "structural_share": 0.5018750625210298,
+        "content_incl_unk_acc": 0.333678000746399,
+        "content_incl_unk_avg_loss_nats": 2.8889714562384774,
+        "value_known_acc": 0.333678000746399,
+        "value_known_avg_loss_nats": 2.8889714562384774,
+        "value_known_share": 0.4980123996253285,
+        "macro_content_acc": 0.333678000746399,
+        "macro_all_category_acc": 0.4122393225893428,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 883003,
+            "share": 0.5018750625210298,
+            "acc": 0.9030399670216296,
+            "nll_nats_per_tok": 0.34496164681078617
+          },
+          "VALUE_KNOWN": {
+            "count": 876207,
+            "share": 0.4980123996253285,
+            "acc": 0.333678000746399,
+            "nll_nats_per_tok": 2.8889714562384774
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 198,
+            "share": 0.00011253785364167948,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.743179533216688
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 1547892,
+        "overall_nll_nats": 2483719.150946617,
+        "overall_nll_bits": 3583249.3020316316,
+        "overall_avg_loss_nats": 1.6045816833129296,
+        "overall_bpt": 2.314922037216829,
+        "overall_top1_acc": 0.6199037142126195,
+        "structural_top1_acc": 0.9074847620825262,
+        "structural_avg_loss_nats": 0.3265635008304604,
+        "structural_share": 0.5018728696834146,
+        "content_incl_unk_acc": 0.3302368239439178,
+        "content_incl_unk_avg_loss_nats": 2.8912869660592326,
+        "value_known_acc": 0.3302368239439178,
+        "value_known_avg_loss_nats": 2.8912869660592326,
+        "value_known_share": 0.4980114891736633,
+        "macro_content_acc": 0.3302368239439178,
+        "macro_all_category_acc": 0.41257386200881463,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 776845,
+            "share": 0.5018728696834146,
+            "acc": 0.9074847620825262,
+            "nll_nats_per_tok": 0.3265635008304604
+          },
+          "VALUE_KNOWN": {
+            "count": 770868,
+            "share": 0.4980114891736633,
+            "acc": 0.3302368239439178,
+            "nll_nats_per_tok": 2.8912869660592326
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 179,
+            "share": 0.00011564114292211601,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.867749675026153
+          }
+        }
+      },
+      "checkpoint_sha256": "5b22c3b5e61db4a0bb9e85d3f52b9b4055eace5d809b55e2338faaad608fe498"
+    },
+    {
+      "run_id": "P7_cpython_stdlib__RTF_0_3_0_EXACT__s20261222",
+      "arm": "RTF_0_3_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "cpython_stdlib",
+      "seed": 20261222,
+      "status": "COMPLETED",
+      "vocab_size": 29629,
+      "params": {
+        "total_params": 10810112,
+        "trainable_params": 10810112,
+        "embedding_params": 7650560,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 10.32314108247234,
+      "train_seconds": 442.5054896000074,
+      "tokens_seen": 4806714,
+      "train_corpus_epochs": 0.566636370387922,
+      "test_bpb": 2.7642970349407308,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": -0.013228201519164484,
+      "rep_train_subset": {
+        "scored_tokens": 1644499,
+        "overall_nll_nats": 2670211.875369549,
+        "overall_nll_bits": 3852301.430718467,
+        "overall_avg_loss_nats": 1.6237236236504544,
+        "overall_bpt": 2.3425380196147683,
+        "overall_top1_acc": 0.6353515569179428,
+        "structural_top1_acc": 0.9051865781961119,
+        "structural_avg_loss_nats": 0.3118034870557831,
+        "structural_share": 0.5018452428368761,
+        "content_incl_unk_acc": 0.36362848229167305,
+        "content_incl_unk_avg_loss_nats": 2.9442275142702865,
+        "value_known_acc": 0.36362848229167305,
+        "value_known_avg_loss_nats": 2.9442275142702865,
+        "value_known_share": 0.49800273517952887,
+        "macro_content_acc": 0.36362848229167305,
+        "macro_all_category_acc": 0.42293835349592834,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 825284,
+            "share": 0.5018452428368761,
+            "acc": 0.9051865781961119,
+            "nll_nats_per_tok": 0.3118034870557831
+          },
+          "VALUE_KNOWN": {
+            "count": 818965,
+            "share": 0.49800273517952887,
+            "acc": 0.36362848229167305,
+            "nll_nats_per_tok": 2.9442275142702865
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 250,
+            "share": 0.00015202198359500372,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.664640535354614
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 1759408,
+        "overall_nll_nats": 2848421.8339960575,
+        "overall_nll_bits": 4109404.0542659583,
+        "overall_avg_loss_nats": 1.6189660578990532,
+        "overall_bpt": 2.3356743030985183,
+        "overall_top1_acc": 0.6173695924992952,
+        "structural_top1_acc": 0.9010297813257713,
+        "structural_avg_loss_nats": 0.3538016017389405,
+        "structural_share": 0.5018750625210298,
+        "content_incl_unk_acc": 0.33164879988404566,
+        "content_incl_unk_avg_loss_nats": 2.892774288209877,
+        "value_known_acc": 0.33164879988404566,
+        "value_known_avg_loss_nats": 2.892774288209877,
+        "value_known_share": 0.4980123996253285,
+        "macro_content_acc": 0.33164879988404566,
+        "macro_all_category_acc": 0.4108928604032723,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 883003,
+            "share": 0.5018750625210298,
+            "acc": 0.9010297813257713,
+            "nll_nats_per_tok": 0.3538016017389405
+          },
+          "VALUE_KNOWN": {
+            "count": 876207,
+            "share": 0.4980123996253285,
+            "acc": 0.33164879988404566,
+            "nll_nats_per_tok": 2.892774288209877
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 198,
+            "share": 0.00011253785364167948,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.7923106376570885
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 1547892,
+        "overall_nll_nats": 2492872.9799536467,
+        "overall_nll_bits": 3596455.4857452186,
+        "overall_avg_loss_nats": 1.61049542213129,
+        "overall_bpt": 2.32345375888319,
+        "overall_top1_acc": 0.6175256413238133,
+        "structural_top1_acc": 0.9055461514201675,
+        "structural_avg_loss_nats": 0.3365062421802782,
+        "structural_share": 0.5018728696834146,
+        "content_incl_unk_acc": 0.3274153292133024,
+        "content_incl_unk_avg_loss_nats": 2.8931130986180107,
+        "value_known_acc": 0.3274153292133024,
+        "value_known_avg_loss_nats": 2.8931130986180107,
+        "value_known_share": 0.4980114891736633,
+        "macro_content_acc": 0.3274153292133024,
+        "macro_all_category_acc": 0.4109871602111566,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 776845,
+            "share": 0.5018728696834146,
+            "acc": 0.9055461514201675,
+            "nll_nats_per_tok": 0.3365062421802782
+          },
+          "VALUE_KNOWN": {
+            "count": 770868,
+            "share": 0.4980114891736633,
+            "acc": 0.3274153292133024,
+            "nll_nats_per_tok": 2.8931130986180107
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 179,
+            "share": 0.00011564114292211601,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.991509171171561
+          }
+        }
+      },
+      "checkpoint_sha256": "d27e5194bad9c28b5640bb29d32666137889de4e80cb75e9d42ea618d74e1790"
+    },
+    {
+      "run_id": "P7_cpython_stdlib__RTF_0_3_0_EXACT__s20261223",
+      "arm": "RTF_0_3_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "cpython_stdlib",
+      "seed": 20261223,
+      "status": "COMPLETED",
+      "vocab_size": 29629,
+      "params": {
+        "total_params": 10810112,
+        "trainable_params": 10810112,
+        "embedding_params": 7650560,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 10.39341392146647,
+      "train_seconds": 400.9098241000029,
+      "tokens_seen": 4808598,
+      "train_corpus_epochs": 0.5668584645091472,
+      "test_bpb": 2.7591614694914237,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": -0.01679444124342333,
+      "rep_train_subset": {
+        "scored_tokens": 1644499,
+        "overall_nll_nats": 2671156.1954134703,
+        "overall_nll_bits": 3853663.7965628444,
+        "overall_avg_loss_nats": 1.6242978532753565,
+        "overall_bpt": 2.3433664578469457,
+        "overall_top1_acc": 0.6343579412331658,
+        "structural_top1_acc": 0.9030539789938978,
+        "structural_avg_loss_nats": 0.31457555890412653,
+        "structural_share": 0.5018452428368761,
+        "content_incl_unk_acc": 0.3637823350204221,
+        "content_incl_unk_avg_loss_nats": 2.942603617582661,
+        "value_known_acc": 0.3637823350204221,
+        "value_known_avg_loss_nats": 2.942603617582661,
+        "value_known_share": 0.49800273517952887,
+        "macro_content_acc": 0.3637823350204221,
+        "macro_all_category_acc": 0.42227877133810665,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 825284,
+            "share": 0.5018452428368761,
+            "acc": 0.9030539789938978,
+            "nll_nats_per_tok": 0.31457555890412653
+          },
+          "VALUE_KNOWN": {
+            "count": 818965,
+            "share": 0.49800273517952887,
+            "acc": 0.3637823350204221,
+            "nll_nats_per_tok": 2.942603617582661
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 250,
+            "share": 0.00015202198359500372,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.6105927410125735
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 1759408,
+        "overall_nll_nats": 2841418.039238453,
+        "overall_nll_bits": 4099299.714301758,
+        "overall_avg_loss_nats": 1.614985290073964,
+        "overall_bpt": 2.329931269098332,
+        "overall_top1_acc": 0.6181209816029027,
+        "structural_top1_acc": 0.9004250268685384,
+        "structural_avg_loss_nats": 0.35102161825550166,
+        "structural_share": 0.5018750625210298,
+        "content_incl_unk_acc": 0.33376702080672715,
+        "content_incl_unk_avg_loss_nats": 2.8875930886945897,
+        "value_known_acc": 0.33376702080672715,
+        "value_known_avg_loss_nats": 2.8875930886945897,
+        "value_known_share": 0.4980123996253285,
+        "macro_content_acc": 0.33376702080672715,
+        "macro_all_category_acc": 0.4113973492250886,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 883003,
+            "share": 0.5018750625210298,
+            "acc": 0.9004250268685384,
+            "nll_nats_per_tok": 0.35102161825550166
+          },
+          "VALUE_KNOWN": {
+            "count": 876207,
+            "share": 0.4980123996253285,
+            "acc": 0.33376702080672715,
+            "nll_nats_per_tok": 2.8875930886945897
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 198,
+            "share": 0.00011253785364167948,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.745554485706368
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 1547892,
+        "overall_nll_nats": 2488241.671456933,
+        "overall_nll_bits": 3589773.919944183,
+        "overall_avg_loss_nats": 1.6075034120319331,
+        "overall_bpt": 2.319137200750558,
+        "overall_top1_acc": 0.6175889532344634,
+        "structural_top1_acc": 0.9046283364120256,
+        "structural_avg_loss_nats": 0.33362603200128843,
+        "structural_share": 0.5018728696834146,
+        "content_incl_unk_acc": 0.3284673900071089,
+        "content_incl_unk_avg_loss_nats": 2.890021444056712,
+        "value_known_acc": 0.3284673900071089,
+        "value_known_avg_loss_nats": 2.890021444056712,
+        "value_known_share": 0.4980114891736633,
+        "macro_content_acc": 0.3284673900071089,
+        "macro_all_category_acc": 0.41103190880637813,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 776845,
+            "share": 0.5018728696834146,
+            "acc": 0.9046283364120256,
+            "nll_nats_per_tok": 0.33362603200128843
+          },
+          "VALUE_KNOWN": {
+            "count": 770868,
+            "share": 0.4980114891736633,
+            "acc": 0.3284673900071089,
+            "nll_nats_per_tok": 2.890021444056712
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 179,
+            "share": 0.00011564114292211601,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.932436255769357
+          }
+        }
+      },
+      "checkpoint_sha256": "c944d45b944e09e23d7fb58c25e8f78b9e97492097852028061f060f2149bfcb"
+    },
+    {
+      "run_id": "P7_cpython_stdlib__NRTF_0_2_0_EXACT__s20261221",
+      "arm": "NRTF_0_2_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "cpython_stdlib",
+      "seed": 20261221,
+      "status": "COMPLETED",
+      "vocab_size": 8192,
+      "params": {
+        "total_params": 5322240,
+        "trainable_params": 5322240,
+        "embedding_params": 2162688,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 8.838004986857706,
+      "train_seconds": 192.51062000001548,
+      "tokens_seen": 4703277,
+      "train_corpus_epochs": 1.1411286536469687,
+      "test_bpb": 1.9823483869041143,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.019555618034909017,
+      "rep_train_subset": {
+        "scored_tokens": 787921,
+        "overall_nll_nats": 2112889.079518318,
+        "overall_nll_bits": 3048254.5969695244,
+        "overall_avg_loss_nats": 2.681600159810842,
+        "overall_bpt": 3.868731252206153,
+        "overall_top1_acc": 0.466818373923274,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.4669659452157751,
+        "content_incl_unk_avg_loss_nats": 2.680473569631855,
+        "value_known_acc": 0.4669659452157751,
+        "value_known_avg_loss_nats": 2.680473569631855,
+        "value_known_share": 0.9996839784699227,
+        "macro_content_acc": 0.4669659452157751,
+        "macro_all_category_acc": 0.23348297260788756,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 787672,
+            "share": 0.9996839784699227,
+            "acc": 0.4669659452157751,
+            "nll_nats_per_tok": 2.680473569631855
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 249,
+            "share": 0.00031602153007725394,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.245389474922395
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 740995,
+        "overall_nll_nats": 2072519.62128973,
+        "overall_nll_bits": 2990013.779779766,
+        "overall_avg_loss_nats": 2.796941438592339,
+        "overall_bpt": 4.035133543114011,
+        "overall_top1_acc": 0.4189690888602487,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.4190810707926733,
+        "content_incl_unk_avg_loss_nats": 2.795980944380575,
+        "value_known_acc": 0.4190810707926733,
+        "value_known_avg_loss_nats": 2.795980944380575,
+        "value_known_share": 0.9997327917192423,
+        "macro_content_acc": 0.4190810707926733,
+        "macro_all_category_acc": 0.20954053539633666,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 740797,
+            "share": 0.9997327917192423,
+            "acc": 0.4190810707926733,
+            "nll_nats_per_tok": 2.795980944380575
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 198,
+            "share": 0.00026720828075762993,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.390533512288874
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 661829,
+        "overall_nll_nats": 1787703.2272958755,
+        "overall_nll_bits": 2579110.580600955,
+        "overall_avg_loss_nats": 2.701155777845751,
+        "overall_bpt": 3.8969440453666357,
+        "overall_top1_acc": 0.4330302842577161,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.43314743444419257,
+        "content_incl_unk_avg_loss_nats": 2.7001220799061767,
+        "value_known_acc": 0.43314743444419257,
+        "value_known_avg_loss_nats": 2.7001220799061767,
+        "value_known_share": 0.9997295373880565,
+        "macro_content_acc": 0.43314743444419257,
+        "macro_all_category_acc": 0.21657371722209628,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 661650,
+            "share": 0.9997295373880565,
+            "acc": 0.43314743444419257,
+            "nll_nats_per_tok": 2.7001220799061767
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 179,
+            "share": 0.00027046261194356853,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.522084502534494
+          }
+        }
+      },
+      "checkpoint_sha256": "6a670df20e27fff7a2892a013e593843d4e91624fd8da1220a30389cd4c0f01a"
+    },
+    {
+      "run_id": "P7_cpython_stdlib__NRTF_0_2_0_EXACT__s20261222",
+      "arm": "NRTF_0_2_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "cpython_stdlib",
+      "seed": 20261222,
+      "status": "COMPLETED",
+      "vocab_size": 8192,
+      "params": {
+        "total_params": 5322240,
+        "trainable_params": 5322240,
+        "embedding_params": 2162688,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 8.93323371749805,
+      "train_seconds": 194.92769630000112,
+      "tokens_seen": 4705121,
+      "train_corpus_epochs": 1.141576052606742,
+      "test_bpb": 1.9947097889457601,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.018814730079734776,
+      "rep_train_subset": {
+        "scored_tokens": 787921,
+        "overall_nll_nats": 2126744.3420763016,
+        "overall_nll_bits": 3068243.5155521417,
+        "overall_avg_loss_nats": 2.6991847432373315,
+        "overall_bpt": 3.8941004435116486,
+        "overall_top1_acc": 0.46188767655640606,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.46203368914979837,
+        "content_incl_unk_avg_loss_nats": 2.6980350480320685,
+        "value_known_acc": 0.46203368914979837,
+        "value_known_avg_loss_nats": 2.6980350480320685,
+        "value_known_share": 0.9996839784699227,
+        "macro_content_acc": 0.46203368914979837,
+        "macro_all_category_acc": 0.23101684457489918,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 787672,
+            "share": 0.9996839784699227,
+            "acc": 0.46203368914979837,
+            "nll_nats_per_tok": 2.6980350480320685
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 249,
+            "share": 0.00031602153007725394,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.336063143718674
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 740995,
+        "overall_nll_nats": 2082339.0005030632,
+        "overall_nll_bits": 3004180.14947545,
+        "overall_avg_loss_nats": 2.810193051914066,
+        "overall_bpt": 4.054251579937044,
+        "overall_top1_acc": 0.41613776071363506,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.4162489858895217,
+        "content_incl_unk_avg_loss_nats": 2.8092131855222315,
+        "value_known_acc": 0.4162489858895217,
+        "value_known_avg_loss_nats": 2.8092131855222315,
+        "value_known_share": 0.9997327917192423,
+        "macro_content_acc": 0.4162489858895217,
+        "macro_all_category_acc": 0.20812449294476085,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 740797,
+            "share": 0.9997327917192423,
+            "acc": 0.4162489858895217,
+            "nll_nats_per_tok": 2.8092131855222315
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 198,
+            "share": 0.00026720828075762993,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.476264180559101
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 661829,
+        "overall_nll_nats": 1798850.8734259605,
+        "overall_nll_bits": 2595193.234390414,
+        "overall_avg_loss_nats": 2.7179994733170663,
+        "overall_bpt": 3.921244361293346,
+        "overall_top1_acc": 0.4290277397938138,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.4291438071487947,
+        "content_incl_unk_avg_loss_nats": 2.716952475581879,
+        "value_known_acc": 0.4291438071487947,
+        "value_known_avg_loss_nats": 2.716952475581879,
+        "value_known_share": 0.9997295373880565,
+        "macro_content_acc": 0.4291438071487947,
+        "macro_all_category_acc": 0.21457190357439734,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 661650,
+            "share": 0.9997295373880565,
+            "acc": 0.4291438071487947,
+            "nll_nats_per_tok": 2.716952475581879
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 179,
+            "share": 0.00027046261194356853,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.588089146427602
+          }
+        }
+      },
+      "checkpoint_sha256": "432f9800aea5f3ffbe97a60174845cfe9f4585cb5ab2c8aa1e1ba9498a561541"
+    },
+    {
+      "run_id": "P7_cpython_stdlib__NRTF_0_2_0_EXACT__s20261223",
+      "arm": "NRTF_0_2_0_EXACT",
+      "canonical_status": "RTF_V0_3_0_CANDIDATE",
+      "dataset": "cpython_stdlib",
+      "seed": 20261223,
+      "status": "COMPLETED",
+      "vocab_size": 8192,
+      "params": {
+        "total_params": 5322240,
+        "trainable_params": 5322240,
+        "embedding_params": 2162688,
+        "untied_extra_head_params": 0,
+        "backbone_transformer_params": 3159552,
+        "buffer_params": 65536
+      },
+      "step0_val_loss_nats": 9.002063183009732,
+      "train_seconds": 193.71437089997926,
+      "tokens_seen": 4706742,
+      "train_corpus_epochs": 1.141969346377779,
+      "test_bpb": 1.992351684632716,
+      "test_bpb_status": "MEASURED_BYTE_EXACT_100PCT",
+      "overfit_gap_rep_nats": 0.019976114790112742,
+      "rep_train_subset": {
+        "scored_tokens": 787921,
+        "overall_nll_nats": 2123297.544626236,
+        "overall_nll_bits": 3063270.8379639834,
+        "overall_avg_loss_nats": 2.6948101962331705,
+        "overall_bpt": 3.8877893062426097,
+        "overall_top1_acc": 0.4645084976793359,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.4646553387704527,
+        "content_incl_unk_avg_loss_nats": 2.6936425792036336,
+        "value_known_acc": 0.4646553387704527,
+        "value_known_avg_loss_nats": 2.6936425792036336,
+        "value_known_share": 0.9996839784699227,
+        "macro_content_acc": 0.4646553387704527,
+        "macro_all_category_acc": 0.23232766938522634,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 787672,
+            "share": 0.9996839784699227,
+            "acc": 0.4646553387704527,
+            "nll_nats_per_tok": 2.6936425792036336
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 249,
+            "share": 0.00031602153007725394,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.388381444785489
+          }
+        }
+      },
+      "validation": {
+        "scored_tokens": 740995,
+        "overall_nll_nats": 2079406.9088549614,
+        "overall_nll_bits": 2999950.0353953014,
+        "overall_avg_loss_nats": 2.806236086417535,
+        "overall_bpt": 4.048542885438231,
+        "overall_top1_acc": 0.41800956821570995,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.4181212936877444,
+        "content_incl_unk_avg_loss_nats": 2.805241513281578,
+        "value_known_acc": 0.4181212936877444,
+        "value_known_avg_loss_nats": 2.805241513281578,
+        "value_known_share": 0.9997327917192423,
+        "macro_content_acc": 0.4181212936877444,
+        "macro_all_category_acc": 0.2090606468438722,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 740797,
+            "share": 0.9997327917192423,
+            "acc": 0.4181212936877444,
+            "nll_nats_per_tok": 2.805241513281578
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 198,
+            "share": 0.00026720828075762993,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.527331012668031
+          }
+        }
+      },
+      "test": {
+        "scored_tokens": 661829,
+        "overall_nll_nats": 1796724.3094382286,
+        "overall_nll_bits": 2592125.2510711798,
+        "overall_avg_loss_nats": 2.7147863110232833,
+        "overall_bpt": 3.9166087479865337,
+        "overall_top1_acc": 0.4311929516536749,
+        "structural_top1_acc": null,
+        "structural_avg_loss_nats": null,
+        "structural_share": 0.0,
+        "content_incl_unk_acc": 0.43130960477593894,
+        "content_incl_unk_avg_loss_nats": 2.71371490282491,
+        "value_known_acc": 0.43130960477593894,
+        "value_known_avg_loss_nats": 2.71371490282491,
+        "value_known_share": 0.9997295373880565,
+        "macro_content_acc": 0.43130960477593894,
+        "macro_all_category_acc": 0.21565480238796947,
+        "per_category": {
+          "STRUCTURAL_T": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "STRUCTURAL_R": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "VALUE_KNOWN": {
+            "count": 661650,
+            "share": 0.9997295373880565,
+            "acc": 0.43130960477593894,
+            "nll_nats_per_tok": 2.71371490282491
+          },
+          "UNK_TOKEN": {
+            "count": 0,
+            "share": 0.0,
+            "acc": null,
+            "nll_nats_per_tok": null
+          },
+          "SPECIAL_EOS": {
+            "count": 179,
+            "share": 0.00027046261194356853,
+            "acc": 0.0,
+            "nll_nats_per_tok": 6.675106056575669
+          }
+        }
+      },
+      "checkpoint_sha256": "d14c88a5aad76759851cd24211510a749d6b36585164661dcbd72d57880b7d94"
+    }
+  ]
+}

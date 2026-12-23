@@ -1,0 +1,122 @@
+{
+  "run_id": "P6_10_gsm8k_main__BPE_2K__s20261225",
+  "arm": "BPE_2K",
+  "canonical_status": "REFERENCE_BPE_2048",
+  "dataset": "gsm8k_main",
+  "seed": 20261225,
+  "status": "COMPLETED",
+  "generated": "2026-12-17T16:37:42",
+  "device": "cuda",
+  "torch_version": "2.13.0+cu130",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "deterministic_algorithms_error": null,
+  "model_cfg": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "ffn": 1024,
+    "ctx": 256,
+    "dropout": 0.1
+  },
+  "params": {
+    "total_params": 3749376,
+    "trainable_params": 3749376,
+    "embedding_params": 589824,
+    "untied_extra_head_params": 0,
+    "backbone_transformer_params": 3159552,
+    "buffer_params": 65536
+  },
+  "vocab": {
+    "vocab_size": 2048,
+    "vocab_sizes": null
+  },
+  "init": {
+    "scheme": "gpt2_normal_0.02_resid_0.02_over_sqrt_2n_layernorm_1_0",
+    "pre_tie": {
+      "lm_head_eq_tok_emb_ptr": true
+    },
+    "post_tie": {
+      "lm_head_eq_tok_emb_ptr": true
+    },
+    "step0_val_loss_nats": 7.694632712434958,
+    "step0_val_bpt": 11.101008455691908
+  },
+  "train": {
+    "max_steps": 600,
+    "eval_every": 100,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "best_step": 600,
+    "best_val_loss": 3.8091685027745714,
+    "train_seconds": 93.51696999999695,
+    "tokens_seen": 3092909,
+    "tokens_per_sec": 33073.23793745778,
+    "step1_train_loss": 7.693576335906982,
+    "final_train_loss": 3.8865954279899597
+  },
+  "eval": {
+    "train_subset": {
+      "nll_nats": 179213.32470703125,
+      "nll_bits": 258550.17481605752,
+      "scored_tokens": 47362,
+      "bpt": 5.459021469027016,
+      "avg_loss_nats_per_token": 3.783905339872287,
+      "top1_acc": 0.3006840927325704,
+      "top5_acc": 0.47882268485283563
+    },
+    "validation": {
+      "nll_nats": 532936.9560546875,
+      "nll_bits": 768865.5036065571,
+      "scored_tokens": 139909,
+      "bpt": 5.495468508863312,
+      "avg_loss_nats_per_token": 3.8091685027745714,
+      "top1_acc": 0.2960209850688662,
+      "top5_acc": 0.47655976384650023
+    },
+    "test": {
+      "nll_nats": 960306.8619384766,
+      "nll_bits": 1385429.9474502825,
+      "scored_tokens": 251156,
+      "bpt": 5.516212821713527,
+      "avg_loss_nats_per_token": 3.8235473647393516,
+      "top1_acc": 0.2932360763828059,
+      "top5_acc": 0.4750115466084824
+    },
+    "bpb": {
+      "train_subset": {
+        "value": 1.8637739310866002,
+        "utf8_bytes": 138724,
+        "status": "MEASURED",
+        "basis": "BPE_2K lossless UTF-8 encoding; nll_bits over 100% of evaluated split / exact utf8_bytes of evaluated split."
+      },
+      "validation": {
+        "value": 1.8807128478497837,
+        "utf8_bytes": 408816,
+        "status": "MEASURED",
+        "basis": "BPE_2K lossless UTF-8 encoding; nll_bits over 100% of evaluated split / exact utf8_bytes of evaluated split."
+      },
+      "test": {
+        "value": 1.8989938421107002,
+        "utf8_bytes": 729560,
+        "status": "MEASURED",
+        "basis": "BPE_2K lossless UTF-8 encoding; nll_bits over 100% of evaluated split / exact utf8_bytes of evaluated split."
+      }
+    },
+    "overfit_gap_test_minus_train_nats": 0.039642024867064585
+  },
+  "dataset_splits": {
+    "train_docs": 6726,
+    "val_docs": 747,
+    "test_docs": 1319,
+    "test_utf8_bytes": 729560
+  },
+  "memory": {
+    "peak_alloc_bytes": 348787712,
+    "peak_reserved_bytes": 404750336
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Done m s\\RTF-V5\\TBAF_PHASE6_CONFIRMATORY_VALIDATION_001\\runs\\P6_10_gsm8k_main__BPE_2K__s20261225\\checkpoint_best.pt",
+    "sha256": "cde5d98e4d96fa860f671086370b43d09674ff9722bfbf90b6d21968a420e3ee",
+    "bytes": 17177697
+  }
+}

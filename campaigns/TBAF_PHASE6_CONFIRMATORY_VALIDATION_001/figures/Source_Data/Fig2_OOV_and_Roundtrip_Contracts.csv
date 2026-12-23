@@ -1,0 +1,13 @@
+dataset,arm,oov_pct,exact_source_roundtrip_pct,source_rt_json,structured_rt_json
+gsm8k_main,BYTE_260,0.0,100.0,"{""EXACT"": 200}","{""NOT APPLICABLE"": 200}"
+cpython_stdlib,BYTE_260,0.0,100.0,"{""EXACT"": 179}","{""NOT APPLICABLE"": 179}"
+mbpp_sanitized,BYTE_260,0.0,100.0,"{""EXACT"": 200}","{""NOT APPLICABLE"": 200}"
+gsm8k_main,BPE_2K,0.0,100.0,"{""EXACT"": 200}","{""NOT APPLICABLE"": 200}"
+cpython_stdlib,BPE_2K,0.0,100.0,"{""EXACT"": 179}","{""NOT APPLICABLE"": 179}"
+mbpp_sanitized,BPE_2K,0.0,100.0,"{""EXACT"": 200}","{""NOT APPLICABLE"": 200}"
+gsm8k_main,RTF_FLAT,0.8298845725839885,0.0,"{""NOT SUPPORTED"": 200}","{""EXACT"": 200}"
+cpython_stdlib,RTF_FLAT,3.689966995722764,0.0,"{""NOT SUPPORTED"": 179}","{""EXACT"": 179}"
+mbpp_sanitized,RTF_FLAT,5.260016202157445,0.0,"{""NOT SUPPORTED"": 200}","{""EXACT"": 200}"
+gsm8k_main,NRTF_CLEANROOM,5.950930274029602,0.0,"{""LOSSY"": 188, ""CONTRACT_EXACT_WS_NFC"": 12}","{""NOT APPLICABLE"": 200}"
+cpython_stdlib,NRTF_CLEANROOM,16.643912737508796,0.0,"{""LOSSY"": 171, ""CONTRACT_EXACT_WS_NFC"": 8}","{""NOT APPLICABLE"": 179}"
+mbpp_sanitized,NRTF_CLEANROOM,27.896189301861313,0.0,"{""LOSSY"": 200}","{""NOT APPLICABLE"": 200}"
